@@ -144,6 +144,7 @@ SH2_DATA: DataTable = [
     SimpleData(name="djames_anime_adr_list",                type="<188i"                                                              ),
     SimpleData(name="djames_clani_adr_list",                type="<188i"                                                              ),
     StructData(name="stg_town_east_pjames_stage_anim",      type=Sh2.AnimeInfo,                        count=21,      executable="twe"),
+    SimpleData(name="stg_town_east_ev_pos",                 type=f"<150I",                             pattern=[150], executable="twe"),
     StructData(name="stg_town_east_ev_list",                type=Sh2.EventList,                        count=48,      executable="twe"),
     StructData(name="stg_town_east_gi_list",                type=Sh2.ItemList,                         count=18,      executable="twe"),
     StructData(name="stg_town_east_clActWallList_cb11",     type=Sh2.ClHitpolyPlane,                   count=8,       executable="twe"),
