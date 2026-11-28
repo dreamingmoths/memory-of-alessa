@@ -129,8 +129,48 @@ static void enSCUCtrlPrecaution(EnLOCAL_DATA* dp) {
     enSCUSoundLife(dp);
 }
 
-
-INCLUDE_ASM("asm/nonmatchings/Enemy/en_scu", enSCUCtrlChase);
+static void enSCUCtrlChase(EnLOCAL_DATA* dp) {
+    int t;
+    if (enCheckDamage(dp)) {
+        ENEMY_STEP(8);
+        return;
+    }
+    if (dp->sslv == 0) {
+        enSCUAnimeSet(dp, 1);
+        enInitPath(&dp->path, dp->scp->rot.y);
+        if (enGetMode() >= SH2_BATTLE_LEVEL_EASY) {
+            enSetCommunication(1, 1, enGetPlayerPos(dp), 4000.0f, 120);
+        }
+        
+        ENEMY_NEXT_SUB_STEP();
+    }
+    
+    enSetPath(dp, enGetPlayerPos(dp), &dp->scp->pos);
+    
+    enMoveAngle(&dp->path, enSCUGetRotSpeed());
+    dp->scp->rot.y = dp->path.angle;
+    
+    dp->anim_s = shFloatToInt(4096.0f * enSCUGetWalkSpeed(dp) * enCalcSpeedRate(dp->scp->rot.y, &dp->scp->pos, enGetPlayerPos(dp)));
+    
+    enSCUAutoRecovery(dp);
+    
+    t = enSCUCanSeePlayer(dp);
+    if ((t == 2) && (dp->anim_loop != 0)) {
+        ENEMY_STEP(7);
+    } else if ((t == 0) && ((dp->p_dist > enSCUGetFeelRange()) || (enLocalWork.Status & 1))) {
+        
+        if (enCommunicateTribe(1, &dp->scp->pos) == NULL) {
+            
+            ENEMY_STEP(0);
+        } else {
+            ENEMY_STEP(1);
+        }
+    } else if ((dp->type & 2) && (dp->p_dist < 750.0f) && (dp->anim_loop != 0) && (enGetMode() >= SH2_BATTLE_LEVEL_EASY)) {
+        
+        ENEMY_STEP(3);
+    }
+    enSCUSoundLife(dp);
+}
 
 static void enSCUCtrlBackward(EnLOCAL_DATA* dp) {
     int t;
