@@ -1,5 +1,13 @@
-#include "pad.h"
+#include "SH2_common/pad.h"
+#include "SH2_common/sh2dt.h"
+#include "SH2_common/sh_vu0.h"
 
+#include "DBG/dbflag.h"
+#include "DBG/dbsw_sys.h"
+
+#include "Multi_thr/pad/keydata.h"
+
+static u_long kc2ga(u_long kconf_button /* r2 */);
 
 void shPadInit(void) {
     shQzero(&pad, sizeof pad);

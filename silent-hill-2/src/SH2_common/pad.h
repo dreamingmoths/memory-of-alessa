@@ -31,7 +31,7 @@
 #define PAD_ANALOG_UP    3
 
 // total size: 0x26
-struct shGameKeyAssign {
+typedef struct shGameKeyAssign {
     // Members
     u_short type;   // offset 0x0, size 0x2
     u_char DIR_AX;  // offset 0x2, size 0x1
@@ -55,7 +55,7 @@ struct shGameKeyAssign {
     u_short RSLIDE; // offset 0x20, size 0x2
     u_short READY;  // offset 0x22, size 0x2
     u_short VIEW;   // offset 0x24, size 0x2
-};
+} shGameKeyAssign;
 
 // total size: 0x60
 typedef struct Pad_KeyConfig {
@@ -84,19 +84,11 @@ typedef struct Pad_KeyConfig {
 // @todo: clean up
 
 void shPadInit(void);
-
-void shPadSetGameKeyAssign(void);
-void shQzero(void*, int);
-float shGetDT(void);
-u_int dbFlag(u_int flag /* r2 */);
-int dbSwitchSysPadPort(void);
-static unsigned long kc2ga(unsigned long kconf_button /* r2 */);
-void shGameKeyGetAssign(struct shGameKeyAssign* assign /* r2 */);
 int shPadTrigger(int port /* r17 */, int key /* r16 */);
-int shSysKeyNormalize(char* paddata /* r2 */);
 int shPadRepeat(int port /* r17 */, int key /* r16 */);
+void shPadSetGameKeyAssign(void);
 
-extern struct Pad_KeyConfig key_config;
+extern Pad_KeyConfig key_config;
 extern u_char pad_bak[2][20];
 extern u_char pad[2][32];
 extern int pad_x;
