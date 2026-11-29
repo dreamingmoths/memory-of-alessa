@@ -3090,11 +3090,22 @@ static int stg_town_east_EvProgSandersBack(void) {
 }
 
 static int stg_town_east_EvProgFirstMonsterStart(void) {
-    DramaDemo_PlayInfo stg_town_east_info_01F07EC0 = {
+    static short stg_town_east_anim_01F07E90[] = { 1004, 6003, 10002, 10019, 1005, 6004, 10003, 10020, 1006, 6005, 10004, 10021, 1007, 6006, 10005, 10022, 1008, 6007, 10006, 10023 };
+    static DramaDemo_MessageTime stg_town_east_msg_01F07EB8[2] = {
+        {
+            /* .start = */ 1305,
+            /* .end   = */ 1362,
+        },
+        {
+            /* .start = */ 65535,
+            /* .end   = */ 65535,
+        }
+    };
+    static DramaDemo_PlayInfo stg_town_east_info_01F07EC0 = {
         /* .demoNo      = */ 6,
         /* .adrDdsTop   = */ NULL,
-        /* .adrAnim     = */ {0}, //stg_town_east_anim_01F07E90,
-        /* .adrMsgTime  = */ {0}, //stg_town_east_msg_01F07EB8,
+        /* .adrAnim     = */ stg_town_east_anim_01F07E90,
+        /* .adrMsgTime  = */ stg_town_east_msg_01F07EB8,
         /* .msgStart    = */ 7,
         /* .voiceSdNo   = */ 0,
         /* .adrVoice    = */ NULL,
@@ -3177,11 +3188,26 @@ static int stg_town_east_EvProgFirstMonsterStart(void) {
 
 
 static int stg_town_east_EvProgFirstMonsterCorpse(void) {
+    static short stg_town_east_anim_a_01F07F20[] = { 1134, 6008, 10024 };
+    static DramaDemo_MessageTime stg_town_east_msg_a_01F07F28[3] = {
+        {
+            /* .start = */ 27,
+            /* .end   = */ 219,
+        },
+        {
+            /* .start = */ 219,
+            /* .end   = */ 303,
+        },
+        {
+            /* .start = */ 65535,
+            /* .end   = */ 65535,
+        }
+    };
     static DramaDemo_PlayInfo stg_town_east_info_a_01F07F40 = {
         /* .demoNo      = */ 7,
         /* .adrDdsTop   = */ NULL,
-        /* .adrAnim     = */ {0}, //stg_town_east_anim_a_01F07F20,
-        /* .adrMsgTime  = */ {0}, //stg_town_east_msg_a_01F07F28,
+        /* .adrAnim     = */ stg_town_east_anim_a_01F07F20,
+        /* .adrMsgTime  = */ stg_town_east_msg_a_01F07F28,
         /* .msgStart    = */ 8,
         /* .voiceSdNo   = */ 0,
         /* .adrVoice    = */ NULL,
@@ -3245,11 +3271,50 @@ static int stg_town_east_EvProgFirstMonsterCorpse(void) {
     return 0;
 }
 
+static short stg_town_east_anim_b_01F07F80[] = { 1135, 10007, 1136, 10008 };
+static DramaDemo_MessageTime stg_town_east_msg_b_01F07F90[] = {
+    {
+        /* .start = */ 108,
+        /* .end   = */ 156,
+    },
+    {
+        /* .start = */ 306,
+        /* .end   = */ 384,
+    },
+    {
+        /* .start = */ 384,
+        /* .end   = */ 558,
+    },
+    {
+        /* .start = */ 558,
+        /* .end   = */ 621,
+    },
+    {
+        /* .start = */ 621,
+        /* .end   = */ 741,
+    },
+    {
+        /* .start = */ 741,
+        /* .end   = */ 774,
+    },
+    {
+        /* .start = */ 774,
+        /* .end   = */ 816,
+    },
+    {
+        /* .start = */ 861,
+        /* .end   = */ 1014,
+    },
+    {
+        /* .start = */ 65535,
+        /* .end   = */ 65535,
+    }
+};
 static DramaDemo_PlayInfo stg_town_east_info_b_01F07FC0 = {
     /* .demoNo      = */ 8,
     /* .adrDdsTop   = */ NULL,
-    /* .adrAnim     = */ {0}, // stg_town_east_anim_b_01F07F80,
-    /* .adrMsgTime  = */ {0}, // stg_town_east_msg_b_01F07F90,
+    /* .adrAnim     = */ stg_town_east_anim_b_01F07F80,
+    /* .adrMsgTime  = */ stg_town_east_msg_b_01F07F90,
     /* .msgStart    = */ 10,
     /* .voiceSdNo   = */ 0,
     /* .adrVoice    = */ NULL,
@@ -4003,9 +4068,9 @@ static sceVu0FVECTOR stg_town_east_CB_Tonnel[16] = {
 };
 
 static void stg_town_east_Draw_CB_Tonnel(void) {
-    static Q_WORDDATA env[8]; // address: 01F08250
     static Q_WORDDATA stg_town_east_OutputVertex[54]; // address: 01F082D0
     static Q_WORDDATA stg_town_east_ScissorVertex[54]; // address: 01F08630
+    static Q_WORDDATA env[8]; // address: 01F08250
     Q_WORDDATA* kickbuf __attribute__((aligned(16))) = stg_town_east_OutputVertex; // r29+0x20
     Q_WORDDATA* scikickbuf __attribute__((aligned(16))) = stg_town_east_ScissorVertex; // r29+0x30
     int i; // r16    
