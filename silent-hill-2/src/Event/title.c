@@ -4,6 +4,7 @@
 #include "SH2_common/pad.h"
 #include "SH2_common/playing_info.h"
 #include "SH2_common/sh_vu0.h"
+#include "SH2_common/sh2dt.h"
 
 #include "Multi_thr/filesys/fcread.h"
 #include "Multi_thr/filesys/fileserv.h"

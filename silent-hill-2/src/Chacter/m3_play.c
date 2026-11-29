@@ -15,6 +15,7 @@
 
 #include "SH2_common/pad.h"
 #include "SH2_common/playing_info.h"
+#include "SH2_common/sh2dt.h"
 #include "SH2_common/sh_vu0.h"
 
 #include "shPad/lib_sh_pad.h"

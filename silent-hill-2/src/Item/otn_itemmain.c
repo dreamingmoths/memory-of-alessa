@@ -2,6 +2,7 @@
 #include "SH2_common/pad.h"
 #include "SH2_common/sh2sys.h"
 #include "SH2_common/playing_info.h"
+#include "SH2_common/sh2dt.h"
 
 #include "sce/libgraph.h"
 #include "gs.h"

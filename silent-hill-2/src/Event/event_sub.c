@@ -22,6 +22,7 @@
 #include "movie/movie_main.h"
 
 #include "SH2_common/sh_vu0.h"
+#include "SH2_common/sh2dt.h"
 
 #include "sound/sh_sound.h"
 #include "sound/sh_sd_call.h"

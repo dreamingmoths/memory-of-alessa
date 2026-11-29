@@ -3,6 +3,7 @@
 #include "SH2_common/sh2sys.h"
 #include "SH2_common/mem_share.h"
 #include "SH2_common/playing_info.h"
+#include "SH2_common/sh2dt.h"
 
 #include "vec.h"
 

@@ -1,6 +1,7 @@
 #include "sh2_common.h"
 #include "SH2_common/pad.h"
 #include "SH2_common/sh_vu0.h"
+#include "SH2_common/sh2dt.h"
 
 #include "vec.h"
 #include "sce/libvu0.h"
