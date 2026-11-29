@@ -143,6 +143,9 @@ SH2_DATA: DataTable = [
     StructData(name="djames_anim",                          type=Sh2.AnimeInfo,                        count=188                      ),
     SimpleData(name="djames_anime_adr_list",                type="<188i"                                                              ),
     SimpleData(name="djames_clani_adr_list",                type="<188i"                                                              ),
+    StructData(name="adjust_prs",                           type=Sh2.ShSysKeyAdjustData,               count=1                        ),
+    StructData(name="gkey_assign",                          type=Sh2.ShGameKeyAssign,                  count=1                        ),
+    SimpleData(name="st_idx_conv",                          type="<6i"                                                                ),
 ]
 
 SH3_DATA: DataTable = []

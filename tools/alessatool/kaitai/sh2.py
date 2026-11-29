@@ -10627,6 +10627,93 @@ class Sh2(KaitaiStruct):
             pass
 
 
+    class ShGameKeyData(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.ShGameKeyData, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self._unnamed0 = self._io.read_bytes(8)
+
+
+        def _fetch_instances(self):
+            pass
+            _ = self.bit
+            if hasattr(self, '_m_bit'):
+                pass
+
+            _ = self.f
+            if hasattr(self, '_m_f'):
+                pass
+                self._m_f._fetch_instances()
+
+
+        @property
+        def bit(self):
+            if hasattr(self, '_m_bit'):
+                return self._m_bit
+
+            _pos = self._io.pos()
+            self._io.seek(0)
+            self._m_bit = self._io.read_u8le()
+            self._io.seek(_pos)
+            return getattr(self, '_m_bit', None)
+
+        @property
+        def f(self):
+            if hasattr(self, '_m_f'):
+                return self._m_f
+
+            _pos = self._io.pos()
+            self._io.seek(0)
+            self._m_f = Sh2.ShGameKeyDataAnon14(self._io, self, self._root)
+            self._io.seek(_pos)
+            return getattr(self, '_m_f', None)
+
+
+    class ShGameKeyDataAnon14(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.ShGameKeyDataAnon14, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.type = self._io.read_bits_int_le(1) != 0
+            self.drink = self._io.read_bits_int_le(1) != 0
+            self.radio = self._io.read_bits_int_le(1) != 0
+            self.light = self._io.read_bits_int_le(1) != 0
+            self.item = self._io.read_bits_int_le(1) != 0
+            self.map = self._io.read_bits_int_le(1) != 0
+            self.decide = self._io.read_bits_int_le(1) != 0
+            self.cancel = self._io.read_bits_int_le(1) != 0
+            self.skip = self._io.read_bits_int_le(1) != 0
+            self.pause = self._io.read_bits_int_le(1) != 0
+            self.action = self._io.read_bits_int_le(2)
+            self.dash = self._io.read_bits_int_le(2)
+            self.lslide = self._io.read_bits_int_le(2)
+            self.rslide = self._io.read_bits_int_le(2)
+            self.ready = self._io.read_bits_int_le(2)
+            self.view = self._io.read_bits_int_le(2)
+            self.frame_m1 = self._io.read_bits_int_le(2)
+            self.ax = self._io.read_bits_int_le(4)
+            self.ay = self._io.read_bits_int_le(4)
+            self.bx = self._io.read_bits_int_le(2)
+            self.by = self._io.read_bits_int_le(2)
+            self.cx = self._io.read_bits_int_le(4)
+            self.cy = self._io.read_bits_int_le(4)
+            self.reserve = self._io.read_bits_int_le(2)
+            self.trg = self._io.read_bits_int_le(1) != 0
+            self.rpt = self._io.read_bits_int_le(1) != 0
+            self.len = self._io.read_bits_int_le(16)
+
+
+        def _fetch_instances(self):
+            pass
+
+
     class ShGsAllEnv(KaitaiStruct):
         def __init__(self, _io, _parent=None, _root=None):
             super(Sh2.ShGsAllEnv, self).__init__(_io)
@@ -11771,6 +11858,132 @@ class Sh2(KaitaiStruct):
                 self.work[i]._fetch_instances()
 
             self.free._fetch_instances()
+
+
+    class ShSysKeyAdjustData(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.ShSysKeyAdjustData, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.an_6 = []
+            for i in range(16):
+                self.an_6.append(self._io.read_u1())
+
+            self.an_4 = []
+            for i in range(16):
+                self.an_4.append(self._io.read_u1())
+
+            self.an_8 = []
+            for i in range(16):
+                self.an_8.append(self._io.read_u1())
+
+            self.an_2 = []
+            for i in range(16):
+                self.an_2.append(self._io.read_u1())
+
+            self.an_a = []
+            for i in range(16):
+                self.an_a.append(self._io.read_u1())
+
+            self.an_o = []
+            for i in range(16):
+                self.an_o.append(self._io.read_u1())
+
+            self.an_x = []
+            for i in range(16):
+                self.an_x.append(self._io.read_u1())
+
+            self.an_d = []
+            for i in range(16):
+                self.an_d.append(self._io.read_u1())
+
+            self.an_l1 = []
+            for i in range(16):
+                self.an_l1.append(self._io.read_u1())
+
+            self.an_r1 = []
+            for i in range(16):
+                self.an_r1.append(self._io.read_u1())
+
+            self.an_l2 = []
+            for i in range(16):
+                self.an_l2.append(self._io.read_u1())
+
+            self.an_r2 = []
+            for i in range(16):
+                self.an_r2.append(self._io.read_u1())
+
+            self.an_l3 = []
+            for i in range(16):
+                self.an_l3.append(self._io.read_u1())
+
+            self.an_r3 = []
+            for i in range(16):
+                self.an_r3.append(self._io.read_u1())
+
+            self.an_sta = []
+            for i in range(16):
+                self.an_sta.append(self._io.read_u1())
+
+            self.an_sel = []
+            for i in range(16):
+                self.an_sel.append(self._io.read_u1())
+
+
+
+        def _fetch_instances(self):
+            pass
+            for i in range(len(self.an_6)):
+                pass
+
+            for i in range(len(self.an_4)):
+                pass
+
+            for i in range(len(self.an_8)):
+                pass
+
+            for i in range(len(self.an_2)):
+                pass
+
+            for i in range(len(self.an_a)):
+                pass
+
+            for i in range(len(self.an_o)):
+                pass
+
+            for i in range(len(self.an_x)):
+                pass
+
+            for i in range(len(self.an_d)):
+                pass
+
+            for i in range(len(self.an_l1)):
+                pass
+
+            for i in range(len(self.an_r1)):
+                pass
+
+            for i in range(len(self.an_l2)):
+                pass
+
+            for i in range(len(self.an_r2)):
+                pass
+
+            for i in range(len(self.an_l3)):
+                pass
+
+            for i in range(len(self.an_r3)):
+                pass
+
+            for i in range(len(self.an_sta)):
+                pass
+
+            for i in range(len(self.an_sel)):
+                pass
+
 
 
     class ShTskExecute(KaitaiStruct):
@@ -14540,7 +14753,7 @@ class Sh2(KaitaiStruct):
             self.param = Sh2.Pointer(u"data", self._io, self, self._root)
             self.super = Sh2.Pointer(u"vb_coordinate", self._io, self, self._root)
             self.sub = Sh2.Pointer(u"vb_coordinate", self._io, self, self._root)
-            self.r = Sh2.VbCoordinateAnon14(self._io, self, self._root)
+            self.r = Sh2.VbCoordinateAnon15(self._io, self, self._root)
             self._unnamed8 = self._io.read_bytes(12)
             self.lw = []
             for i in range(16):
@@ -14579,9 +14792,9 @@ class Sh2(KaitaiStruct):
 
 
 
-    class VbCoordinateAnon14(KaitaiStruct):
+    class VbCoordinateAnon15(KaitaiStruct):
         def __init__(self, _io, _parent=None, _root=None):
-            super(Sh2.VbCoordinateAnon14, self).__init__(_io)
+            super(Sh2.VbCoordinateAnon15, self).__init__(_io)
             self._parent = _parent
             self._root = _root
             self._read()
@@ -14998,7 +15211,7 @@ class Sh2(KaitaiStruct):
             self.cam_mv_type = self._io.read_s4le()
             self._raw_tmp = self._io.read_bytes(16)
             _io__raw_tmp = KaitaiStream(BytesIO(self._raw_tmp))
-            self.tmp = Sh2.VcRoadDataAnon15(_io__raw_tmp, self, self._root)
+            self.tmp = Sh2.VcRoadDataAnon16(_io__raw_tmp, self, self._root)
 
 
         def _fetch_instances(self):
@@ -15008,9 +15221,9 @@ class Sh2(KaitaiStruct):
             self.tmp._fetch_instances()
 
 
-    class VcRoadDataAnon15(KaitaiStruct):
+    class VcRoadDataAnon16(KaitaiStruct):
         def __init__(self, _io, _parent=None, _root=None):
-            super(Sh2.VcRoadDataAnon15, self).__init__(_io)
+            super(Sh2.VcRoadDataAnon16, self).__init__(_io)
             self._parent = _parent
             self._root = _root
             self._read()

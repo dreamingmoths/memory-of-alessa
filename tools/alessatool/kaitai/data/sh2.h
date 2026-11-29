@@ -125,6 +125,7 @@ NOTE: currently two lines in `sh2.py` need fixups after this last step as they u
 
 #include "movie/movie_main.h"
 #include "movie/pss_common.h"
+#include "Multi_thr/pad/keydata.h"
 #include "now_loading.h"
 #include "pause.h"
 
