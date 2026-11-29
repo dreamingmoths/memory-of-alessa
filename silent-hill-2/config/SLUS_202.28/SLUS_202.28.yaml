@@ -91,7 +91,7 @@ segments:
       - { start: 0x00053b10,    type: asmtu,      name: Enemy/en_mkn                                     }
       - { start: 0x00057eb0,    type: c,          name: Enemy/en_nse                                     }
       - { start: 0x0005a760,    type: c,          name: Enemy/en_pap                                     }
-      - { start: 0x0005db10,    type: c,          name: Enemy/en_red                                     }
+      - { start: 0x0005db10,    type: asmtu,      name: Enemy/en_red                                     }
       - { start: 0x00060ab0,    type: asmtu,      name: Enemy/en_scu                                     }
       - { start: 0x00065700,    type: asmtu,      name: Enemy/en_tyu                                     }
       - { start: auto,          type: c,          name: Exec_Env/exec_env                                }
@@ -620,7 +620,7 @@ segments:
       - { start: 0x001aab00,    type: .data,      name: Enemy/en_mkn                                     }
       - { start: 0x001aad10,    type: .data,      name: Enemy/en_nse                                     }
       - { start: 0x001aaeb0,    type: .data,      name: Enemy/en_pap                                     }
-      - { start: 0x001ab0a0,    type: data,       name: Enemy/en_red                                     }
+      - { start: 0x001ab0a0,    type: .data,      name: Enemy/en_red                                     }
       - { start: 0x001ab2a0,    type: .data,      name: Enemy/en_scu                                     }
       - { start: 0x001ab998,    type: .data,      name: Enemy/en_tyu                                     }
       - { start: 0x001abac0,    type: .data,      name: Exec_Env/exec_env                                }
