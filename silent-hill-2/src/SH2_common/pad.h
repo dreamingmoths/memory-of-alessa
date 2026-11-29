@@ -6,8 +6,8 @@
 
 #define PAD_KEY_0          (1 << 0)
 #define PAD_KEY_1          (1 << 1)
-#define PAD_KEY_SELECT     (1 << 2)
-#define PAD_KEY_START      (1 << 3)
+#define PAD_KEY_START      (1 << 2)
+#define PAD_KEY_SELECT     (1 << 3)
 #define PAD_KEY_4          (1 << 4)
 #define PAD_KEY_5          (1 << 5)
 #define PAD_KEY_6          (1 << 6)

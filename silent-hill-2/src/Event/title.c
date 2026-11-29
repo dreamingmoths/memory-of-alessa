@@ -925,7 +925,7 @@ static int titleCheckPad(void) {
             }
         }
         ret = 1;
-    } else if ((shPadTrigger(0, key_config.enter) != 0) || (shPadTrigger(0, PAD_KEY_SELECT) != 0)) {
+    } else if ((shPadTrigger(0, key_config.enter) != 0) || (shPadTrigger(0, PAD_KEY_START) != 0)) {
         ret = 2;
     } else if (shPadTrigger(0, key_config.cancel) != 0) {
         ret = 3;
