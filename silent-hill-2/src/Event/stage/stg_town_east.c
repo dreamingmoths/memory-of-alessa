@@ -27,6 +27,8 @@
 #include "GFW/sh2_DrawEnvData.h"
 #include "GFW/sh2_set_drawenv.h"
 #include "GFW/sh2gfw_2d_filters.h"
+#include "GFW/sh2gfw_macros.h"
+#include "shGs/sh2gfw_GS_NewLoopEnv.h"
 
 #include "SH2_common/pad.h"
 #include "SH2_common/sh2dt.h"
@@ -2947,14 +2949,14 @@ Stage_Data stage_town_east = {
     /* .reserve11 = */ 0,
 };
 
-static u_long128* stg_town_east_anim_adr; // size: 0x4, address: 0x1F08200
+static u_long128* stg_town_east_anim_adr = NULL; // size: 0x4, address: 0x1F08200
 static char* stg_town_east_dds_adr[4] = {NULL, NULL, NULL, NULL}; // size: 0x10, address: 0x1F07DD0
-static u_long128* stg_town_east_wp_mdl; // size: 0x4, address: 0x1F08208
-static u_long128* stg_town_east_wp_anm; // size: 0x4, address: 0x1F08210
-static int stg_town_east_sig_timer_b; // size: 0x4, address: 0x1F08218
-static int stg_town_east_sig_timer_b2; // size: 0x4, address: 0x1F08220
-static int stg_town_east_sig_num_a; // size: 0x4, address: 0x1F08228
-static int stg_town_east_sig_num_b; // size: 0x4, address: 0x1F08230
+static u_long128* stg_town_east_wp_mdl = NULL; // size: 0x4, address: 0x1F08208
+static u_long128* stg_town_east_wp_anm = NULL; // size: 0x4, address: 0x1F08210
+static int stg_town_east_sig_timer_b = 0; // size: 0x4, address: 0x1F08218
+static int stg_town_east_sig_timer_b2 = 0; // size: 0x4, address: 0x1F08220
+static int stg_town_east_sig_num_a = 0; // size: 0x4, address: 0x1F08228
+static int stg_town_east_sig_num_b = 0; // size: 0x4, address: 0x1F08230
 
 static int stg_town_east_EvProgShadowOfSomenthing(void) {
     static Event_CamSetData stg_town_east_cam_data_01F07DE0 = {
@@ -4000,7 +4002,51 @@ static sceVu0FVECTOR stg_town_east_CB_Tonnel[16] = {
     { 0.0f, 0.0f, 0.0f, 255.0f },
 };
 
-INCLUDE_ASM("asm/nonmatchings/Event/stage/stg_town_east", stg_town_east_Draw_CB_Tonnel);
+static void stg_town_east_Draw_CB_Tonnel(void) {
+    static Q_WORDDATA env[8]; // address: 01F08250
+    static Q_WORDDATA stg_town_east_OutputVertex[54]; // address: 01F082D0
+    static Q_WORDDATA stg_town_east_ScissorVertex[54]; // address: 01F08630
+    Q_WORDDATA* kickbuf __attribute__((aligned(16))) = stg_town_east_OutputVertex; // r29+0x20
+    Q_WORDDATA* scikickbuf __attribute__((aligned(16))) = stg_town_east_ScissorVertex; // r29+0x30
+    int i; // r16    
+    sceVu0FVECTOR campos; // r29+0x40
+
+    if (DramaDemoNumber() == 6 || DramaDemoNumber() == 7) {
+        int id = 0;
+
+        vwGetViewPosition(campos);
+        for (i = 0; i < 4; i++) {
+            stg_town_east_CB_Tonnel[4 * i][2] = 6000.0f + campos[2];
+        }
+        
+        SET_DMATAG(env, id, DMAcnt | 4, 0, SCE_VIF1_SET_FLUSH(0), SCE_VIF1_SET_DIRECT(4, 0));
+        SET_GIFTAG(env, id, SCE_GIF_SET_TAG(3, SCE_GS_TRUE, 0, 0, SCE_GIF_PACKED, 1), SCE_GIF_PACKED_AD);
+
+        env[id].ui32[0] = SCE_GS_SET_FRAME(sh2gfw_GetTexTBP0(&shGs_AllEnv, 7) >> 5, 8, SCE_GS_PSMCT32, 0xFFFFFF); env[2].ui32[1] = 0xFFFFFF /* fbmask */; env[id++].ul64[1] = SCE_GS_FRAME_1;
+
+        SET_ADDRESS_DATA(env, id, SCE_GS_TEST_1, SCE_GS_SET_TEST_1(0, 1, 0, 0, 0, 1, 1, 2));
+
+        SET_ADDRESS_DATA(env, id, SCE_GS_ZBUF_1, SCE_GS_SET_ZBUF(917504 / 2048, SCE_GS_PSMZ16S, SCE_GS_TRUE));
+        env[id].ui32[0] = DMAend; env[id].ui32[1] = 0; env[id++].ul64[1] = 0;
+
+        for (i = 0; i < 1; i++) {
+            MakeScissorPacket(stg_town_east_CB_Tonnel[16 * i], (void** ) &kickbuf, (void** ) &scikickbuf, 0, 12, 4);
+        }
+
+        SET_DMA_END(kickbuf);
+        id = 0;
+        scikickbuf->ul128 = 0;
+        scikickbuf->ui32[0] = DMAend | 2;
+        scikickbuf->ui32[3] = SCE_VIF1_SET_DIRECT(2, 0);
+        scikickbuf++;
+        SET_GIFTAG(scikickbuf, id, SCE_GIF_SET_TAG(1, SCE_GS_TRUE, 0, 0, SCE_GIF_PACKED, 1), SCE_GIF_PACKED_AD);
+        scikickbuf++;
+        scikickbuf->ui32[0] = SCE_GS_SET_FRAME(sh2gfw_GetTexTBP0(&shGs_AllEnv, 7) >> 5, 8, SCE_GS_PSMCT32, 0); scikickbuf->ui32[1] = 0;  scikickbuf->ul64[1] = SCE_GS_FRAME_1;
+        d1cSend(env);
+        d1cSend(stg_town_east_OutputVertex);
+        d1cSend(stg_town_east_ScissorVertex);
+    }
+}
 
 #ifdef NON_MATCHING
 static void stg_town_east_Monster1st_Look(void* sp, float* ambient) {
