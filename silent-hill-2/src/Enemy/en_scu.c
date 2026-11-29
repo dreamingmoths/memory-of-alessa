@@ -89,7 +89,99 @@ static void enSCUCtrlEvent(EnLOCAL_DATA* dp) {
 
 INCLUDE_ASM("asm/nonmatchings/Enemy/en_scu", enSCUCtrlHand);
 
-INCLUDE_ASM("asm/nonmatchings/Enemy/en_scu", enSCUCtrlWander);
+static void enSCUCtrlWander(EnLOCAL_DATA* dp) {
+    float d; 
+    int t;
+    sceVu0FVECTOR vec;
+    if (enCheckDamage(dp)) {
+        ENEMY_STEP(8);
+        return;
+    }
+    if (enSCUCheckAmbush(dp)) {
+        ENEMY_STEP(4);
+        return;
+    }
+    
+    if ((enCommunicateTribe(1, &dp->scp->pos) != NULL) || (enCheckPlayerSound(dp))) {
+        
+        ENEMY_STEP(1);
+        return;
+    }
+    
+    t = enSCUCanSeePlayer(dp);
+    
+    if ((dp->p_dist < enSCUGetFeelRange()) && (enGetMode() >= SH2_BATTLE_LEVEL_EASY) && !(enLocalWork.Status & 1)) {
+    
+        ENEMY_STEP(1);
+        return;
+    }
+    switch (dp->sslv) {
+        case 0:
+            shVectorCopy(dp->scu.stpos, &dp->scp->pos);
+            enSCUAnimeSet(dp, 1);
+            enSCUGetWalkSpeed(dp);
+            enInitPath(&dp->path, dp->scp->rot.y);
+            shSinCosV_Scale(vec, dp->scp->rot.y, 1000.0f);
+            shAddVector(dp->scu.target, &dp->scp->pos, vec);
+            ENEMY_NEXT_SUB_STEP();    
+        case 1:
+            d = shVectorDistXz(&dp->scp->pos, dp->scu.stpos);
+            if ((dp->type & 1) && (d > 3500.0f)) {
+               
+                shVectorCopy(dp->scu.target, dp->scu.stpos);
+                ENEMY_SUB_STEP(2);
+                enSetTimer(dp, 300);
+            } else {
+                if ((shVectorDistXz(&dp->scp->pos, dp->scu.target) < 400.0f) || (shRandF() < 0.002f)) {
+                    
+                    d = dp->scp->rot.y + ((PI * (shRandF() - 0.5f)) / 2.0f);
+                    shSinCosV_Scale(vec, d, 1000.0f);
+                    shAddVector(dp->scu.target, &dp->scp->pos, vec);
+                    if ((dp->type & 1) && (shVectorDistXz(dp->scu.stpos, dp->scu.target) > 3500.0f)) {
+
+                        
+                        d = dp->scp->rot.y + PI * ((shRandI() & (1 << 15)) ? 1 : -1) / 2.0f;
+                        shSinCosV_Scale(vec, d, 1000.0f);
+                        shAddVector(dp->scu.target, &dp->scp->pos, vec);                        
+                    }
+                } else if (shRandF() < 0.0001f) {
+                    enSCUAnimeSet(dp, 2);
+                    ENEMY_SUB_STEP(3);
+                }
+            }
+            break;
+        case 2:
+            d = shVectorDistXz(&dp->scp->pos, dp->scu.stpos);
+            if (d < 3500.0f) {
+                ENEMY_SUB_STEP(1);
+            } else if (enReduceTimer(dp) <= 0) {
+                shVectorCopy(dp->scu.stpos, &dp->scp->pos);
+                ENEMY_SUB_STEP(1);
+            }
+            break;
+        case 3:
+            if (dp->anim_n == -1) {
+                enSCUAnimeSet(dp, 1);
+                enSCUGetWalkSpeed(dp);
+                ENEMY_SUB_STEP(1);
+            }
+            break;
+    }
+    
+    if (enSetPath(dp, &dp->scu.target, &dp->scp->pos)) {
+        shSinCosV_Scale(vec, dp->path.markangle, 1000.0f);
+        shAddVector(dp->scu.target, &dp->scp->pos, vec);
+    }
+    enMoveAngle(&dp->path, enSCUGetRotSpeed());
+    dp->scp->rot.y = dp->path.angle;
+    enSCUAutoRecovery(dp);
+    if ((t == 2) && (dp->anim_loop != 0)) {
+        ENEMY_STEP(7);
+    } else if (t == 1) {
+        ENEMY_STEP(2);
+    }
+    enSCUSoundLife(dp);
+}
 
 static void enSCUCtrlPrecaution(EnLOCAL_DATA* dp) {
     int t;
