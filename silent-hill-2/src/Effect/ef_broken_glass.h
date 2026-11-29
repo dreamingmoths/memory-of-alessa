@@ -23,7 +23,7 @@ extern sceVu0FVECTOR direction; // size: 0x10, address: 0x4918F0
 extern sceVu0FVECTOR chara_pos[2]; // size: 0x20, address: 0x491900
 extern EfctBrokenGlassParticle particle[300]; // size: 0xE100, address: 0x491920
 
-int InitEffectObjectBrokenGlass(EFCTObject* pObj /* r20 */, int nIndex /* r19 */, float* parent_pos /* r18 */, float* parent_direction /* r17 */, float (*chara_info)[4] /* r16 */);
+int InitEffectObjectBrokenGlass(EFCTObject* pObj /* r20 */, int nIndex /* r19 */, sceVu0FVECTOR parent_pos /* r18 */, sceVu0FVECTOR parent_direction /* r17 */, float (*chara_info)[4] /* r16 */);
 
 void DrawBrokenGlass(void* task);
 

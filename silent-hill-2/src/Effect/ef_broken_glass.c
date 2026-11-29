@@ -10,21 +10,21 @@
 
 static float total_time = 0; // size: 0x4, address: 0x4918C0
 
-static u_int InitEffectVertexBrokenGlass(float* parent_pos, float* parent_rot, float base_width, float base_height, EFCTVertexData** pVertex, u_char* rgba);
+static u_int InitEffectVertexBrokenGlass(sceVu0FVECTOR parent_pos, sceVu0FVECTOR parent_rot, float base_width, float base_height, EFCTVertexData** pVertex, u_char* rgba);
 static void InitParticleParam(EfctBrokenGlassParticle* part);
 static void SetBrokenGlassSTValue(EFCTObject* pObj);
-static void ConvertLocalToWorld(EFCTVertexData* pVertex, int vertex_num, float* parent_pos, float* parent_rot, float* part_pos, float* part_rot, float* part_trans, sceVu0FVECTOR* vertex_start_pos);
-static void SetBrokenGlassParticalPos(float* pos, EFCTVertexData* pVertex);
-static void ReplaceParticlePos(EFCTVertexData* pVertex, float* parent_pos, float* parent_rot, float* part_pos, float* part_rot, float* part_trans, sceVu0FVECTOR* vertex_start_pos);
+static void ConvertLocalToWorld(EFCTVertexData* pVertex, int vertex_num, sceVu0FVECTOR parent_pos, sceVu0FVECTOR parent_rot, sceVu0FVECTOR part_pos, sceVu0FVECTOR part_rot, sceVu0FVECTOR part_trans, sceVu0FVECTOR* vertex_start_pos);
+static void SetBrokenGlassParticalPos(sceVu0FVECTOR pos, EFCTVertexData* pVertex);
+static void ReplaceParticlePos(EFCTVertexData* pVertex, sceVu0FVECTOR parent_pos, sceVu0FVECTOR parent_rot, sceVu0FVECTOR part_pos, sceVu0FVECTOR part_rot, sceVu0FVECTOR part_trans, sceVu0FVECTOR* vertex_start_pos);
 static void GetParticleTrans(EfctBrokenGlassParticle* part, float time);
 static short ClipParticle(EFCTVertexData* pVertex);
-static void CalcLightParam(EfctBrokenGlassParticle* pParticle, float* light_dir, EFCTVertexData* pVertex);
+static void CalcLightParam(EfctBrokenGlassParticle* pParticle, sceVu0FVECTOR light_dir, EFCTVertexData* pVertex);
 static short IsBrokenGlassEffectFinished(EFCTVertexData* pVerx, u_short num);
-static void GetAngleFromVec(float* rot, float* direction);
+static void GetAngleFromVec(sceVu0FVECTOR rot, sceVu0FVECTOR direction);
 static void SetGlassVertex(float width, float height, EFCTVertexData* VertexData);
 
 #line 63
-int InitEffectObjectBrokenGlass(EFCTObject* pObj, int nIndex, float* parent_pos, float* parent_direction, sceVu0FVECTOR* chara_info) {
+int InitEffectObjectBrokenGlass(EFCTObject* pObj, int nIndex, sceVu0FVECTOR parent_pos, sceVu0FVECTOR parent_direction, sceVu0FVECTOR* chara_info) {
 
     u_char rgba[4] = {'b', '`', 'X', 'p'};
     int i;
@@ -69,7 +69,7 @@ int InitEffectObjectBrokenGlass(EFCTObject* pObj, int nIndex, float* parent_pos,
 }
 
 #line 109
-static u_int InitEffectVertexBrokenGlass(float* parent_pos, float* parent_rot, float base_width, float base_height, EFCTVertexData** pVertex, u_char* rgba) {
+static u_int InitEffectVertexBrokenGlass(sceVu0FVECTOR parent_pos, sceVu0FVECTOR parent_rot, float base_width, float base_height, EFCTVertexData** pVertex, u_char* rgba) {
     int i;
     int j;
     float width, height;
@@ -245,7 +245,7 @@ static void SetBrokenGlassSTValue(EFCTObject* pObj) {
 }
 
 #line 332
-static void ConvertLocalToWorld(EFCTVertexData* pVertex, int vertex_num, float* parent_pos, float* parent_rot, float* part_pos, float* part_rot, float* part_trans, sceVu0FVECTOR* vertex_start_pos) {
+static void ConvertLocalToWorld(EFCTVertexData* pVertex, int vertex_num, sceVu0FVECTOR parent_pos, sceVu0FVECTOR parent_rot, sceVu0FVECTOR part_pos, sceVu0FVECTOR part_rot, sceVu0FVECTOR part_trans, sceVu0FVECTOR* vertex_start_pos) {
     sceVu0FMATRIX particle_rot_mtx;
     sceVu0FMATRIX parent_rot_mtx;
     sceVu0FMATRIX local_mtx;
@@ -313,7 +313,7 @@ static inline void vec_div_xyz(void* v, float s, void* out) {
 }
 
 #line 385
-static void SetBrokenGlassParticalPos(float* pos, EFCTVertexData* pVertex) {
+static void SetBrokenGlassParticalPos(sceVu0FVECTOR pos, EFCTVertexData* pVertex) {
     int i;
 
     shVectorZero(pos);
@@ -416,7 +416,7 @@ void DrawBrokenGlass(void* task) {
 }
 
 #line 509
-static void ReplaceParticlePos(EFCTVertexData* pVertex, float* parent_pos, float* parent_rot, float* part_pos, float* part_rot, float* part_trans, sceVu0FVECTOR* vertex_start_pos) {
+static void ReplaceParticlePos(EFCTVertexData* pVertex, sceVu0FVECTOR parent_pos, sceVu0FVECTOR parent_rot, sceVu0FVECTOR part_pos, sceVu0FVECTOR part_rot, sceVu0FVECTOR part_trans, sceVu0FVECTOR* vertex_start_pos) {
     part_rot[0] += TAU * 2 * shGetDT();
     part_rot[1] += 8.377581f  * shGetDT();
 
@@ -502,7 +502,7 @@ static short ClipParticle(EFCTVertexData* pVertex) {
 }
 
 #line 665
-static void CalcLightParam(EfctBrokenGlassParticle* pParticle, float* light_dir, EFCTVertexData* pVertex) {
+static void CalcLightParam(EfctBrokenGlassParticle* pParticle, sceVu0FVECTOR light_dir, EFCTVertexData* pVertex) {
     u_short alpha = 0x70;
     u_short rgb = 0;
     int rgba[4];
@@ -556,7 +556,7 @@ int GetBrokenGlassEffectLayerNum(void) {
 }
 
 #line 745
-static void GetAngleFromVec(float* rot, float* direction) {
+static void GetAngleFromVec(sceVu0FVECTOR rot, sceVu0FVECTOR direction) {
 
     
     
