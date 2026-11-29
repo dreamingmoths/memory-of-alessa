@@ -615,7 +615,227 @@ static void enSCUCtrlConfuse(EnLOCAL_DATA* dp) {
     } 
 }
 
-INCLUDE_ASM("asm/nonmatchings/Enemy/en_scu", enSCUCtrlDown);
+static void enSCUCtrlDown(EnLOCAL_DATA* dp) {
+    switch (dp->sslv) {
+        case 0:
+            enFlagSetRotFloor(dp);
+            enFlagSetLieDown(dp);
+            enSetNewSize(dp, 250.0f, 200.0f, 100.0f, 200.0f);
+            if (enCheckDeath(dp)) {
+                enFlagResetMoved(dp);
+                if (!(enCheckAimedByHuman(dp)) || (enCheckInstantDeath(dp))) {
+                    enKillCountUp(dp);
+                    ENEMY_STEP(11);
+                } else {
+                    enSCUSetDc(dp);
+                    ENEMY_SUB_STEP(4);
+                }
+                break;
+            }
+            enSCUSetDownTime(dp);
+            if ((dp->scp->en_first_status == 3) || (dp->scp->en_first_status == 4)) {
+                
+                
+                dp->timer += enCalcTimer(600);
+            }
+            ENEMY_NEXT_SUB_STEP();
+            break;
+        case 1:
+            if (enCheckDamage(dp)) {
+                enSCUAnimeReset(dp, dp->lie + 26);
+                enReduceHP(dp);
+                enSetHitBack(dp);
+                if (enCheckDeath(dp)) {
+                    enFlagResetMoved(dp);
+                    if (!(enCheckAimedByHuman(dp)) || (enCheckInstantDeath(dp))) {
+                        enKillCountUp(dp);
+                        ENEMY_STEP(11);                       
+                    } else {
+                        enSCUSetDc(dp);
+                        ENEMY_SUB_STEP(4);
+                    }
+                    break;
+                }
+                ENEMY_SUB_STEP(3);
+                enSetTimer(dp, 90);
+            } else if ((enReduceTimer(dp) <= 0) && !(enCheckFinishedByHuman(dp))) {
+                if (enGetMode() == SH2_BATTLE_LEVEL_BEGINNER) {
+                    
+                    dp->scp->battle.hp = dp->scp->battle.hp_rate = 0.0f;
+                    enKillCountUp(dp);
+                    ENEMY_STEP(11);
+                    break;
+                }
+                
+                enAddHP(dp, 50.0f);
+                if (((dp->lie == 0) && (((shRandF() < enSCUGetCrawlProbability())) || (dp->type == -1))) || (enSCUCheckUpper(dp))) {
+                    
+                    
+                    ENEMY_STEP(6);
+                    break;
+                }
+                enSCUAnimeSet(dp, dp->lie + 22);
+                enFlagResetRotFloor(dp);
+                enFlagResetLieDown(dp);
+                enFlagSetNoDamage(dp);
+                enSetNewSize(dp, 150.0f, 800.0f, 750.0f, 750.0f);
+                ENEMY_SUB_STEP(2);
+            } else if ((dp->flag & (1 << 13)) && !(enCheckFinishedByHuman(dp))) {
+                if (dp->lie == 0 && (shRandF() < enSCUGetCrawlProbability())) {
+                    if (dp->anim == 24) {
+                        enSCUAnimeReset(dp, 26);
+                        enSetTimer(dp, 60);
+                        ENEMY_SUB_STEP(5);
+                    } else {
+                        ENEMY_STEP(6);
+                    }                
+                    break;                    
+                }
+                if ((dp->anim >= 24) && (dp->anim < 26)) {
+                    if (((100.0f * shRandF()) > dp->scp->battle.hp_rate)) {
+                        
+                        enSCUAnimeReset(dp, dp->lie + 26);
+                        enAddHP(dp, 10.0f);                        
+
+                    }
+                } else if ((200.0f * shRandF()) < (100.0f + dp->scp->battle.hp_rate)) {                     
+                    
+                    enSCUAnimeSet(dp, dp->lie + 24);
+                } else {
+                    enAddHP(dp, 10.0f);
+                }                    
+            } 
+            
+            break;
+        case 2:
+            if (dp->anim_n == -1) {
+                enResetDamage(dp);
+                enFlagResetNoDamage(dp);
+                if (enSCUCanSeePlayer(dp) <= 0) {
+                    ENEMY_STEP(1);
+                } else {
+                    ENEMY_STEP(2);
+                }
+            }
+            break;
+        case 3:
+            if (enCheckDamage(dp)) {
+                enReduceHP(dp);
+                enSetHitBack(dp);
+                if (enCheckDeath(dp)) {
+                    enFlagResetMoved(dp);
+                    if (!(enCheckAimedByHuman(dp)) || (enCheckInstantDeath(dp))) {
+                        enKillCountUp(dp);
+                        ENEMY_STEP(11);
+                    } else {
+                        enSCUSetDc(dp);
+                        ENEMY_SUB_STEP(4);
+                    }
+                    break;
+                }
+                if (enCheckInstantDeath(dp)) {
+                    enKillCountUp(dp);
+                    ENEMY_STEP(11);
+                } else {                    
+                    enSetTimer(dp, 90);
+                }
+            } else if ((dp->hb_s == 0.0f) && (enReduceTimer(dp) <= 0)) {
+                if (enGetMode() == SH2_BATTLE_LEVEL_BEGINNER) {
+                    
+                    dp->scp->battle.hp = dp->scp->battle.hp_rate = 0.0f;
+                    enKillCountUp(dp);
+                    ENEMY_STEP(11);
+                    break;
+                }
+                
+                if (dp->type == -1) {
+                    ENEMY_SUB_STEP(1);
+                    break;
+                }
+                if (enCheckFinishedByHuman(dp)) {
+                    ENEMY_SUB_STEP(6);
+                    break;
+                }
+                if (enSCUCheckUpper(dp)) {
+                    enKillCountUp(dp);
+                    ENEMY_STEP(11);
+                    break;
+                }
+                enSCUAnimeSet(dp, dp->lie + 22);
+                enAddHP(dp, 50.0f);
+                enFlagResetRotFloor(dp);
+                enFlagResetLieDown(dp);
+                enFlagSetNoDamage(dp);
+                enSetNewSize(dp, 150.0f, 800.0f, 750.0f, 750.0f);
+                ENEMY_SUB_STEP(2);
+            }
+            break;
+        case 4:
+            if (enCheckDamage(dp)) {
+                enReduceHP(dp);
+                enSetHitBack(dp);
+                dp->hb_s *= shIntToFloat(dp->scu.dcm - dp->scu.dc) / (dp->scu.dcm + 1);
+                if ((++dp->scu.dc >= dp->scu.dcm) || enCheckInstantDeath(dp)) {
+                    enKillCountUp(dp);
+                    ENEMY_STEP(11);
+                } else 
+                    
+                    enSetTimer(dp, 200);                
+            } else if (enReduceTimer(dp) <= 0) {
+                enKillCountUp(dp);
+                ENEMY_STEP(11);
+            }
+            break;
+        case 5:
+            if (enCheckDamage(dp)) {
+                enReduceHP(dp);
+                enSetHitBack(dp);
+                if (enCheckDeath(dp)) {
+                    enFlagResetMoved(dp);
+                    if (!(enCheckAimedByHuman(dp)) || (enCheckInstantDeath(dp))) {
+                        enKillCountUp(dp);
+                        ENEMY_STEP(11);
+                        break;
+                    }
+                    enSCUSetDc(dp);
+                    ENEMY_SUB_STEP(4);
+                    break;
+                }
+                enSetTimer(dp, 90);
+                ENEMY_SUB_STEP(3);
+            } else if (enReduceTimer(dp) <= 0) {
+                ENEMY_STEP(6);
+            }
+            break;
+        case 6:
+            if (enCheckDamage(dp)) {
+                enReduceHP(dp);
+                enSetHitBack(dp);
+                if (enCheckDeath(dp)) {
+                    enFlagResetMoved(dp);
+                    if (!enCheckAimedByHuman(dp) || enCheckInstantDeath(dp)) {
+                        enKillCountUp(dp);
+                        ENEMY_STEP(11);
+                    } else {
+                        enSCUSetDc(dp);
+                        ENEMY_SUB_STEP(4);
+                    }
+                    break;
+                }
+                enSetTimer(dp, 90);
+                ENEMY_SUB_STEP(3);
+            } else if (!enCheckFinishedByHuman(dp)) {
+                enSCUAnimeSet(dp, dp->lie + 22);
+                enAddHP(dp, 50.0f);
+                enFlagResetRotFloor(dp);
+                enFlagResetLieDown(dp);
+                enFlagSetNoDamage(dp);
+                enSetNewSize(dp, 150.0f, 800.0f, 750.0f, 750.0f);
+                ENEMY_SUB_STEP(2);
+            }
+            break;
+    }
+}
 
 static int enSCUCanSeePlayer(EnLOCAL_DATA* dp) {
     float* ppos = enGetPlayerPos(dp);
