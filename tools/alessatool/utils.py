@@ -480,3 +480,29 @@ def get_exe_info_by_name(root: Path, main_name: str, filter=None, exe_info_by_na
             parse_symbol_addrs(root / sym_path, atlas, parse_attributes=parse_attributes)
 
     return exe_info_by_name
+
+def parse_kind_defines(header_file_lines: str) -> dict:
+    defines = dict()
+    DEFINE_SEARCH_STRING = "#define"
+    CHARA_KIND_SEARCH_STRING = "CHARA_KIND"
+
+    for line in header_file_lines:
+        line = line.strip()
+        if not line:
+            continue
+
+        if line.startswith(DEFINE_SEARCH_STRING) and "0x" in line:
+            line = line[len(DEFINE_SEARCH_STRING):].strip()
+            symbol, value = line.split(" ", 1)
+
+            if not symbol.endswith(CHARA_KIND_SEARCH_STRING):
+                continue
+
+            value = value[value.index("0x") + 2:]
+
+            if not value.isalnum():
+                continue
+
+            defines[value] = symbol
+    
+    return defines
