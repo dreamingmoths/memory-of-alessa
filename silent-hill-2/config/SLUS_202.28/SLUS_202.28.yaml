@@ -77,7 +77,7 @@ segments:
       - { start: 0x000327b0,    type: c,          name: Collision/cl_main                                }
       - { start: 0x0003ae80,    type: c,          name: Collision/kari_atari_allinit                     }
       - { start: 0x0003aed0,    type: c,          name: DBG/sh2gfw_SyncDBG                               }
-      - { start: 0x0003aff0,    type: asm,        name: Effect/ef_broken_glass                           }
+      - { start: 0x0003aff0,    type: c,          name: Effect/ef_broken_glass                           }
       - { start: 0x0003c590,    type: c,          name: Effect/ef_common                                 }
       - { start: 0x0003e5f0,    type: c,          name: Effect/ef_malloc                                 }
       - { start: 0x0003e700,    type: c,          name: Effect/ef_packet                                 }
@@ -610,8 +610,8 @@ segments:
       - { start: 0x001a9ef0,    type: data,       name: Chacter_Draw/sh2gfw_Draw_Character               }
       - { start: 0x001a9ef8,    type: data,       name: Chacter_Draw/sh2gfw_model_light                  }
       - { start: 0x001a9f80,    type: .data,      name: Collision/cl_main                                }
-      - { start: 0x001aa0b8,    type: data,       name: Effect/ef_broken_glass                           }
-      - { start: 0x001aa0c0,    type: data,       name: Effect/ef_common_0x1aa0c0                        }
+      - { start: 0x001aa0b8,    type: .data,      name: Effect/ef_broken_glass                           }
+      - { start: 0x001aa0c0,    type: data,       name: Effect/ef_common                                 }
       - { start: 0x001aa160,    type: .data,      name: Enemy/en_bos                                     }
       - { start: 0x001aa230,    type: .data,      name: Enemy/en_common                                  }
       - { start: 0x001aa3e0,    type: .data,      name: Enemy/en_edb                                     }
@@ -889,7 +889,7 @@ segments:
       - { start: 0x0028e2c0,    type: rodata,     name: Chacter_Draw/sh2gfw_CharacterOT                  }
       - { start: 0x0028e2e0,    type: .rodata,    name: Chacter_Draw/sh2gfw_model_light                  }
       - { start: 0x0028e380,    type: .rodata,    name: Collision/cl_main                                }
-      - { start: 0x0028e510,    type: rodata,     name: Effect/ef_broken_glass                           }
+      - { start: 0x0028e510,    type: .rodata,    name: Effect/ef_broken_glass                           }
       - { start: 0x0028e570,    type: .rodata,    name: Effect/ef_common                                 }
       - { start: 0x0028e710,    type: .rodata,    name: Effect/ef_malloc                                 }
       - { start: 0x0028e768,    type: .rodata,    name: Effect/ef_stage                                  }
@@ -1165,7 +1165,7 @@ segments:
       - { vram:  0x004917c8,    type: .bss,       name: Collision/kari_atari_allinit                     }
       - { vram:  0x00491820,    type: bss,        name: bss_0x0491820                                    }
       - { vram:  0x00491820,    type: .bss,       name: DBG/sh2gfw_SyncDBG                               }
-      - { vram:  0x004918c0,    type: bss,        name: Effect/ef_broken_glass                           }
+      - { vram:  0x004918c0,    type: .bss,       name: Effect/ef_broken_glass                           }
       - { vram:  0x0049fa20,    type: bss,        name: Effect/ef_common                                 }
       - { vram:  0x00550678,    type: bss,        name: Effect/ef_malloc                                 }
       - { vram:  0x00550680,    type: bss,        name: Effect/ef_packet                                 }
