@@ -470,7 +470,7 @@ void EvSubPictureCursor(int color) {
     float anx; float any; 
     u_char lsx; u_char lsy; 
     
-    lsx = shPadPress(0, KEY_ANALOG_LEFT_X);
+    lsx = shPadPress(0, PAD_KEY_ANALOG_LEFT_X);
     if (lsx >= 0x9B) 
         anx = (lsx - 0x9B) / 100.0f;
     else if (lsx <= 0x64)
