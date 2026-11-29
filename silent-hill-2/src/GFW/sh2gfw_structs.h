@@ -277,6 +277,26 @@ typedef struct DynamicLight {
     sceVu0FVECTOR BeforeDir; // offset 0x30, size 0x10
 } DynamicLight;
 
+typedef struct MicroFrame_data {
+    // total size: 0x10
+    u_int mscaladdr;     // offset 0x0, size 0x4
+    u_short tslengmax;   // offset 0x4, size 0x2
+    u_short kickoffset;  // offset 0x6, size 0x2
+    u_short kickoffset2; // offset 0x8, size 0x2
+    u_short base;        // offset 0xA, size 0x2
+    u_short offset;      // offset 0xC, size 0x2
+    u_char key;          // offset 0xE, size 0x1
+    u_char key2;         // offset 0xF, size 0x1
+} MicroFrame_data;
+
+typedef struct sh2gfw_VU1_AllMicroMAN {
+    // total size: 0x210
+    void* NowMicroCode;          // offset 0x0, size 0x4
+    int BeforeVu;                // offset 0x4, size 0x4
+    int NowMode;                 // offset 0x8, size 0x4
+    int NowVu;                   // offset 0xC, size 0x4
+    MicroFrame_data MF_data[32]; // offset 0x10, size 0x200
+} sh2gfw_VU1_AllMicroMAN;
 
 // @note: may belong elsewhere
 extern sh2gfw_Area_Data_Man Area_Data_Man;
