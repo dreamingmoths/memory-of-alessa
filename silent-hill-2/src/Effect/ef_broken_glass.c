@@ -27,7 +27,7 @@ static void SetGlassVertex(float width, float height, EFCTVertexData* VertexData
 #line 63
 int InitEffectObjectBrokenGlass(EFCTObject* pObj, int nIndex, sceVu0FVECTOR parent_pos, sceVu0FVECTOR parent_direction, sceVu0FVECTOR* chara_info) {
 
-    u_char rgba[4] = {'b', '`', 'X', 'p'};
+    u_char rgba[4] = {98, 96, 88, 112};
     int i;
     
     total_time = 0.0f;
