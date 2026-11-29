@@ -14,6 +14,8 @@
 #include "data/daily.thu/data_demo_machi.h"
 #include "data/daily.thu/data_demo_saisho.h"
 #include "data/daily.thu/data_pic_out.h"
+#include "data/daily.thu/data_chr_item.h"
+#include "data/daily.thu/data_chr_tyu.h"
 
 #include "Event/chara_data_load.h"
 #include "Event/event.h"
@@ -3254,9 +3256,32 @@ static DramaDemo_PlayInfo stg_town_east_info_b_01F07FC0 = {
     /* .addPosX     = */ 0.0f,
     /* .addPosZ     = */ 0.0f,
 }; // @ 0x01F07FC0
-UNMIGRATED(CharaData_DemoList stg_town_east_enemy_list_01F07FF0[3]); // @ 0x01F07FF0
-UNMIGRATED(float stg_town_east_jms_rot_01F08040); // @ 0x01F08040
-UNMIGRATED(sceVu0FVECTOR stg_town_east_jms_pos_01F08030); // @ 0x01F08030
+
+static CharaData_DemoList stg_town_east_enemy_list_01F07FF0[3] = {
+    {
+        /* .kind      = */ EN_SCU_CHARA_KIND,
+        /* .model     = */ data_chr_scu_scu_mdl,
+        /* .animation = */ data_chr_scu_scu_anm,
+        /* .shadow    = */ data_chr_scu_scu_kg1,
+        /* .cluster   = */ NULL,
+    },
+    {
+        /* .kind      = */ EN_TYU_CHARA_KIND,
+        /* .model     = */ data_chr_tyu_tyu_mdl,
+        /* .animation = */ data_chr_tyu_tyu_anm,
+        /* .shadow    = */ NULL,
+        /* .cluster   = */ NULL,
+    },
+    {
+        /* .kind      = */ 0,
+        /* .model     = */ NULL,
+        /* .animation = */ NULL,
+        /* .shadow    = */ NULL,
+        /* .cluster   = */ NULL,
+    }
+}; // @ 0x01F07FF0
+sceVu0FVECTOR stg_town_east_jms_pos_01F08030 = { 47273.445f, 0.0f, 48630.1f, 0.0f }; // @ 0x01F08030
+static float stg_town_east_jms_rot_01F08040 = TO_RAD(180); // @ 0x01F08040
 static int stg_town_east_EvProgFirstMonsterEnd(void) {
     
     
@@ -3410,7 +3435,36 @@ static int stg_town_east_EvCharaDataClear(void) {
 }
 
 static void stg_town_east_EvRoomInit(void) {
-    UNMIGRATED(/* static */ CharaData_DemoList stg_town_east_chara_01F08060[4]); // @ 0x01F08060
+    static CharaData_DemoList stg_town_east_chara_01F08060[4] = {
+        {
+            /* .kind      = */ HHH_JMS_CHARA_KIND,
+            /* .model     = */ data_chr_jms_hhh_jms_notex_mdl,
+            /* .animation = */ data_demo_saisho_hhh_jms_anm,
+            /* .shadow    = */ data_chr_jms_hhh_jms_kg1,
+            /* .cluster   = */ data_demo_saisho_hhh_jms_cls,
+        },
+        {
+            /* .kind      = */ ITEM_I_RADIO_CHARA_KIND,
+            /* .model     = */ data_chr_item_i_radio_mdl,
+            /* .animation = */ data_demo_saisho_i_radio_anm,
+            /* .shadow    = */ NULL,
+            /* .cluster   = */ NULL,
+        },
+        {
+            /* .kind      = */ ITEM_I_KAKUZAI_CHARA_KIND,
+            /* .model     = */ data_chr_item_i_kakuzai_mdl,
+            /* .animation = */ data_demo_saisho_i_kakuzai_anm,
+            /* .shadow    = */ NULL,
+            /* .cluster   = */ NULL,
+        },
+        {
+            /* .kind      = */ 0,
+            /* .model     = */ NULL,
+            /* .animation = */ NULL,
+            /* .shadow    = */ NULL,
+            /* .cluster   = */ NULL,
+        }
+    }; // @ 0x01F08060
     
     
     
@@ -3838,7 +3892,7 @@ static float stg_town_east_LinearTrim(float Yen, float Yst, float Xen, float Xst
     return Yst + (((Yen - Yst) * (Parm - Xst)) / (Xen - Xst));
 }
 
-static sceVu0FVECTOR stg_town_east_ShadowPos; // size: 0x10, address: 0x1F080B0
+static sceVu0FVECTOR stg_town_east_ShadowPos = { 1750.0f, -1378.0f, -38222.0f, 0.0f }; // size: 0x10, address: 0x1F080B0
 
 #ifdef NON_MATCHING
 static void stg_town_east_CB_1stMoster_FogHosei(void) {
@@ -3926,6 +3980,25 @@ static void stg_town_east_CB_1stMonster_Filter(void) {
         sh2gfw_Reset_FilterCommand();
     }
 }
+
+static sceVu0FVECTOR stg_town_east_CB_Tonnel[16] = {
+    { 46000.0f, 100.0f, 57500.0f, 1.0f },
+    { 0.0f, 0.0f, 0.0f, 1.0f },
+    { 0.0f, 0.0f, 0.0f, 1.0f },
+    { 0.0f, 0.0f, 0.0f, 255.0f },
+    { 48000.0f, 100.0f, 57500.0f, 1.0f },
+    { 0.0f, 0.0f, 0.0f, 1.0f },
+    { 0.0f, 0.0f, 0.0f, 1.0f },
+    { 0.0f, 0.0f, 0.0f, 255.0f },
+    { 46000.0f, -1800.0f, 57500.0f, 1.0f },
+    { 0.0f, 0.0f, 0.0f, 1.0f },
+    { 0.0f, 0.0f, 0.0f, 1.0f },
+    { 0.0f, 0.0f, 0.0f, 255.0f },
+    { 48000.0f, -1800.0f, 57500.0f, 1.0f },
+    { 0.0f, 0.0f, 0.0f, 1.0f },
+    { 0.0f, 0.0f, 0.0f, 1.0f },
+    { 0.0f, 0.0f, 0.0f, 255.0f },
+};
 
 INCLUDE_ASM("asm/nonmatchings/Event/stage/stg_town_east", stg_town_east_Draw_CB_Tonnel);
 
