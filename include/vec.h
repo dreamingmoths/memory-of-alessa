@@ -467,17 +467,17 @@ static inline void vu0_transform_vector_alt(sceVu0FVECTOR dst, sceVu0FVECTOR src
 }
 
 static inline void shTranslateMatrix(sceVu0FMATRIX m0,  sceVu0FMATRIX m1,  sceVu0FVECTOR tv) {
-    asm volatile("          \
-    lqc2     vf5, 0x0(%2);  \
-    lqc2     vf4, 0x30(%1); \
-    lq       $15, 0x0(%1);   \
-    lq       $14, 0x10(%1);  \
-    sq       $15, 0x0(%1);  \
-    vadd.xyz vf4, vf4, vf5; \
-    sq       $14, 0x10(%0);   \
-    lq       $15, 0x20(%0);  \
-    sq       $15, 0x20(%0);  \
-    sqc2     vf4, 0x30(%0); \
+    asm volatile("               \
+        lqc2     vf5, 0x0(%2);   \
+        lqc2     vf4, 0x30(%1);  \
+        lq       $15, 0x0(%1);   \
+        lq       $14, 0x10(%1);  \
+        sq       $15, 0x0(%1);   \
+        vadd.xyz vf4, vf4, vf5;  \
+        sq       $14, 0x10(%0);  \
+        lq       $15, 0x20(%0);  \
+        sq       $15, 0x20(%0);  \
+        sqc2     vf4, 0x30(%0);  \
     ": : "r" (m0), "r" (m1), "r" (tv): "$15", "$14", "$9", "memory");
 }
 
