@@ -1,12 +1,20 @@
-#include "pad.h"
+#include "SH2_common/pad.h"
+#include "SH2_common/sh2dt.h"
+#include "SH2_common/sh_vu0.h"
 
+#include "DBG/dbflag.h"
+#include "DBG/dbsw_sys.h"
+
+#include "Multi_thr/pad/keydata.h"
+
+static u_long kc2ga(u_long kconf_button /* r2 */);
 
 void shPadInit(void) {
     shQzero(&pad, sizeof pad);
     shQzero(&pad_bak, sizeof pad_bak);
     shQzero(&padf, sizeof pad_bak);
     pad_x = 1;
-    key_config.item = PAD_KEY_SELECT;
+    key_config.item = PAD_KEY_START;
     key_config.front_move = PAD_KEY_DPAD_UP;
     key_config.back_move = PAD_KEY_DPAD_DOWN;
     key_config.right_move = PAD_KEY_R1;
@@ -15,9 +23,9 @@ void shPadInit(void) {
     key_config.left_turn = PAD_KEY_DPAD_LEFT;
     key_config.search_view = PAD_KEY_L2;
     key_config.ready = PAD_KEY_R2;
-    key_config.pause = PAD_KEY_START;
+    key_config.pause = PAD_KEY_SELECT;
     key_config.map = PAD_KEY_TRIANGLE;
-    key_config.skip = PAD_KEY_SELECT;
+    key_config.skip = PAD_KEY_START;
     key_config.enter = PAD_KEY_CROSS;
     key_config.action = PAD_KEY_CROSS;
     key_config.cancel = PAD_KEY_SQUARE;
@@ -257,7 +265,7 @@ static u_long kc2ga(u_long kconf_button) {
 }
 
 void shPadSetGameKeyAssign(void) {
-    struct shGameKeyAssign assign; 
+    struct shGameKeyAssign assign;
     shGameKeyGetAssign(&assign);
 
 

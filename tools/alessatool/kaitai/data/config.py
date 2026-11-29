@@ -199,6 +199,9 @@ SH2_DATA: DataTable = [
     StructData(name="stg_apart_w2f_dirty",                  type=Sh2.DramaDemoPlayInfo,                count=1,       executable="awy"),
     StructData(name="stg_apart_w2f_chara_data_01F03E40",    type=Sh2.CharaDataDemoList,                count=3,       executable="awy"),
     SimpleData(name="stg_apart_w2f_dirty_anim",             type="<2h",                                pattern=[2],   executable="awy"),
+    StructData(name="adjust_prs",                           type=Sh2.ShSysKeyAdjustData,               count=1                        ),
+    StructData(name="gkey_assign",                          type=Sh2.ShGameKeyAssign,                  count=1                        ),
+    SimpleData(name="st_idx_conv",                          type="<6i"                                                                ),
 ]
 
 SH3_DATA: DataTable = []

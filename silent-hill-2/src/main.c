@@ -103,7 +103,7 @@ int main(int argc, char** argv) {
 
 void GameKeyCheck(void) {
     if (Sh2sys.soft_reset &&
-        shPadPress(0, PAD_KEY_START) && shPadPress(0, PAD_KEY_SELECT) &&
+        shPadPress(0, PAD_KEY_SELECT) && shPadPress(0, PAD_KEY_START) &&
         shPadPress(0, PAD_KEY_L1) && shPadPress(0, PAD_KEY_R1)) {
         fsSync(0, -1);
         lisSync(0, -1);

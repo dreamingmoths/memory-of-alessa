@@ -4,26 +4,26 @@
 #include "sh2_common.h"
 #include "shPad/lib_sh_pad.h"
 
-#define PAD_KEY_0          (1 << 0)
-#define PAD_KEY_1          (1 << 1)
-#define PAD_KEY_SELECT     (1 << 2)
-#define PAD_KEY_START      (1 << 3)
-#define PAD_KEY_4          (1 << 4)
-#define PAD_KEY_5          (1 << 5)
-#define PAD_KEY_6          (1 << 6)
-#define PAD_KEY_7          (1 << 7)
-#define PAD_KEY_DPAD_RIGHT (1 << 8)
-#define PAD_KEY_DPAD_LEFT  (1 << 9)
-#define PAD_KEY_DPAD_UP    (1 << 10)
-#define PAD_KEY_DPAD_DOWN  (1 << 11)
-#define PAD_KEY_TRIANGLE   (1 << 12)
-#define PAD_KEY_CIRCLE     (1 << 13)
-#define PAD_KEY_CROSS      (1 << 14)
-#define PAD_KEY_SQUARE     (1 << 15)
-#define PAD_KEY_L1         (1 << 16)
-#define PAD_KEY_R1         (1 << 17)
-#define PAD_KEY_L2         (1 << 18)
-#define PAD_KEY_R2         (1 << 19)
+#define PAD_KEY_L3                  (1 << 0)
+#define PAD_KEY_R3                  (1 << 1)
+#define PAD_KEY_START               (1 << 2)
+#define PAD_KEY_SELECT              (1 << 3)
+#define PAD_KEY_ANALOG_RIGHT_X      (1 << 4)
+#define PAD_KEY_ANALOG_RIGHT_Y      (1 << 5)
+#define PAD_KEY_ANALOG_LEFT_X       (1 << 6)
+#define PAD_KEY_ANALOG_LEFT_Y       (1 << 7)
+#define PAD_KEY_DPAD_RIGHT          (1 << 8)
+#define PAD_KEY_DPAD_LEFT           (1 << 9)
+#define PAD_KEY_DPAD_UP             (1 << 10)
+#define PAD_KEY_DPAD_DOWN           (1 << 11)
+#define PAD_KEY_TRIANGLE            (1 << 12)
+#define PAD_KEY_CIRCLE              (1 << 13)
+#define PAD_KEY_CROSS               (1 << 14)
+#define PAD_KEY_SQUARE              (1 << 15)
+#define PAD_KEY_L1                  (1 << 16)
+#define PAD_KEY_R1                  (1 << 17)
+#define PAD_KEY_L2                  (1 << 18)
+#define PAD_KEY_R2                  (1 << 19)
 
 #define PAD_ANALOG_DOWN  0
 #define PAD_ANALOG_LEFT  1
@@ -31,7 +31,7 @@
 #define PAD_ANALOG_UP    3
 
 // total size: 0x26
-struct shGameKeyAssign {
+typedef struct shGameKeyAssign {
     // Members
     u_short type;   // offset 0x0, size 0x2
     u_char DIR_AX;  // offset 0x2, size 0x1
@@ -55,7 +55,7 @@ struct shGameKeyAssign {
     u_short RSLIDE; // offset 0x20, size 0x2
     u_short READY;  // offset 0x22, size 0x2
     u_short VIEW;   // offset 0x24, size 0x2
-};
+} shGameKeyAssign;
 
 // total size: 0x60
 typedef struct Pad_KeyConfig {
@@ -84,19 +84,11 @@ typedef struct Pad_KeyConfig {
 // @todo: clean up
 
 void shPadInit(void);
-
-void shPadSetGameKeyAssign(void);
-void shQzero(void*, int);
-float shGetDT(void);
-u_int dbFlag(u_int flag /* r2 */);
-int dbSwitchSysPadPort(void);
-static unsigned long kc2ga(unsigned long kconf_button /* r2 */);
-void shGameKeyGetAssign(struct shGameKeyAssign* assign /* r2 */);
 int shPadTrigger(int port /* r17 */, int key /* r16 */);
-int shSysKeyNormalize(char* paddata /* r2 */);
 int shPadRepeat(int port /* r17 */, int key /* r16 */);
+void shPadSetGameKeyAssign(void);
 
-extern struct Pad_KeyConfig key_config;
+extern Pad_KeyConfig key_config;
 extern u_char pad_bak[2][20];
 extern u_char pad[2][32];
 extern int pad_x;

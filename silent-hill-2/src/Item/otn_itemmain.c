@@ -2,6 +2,7 @@
 #include "SH2_common/pad.h"
 #include "SH2_common/sh2sys.h"
 #include "SH2_common/playing_info.h"
+#include "SH2_common/sh2dt.h"
 
 #include "sce/libgraph.h"
 #include "gs.h"
@@ -120,19 +121,19 @@ void itemmainmain(void) {
         item_examine_fade_out();
     }
     
-    if (shPadPress(0, PAD_KEY_6) > 192) {
+    if (shPadPress(0, PAD_KEY_ANALOG_LEFT_X) > 192) {
         if (t.analog[2] < 2) t.analog[2]++;
     } else
         t.analog[2] = 0;
-    if (shPadPress(0, PAD_KEY_6) < 64) {
+    if (shPadPress(0, PAD_KEY_ANALOG_LEFT_X) < 64) {
         if (t.analog[1] < 2) t.analog[1]++;
     } else
         t.analog[1] = 0;
-    if (shPadPress(0, PAD_KEY_7) > 192) {
+    if (shPadPress(0, PAD_KEY_ANALOG_LEFT_Y) > 192) {
         if (t.analog[0] < 2) t.analog[0]++;
     } else
         t.analog[0] = 0;
-    if (shPadPress(0, PAD_KEY_7) < 64) {
+    if (shPadPress(0, PAD_KEY_ANALOG_LEFT_Y) < 64) {
         if (t.analog[3] < 2) t.analog[3]++;
     } else
         t.analog[3] = 0;
@@ -356,7 +357,7 @@ void cur_step(void) {
                     if (shPadPress(0, PAD_KEY_DPAD_RIGHT)) {
                         t.turn_speed = 64;
                     } else {
-                        t.turn_speed = shPadPress(0, PAD_KEY_6) - 192;
+                        t.turn_speed = shPadPress(0, PAD_KEY_ANALOG_LEFT_X) - 192;
                     }
                 }
                 if (shPadPress(0, PAD_KEY_DPAD_LEFT) || t.analog[PAD_ANALOG_LEFT]) {
@@ -369,7 +370,7 @@ void cur_step(void) {
                     if (shPadPress(0, PAD_KEY_DPAD_LEFT)) {
                         t.turn_speed = 64;
                     } else {
-                        t.turn_speed = -(shPadPress(0, PAD_KEY_6) - 64);
+                        t.turn_speed = -(shPadPress(0, PAD_KEY_ANALOG_LEFT_X) - 64);
                     }
                 }
             }

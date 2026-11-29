@@ -38,7 +38,7 @@ static void font_printf(char* str, int x, int y, int align, ...) {
     char* argp; // r2
     va_start(argp, align);
     vsprintf(buf, str, argp);
-    
+
     fontPrintWord(dicSetStr(buf), x, y, align, 0);
 }
 
@@ -70,76 +70,76 @@ void ResultMain(void) {
     clear_screen();
     fontClear();
     switch (Sh2sys.step[SH2SYS_CONNECT]) {
-        
+
         case 0:
             GameSavePreviousTotalRank();
             GameSaveSprayPower();
             if (playing.battle_level == SH2_BATTLE_LEVEL_BEGINNER) {
-                
+
                 sh2sys_set_1(7);
                 return;
             }
             ScreenEffectFadeStart(3, 0.0f);
-            
+
             DataLoadMessage(SH2_MES_FILE_RESULT);
-            
-            if ((playing.clear_end_kind & (1 << 4)) && 
-                (playing.language == 0)             && 
-                (shPadPress(0, PAD_KEY_0))          && 
-                (shPadPress(0, PAD_KEY_1))          && 
-                (shPadPress(0, PAD_KEY_6) < 96)     && 
-                (shPadPress(0, PAD_KEY_7) > 160)    && 
-                (shPadPress(0, PAD_KEY_4) > 160)    && 
-                (shPadPress(0, PAD_KEY_5) > 160)    && 
+
+            if ((playing.clear_end_kind & (1 << 4))              &&
+                (playing.language == 0)                          &&
+                (shPadPress(0, PAD_KEY_L3))                      &&
+                (shPadPress(0, PAD_KEY_R3))                      &&
+                (shPadPress(0, PAD_KEY_ANALOG_LEFT_X) < 96)      &&
+                (shPadPress(0, PAD_KEY_ANALOG_LEFT_Y) > 160)     &&
+                (shPadPress(0, PAD_KEY_ANALOG_RIGHT_X) > 160)    &&
+                (shPadPress(0, PAD_KEY_ANALOG_RIGHT_Y) > 160)    &&
                 (shPadPress(0, 0xFFF0C /* ??? */) == 0)) {
                 FcRead(&data_menu_mc_result_msg_extra_mes, msg_buffer);
             }
-            
+
             sh2sys_step_3();
             return;
-        
+
         case 1:
             if (fsSync(1, -1) >= 0) {
                 ScreenEffectFadeStart(4, 1.0f);
                 sh2sys_step_3();
             }
             return;
-        
+
         case 3:
             if (ScreenEffectFadeCheck()) {
-        
-                
-                
-                
+
+
+
+
                 sh2sys_set_1(7);
             }
-            
+
             return;
     }
-    
+
     fontSetColor(FontColorRed);
     font_print(0, 256, 32, 1);
-    
+
     fontCrushOn();
     fontSetColor(FontColorContrastGray);
     for (i = 0; i < 15; i++) {
         font_print(result_message[i], 240, (i * 26) + 72, 3);
     }
-    
+
     if (GameCalcRankBattleLevel() >= 5) {
         color2();
     } else {
         color1();
     }
     font_print(playing.battle_level + 2, 256, 72, 0);
-    
+
     if (GameCalcRankRiddleLevel() >= 5) {
         color2();
     } else {
         color1();
     }
     font_print(playing.riddle_level + 3, 256, 98, 0);
-    
+
     color1();
     n = playing.clear_end_kind;
     if (n & (1 << 4)) {
@@ -156,27 +156,27 @@ void ResultMain(void) {
         n = 7;
     }
     if (n) font_print(n, 256, 124, 0);
-    
+
     if (GameCalcRankEndingKind() >= 20) {
         color2();
     } else {
         color1();
     }
     if (n & (1 << 4)) {
-        font_printf("\\h%d/4(+1)", 256, 150, 0, 
+        font_printf("\\h%d/4(+1)", 256, 150, 0,
                     playing.clear_end_number - 1);
     } else {
-        font_printf("\\h%d/4", 256, 150, 0, 
+        font_printf("\\h%d/4", 256, 150, 0,
                     playing.clear_end_number);
     }
-    
+
     if (GameCalcRankSaveCount() >= 5) {
         color2();
     } else {
         color1();
     }
     font_printf("\\h%d", 256, 176, 0, playing.savecount);
-   
+
     if (GameCalcRankClearTime() >= 10) {
         color2();
     } else {
@@ -184,15 +184,15 @@ void ResultMain(void) {
     }
     t = shFloatToInt(playing.time);
     font_printf("\\h%dh %02dm %02ds", 256, 202, 0, TIME_HMS(t));
-    
-    
+
+
     color1();
     font_printf("\\h%.2fkm", 256, 228, 0, (playing.walk_distance / 500.0f) / 1000.0f);
-    
-    
+
+
     font_printf("\\h%.2fkm", 256, 254, 0, (playing.run_distance / 500.0f) / 1000.0f);
-    
-    
+
+
     if (GameCalcRankItemGet() >= 10) {
         color2();
     } else {
@@ -200,26 +200,26 @@ void ResultMain(void) {
     }
     if (playing.hidden_item_get) {
         font_printf("\\h%d%s(+%d)", 256, 280, 0, playing.item_get, GameCalcRankHiddenItemGet() >= 5 ? "\\c4" : "\\c0", playing.hidden_item_get);
-    
-    
+
+
     } else {
         font_printf("\\h%d", 256, 280, 0, playing.item_get);
     }
-    
+
     if (GameCalcRankKillByShot() >= 15) {
         color2();
     } else {
         color1();
     }
     font_printf("\\h%d", 256, 306, 0, playing.kill_by_shot);
-    
+
     if (GameCalcRankKillByFight() >= 15) {
         color2();
     } else {
         color1();
     }
     font_printf("\\h%d", 256, 332, 0, playing.kill_by_fight);
-    
+
     if (GameCalcRankBoatClearTime() >= 5) {
         color2();
     } else {
@@ -228,24 +228,24 @@ void ResultMain(void) {
     t = shFloatToInt(playing.boat_clear_time);
     if (3600 <= t) {
         font_printf("\\h%dh %02dm %02ds", 256, 358, 0, TIME_HMS(t));
-    
+
     } else {
         font_printf("\\h%dm %02ds", 256, 358, 0, TIME_MIN_SEC(t));
     }
-    
-    
+
+
     color1();
     font_printf("\\h%.2fm/s", 256, 384, 0, playing.boat_max_speed / 500.0f);
-    
-    
+
+
     if (GameCalcRankJamesDamage() >= 5) {
         color2();
     } else {
         color1();
     }
     font_printf("\\h%d pt", 256, 410, 0, shFloatToInt(playing.jms_damage_total));
-    
-    
+
+
     fontSetColor(FontColorTeal);
     n = GameCalcRankTotal();
     if (n < 10) {

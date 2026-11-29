@@ -4,6 +4,7 @@
 #include "SH2_common/pad.h"
 #include "SH2_common/playing_info.h"
 #include "SH2_common/sh_vu0.h"
+#include "SH2_common/sh2dt.h"
 
 #include "Multi_thr/filesys/fcread.h"
 #include "Multi_thr/filesys/fileserv.h"
@@ -924,7 +925,7 @@ static int titleCheckPad(void) {
             }
         }
         ret = 1;
-    } else if ((shPadTrigger(0, key_config.enter) != 0) || (shPadTrigger(0, PAD_KEY_SELECT) != 0)) {
+    } else if ((shPadTrigger(0, key_config.enter) != 0) || (shPadTrigger(0, PAD_KEY_START) != 0)) {
         ret = 2;
     } else if (shPadTrigger(0, key_config.cancel) != 0) {
         ret = 3;
