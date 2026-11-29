@@ -21,6 +21,7 @@ class StructData:
     address: int = -1
     executable: str = None
     hex: bool = False
+    kinds: bool = True
 
 @dataclass
 class SimpleData:

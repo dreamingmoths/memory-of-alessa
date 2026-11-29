@@ -13,7 +13,7 @@ from kaitai.data.data_types import Pointer, ProjectDataConfig, SimpleData, Strin
 from kaitai.data.lib.alessaformat import alessaformat
 
 from constants import CONFIG, INDENT_SIZE, PROJECT_CONFIG
-from utils import AddressConversion, ExeInfoByName, SplatSymbolAddrsAtlas, get_exe_info_by_name, get_from_vram_conversion, load_yaml
+from utils import AddressConversion, ExeInfoByName, SplatSymbolAddrsAtlas, get_exe_info_by_name, get_from_vram_conversion, load_yaml, parse_kind_defines
 class DataMigrationStore:
     '''A cache of information to be reused across data migration calls.'''
     atlas: SplatSymbolAddrsAtlas
@@ -27,6 +27,8 @@ class DataMigrationStore:
     project: str | None = None
 
     exe_info_by_name: ExeInfoByName = dict()
+
+    preprocessor_defines = dict()
 
     def set_data_entry(self, entry: SimpleData | StructData):
         self.data_entry = entry
@@ -70,6 +72,9 @@ class DataMigrationStore:
         splat_yaml = load_yaml(exe_info.yaml_path)
         kaitai_yaml = load_yaml(data_config.library_path)
 
+        with open(data_config.chara_list_path) as chara_list_file:
+            preprocessor_defines = parse_kind_defines(chara_list_file.readlines())
+
         self.project = project
         self.exe_info_by_name = exe_info_by_name
         self.atlas = atlas
@@ -78,6 +83,7 @@ class DataMigrationStore:
         self.executable_path = executable_path
         self.data_config = data_config
         self.data_entry = data_entry
+        self.preprocessor_defines = preprocessor_defines
 
 @dataclass
 class DataMigrationRequest:
@@ -110,6 +116,7 @@ class StructDataMigrationRequest(SimpleDataMigrationRequest):
     data: StructData
     kaitai_yaml: dict
     namespace: Type[KaitaiStruct]
+    preprocessor_defines: dict
 
 @dataclass
 class KaitaiCFormatterOptions:
@@ -198,6 +205,7 @@ def c_print_kaitai(object: KaitaiStruct, options: KaitaiCFormatterOptions, inden
     data = request.data
     stream = request.stream
     kaitai_yaml = request.kaitai_yaml
+    preprocessor_defines = request.preprocessor_defines
 
     from_vram = options.from_vram
 
@@ -221,57 +229,68 @@ def c_print_kaitai(object: KaitaiStruct, options: KaitaiCFormatterOptions, inden
         own_properties = map(lambda t : t["id"], filter(lambda t : "id" in t, type_structure["seq"]))
     stream.write(f"{indent[INDENT_SIZE:]}{{\n") # indent braces less
 
+    key_value_pairs = []
+    max_key_length = 0
+
     for attr in own_properties:
         if attr.startswith("_"):
             continue
         value = getattr(object, attr)
         attr_str = snake_to_camel(attr) # @todo use `-orig-id` when this doesn't match
+        max_key_length = max(max_key_length, len(attr_str))
+        key_value_pairs.append((attr_str, value))
+
+    for (attr_str, value) in key_value_pairs:
+        stream_write = lambda string : stream.write(f"{indent}/* .{attr_str.ljust(max_key_length)} = */ {string}")
 
         if hasattr(namespace, "Pointer") and isinstance(value, getattr(namespace, "Pointer")):
             # pointer! look up the symbol name
             val = lookup_pointer(atlas, executable_file, from_vram, value.address)
-            stream.write(f"{indent}/* .{attr_str} = */ {val},\n")
+            stream_write(f"{val},\n")
 
         elif isinstance(value, KaitaiStruct):
             # nested struct
-            stream.write(f"{indent}/* .{attr_str} = */ ")
+            stream_write("")
             c_print_kaitai(value, options, indent=indent+"    ")
 
         else:
             # something else, maybe a list, number, or string
             if isinstance(value, int):
                 # number
-                if data.hex:
-                    stream.write(f"{indent}/* .{attr_str} = */ {to_upper_hex(value)},\n")
+                kind_key = f"{value:X}"
+                if attr_str == "kind" and data.kinds and kind_key in preprocessor_defines:
+                    stream_write(f"{preprocessor_defines[kind_key]},\n")
+                elif data.hex:
+                    stream_write(f"{to_upper_hex(value)},\n")
                 else:
-                    stream.write(f"{indent}/* .{attr_str} = */ {value},\n")
+                    stream_write(f"{value},\n")
 
             elif isinstance(value, bytes):
                 # hex array
-                stream.write(f"{indent}/* .{attr_str} = */ {", ".join(list(map(lambda v : f"{v:X}", list(value))))},\n")
+                stream_write(f"{", ".join(list(map(lambda v : f"{v:X}", list(value))))},\n")
 
             elif isinstance(value, list):
                 if len(value) == 0 or (not any(value) and not isinstance(value[0], float)):
                     # empty array
-                    stream.write(f"{indent}/* .{attr_str} = */ {{}},\n")
+                    stream_write("{},\n")
                 else:
                     element = value[0]
                     if isinstance(element, float):
                         # float array
-                        stream.write(f"{indent}/* .{attr_str} = */ {{{", ".join(map(alessaformat.formatter, value)).replace("\0", "")}}},\n")
+                        stream_write(f"{{{", ".join(map(alessaformat.formatter, value)).replace("\0", "")}}},\n")
                     elif isinstance(element, int):
                         # int array
-                        stream.write(f"{indent}/* .{attr_str} = */ {{{", ".join(map(str, value)).replace("\0", "")}}},\n")
+                        stream_write(f"{{{", ".join(map(str, value)).replace("\0", "")}}},\n")
                     else:
                         # string array
-                        stream.write(f"{indent}/* .{attr_str} = */ \"{"".join(map(chr, value)).replace("\0", "")}\",\n")
+                        stream_write(f"\"{"".join(map(chr, value)).replace("\0", "")}\",\n")
 
             elif isinstance(value, float):
                 # float
-                stream.write(f"{indent}/* .{attr_str} = */ {alessaformat.pretty_print_float(value)},\n")
+                stream_write(f"{alessaformat.pretty_print_float(value)},\n")
             else:
                 # unknown
-                stream.write(f"{indent}/* .{attr_str} = */ {value},\n")
+                stream_write(f"{value},\n")
 
     stream.write(f"{indent[INDENT_SIZE:]}}}{not_last and "," or ""}\n")  # indent braces less
 
@@ -287,9 +306,7 @@ def migrate_struct_data(request: StructDataMigrationRequest):
         executable_file.seek(from_vram(sym.addr))
         stream = KaitaiStream(executable_file)
 
-        request.stream.write('#include "macros.h"\n')
-        request.stream.write('#include "math.h"\n')
-        request.stream.write(f"UNLINKED({request.name}, {{\n")
+        request.stream.write(f"/* {request.name} */ {{\n")
 
         for i in range(data.count):
             item = data.type(stream)
@@ -305,7 +322,7 @@ def migrate_struct_data(request: StructDataMigrationRequest):
             c_print_kaitai(item, options)
             executable_file.seek(ofs)
         
-        request.stream.write("});\n")
+        request.stream.write("};\n")
 
 def default_to_str(value, hex=False):
     if isinstance(value, float):
@@ -351,6 +368,8 @@ def migrate_simple_data(request: SimpleDataMigrationRequest):
         else:
             fmt = data.type
             to_str = data.to_str or (lambda value : default_to_str(value, hex=data.hex))
+
+        stream.write(f"/* {data.name} */ ")
 
         sym = data.address >= 0 and atlas.syms_by_addr[data.address] or atlas.syms_by_name[data.name]
         if is_string:
@@ -420,6 +439,7 @@ def run_data_migration(request: DataMigrationRequest):
         splat_yaml = store.splat_yaml
         executable_path = store.executable_path
         kaitai_yaml = store.kaitai_yaml
+        defines = store.preprocessor_defines
         namespace = data_config.namespace
 
         if isinstance(data_entry, SimpleData):
@@ -441,7 +461,8 @@ def run_data_migration(request: DataMigrationRequest):
                 splat_yaml=splat_yaml,
                 kaitai_yaml=kaitai_yaml,
                 namespace=namespace,
-                executable_path=executable_path
+                executable_path=executable_path,
+                preprocessor_defines=defines
             )
             migrate_struct_data(request)
         else:

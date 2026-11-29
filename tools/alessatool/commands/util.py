@@ -11,7 +11,7 @@ from argparse import ArgumentParser
 
 from constants import READELF_PATH
 from kaitai.data.config import PROJECT_DATA_CONFIG
-from utils import atlas_diff, parse_symbol_addrs, parse_symtab_as_atlas, read_symtab, write_symbol_addrs
+from utils import atlas_diff, parse_kind_defines, parse_symbol_addrs, parse_symtab_as_atlas, read_symtab, write_symbol_addrs
 
 def configure_util_parser(util_parser: ArgumentParser):
     subparsers = util_parser.add_subparsers(dest="subcommand")
@@ -73,32 +73,6 @@ def make_folder_lowercase(args: LowercaseArgs):
 class FormatCharaKindsArgs:
     file_path: Path
     chara_kinds_path: Path
-
-def parse_kind_defines(header_file_lines: str):
-    defines = dict()
-    DEFINE_SEARCH_STRING = "#define"
-    CHARA_KIND_SEARCH_STRING = "CHARA_KIND"
-
-    for line in header_file_lines:
-        line = line.strip()
-        if not line:
-            continue
-
-        if line.startswith(DEFINE_SEARCH_STRING) and "0x" in line:
-            line = line[len(DEFINE_SEARCH_STRING):].strip()
-            symbol, value = line.split(" ", 1)
-
-            if not symbol.endswith(CHARA_KIND_SEARCH_STRING):
-                continue
-
-            value = value[value.index("0x") + 2:]
-
-            if not value.isalnum():
-                continue
-
-            defines[value] = symbol
-    
-    return defines
 
 def format_chara_kinds(args: FormatCharaKindsArgs):
     with open(args.chara_kinds_path) as header_file:
