@@ -31,6 +31,7 @@ class SimpleData:
     address: int = -1
     executable: str = None
     hex: bool = False
+    kinds: bool = True
 
 type DataTable = list[SimpleData | StructData]
 
