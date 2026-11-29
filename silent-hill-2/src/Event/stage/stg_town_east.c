@@ -2955,12 +2955,29 @@ static int stg_town_east_sig_num_a; // size: 0x4, address: 0x1F08228
 static int stg_town_east_sig_num_b; // size: 0x4, address: 0x1F08230
 
 static int stg_town_east_EvProgShadowOfSomenthing(void) {
-    UNMIGRATED(sceVu0FVECTOR stg_town_east_pos0); // @ 0x01F07E50
-    UNMIGRATED(Event_CamSetData stg_town_east_cam_data_01F07DE0); // @ 0x01F07DE0
-    UNMIGRATED(sceVu0FVECTOR stg_town_east_pos1); // @ 0x01F07E60
-    UNMIGRATED(sceVu0FVECTOR stg_town_east_scu_pos_01F07E80); // @ 0x01F07E80
-    UNMIGRATED(DramaDemo_PlayInfo stg_town_east_info_01F07E20); // @ 0x01F07E20
-    UNMIGRATED(sceVu0FVECTOR stg_town_east_pos2); // @ 0x01F07E70
+    static Event_CamSetData stg_town_east_cam_data_01F07DE0 = {
+        /* .pos  = */ {1350.0f, -1480.0f, -40540.0f, 0.0f},
+        /* .itr  = */ {1707.3898f, -1008.60693f, -39733.74f, 0.0f},
+        /* .rot  = */ {0.0f, 0.0f, 0.0f, 0.0f},
+        /* .roll = */ 0.319068f,
+    }; // @ 0x01F07DE0
+    static DramaDemo_PlayInfo stg_town_east_info_01F07E20 = {
+        /* .demoNo      = */ 41,
+        /* .adrDdsTop   = */ NULL,
+        /* .adrAnim     = */ NULL,
+        /* .adrMsgTime  = */ NULL,
+        /* .msgStart    = */ 0,
+        /* .voiceSdNo   = */ 0,
+        /* .adrVoice    = */ NULL,
+        /* .streamNo    = */ 0,
+        /* .streamStart = */ 0.0f,
+        /* .addPosX     = */ 0.0f,
+        /* .addPosZ     = */ 0.0f,
+    };
+    static sceVu0FVECTOR stg_town_east_pos0 = { 5517.262f, 0.0f, -38671.51f, 0.0f }; // @ 0x01F07E50
+    static sceVu0FVECTOR stg_town_east_pos1 = { 3144.163f, 0.0f, -38703.02f, 0.0f }; // @ 0x01F07E60
+    static sceVu0FVECTOR stg_town_east_pos2 = { 2125.0f, 0.0f, -37000.0f, 0.0f }; // @ 0x01F07E80
+    static sceVu0FVECTOR stg_town_east_scu_pos_01F07E80 = { 2125.0f, 0.0f, -32300.0f, 0.0f }; // @ 0x01F07E70
     sceVu0FVECTOR scu_rot; // r29+0x10
 
     
@@ -3035,7 +3052,7 @@ static int stg_town_east_EvProgShadowOfSomenthing(void) {
 }
 
 static int stg_town_east_EvProgSandersBack(void) {
-    UNMIGRATED(sceVu0FVECTOR stg_town_east_pos); // @ 0x01F08990
+    static sceVu0FVECTOR stg_town_east_pos; // @ 0x01F08990
     
     switch (ev_p_step) {
         
@@ -3069,11 +3086,23 @@ static int stg_town_east_EvProgSandersBack(void) {
 }
 
 static int stg_town_east_EvProgFirstMonsterStart(void) {
-    UNMIGRATED(DramaDemo_PlayInfo stg_town_east_info_01F07EC0);
-    UNMIGRATED(sceVu0FVECTOR stg_town_east_jms_pos_01F07EF0);
-    UNMIGRATED(float stg_town_east_jms_rot_01F08238);
-    UNMIGRATED(sceVu0FVECTOR stg_town_east_scu_pos_01F07F00);
-    UNMIGRATED(sceVu0FVECTOR stg_town_east_scu_rot);
+    DramaDemo_PlayInfo stg_town_east_info_01F07EC0 = {
+        /* .demoNo      = */ 6,
+        /* .adrDdsTop   = */ NULL,
+        /* .adrAnim     = */ {0}, //stg_town_east_anim_01F07E90,
+        /* .adrMsgTime  = */ {0}, //stg_town_east_msg_01F07EB8,
+        /* .msgStart    = */ 7,
+        /* .voiceSdNo   = */ 0,
+        /* .adrVoice    = */ NULL,
+        /* .streamNo    = */ 60073,
+        /* .streamStart = */ 6.0f,
+        /* .addPosX     = */ 0.0f,
+        /* .addPosZ     = */ 0.0f,
+    };
+    static sceVu0FVECTOR stg_town_east_jms_pos_01F07EF0 = { 47408.53f, 0.0f, 49275.652f, 0.0f };
+    static sceVu0FVECTOR stg_town_east_scu_pos_01F07F00 = { 47239.11f, 0.0f, 51215.223f, 0.0f };
+    static sceVu0FVECTOR stg_town_east_scu_rot = { 0.0f, -2.7488914f, 0.0f, 0.0f };
+    static float stg_town_east_jms_rot_01F08238 = 0.0f;
 
 
 
@@ -3144,9 +3173,21 @@ static int stg_town_east_EvProgFirstMonsterStart(void) {
 
 
 static int stg_town_east_EvProgFirstMonsterCorpse(void) {
-    UNMIGRATED(float stg_town_east_jms_rot_01F08240); // @ 0x01F08240
-    UNMIGRATED(sceVu0FVECTOR stg_town_east_jms_pos_01F07F70); // @ 0x01F07F70
-    UNMIGRATED(DramaDemo_PlayInfo stg_town_east_info_a_01F07F40); // @ 0x01F07F40
+    static DramaDemo_PlayInfo stg_town_east_info_a_01F07F40 = {
+        /* .demoNo      = */ 7,
+        /* .adrDdsTop   = */ NULL,
+        /* .adrAnim     = */ {0}, //stg_town_east_anim_a_01F07F20,
+        /* .adrMsgTime  = */ {0}, //stg_town_east_msg_a_01F07F28,
+        /* .msgStart    = */ 8,
+        /* .voiceSdNo   = */ 0,
+        /* .adrVoice    = */ NULL,
+        /* .streamNo    = */ 60074,
+        /* .streamStart = */ 0.0f,
+        /* .addPosX     = */ 0.0f,
+        /* .addPosZ     = */ 0.0f,
+    };
+    static sceVu0FVECTOR stg_town_east_jms_pos_01F07F70 = { 47207.766f, 0.0f, 50547.0f, 0.0f }; // @ 0x01F07F70
+    static float stg_town_east_jms_rot_01F08240 = 0.0f; // @ 0x01F08240
     SubCharacter* scp;
 
 
@@ -3200,10 +3241,22 @@ static int stg_town_east_EvProgFirstMonsterCorpse(void) {
     return 0;
 }
 
+static DramaDemo_PlayInfo stg_town_east_info_b_01F07FC0 = {
+    /* .demoNo      = */ 8,
+    /* .adrDdsTop   = */ NULL,
+    /* .adrAnim     = */ {0}, // stg_town_east_anim_b_01F07F80,
+    /* .adrMsgTime  = */ {0}, // stg_town_east_msg_b_01F07F90,
+    /* .msgStart    = */ 10,
+    /* .voiceSdNo   = */ 0,
+    /* .adrVoice    = */ NULL,
+    /* .streamNo    = */ 60075,
+    /* .streamStart = */ 0.0f,
+    /* .addPosX     = */ 0.0f,
+    /* .addPosZ     = */ 0.0f,
+}; // @ 0x01F07FC0
 UNMIGRATED(CharaData_DemoList stg_town_east_enemy_list_01F07FF0[3]); // @ 0x01F07FF0
 UNMIGRATED(float stg_town_east_jms_rot_01F08040); // @ 0x01F08040
 UNMIGRATED(sceVu0FVECTOR stg_town_east_jms_pos_01F08030); // @ 0x01F08030
-UNMIGRATED(DramaDemo_PlayInfo stg_town_east_info_b_01F07FC0); // @ 0x01F07FC0
 static int stg_town_east_EvProgFirstMonsterEnd(void) {
     
     
