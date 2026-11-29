@@ -251,8 +251,8 @@ static void ConvertLocalToWorld(EFCTVertexData* pVertex, int vertex_num, sceVu0F
     sceVu0FMATRIX parent_rot_mtx;
     sceVu0FMATRIX local_mtx;
     sceVu0FMATRIX lw_mtx;
-    sceVu0FVECTOR trans_xz = {};
-    sceVu0FVECTOR trans_y  = {};
+    sceVu0FVECTOR trans_xz = {0.0f};
+    sceVu0FVECTOR trans_y  = {0.0f};
     int i;
     
     shAddVector(trans_xz, part_pos, part_trans);
@@ -392,7 +392,7 @@ void DrawBrokenGlass(void* task) {
     
     
     
-    for (i = 0;i < 300; i++) {
+    for (i = 0; i < 300; i++) {
     
         if (particle[i].status != 1) {
             CalcLightParam(&particle[i], pTask->pObj->rot, &pTask->pObj->pVertex[i * 4]);
