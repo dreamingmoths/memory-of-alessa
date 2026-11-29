@@ -312,7 +312,7 @@ If you already have some data you need to migrate, then:
 alessatool migrate --project=silent-hill-2 --name=symbol_name
 ```
 
-The result will be in `ctx.c`. Any macros such as `UNLINKED(...)` or
+The result will be in `ctx.c`. Any comments or macros such as `UNLINKED(...)` or
 `UNMIGRATED(...)` can be removed so that the result is formatted as a definition
 (like `AnimeInfo anime_info = { /* ... */ };`).
 
@@ -352,6 +352,9 @@ For example, for `stg_apart_stair`, pass `executable="ast"`.
 
 `hex=False` can be used to specify that numbers are decompiled as decimal
 numbers rather than hexadecimal.
+
+`kinds=False` can be used to turn off automatic character kind formatting. This
+setting is bound to change in the near future.
 
 `to_str` can be used to pass a custom stringification function. This can be
 useful to format the data in special ways, for example converting numbers to
