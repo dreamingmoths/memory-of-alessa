@@ -186,6 +186,19 @@ SH2_DATA: DataTable = [
     StructData(name="stg_town_east_msg_01F07EB8",           type=Sh2.DramaDemoMessageTime,             count=2,       executable="twe"),
     StructData(name="stg_town_east_msg_a_01F07F28",         type=Sh2.DramaDemoMessageTime,             count=3,       executable="twe"),
     StructData(name="stg_town_east_msg_b_01F07F90",         type=Sh2.DramaDemoMessageTime,             count=9,       executable="twe"),
+    StructData(name="stg_apart_w2f_pjames_stage_anim",      type=Sh2.AnimeInfo,                        count=21,      executable="awy"),
+    SimpleData(name="stg_apart_w2f_ev_pos",                 type="<94I",                               pattern=[94],  executable="awy"),
+    StructData(name="stg_apart_w2f_ev_list",                type=Sh2.EventList,                        count=33,      executable="awy"),
+    StructData(name="stg_apart_w2f_gi_list",                type=Sh2.ItemList,                         count=7,       executable="awy"),
+    SimpleData(name="stg_apart_w2f_ev_prog",                type=Pointer,                              pattern=[8],   executable="awy"),
+    StructData(name="stg_apart_w2f_mdl_list",               type=Sh2.ModelList,                        count=2,       executable="awy"),
+    StructData(name="stg_apart_w2f_en_list",                type=Sh2.EnemyList,                        count=5,       executable="awy"),
+    StructData(name="stg_apart_w2f_SpecialDrawFunctions",   type=Sh2.GfwFunc,                          count=1,       executable="awy"),
+    StructData(name="stage_apart_w2f",                      type=Sh2.StageData,                        count=1,       executable="awy"),
+    SimpleData(name="stg_apart_w2f_door_pos_01F03DD0",      type="<4f",                                pattern=[4],   executable="awy"),
+    StructData(name="stg_apart_w2f_dirty",                  type=Sh2.DramaDemoPlayInfo,                count=1,       executable="awy"),
+    StructData(name="stg_apart_w2f_chara_data_01F03E40",    type=Sh2.CharaDataDemoList,                count=3,       executable="awy"),
+    SimpleData(name="stg_apart_w2f_dirty_anim",             type="<2h",                                pattern=[2],   executable="awy"),
 ]
 
 SH3_DATA: DataTable = []
