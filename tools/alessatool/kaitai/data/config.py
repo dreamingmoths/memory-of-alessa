@@ -143,6 +143,23 @@ SH2_DATA: DataTable = [
     StructData(name="djames_anim",                          type=Sh2.AnimeInfo,                        count=188                      ),
     SimpleData(name="djames_anime_adr_list",                type="<188i"                                                              ),
     SimpleData(name="djames_clani_adr_list",                type="<188i"                                                              ),
+    StructData(name="stg_town_east_pjames_stage_anim",      type=Sh2.AnimeInfo,                        count=21,      executable="twe"),
+    SimpleData(name="stg_town_east_ev_pos",                 type=f"<150I",                             pattern=[150], executable="twe"),
+    StructData(name="stg_town_east_ev_list",                type=Sh2.EventList,                        count=48,      executable="twe"),
+    StructData(name="stg_town_east_gi_list",                type=Sh2.ItemList,                         count=18,      executable="twe"),
+    StructData(name="stg_town_east_clActWallList_cb11",     type=Sh2.ClHitpolyPlane,                   count=8,       executable="twe"),
+    StructData(name="stg_town_east_clActWallList_cb12",     type=Sh2.ClHitpolyPlane,                   count=7,       executable="twe"),
+    StructData(name="stg_town_east_clActWallList_cb18",     type=Sh2.ClHitpolyPlane,                   count=4,       executable="twe"),
+    StructData(name="stg_town_east_clActWallList_cb19",     type=Sh2.ClHitpolyPlane,                   count=10,      executable="twe"),
+    StructData(name="stg_town_east_clActWallList_cb20",     type=Sh2.ClHitpolyPlane,                   count=10,      executable="twe"),
+    StructData(name="stg_town_east_clActWallList_cb21",     type=Sh2.ClHitpolyPlane,                   count=2,       executable="twe"),
+    StructData(name="stg_town_east_clActWallList_cb49",     type=Sh2.ClHitpolyPlane,                   count=14,      executable="twe"),
+    StructData(name="stg_town_east_clActWallList_cb52",     type=Sh2.ClHitpolyPlane,                   count=2,       executable="twe"),
+    SimpleData(name="stg_town_east_ev_prog",                type=Pointer,                              pattern=[10],  executable="twe"),
+    StructData(name="stg_town_east_mdl_list",               type=Sh2.ModelList,   hex=True,                     count=72,      executable="twe"),
+    StructData(name="stg_town_east_en_list",                type=Sh2.EnemyList,                        count=108,     executable="twe"),
+    StructData(name="stg_town_east_SpecialDrawFunctions",   type=Sh2.GfwFunc,                          count=1,       executable="twe"),
+    StructData(name="stage_town_east",                      type=Sh2.StageData,                        count=1,       executable="twe"),
 ]
 
 SH3_DATA: DataTable = []
