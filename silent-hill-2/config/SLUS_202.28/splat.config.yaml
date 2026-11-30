@@ -19,3 +19,4 @@ options:
     # Prepend $ to VU registers.
     .set ACC, $ACC
     .set Q, $Q
+  disasm_unknown: True
