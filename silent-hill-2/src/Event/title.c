@@ -1369,7 +1369,7 @@ static void titleDrawMainMenu(void) {
         titleDrawSprite(cpos[TitleData.sel - 1], cposy[TitleData.sel - 1], 12);
     } else {
         if (title_test_mode == TITLE_TEST_MODE_JP) {
-            for (i = 0; i < sizeof(TitleJPStartPointList) / sizeof(TitlePointList); i++) {
+            for (i = 0; i < 2; i++) {
                 if (TitleData.menu[i + 1] == -1)
                     continue;
 
@@ -1391,7 +1391,7 @@ static void titleDrawMainMenu(void) {
             return;
         }
 
-        for (i = 0; i < sizeof(TitleUSPStartPointList) / sizeof(TitlePointList); i++) {
+        for (i = 0; i < 4; i++) {
 
             if (TitleData.menu[i + 1] == -1)
                 continue;
