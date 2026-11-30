@@ -5,6 +5,8 @@
 
 #include "Enemy/en_common.h"
 
+#include "Event/event.c"
+
 #include "vec.h"
 
 #pragma fast_fptosi on
@@ -591,7 +593,63 @@ static void enSCUCtrlAttack(EnLOCAL_DATA* dp) {
     enSCUAutoRecovery(dp);
 }
 
-INCLUDE_ASM("asm/nonmatchings/Enemy/en_scu", enSCUCtrlDamage);
+static void enSCUCtrlDamage(EnLOCAL_DATA* dp) { // @note: missing a nop at the end
+    float d;
+    switch (dp->sslv) {
+        case 0:
+            d = enReduceHP(dp);
+            if (enCheckSpray(dp)) {
+                if (enGetSprayPower()) {
+                    ENEMY_STEP(6);
+                    dp->sslv = -1; // ???
+                } else {
+                    ENEMY_STEP(9);
+                }                
+                break;
+            }
+            if ((d <= 0.0f) || ((d < 100.0f) && (shRandF() > (0.8f + (0.002f * d))))) {
+                
+                enSCUAnimeReset(dp, enGetDownMotion(dp));
+            } else {
+                enSCUAnimeReset(dp, enGetDamageMotion(dp));
+            }
+            if ((dp->anim >= 14) && (dp->anim < 22)) {
+                dp->lie = enGetLieDirection(dp->anim);
+                enSetNewSize(dp, 250.0f, 200.0f, 100.0f, 200.0f);
+                ENEMY_SUB_STEP(2);
+            } else {
+                ENEMY_SUB_STEP(1);
+            }
+            enSetHitBack(dp);
+            break;
+        case 1:
+            if ((dp->anim_n == -1) && (dp->hb_s == 0.0f)) {
+                ENEMY_STEP(1);
+            } else if (enCheckDamage(dp)) {
+                ENEMY_SUB_STEP(0);
+            }
+            break;
+        case 2:
+            if (enCheckDamage(dp)) {
+                enReduceHP(dp);
+            }
+            if (dp->anim_n == -1) {
+                if (dp->type == 32) {
+                    dp->scp->battle.hp = 0.0f;
+                    dp->scp->battle.hp_rate = 0.0f;
+                    dp->endurance = 0.0f;
+                    enKillCountUp(dp);
+                    SET_GAME_FLAG(GAME_FLAG_41);
+                    enSCUAnimeSet(dp, 32);
+                    ENEMY_STEP(11);
+                } else {
+                    ENEMY_STEP(10);
+                }
+                
+            }
+            break;
+    }
+}
 
 static void enSCUCtrlConfuse(EnLOCAL_DATA* dp) {
     if (enCheckDamage(dp)) {
