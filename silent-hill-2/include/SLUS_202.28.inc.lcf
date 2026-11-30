@@ -27,8 +27,8 @@ KEEP_SECTION
 
 SECTIONS
 {
-	_heap_size = 0x10000;
-	_stack = 0x1FB0000;
+	_heap_size	= -1;
+	_stack	= -1;
 	_stack_size	= 0x4ff00;
 	_root = 0x1000b0;
 
