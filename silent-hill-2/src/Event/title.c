@@ -701,7 +701,7 @@ static void titleCreateMainMenu(void) {
         if (TitleData.sel == 0) {
             TitleData.sel = 1;
         }
-    } else if (title_test_mode == 1) {
+    } else if (title_test_mode == TITLE_TEST_MODE_JP) {
         if (TitleData.memcard == 0) {
             if (TitleData.sel != 8) {
                 TitleData.sel = 3;
