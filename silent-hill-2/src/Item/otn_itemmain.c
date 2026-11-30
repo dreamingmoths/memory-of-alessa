@@ -534,11 +534,11 @@ void cur_step(void) {
             examine2_main();
             if (shPadTrigger(0, key_config.enter) || shPadTrigger(0, key_config.cancel)) {
                 t.step = 13;
-                if (t.item_kind == SH2_ITEM_48) {
+                if (t.item_kind == Sh2Item_48) {
                     FcRead(data_pic_item_x_coinelder_ura_tex, layer_adr);
-                } else if (t.item_kind == SH2_ITEM_49) {
+                } else if (t.item_kind == Sh2Item_49) {
                     FcRead(data_pic_item_x_coinprisoner_ura_tex, layer_adr);
-                } else if (t.item_kind == COIN_OF_SNAKE) {
+                } else if (t.item_kind == Sh2Item_CoinOfSnake) {
                     FcRead(data_pic_item_x_coinsnake_ura_tex, layer_adr);
                 }
             }
@@ -547,7 +547,7 @@ void cur_step(void) {
         case 13:
             examine2_main();
             if (!t.prs_btn) {
-                if ((t.item_kind == SH2_ITEM_48 || t.item_kind == SH2_ITEM_49 || t.item_kind == COIN_OF_SNAKE) && t.examine_step == 1) {
+                if ((t.item_kind == Sh2Item_48 || t.item_kind == Sh2Item_49 || t.item_kind == Sh2Item_CoinOfSnake) && t.examine_step == 1) {
                     if (fsSync(1, -1) >= 0) {
                         t.step = 12;
                         t.examine_step++;
@@ -1208,100 +1208,100 @@ int move_near(float f0, float f1, float f2, float f3) {
 #line 1519
 int command_kind(int kind) {
     switch (kind) {
-        case SH2_ITEM_22:
-        case APART_202_KEY:
-        case SH2_ITEM_30:
-        case SH2_ITEM_31:
-        case SH2_ITEM_32:
-        case SH2_ITEM_34:
-        case SH2_ITEM_35:
-        case SH2_ITEM_36:
-        case SH2_ITEM_37:
-        case SH2_ITEM_39:
-        case SH2_ITEM_41:
-        case SH2_ITEM_42:
-        case SH2_ITEM_43:
-        case SH2_ITEM_44:
-        case SH2_ITEM_45:
-        case SH2_ITEM_46:
-        case SH2_ITEM_50:
-        case SH2_ITEM_NEEDLE:
-        case SH2_ITEM_52:
-        case SH2_ITEM_55:
-        case SH2_ITEM_59:
-        case SH2_ITEM_60:
-        case SH2_ITEM_61:
-        case SH2_ITEM_62:
-        case SH2_ITEM_63:
-        case SH2_ITEM_64:
-        case SH2_ITEM_65:
-        case SH2_ITEM_66:
-        case SH2_ITEM_67:
-        case SH2_ITEM_68:
-        case SH2_ITEM_69:
-        case SH2_ITEM_70:
-        case SH2_ITEM_73:
+        case Sh2Item_22:
+        case Sh2Item_Apart202Key:
+        case Sh2Item_30:
+        case Sh2Item_31:
+        case Sh2Item_32:
+        case Sh2Item_34:
+        case Sh2Item_35:
+        case Sh2Item_36:
+        case Sh2Item_37:
+        case Sh2Item_39:
+        case Sh2Item_41:
+        case Sh2Item_42:
+        case Sh2Item_43:
+        case Sh2Item_44:
+        case Sh2Item_45:
+        case Sh2Item_46:
+        case Sh2Item_50:
+        case Sh2Item_Needle:
+        case Sh2Item_52:
+        case Sh2Item_55:
+        case Sh2Item_59:
+        case Sh2Item_60:
+        case Sh2Item_61:
+        case Sh2Item_62:
+        case Sh2Item_63:
+        case Sh2Item_64:
+        case Sh2Item_65:
+        case Sh2Item_66:
+        case Sh2Item_67:
+        case Sh2Item_68:
+        case Sh2Item_69:
+        case Sh2Item_70:
+        case Sh2Item_73:
             return 1;
 
-        case HEALTH_DRINK:
-        case FIRST_AID_KIT:
-        case AMPOULE:
+        case Sh2Item_HealthDrink:
+        case Sh2Item_FirstAidKit:
+        case Sh2Item_Ampoule:
             return 2;
 
-        case SH2_ITEM_10:
-        case WOODEN_PLANK:
-        case SH2_ITEM_12:
-        case SH2_ITEM_13:
-        case CHAINSAW:
+        case Sh2Item_10:
+        case Sh2Item_WoodenPlank:
+        case Sh2Item_12:
+        case Sh2Item_13:
+        case Sh2Item_Chainsaw:
             return 3;
 
-        case SH2_ITEM_04:
-        case SH2_ITEM_06:
-        case SH2_ITEM_08:
+        case Sh2Item_04:
+        case Sh2Item_06:
+        case Sh2Item_08:
             return 4;
 
-        case SH2_ITEM_05:
-        case SH2_ITEM_07:
-        case SH2_ITEM_09:
+        case Sh2Item_05:
+        case Sh2Item_07:
+        case Sh2Item_09:
             return 5;
 
-        case SH2_ITEM_15:
+        case Sh2Item_15:
             return 6;
 
-        case SH2_ITEM_RADIO:
+        case Sh2Item_Radio:
             return 7;
 
-        case SH2_ITEM_20:
-        case SH2_ITEM_21:
-        case SH2_ITEM_26:
-        case SH2_ITEM_27:
-        case SH2_ITEM_28:
-        case SH2_ITEM_40:
-        case SH2_ITEM_74:
+        case Sh2Item_20:
+        case Sh2Item_21:
+        case Sh2Item_26:
+        case Sh2Item_27:
+        case Sh2Item_28:
+        case Sh2Item_40:
+        case Sh2Item_74:
             return 8;
 
-        case SH2_ITEM_18:
-        case SH2_ITEM_19:
-        case SH2_ITEM_71:
-        case SH2_ITEM_72:
+        case Sh2Item_18:
+        case Sh2Item_19:
+        case Sh2Item_71:
+        case Sh2Item_72:
             return 9;
 
-        case SH2_ITEM_APART_GATE_KEY:
-        case SH2_ITEM_25:
-        case SH2_ITEM_29:
-        case SH2_ITEM_33:
-        case SH2_ITEM_38:
-        case COIN_OF_SNAKE:
-        case SH2_ITEM_48:
-        case SH2_ITEM_49:
-        case SH2_ITEM_53:
-        case SH2_ITEM_54:
-        case SH2_ITEM_56:
-        case SH2_ITEM_57:
-        case SH2_ITEM_58:
+        case Sh2Item_ApartGateKey:
+        case Sh2Item_25:
+        case Sh2Item_29:
+        case Sh2Item_33:
+        case Sh2Item_38:
+        case Sh2Item_CoinOfSnake:
+        case Sh2Item_48:
+        case Sh2Item_49:
+        case Sh2Item_53:
+        case Sh2Item_54:
+        case Sh2Item_56:
+        case Sh2Item_57:
+        case Sh2Item_58:
             return 10;
 
-        case SH2_ITEM_17:
+        case Sh2Item_17:
             return 11;
 
         default:
@@ -1437,59 +1437,59 @@ void examine_file_load(void) {
     layer_adr = (sh2gfw_AREA_HEAD*) (get_gp_data_buf_addr() + ((FcGetFileSize(data_pic_etc_itemmenu2_tex) + 0x7FF) & ~0x7FF));
 
     switch (t.item_kind) {
-        case COIN_OF_SNAKE:
+        case Sh2Item_CoinOfSnake:
             FcRead(data_pic_item_x_coinsnake_tex, layer_adr);
             return;
 
-        case SH2_ITEM_48:
+        case Sh2Item_48:
             FcRead(data_pic_item_x_coinelder_tex, layer_adr);
             return;
 
-        case SH2_ITEM_49:
+        case Sh2Item_49:
             FcRead(data_pic_item_x_coinprisoner_tex, layer_adr);
             return;
 
-        case SH2_ITEM_25:
+        case Sh2Item_25:
             FcRead(data_pic_item_x_keyclock_tex, layer_adr);
             return;
 
-        case SH2_ITEM_56:
+        case Sh2Item_56:
             FcRead(data_pic_item_x_plate_kick_tex, layer_adr);
             return;
 
-        case SH2_ITEM_57:
+        case Sh2Item_57:
             FcRead(data_pic_item_x_plate_pig_tex, layer_adr);
             return;
 
-        case SH2_ITEM_58:
+        case Sh2Item_58:
             FcRead(data_pic_item_x_plate_female_tex, layer_adr);
             return;
 
-        case SH2_ITEM_APART_GATE_KEY:
+        case Sh2Item_ApartGateKey:
             FcRead(data_pic_item_x_keygate_tex, layer_adr);
             return;
 
-        case SH2_ITEM_29:
+        case Sh2Item_29:
             FcRead(data_pic_item_x_keynorth_tex, layer_adr);
             return;
 
-        case SH2_ITEM_33:
+        case Sh2Item_33:
             FcRead(data_pic_item_x_keyrapis_tex, layer_adr);
             return;
 
-        case SH2_ITEM_38:
+        case Sh2Item_38:
             FcRead(data_pic_item_x_keyspiral_tex, layer_adr);
             return;
 
-        case SH2_ITEM_54:
+        case Sh2Item_54:
             FcRead(data_pic_item_x_ringlead_tex, layer_adr);
             return;
 
-        case SH2_ITEM_53:
+        case Sh2Item_53:
             FcRead(data_pic_item_x_ringopper_tex, layer_adr);
             return;
 
-        case SH2_ITEM_17:
+        case Sh2Item_17:
             FcRead(data_pic_item_x_mary_p_tex, layer_adr);
             return;
     }
@@ -1506,18 +1506,18 @@ void examine2_main(void) {
 
             if (fsSync(1, -1) >= 0)
                 t.examine_step++;
-            if (t.item_kind == SH2_ITEM_29   || 
-                t.item_kind == SH2_ITEM_25   || 
-                t.item_kind == SH2_ITEM_38   || 
-                t.item_kind == COIN_OF_SNAKE || 
-                t.item_kind == SH2_ITEM_48   || 
-                t.item_kind == SH2_ITEM_49)
+            if (t.item_kind == Sh2Item_29   || 
+                t.item_kind == Sh2Item_25   || 
+                t.item_kind == Sh2Item_38   || 
+                t.item_kind == Sh2Item_CoinOfSnake || 
+                t.item_kind == Sh2Item_48   || 
+                t.item_kind == Sh2Item_49)
                 t.use_item = 7;
-            if (t.item_kind == SH2_ITEM_25 && !GET_GAME_FLAG(GAME_FLAG_77))
+            if (t.item_kind == Sh2Item_25 && !GET_GAME_FLAG(GAME_FLAG_77))
                 
                 t.use_item = 0;
             
-            if (t.item_kind == SH2_ITEM_APART_GATE_KEY)
+            if (t.item_kind == Sh2Item_ApartGateKey)
                 SET_GAME_FLAG(GAME_FLAG_1270);
             break;
 

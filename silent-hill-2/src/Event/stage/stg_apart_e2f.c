@@ -1134,7 +1134,7 @@ INCLUDE_ASM("asm/nonmatchings/Event/stage/stg_apart_e2f", stg_apart_e2f_EvProgSu
 }
 
 /* static */ int stg_apart_e2f_EvProgGetApart202Key(void) {
-    return EvSubItemGetAndAnim(APART_202_KEY, 21);
+    return EvSubItemGetAndAnim(Sh2Item_Apart202Key, 21);
 }
 
 /* static */ int stg_apart_e2f_EvProgEndHintRecoveryRead(void) {
@@ -1309,7 +1309,7 @@ INCLUDE_ASM("asm/nonmatchings/Event/stage/stg_apart_e2f", stg_apart_e2f_EvProgSu
 /* static */ int stg_apart_e2f_EvProgUseApart202Key(void) {
     float pos[4];
     pos = stg_apart_e2f_pos_01F076F0;
-    return EvSubItemUse0(APART_202_KEY, 23, 19003, 0, pos, 1);
+    return EvSubItemUse0(Sh2Item_Apart202Key, 23, 19003, 0, pos, 1);
 }
 
 /* static */ int stg_apart_e2f_EvProgMonkeyKick206(void) {

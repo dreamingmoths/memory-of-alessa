@@ -33,7 +33,7 @@ INCLUDE_ASM("asm/nonmatchings/Event/stage/stg_tgs_trial", EvProgTrialStartSet);
 
 #line 321
 /* static */ int EvProgGetNeedle(void) {
-    return EvSubItemGetAndAnim(SH2_ITEM_NEEDLE, 25);
+    return EvSubItemGetAndAnim(Sh2Item_Needle, 25);
 }
 
 #line 329

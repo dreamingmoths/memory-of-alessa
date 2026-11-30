@@ -177,7 +177,7 @@ int ItemWeaponReload(int kind /* r2 */, int use /* r2 */) {
 }
 
 int ItemMedicineUse(int kind /* r16 */) {
-    if ((kind != HEALTH_DRINK) && (kind != FIRST_AID_KIT) && (kind != AMPOULE)) {
+    if ((kind != Sh2Item_HealthDrink) && (kind != Sh2Item_FirstAidKit) && (kind != Sh2Item_Ampoule)) {
         return 0;
     }
 
@@ -187,9 +187,9 @@ int ItemMedicineUse(int kind /* r16 */) {
 
     ItemUse(kind);
 
-    if (kind == HEALTH_DRINK) {
+    if (kind == Sh2Item_HealthDrink) {
         sh2jms.player->battle.hp += 0.25f * sh2jms.player->battle.hp_max;
-    } else if (kind == FIRST_AID_KIT) {
+    } else if (kind == Sh2Item_FirstAidKit) {
         sh2jms.player->battle.hp += 0.5f * sh2jms.player->battle.hp_max;
     } else {
         sh2jms.player->battle.hp += sh2jms.player->battle.hp_max;
