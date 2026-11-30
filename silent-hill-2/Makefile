@@ -39,9 +39,7 @@ MWCC_DOWNLOADS := $(MWCC) $(OLD_MWCC)
 
 MWLD := $(TOOLS)/mwcps2/2.4/mwldps2.exe
 MWLD_TAR := mwcps2-2.4-001213.tar.gz
-MWLD_OVERLAY_FLAGS := \
-	-overlaygroup main,0x1F01E00 \
-	$(foreach overlay,$(OVERLAYS),-overlay $(overlay))
+MWLD_OVERLAY_FLAGS := 
 MWLD_FLAGS := \
 	-main "entry" -map -sym on,elf \
 	-noinhibit-exec $(MWLD_OVERLAY_FLAGS)

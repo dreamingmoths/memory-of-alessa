@@ -89924,3 +89924,4 @@ rom:0x19995C reloc:MIPS_26                             symbol:sh2gfw_DeclimentLo
 // rom:0x199984 reloc:MIPS_LO16                           symbol:count$51
 // rom:0x199988 reloc:MIPS_HI16                           symbol:now_loading_draw
 // rom:0x19998C reloc:MIPS_LO16                           symbol:now_loading_draw
+rom:0x2459F4 reloc:MIPS_32                             symbol:_end
