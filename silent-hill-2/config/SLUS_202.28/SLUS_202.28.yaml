@@ -403,7 +403,7 @@ segments:
       - { start: 0x00108590,    type: asmtu,      name: sdk/lib_00207E90                                 }
       - { start: 0x001088d8,    type: asmtu,      name: sdk/lib_002081D8                                 }
       - { start: 0x00108af8,    type: asmtu,      name: sdk/lib_002083F8                                 }
-      - { start: 0x00109840,    type: asm,        name: MWCC/mwUtils_PS2, ld_align_segment_start: 0x10   }
+      - { start: 0x00109840,    type: c,          name: MWCC/mwUtils_PS2, ld_align_segment_start: 0x10   }
       - { start: 0x00109850,    type: asm,        name: Item/item_tgs_tmp                                }
       - { start: 0x00109cc0,    type: c,          name: Multi_thr/intc/th_vbs                            }
       - { start: 0x00109e90,    type: c,          name: DBG/shDBG_fontHandle                             }
