@@ -717,7 +717,7 @@ static void stg_apart_stair_AP_Hosei_Light(void) {
 
 #line 122
 static int stg_apart_stair_EvProgUseYardKey(void) {
-    EvSubItemUse0(SH2_ITEM_26,     4,
+    EvSubItemUse0(Sh2Item_EmergencyStairwellKey,     4,
                   SH2_SOUND_19025, 0,
                   (sceVu0FVECTOR){-98800.0f, -500.0f, -16800.0f, 0.0f}, 1);
 }
@@ -736,7 +736,7 @@ static int stg_apart_stair_EvProgGetApartWestMap(void) {
 
 #line 149
 static int stg_apart_stair_EvProgGetCannedJuice(void) {
-    EvSubItemGetAndAnim(46, // kind
+    EvSubItemGetAndAnim(Sh2Item_BloodyAppleCannedJuice, // kind
                         1); // message
 }
 

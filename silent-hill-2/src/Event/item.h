@@ -4,84 +4,88 @@
 #include "sh2_common.h"
 #include "Chacter/character.h"
 
-#define GET_ITEM_FLAG(index) ((item.flag[(index) >> 5] >> ((index) & 0x1F)) & 1)
-#define SET_ITEM_FLAG(index) ((item.flag[(index) >> 5] |= (1 << ((index) & 0x1F))))
+#define GET_ITEM_FLAG(index)   ((item.flag[(index) >> 5] >> ((index) & 0x1F)) & 1)
+#define SET_ITEM_FLAG(index)   ((item.flag[(index) >> 5] |= (1 << ((index) & 0x1F))))
 #define UNSET_ITEM_FLAG(index) ((item.flag[(index) >> 5] &= ~(1 << ((index) & 0x1F))))
 
-#define HEALTH_DRINK     1
-#define FIRST_AID_KIT    2
-#define AMPOULE          3
-#define SH2_ITEM_04      4
-#define SH2_ITEM_05      5
-#define SH2_ITEM_06      6
-#define SH2_ITEM_07      7
-#define SH2_ITEM_08      8
-#define SH2_ITEM_09      9
-#define SH2_ITEM_10      10
-#define WOODEN_PLANK     11
-#define SH2_ITEM_12      12
-#define SH2_ITEM_13      13
-#define CHAINSAW         14
-#define SH2_ITEM_15      15
-#define SH2_ITEM_RADIO   16
-#define SH2_ITEM_17      17
-#define SH2_ITEM_18      18
-#define SH2_ITEM_19      19
-#define SH2_ITEM_20      20
-#define SH2_ITEM_21      21
-#define SH2_ITEM_22      22
-#define SH2_ITEM_APART_GATE_KEY   23
-#define APART_202_KEY    24
-#define SH2_ITEM_25      25
-#define SH2_ITEM_26      26
-#define SH2_ITEM_27      27
-#define SH2_ITEM_28      28
-#define SH2_ITEM_29      29
-#define SH2_ITEM_30      30
-#define SH2_ITEM_31      31
-#define SH2_ITEM_32      32
-#define SH2_ITEM_33      33
-#define SH2_ITEM_34      34
-#define SH2_ITEM_35      35
-#define SH2_ITEM_36      36
-#define SH2_ITEM_37      37
-#define SH2_ITEM_38      38
-#define SH2_ITEM_39      39
-#define SH2_ITEM_40      40
-#define SH2_ITEM_41      41
-#define SH2_ITEM_42      42
-#define SH2_ITEM_43      43
-#define SH2_ITEM_44      44
-#define SH2_ITEM_45      45
-#define SH2_ITEM_46      46
-#define COIN_OF_SNAKE    47
-#define SH2_ITEM_48      48
-#define SH2_ITEM_49      49
-#define SH2_ITEM_50      50
-#define SH2_ITEM_NEEDLE  51
-#define SH2_ITEM_52      52
-#define SH2_ITEM_53      53
-#define SH2_ITEM_54      54
-#define SH2_ITEM_55      55
-#define SH2_ITEM_56      56
-#define SH2_ITEM_57      57
-#define SH2_ITEM_58      58
-#define SH2_ITEM_59      59
-#define SH2_ITEM_60      60
-#define SH2_ITEM_61      61
-#define SH2_ITEM_62      62
-#define SH2_ITEM_63      63
-#define SH2_ITEM_64      64
-#define SH2_ITEM_65      65
-#define SH2_ITEM_66      66
-#define SH2_ITEM_67      67
-#define SH2_ITEM_68      68
-#define SH2_ITEM_69      69
-#define SH2_ITEM_70      70
-#define SH2_ITEM_71      71
-#define SH2_ITEM_72      72
-#define SH2_ITEM_73      73
-#define SH2_ITEM_74      74
+typedef enum {
+    Sh2Item_None                   = 0,
+    Sh2Item_HealthDrink            = 1,
+    Sh2Item_FirstAidKit            = 2,
+    Sh2Item_Ampoule                = 3,
+    Sh2Item_Handgun                = 4,
+    Sh2Item_HandgunBullet          = 5,
+    Sh2Item_Shotgun                = 6,
+    Sh2Item_ShotgunBullet          = 7,
+    Sh2Item_Rifle                  = 8,
+    Sh2Item_RifleBullet            = 9,
+    Sh2Item_HyperSpray             = 10,
+    Sh2Item_WoodenPlank            = 11,
+    Sh2Item_SteelPipe              = 12,
+    Sh2Item_GreatKnife             = 13,
+    Sh2Item_Chainsaw               = 14,
+    Sh2Item_JamesLight             = 15,
+    Sh2Item_Radio                  = 16,
+    Sh2Item_PhotoOfMary            = 17,
+    Sh2Item_LetterFromMary         = 18,
+    Sh2Item_19                     = 19,
+    Sh2Item_VideoTape              = 20,
+    Sh2Item_AngelasKnife           = 21,
+    Sh2Item_DogKey                 = 22,
+    Sh2Item_ApartGateKey           = 23,
+    Sh2Item_Apart202Key            = 24,
+    Sh2Item_ClockKey               = 25,
+    Sh2Item_EmergencyStairwellKey  = 26,
+    Sh2Item_CourtyardKey           = 27,
+    Sh2Item_LyneHouseKey           = 28,
+    Sh2Item_NorthsideStairwayKey   = 29,
+    Sh2Item_ExaminationRoomKey     = 30,
+    Sh2Item_RoofKey                = 31,
+    Sh2Item_PurpleBull             = 32,
+    Sh2Item_LapisEyeKey            = 33,
+    Sh2Item_HospitalElevatorKey    = 34,
+    Sh2Item_BasementStoreroomKey   = 35,
+    Sh2Item_HospitalKey            = 36,
+    Sh2Item_OldBronzeKey           = 37,
+    Sh2Item_SpiralWritingKey       = 38,
+    Sh2Item_FalseKey               = 39,
+    Sh2Item_Room312Key             = 40,
+    Sh2Item_HotelRoom204Key        = 41,
+    Sh2Item_EmployeeElevatorKey    = 42,
+    Sh2Item_VenusTearsBarKey       = 43,
+    Sh2Item_FishKey                = 44,
+    Sh2Item_Hotel3fKey             = 45,
+    Sh2Item_BloodyAppleCannedJuice = 46,
+    Sh2Item_CoinOfSnake            = 47,
+    Sh2Item_CoinOfElder            = 48,
+    Sh2Item_CoinOfPrisoner         = 49,
+    Sh2Item_Hair                   = 50,
+    Sh2Item_Needle                 = 51,
+    Sh2Item_Battery                = 52,
+    Sh2Item_CopperRing             = 53,
+    Sh2Item_LeadRing               = 54,
+    Sh2Item_Wrench                 = 55,
+    Sh2Item_TabletOfOppressor      = 56,
+    Sh2Item_TabletOfGluttonousPig  = 57,
+    Sh2Item_TabletOfSeductress     = 58,
+    Sh2Item_Horseshoe              = 59,
+    Sh2Item_Lighter                = 60,
+    Sh2Item_WaxDoll                = 61,
+    Sh2Item_Pliers                 = 62,
+    Sh2Item_PaintThinner           = 63,
+    Sh2Item_LittleMermaidMusicBox  = 64,
+    Sh2Item_CinderellaMusicBox     = 65,
+    Sh2Item_SnowWhiteMusicBox      = 66,
+    Sh2Item_CanOpener              = 67,
+    Sh2Item_Lightbulb              = 68,
+    Sh2Item_RustEgg                = 69,
+    Sh2Item_ScarletEgg             = 70,
+    Sh2Item_BookOfLostMemories     = 71,
+    Sh2Item_CrimsonCeremonyBook    = 72,
+    Sh2Item_WhiteChrism            = 73,
+    Sh2Item_ObsidianGoblet         = 74,
+    Sh2Item_Max                    = 75
+} SilentHill2ItemKind;
 
 // total size: 0x34
 typedef struct Item {
@@ -112,8 +116,7 @@ int ItemEventCheck(int kind_0 /* r2 */, int kind_1 /* r2 */, int kind_2 /* r2 */
 int ItemCombinationUseCheck(int kind_0 /* r2 */, int kind_1 /* r2 */, int kind_2 /* r2 */);
 void ItemPutForShelf(void);
 
-extern struct Item item;
-extern struct shPlayerWork sh2jms;
+extern Item item;
 extern int cmb_check_1042[11][4];
 
 #endif

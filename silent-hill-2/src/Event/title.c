@@ -428,24 +428,24 @@ void titleSetDataStartPoint(void) {
 
     if ((title_test_mode != TITLE_TEST_MODE_NONE) && (jump_menu_select == 0) && (title_after_data_set == 0)) {
         title_after_data_set = 1;
-        ItemGet(SH2_ITEM_17);
-        ItemGet(SH2_ITEM_18);
+        ItemGet(Sh2Item_PhotoOfMary);
+        ItemGet(Sh2Item_LetterFromMary);
         item.light_switch = 1;
         if (title_test_mode == TITLE_TEST_MODE_US) {
             switch (title_start_point) {
                 case 1:
-                    ItemGet(SH2_ITEM_04);
+                    ItemGet(Sh2Item_Handgun);
                     for (i = 0; i < 3; i++) {
-                        ItemGet(SH2_ITEM_05);
+                        ItemGet(Sh2Item_HandgunBullet);
                     }
-                    ItemGet(WOODEN_PLANK);
+                    ItemGet(Sh2Item_WoodenPlank);
                     for (i = 0; i < 5; i++) {
-                        ItemGet(HEALTH_DRINK);
+                        ItemGet(Sh2Item_HealthDrink);
                     }
                     for (i = 0; i < 1; i++) {
-                        ItemGet(FIRST_AID_KIT);
+                        ItemGet(Sh2Item_FirstAidKit);
                     }
-                    ItemGet(SH2_ITEM_RADIO);
+                    ItemGet(Sh2Item_Radio);
                     item.equip = 4;
                     SET_GAME_FLAG(25);
                     SET_GAME_FLAG(66);
@@ -458,24 +458,24 @@ void titleSetDataStartPoint(void) {
                     playing.riddle_level = 0;
                     return;
                 case 2:
-                    ItemGet(SH2_ITEM_04);
+                    ItemGet(Sh2Item_Handgun);
                     for (i = 0; i < 3; i++) {
-                        ItemGet(SH2_ITEM_05);
+                        ItemGet(Sh2Item_HandgunBullet);
                     }
-                    ItemGet(SH2_ITEM_06);
+                    ItemGet(Sh2Item_Shotgun);
                     for (i = 0; i < 1; i++) {
-                        ItemGet(SH2_ITEM_07);
+                        ItemGet(Sh2Item_ShotgunBullet);
                     }
-                    ItemGet(WOODEN_PLANK);
-                    ItemGet(SH2_ITEM_12);
+                    ItemGet(Sh2Item_WoodenPlank);
+                    ItemGet(Sh2Item_SteelPipe);
                     for (i = 0; i < 8; i++) {
-                        ItemGet(HEALTH_DRINK);
+                        ItemGet(Sh2Item_HealthDrink);
                     }
                     for (i = 0; i < 2; i++) {
-                        ItemGet(FIRST_AID_KIT);
+                        ItemGet(Sh2Item_FirstAidKit);
                     }
-                    ItemGet(SH2_ITEM_15);
-                    ItemGet(SH2_ITEM_RADIO);
+                    ItemGet(Sh2Item_JamesLight);
+                    ItemGet(Sh2Item_Radio);
                     item.equip = 4;
                     SET_GAME_FLAG(28);
                     SET_GAME_FLAG(35);
@@ -485,68 +485,68 @@ void titleSetDataStartPoint(void) {
         } else {
             switch (title_start_point) {
                 case 1:
-                    ItemGet(WOODEN_PLANK);
-                    ItemGet(SH2_ITEM_RADIO);
+                    ItemGet(Sh2Item_WoodenPlank);
+                    ItemGet(Sh2Item_Radio);
                     for (i = 0; i < 16; i++) {
-                        ItemGet(HEALTH_DRINK);
+                        ItemGet(Sh2Item_HealthDrink);
                     }
                     item.equip = 11;
                     return;
                 case 2:
                     SET_GAME_FLAG(15);
-                    ItemGet(WOODEN_PLANK);
-                    ItemGet(SH2_ITEM_04);
+                    ItemGet(Sh2Item_WoodenPlank);
+                    ItemGet(Sh2Item_Handgun);
                     for (i = 0; i < 9; i++) {
-                        ItemGet(SH2_ITEM_05);
+                        ItemGet(Sh2Item_HandgunBullet);
                     }
-                    ItemGet(SH2_ITEM_12);
-                    ItemGet(SH2_ITEM_RADIO);
-                    ItemGet(SH2_ITEM_15);
+                    ItemGet(Sh2Item_SteelPipe);
+                    ItemGet(Sh2Item_Radio);
+                    ItemGet(Sh2Item_JamesLight);
                     for (i = 0; i < 16; i++) {
-                        ItemGet(HEALTH_DRINK);
+                        ItemGet(Sh2Item_HealthDrink);
                     }
                     item.equip = 4;
                     return;
                 case 3:
-                    ItemGet(WOODEN_PLANK);
-                    ItemGet(SH2_ITEM_04);
+                    ItemGet(Sh2Item_WoodenPlank);
+                    ItemGet(Sh2Item_Handgun);
                     for (i = 0; i < 9; i++) {
-                        ItemGet(SH2_ITEM_05);
+                        ItemGet(Sh2Item_HandgunBullet);
                     }
-                    ItemGet(SH2_ITEM_06);
+                    ItemGet(Sh2Item_Shotgun);
                     for (i = 0; i < 9; i++) {
-                        ItemGet(SH2_ITEM_07);
+                        ItemGet(Sh2Item_ShotgunBullet);
                     }
-                    ItemGet(SH2_ITEM_12);
-                    ItemGet(SH2_ITEM_RADIO);
-                    ItemGet(SH2_ITEM_15);
+                    ItemGet(Sh2Item_SteelPipe);
+                    ItemGet(Sh2Item_Radio);
+                    ItemGet(Sh2Item_JamesLight);
                     for (i = 0; i < 16; i++) {
-                        ItemGet(HEALTH_DRINK);
+                        ItemGet(Sh2Item_HealthDrink);
                     }
                     item.equip = 4;
                     return;
                 case 4:
-                    ItemGet(SH2_ITEM_04);
+                    ItemGet(Sh2Item_Handgun);
                     for (i = 0; i < 9; i++) {
-                        ItemGet(SH2_ITEM_05);
+                        ItemGet(Sh2Item_HandgunBullet);
                     }
-                    ItemGet(SH2_ITEM_06);
+                    ItemGet(Sh2Item_Shotgun);
                     for (i = 0; i < 9; i++) {
-                        ItemGet(SH2_ITEM_07);
+                        ItemGet(Sh2Item_ShotgunBullet);
                     }
-                    ItemGet(SH2_ITEM_08);
+                    ItemGet(Sh2Item_Rifle);
                     for (i = 0; i < 9; i++) {
-                        ItemGet(SH2_ITEM_09);
+                        ItemGet(Sh2Item_RifleBullet);
                     }
-                    ItemGet(SH2_ITEM_10);
-                    ItemGet(WOODEN_PLANK);
-                    ItemGet(SH2_ITEM_12);
-                    ItemGet(SH2_ITEM_13);
+                    ItemGet(Sh2Item_HyperSpray);
+                    ItemGet(Sh2Item_WoodenPlank);
+                    ItemGet(Sh2Item_SteelPipe);
+                    ItemGet(Sh2Item_GreatKnife);
                     for (i = 0; i < 16; i++) {
-                        ItemGet(HEALTH_DRINK);
+                        ItemGet(Sh2Item_HealthDrink);
                     }
-                    ItemGet(SH2_ITEM_15);
-                    ItemGet(SH2_ITEM_RADIO);
+                    ItemGet(Sh2Item_JamesLight);
+                    ItemGet(Sh2Item_Radio);
                     item.equip = 4;
                     break;
             }

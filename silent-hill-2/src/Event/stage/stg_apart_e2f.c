@@ -577,7 +577,7 @@ extern DramaDemo_PlayInfo stg_apart_e2f_info_2; // @ 0x01F07350
             break;
         case 10:
             
-            if (EvSubItemUse0(25, 22, 16001, 0, (sceVu0FVECTOR){0.0f}, 0)) {
+            if (EvSubItemUse0(Sh2Item_ClockKey, 22, 16001, 0, (sceVu0FVECTOR){0.0f}, 0)) {
                 CharaAdminPlayableDisplay(0);
                 SCNowDemoEventSwitch(sh2jms.player, 1);
                 EV_PROG_STEP(24);
@@ -812,7 +812,7 @@ INCLUDE_ASM("asm/nonmatchings/Event/stage/stg_apart_e2f", stg_apart_e2f_EvProgSu
 }
 
 /* static */ int stg_apart_e2f_EvProgUseEmergencyKey(void) {
-    return EvSubItemUse0(27, 24, 0, 0, 0, 1);
+    return EvSubItemUse0(Sh2Item_CourtyardKey, 24, 0, 0, 0, 1);
 }
 
 /* static */ int stg_apart_e2f_EvProgAnyoneInHole(void) {
@@ -864,14 +864,14 @@ INCLUDE_ASM("asm/nonmatchings/Event/stage/stg_apart_e2f", stg_apart_e2f_EvProgSu
             }
             break;
         case 9:
-            ret = EvSubItemGetAndAnim(0x19, 19); // @todo: add item.h define
+            ret = EvSubItemGetAndAnim(Sh2Item_ClockKey, 19); // @todo: add item.h define
             if ((DramaDemoMain(&stg_apart_e2f_hole_01F07500) != 0) && (ret != 0)) {
                 EV_PROG_STEP(6);
             }
             break;
         case 18:
             DramaDemoSkipLast(&stg_apart_e2f_hole_01F07500);
-            if (EvSubItemGetAndAnim(0x19, 19)) {
+            if (EvSubItemGetAndAnim(Sh2Item_ClockKey, 19)) {
                 EV_PROG_STEP(6);
             }
             break;
@@ -1120,7 +1120,7 @@ INCLUDE_ASM("asm/nonmatchings/Event/stage/stg_apart_e2f", stg_apart_e2f_EvProgSu
 /* static */ int stg_apart_e2f_EvProgGetLight(void) {
     int ret;
 
-    ret = EvSubItemGetAndAnim(15, 20); // @todo: add define in item.h
+    ret = EvSubItemGetAndAnim(Sh2Item_JamesLight, 20); // @todo: add define in item.h
     
     if (ret != 0) {
         item.light_switch = 1;
@@ -1134,7 +1134,7 @@ INCLUDE_ASM("asm/nonmatchings/Event/stage/stg_apart_e2f", stg_apart_e2f_EvProgSu
 }
 
 /* static */ int stg_apart_e2f_EvProgGetApart202Key(void) {
-    return EvSubItemGetAndAnim(APART_202_KEY, 21);
+    return EvSubItemGetAndAnim(Sh2Item_Apart202Key, 21);
 }
 
 /* static */ int stg_apart_e2f_EvProgEndHintRecoveryRead(void) {
@@ -1309,7 +1309,7 @@ INCLUDE_ASM("asm/nonmatchings/Event/stage/stg_apart_e2f", stg_apart_e2f_EvProgSu
 /* static */ int stg_apart_e2f_EvProgUseApart202Key(void) {
     float pos[4];
     pos = stg_apart_e2f_pos_01F076F0;
-    return EvSubItemUse0(APART_202_KEY, 23, 19003, 0, pos, 1);
+    return EvSubItemUse0(Sh2Item_Apart202Key, 23, 19003, 0, pos, 1);
 }
 
 /* static */ int stg_apart_e2f_EvProgMonkeyKick206(void) {

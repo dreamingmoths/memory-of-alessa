@@ -528,7 +528,7 @@ static float stg_forest_forest_se_r = 0.0f; // size: 0x4, address: 0x1F03E28
 }
 
 /* static */ void stg_forest_EvProgGetChainsaw(void) {
-    EvSubItemGetAndAnim(CHAINSAW, 4);
+    EvSubItemGetAndAnim(Sh2Item_Chainsaw, 4);
 }
 
 /* static */ void stg_forest_EvStageInit(void) {

@@ -7,8 +7,8 @@
 
 void ItemDataInit(void) {
     shQzero(&item, sizeof(Item));
-    ItemGet(0x11);
-    ItemGet(0x12);
+    ItemGet(Sh2Item_PhotoOfMary);
+    ItemGet(Sh2Item_LetterFromMary);
     item.light_switch = 1;
     item.radio_switch = 1;
     item.radio_volume = 0xC;
@@ -20,28 +20,28 @@ void ItemGet(int kind /* r16 */) {
 
     SET_FLAG(item.flag, kind);
     
-    if ((kind != 0x11) && (kind != 0x12)) {
+    if ((kind != Sh2Item_PhotoOfMary) && (kind != Sh2Item_LetterFromMary)) {
         GameItemGetCountUp();
     }
 
     switch (kind) {
-        case 4: case 5:
+        case Sh2Item_Handgun: case Sh2Item_HandgunBullet:
             work = 10; break;
-        case 6: case 7:
+        case Sh2Item_Shotgun: case Sh2Item_ShotgunBullet:
             work = 6; break;
-        case 8: case 9:
+        case Sh2Item_Rifle: case Sh2Item_RifleBullet:
             work = 4; break;
-        case 10: work = 8; break;
-        case 1:
-        case 2:
-        case 3: work = 1; break;
+        case Sh2Item_HyperSpray: work = 8; break;
+        case Sh2Item_HealthDrink:
+        case Sh2Item_FirstAidKit:
+        case Sh2Item_Ampoule: work = 1; break;
         default: return;
     }
     
     switch (kind) {
-        case 5:
-        case 7:
-        case 9:
+        case Sh2Item_HandgunBullet:
+        case Sh2Item_ShotgunBullet:
+        case Sh2Item_RifleBullet:
             work *= playing.bullet_adjust;
             break;
     }
@@ -60,11 +60,12 @@ int ItemUse(int kind /* r2 */) {
         }
     }
 
-    if (kind < 0x4B) {        
-        if ((((kind != 4) && (kind != 6)) && (kind != 8)) && (kind != 10)) {
+    if (kind < Sh2Item_Max) {        
+        if ((((kind != Sh2Item_Handgun) && (kind != Sh2Item_Shotgun)) && (kind != Sh2Item_Rifle)) && (kind != Sh2Item_HyperSpray)) {
             UNSET_FLAG(item.flag, kind); 
         }
-    } else {            
+    } else {           
+        // @todo: What are these? also please fix the flags...
         switch (kind) {
             case 0x4B:
                 //UNSET_FLAG(item.flag + 1, 0);
@@ -111,7 +112,7 @@ int ItemWeaponShoot(int kind /* r16 */, int use /* r2 */) {
     if (kind == 0) {
         kind = item.equip;
     }
-    if ((kind != 0xA) && (kind != 8) && (kind != 6) && (kind != 4)) {
+    if ((kind != Sh2Item_HyperSpray) && (kind != Sh2Item_Rifle) && (kind != Sh2Item_Shotgun) && (kind != 4)) {
         return 1;
     }
     if (!GET_FLAG(item.flag, kind)) {
@@ -132,19 +133,19 @@ int ItemWeaponReload(int kind /* r2 */, int use /* r2 */) {
     if (kind == 0) { kind = item.equip; }
 
     switch (kind) {
-        case 4: 
-        case 6: 
-        case 8:
+        case Sh2Item_Handgun: 
+        case Sh2Item_Shotgun: 
+        case Sh2Item_Rifle:
             weapon = kind;
             kind++;
             break;
-        case 5: 
-        case 7:
-        case 9:
+        case Sh2Item_HandgunBullet: 
+        case Sh2Item_ShotgunBullet: 
+        case Sh2Item_RifleBullet:
             weapon = kind - 1;
 
             break;
-        case 10:
+        case Sh2Item_HyperSpray:
             if (use == 0) { return 1; }
             item.number[10] = 8;
             return 8;
@@ -154,16 +155,16 @@ int ItemWeaponReload(int kind /* r2 */, int use /* r2 */) {
 
     if (use == 0) { return item.number[kind]; }
 
-    if (!GET_FLAG(item.flag, weapon)) { printf("item.c:230> assert:(%s)\n", "((*(item.flag+((weapon)>>5))>>((weapon)&31))&1)"); while (1); }
+    ASSERT_ON_LINE(((*(item.flag+((weapon)>>5))>>((weapon)&31))&1), 230); /* @todo GET_FLAG(item.flag, weapon) ? */
 
     item.number[kind] += item.number[weapon];
     item.number[weapon] = 0;
 
     switch (weapon) {
-        default: case 4: 
+        default: case Sh2Item_Handgun: 
             bullet = 10; break;
-        case 6: bullet = 6; break;
-        case 8: bullet = 4; break;
+        case Sh2Item_Shotgun: bullet = 6; break;
+        case Sh2Item_Rifle: bullet = 4; break;
     }
 
     if (bullet >= item.number[kind]) {
@@ -177,7 +178,7 @@ int ItemWeaponReload(int kind /* r2 */, int use /* r2 */) {
 }
 
 int ItemMedicineUse(int kind /* r16 */) {
-    if ((kind != HEALTH_DRINK) && (kind != FIRST_AID_KIT) && (kind != AMPOULE)) {
+    if ((kind != Sh2Item_HealthDrink) && (kind != Sh2Item_FirstAidKit) && (kind != Sh2Item_Ampoule)) {
         return 0;
     }
 
@@ -187,9 +188,9 @@ int ItemMedicineUse(int kind /* r16 */) {
 
     ItemUse(kind);
 
-    if (kind == HEALTH_DRINK) {
+    if (kind == Sh2Item_HealthDrink) {
         sh2jms.player->battle.hp += 0.25f * sh2jms.player->battle.hp_max;
-    } else if (kind == FIRST_AID_KIT) {
+    } else if (kind == Sh2Item_FirstAidKit) {
         sh2jms.player->battle.hp += 0.5f * sh2jms.player->battle.hp_max;
     } else {
         sh2jms.player->battle.hp += sh2jms.player->battle.hp_max;

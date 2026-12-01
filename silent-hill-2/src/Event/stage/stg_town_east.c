@@ -3164,9 +3164,9 @@ static int stg_town_east_EvProgFirstMonsterStart(void) {
             shCharacter_Manage_Delete(NULL, HHH_JMS_CHARA_KIND, 0);
             shCharacter_Manage_Delete(NULL, ITEM_I_KAKUZAI_CHARA_KIND, 0);
             shCharacter_Manage_Delete(NULL, ITEM_I_RADIO_CHARA_KIND, 0);
-            ItemGet(WOODEN_PLANK);
-            ItemGet(SH2_ITEM_RADIO);
-            item.equip = WOODEN_PLANK;
+            ItemGet(Sh2Item_WoodenPlank);
+            ItemGet(Sh2Item_Radio);
+            item.equip = Sh2Item_WoodenPlank;
             CharaDataWeaponTranslation(WEAPON_KAKUZAI_CHARA_KIND, data_chr_jms_jms_wpkaku_anm, stg_town_east_wp_anm, data_chr_wp_wp_kakuzai_mdl, stg_town_east_wp_mdl);
             
             
@@ -3419,11 +3419,11 @@ static int stg_town_east_EvProgBloodSwamp(void) {
 }
 
 static int stg_town_east_EvProgGetApartGateKey(void) {
-    return EvSubItemGetAndAnim(SH2_ITEM_APART_GATE_KEY, 18);
+    return EvSubItemGetAndAnim(Sh2Item_ApartGateKey, 18);
 }
 
 static int stg_town_east_EvProgUseApartGateKey(void) {
-    return EvSubItemUse0(SH2_ITEM_APART_GATE_KEY, 19, SH2_SOUND_16502, 0, (sceVu0FVECTOR) { -107378.95f, -708.8825f, 3999.731f, 0.0f }, 1);
+    return EvSubItemUse0(Sh2Item_ApartGateKey, 19, SH2_SOUND_16502, 0, (sceVu0FVECTOR) { -107378.95f, -708.8825f, 3999.731f, 0.0f }, 1);
 }
 
 static int stg_town_east_EvProgLookMemoFalled(void) {
