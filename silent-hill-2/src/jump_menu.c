@@ -35,7 +35,7 @@ void CheckModeJumpDataSet(void) {
     if (jump_after_data_set == 0) {
         jump_after_data_set = 1;
         
-        ItemGet(Sh2Item_17);
+        ItemGet(Sh2Item_PhotoOfMary);
         ItemGet(Sh2Item_LetterFromMary);
         
         item.light_switch = 1;
@@ -336,7 +336,7 @@ void CheckModeJumpDataSet(void) {
                 ItemGet(Sh2Item_CinderellaMusicBox);
                 break;
             case 132:
-                ItemGet(Sh2Item_17);
+                ItemGet(Sh2Item_PhotoOfMary);
                 ItemGet(Sh2Item_LetterFromMary);
                 ItemGet(Sh2Item_19);
                 ItemGet(Sh2Item_21);

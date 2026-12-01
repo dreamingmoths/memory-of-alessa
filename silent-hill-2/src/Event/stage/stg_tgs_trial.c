@@ -312,7 +312,7 @@ INCLUDE_ASM("asm/nonmatchings/Event/stage/stg_tgs_trial", EvProgTrialStartSet);
             EvSubPictureDisplayOnly();
             EvSubPictureFilter();
             EvSubPictureEnd();
-            if (EvSubItemGet(0x32, 0x18)) {
+            if (EvSubItemGet(Sh2Item_Hair, 0x18)) {
             
                 EV_PROG_STEP(4);
                 SET_GAME_FLAG(GAME_FLAG_171);

@@ -26,7 +26,7 @@ typedef enum {
     Sh2Item_Chainsaw               = 14,
     Sh2Item_JamesLight             = 15,
     Sh2Item_Radio                  = 16,
-    Sh2Item_17                     = 17,
+    Sh2Item_PhotoOfMary            = 17,
     Sh2Item_LetterFromMary         = 18,
     Sh2Item_19                     = 19,
     Sh2Item_VideoTape              = 20,
@@ -83,7 +83,8 @@ typedef enum {
     Sh2Item_BookOfLostMemories     = 71,
     Sh2Item_CrimsonCeremonyBook    = 72,
     Sh2Item_WhiteChrism            = 73,
-    Sh2Item_ObsidianGoblet         = 74
+    Sh2Item_ObsidianGoblet         = 74,
+    Sh2Item_Max                    = 75
 } SilentHill2ItemKind;
 
 // total size: 0x34

@@ -1301,7 +1301,7 @@ int command_kind(int kind) {
         case Sh2Item_TabletOfSeductress:
             return 10;
 
-        case Sh2Item_17:
+        case Sh2Item_PhotoOfMary:
             return 11;
 
         default:
@@ -1489,7 +1489,7 @@ void examine_file_load(void) {
             FcRead(data_pic_item_x_ringopper_tex, layer_adr);
             return;
 
-        case Sh2Item_17:
+        case Sh2Item_PhotoOfMary:
             FcRead(data_pic_item_x_mary_p_tex, layer_adr);
             return;
     }

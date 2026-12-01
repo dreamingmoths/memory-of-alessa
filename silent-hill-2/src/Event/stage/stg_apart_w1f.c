@@ -267,7 +267,7 @@ extern /* static */ char coin_pad; // size: 0x1, address: 0x0
                 stg_apart_w1f_coin_alpha[stg_apart_w1f_coin_kind] += shGetDT();
                 if (stg_apart_w1f_coin_alpha[stg_apart_w1f_coin_kind] > 1.0f) {
                     stg_apart_w1f_coin_alpha[stg_apart_w1f_coin_kind] = 1.0f;
-                    ItemUse(0x2F + stg_apart_w1f_coin_kind);
+                    ItemUse(Sh2Item_CoinOfSnake + stg_apart_w1f_coin_kind);
                     EV_PROG_STEP(0x10);
                 }
             } else {
@@ -276,7 +276,7 @@ extern /* static */ char coin_pad; // size: 0x1, address: 0x0
                     stg_apart_w1f_coin_alpha[stg_apart_w1f_coin_kind] = 0.0f;
         
                     UNSET_GAME_FLAG(COIN_PUZZLE_FLAG(stg_apart_w1f_coin_kind, stg_apart_w1f_coin_hole));
-                    ItemGet(0x2F + stg_apart_w1f_coin_kind);
+                    ItemGet(Sh2Item_CoinOfSnake + stg_apart_w1f_coin_kind);
                     EV_PROG_STEP(8);
                 }
             }
@@ -411,7 +411,7 @@ INCLUDE_ASM("asm/nonmatchings/Event/stage/stg_apart_w1f", stg_apart_w1f_EvProgSu
             CharaAdminPlayableDisplay(1);
             vcReturnPreAutoCamWork(1);
             ScreenEffectFadeStart(4, 0.0f);
-            ItemGet(21);
+            ItemGet(Sh2Item_21);
             return true;
     }
 

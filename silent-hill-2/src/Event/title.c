@@ -428,7 +428,7 @@ void titleSetDataStartPoint(void) {
 
     if ((title_test_mode != TITLE_TEST_MODE_NONE) && (jump_menu_select == 0) && (title_after_data_set == 0)) {
         title_after_data_set = 1;
-        ItemGet(Sh2Item_17);
+        ItemGet(Sh2Item_PhotoOfMary);
         ItemGet(Sh2Item_LetterFromMary);
         item.light_switch = 1;
         if (title_test_mode == TITLE_TEST_MODE_US) {
