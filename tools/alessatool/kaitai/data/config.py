@@ -202,6 +202,8 @@ SH2_DATA: DataTable = [
     StructData(name="adjust_prs",                           type=Sh2.ShSysKeyAdjustData,               count=1                        ),
     StructData(name="gkey_assign",                          type=Sh2.ShGameKeyAssign,                  count=1                        ),
     SimpleData(name="st_idx_conv",                          type="<6i"                                                                ),
+    StructData(name="sndExData",                            type=Sh2.NearSoundData,                    count=9,                       ),
+    SimpleData(name="snd_local_on_num",                     type="<9i"                                                                ),
 ]
 
 SH3_DATA: DataTable = []
