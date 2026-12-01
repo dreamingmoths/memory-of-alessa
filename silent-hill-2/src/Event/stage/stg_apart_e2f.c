@@ -864,14 +864,14 @@ INCLUDE_ASM("asm/nonmatchings/Event/stage/stg_apart_e2f", stg_apart_e2f_EvProgSu
             }
             break;
         case 9:
-            ret = EvSubItemGetAndAnim(0x19, 19); // @todo: add item.h define
+            ret = EvSubItemGetAndAnim(Sh2Item_25, 19); // @todo: add item.h define
             if ((DramaDemoMain(&stg_apart_e2f_hole_01F07500) != 0) && (ret != 0)) {
                 EV_PROG_STEP(6);
             }
             break;
         case 18:
             DramaDemoSkipLast(&stg_apart_e2f_hole_01F07500);
-            if (EvSubItemGetAndAnim(0x19, 19)) {
+            if (EvSubItemGetAndAnim(Sh2Item_25, 19)) {
                 EV_PROG_STEP(6);
             }
             break;
@@ -1120,7 +1120,7 @@ INCLUDE_ASM("asm/nonmatchings/Event/stage/stg_apart_e2f", stg_apart_e2f_EvProgSu
 /* static */ int stg_apart_e2f_EvProgGetLight(void) {
     int ret;
 
-    ret = EvSubItemGetAndAnim(15, 20); // @todo: add define in item.h
+    ret = EvSubItemGetAndAnim(Sh2Item_JamesLight, 20); // @todo: add define in item.h
     
     if (ret != 0) {
         item.light_switch = 1;

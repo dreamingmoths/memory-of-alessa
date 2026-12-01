@@ -736,7 +736,7 @@ static int stg_apart_stair_EvProgGetApartWestMap(void) {
 
 #line 149
 static int stg_apart_stair_EvProgGetCannedJuice(void) {
-    EvSubItemGetAndAnim(46, // kind
+    EvSubItemGetAndAnim(Sh2Item_BloodyAppleCannedJuice, // kind
                         1); // message
 }
 

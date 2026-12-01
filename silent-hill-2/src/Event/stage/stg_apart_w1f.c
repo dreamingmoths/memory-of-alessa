@@ -420,17 +420,17 @@ INCLUDE_ASM("asm/nonmatchings/Event/stage/stg_apart_w1f", stg_apart_w1f_EvProgSu
 
 
 /* static */ int stg_apart_w1f_EvProgGetCoinOfPrisoner(void) {
-    EvSubItemGetAndAnim(49, 8);
+    EvSubItemGetAndAnim(Sh2Item_CoinOfPrisoner, 8);
 }
 
 
 /* static */ int stg_apart_w1f_EvProgGetWhiteChrism(void) {
-    EvSubItemGetAndAnim(73, 10);
+    EvSubItemGetAndAnim(Sh2Item_WhiteChrism, 10);
 }
 
 
 /* static */ int stg_apart_w1f_EvProgGetLyneKey(void) {
-    EvSubItemGetAndAnim(28, 9);
+    EvSubItemGetAndAnim(Sh2Item_LyneHouseKey, 9);
 }
 
 
