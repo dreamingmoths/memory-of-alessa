@@ -200,7 +200,7 @@ INCLUDE_ASM("asm/nonmatchings/Event/stage/stg_tgs_trial", EvProgTrialStartSet);
             EvSubPictureFilter();
             EvProgBoxWithKeyLayer();
             EvSubPictureEnd();            
-            if (EvSubItemUse0(0x20, 0x17, 0, 0, 0, 0)) {
+            if (EvSubItemUse0(Sh2Item_PurpleBull, 0x17, 0, 0, 0, 0)) {
                 
                 SET_GAME_FLAG(GAME_FLAG_193);
                 if (GET_GAME_FLAG(GAME_FLAG_197)) EV_PROG_STEP(12);

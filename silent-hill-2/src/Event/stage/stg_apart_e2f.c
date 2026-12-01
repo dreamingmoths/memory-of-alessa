@@ -577,7 +577,7 @@ extern DramaDemo_PlayInfo stg_apart_e2f_info_2; // @ 0x01F07350
             break;
         case 10:
             
-            if (EvSubItemUse0(25, 22, 16001, 0, (sceVu0FVECTOR){0.0f}, 0)) {
+            if (EvSubItemUse0(Sh2Item_25, 22, 16001, 0, (sceVu0FVECTOR){0.0f}, 0)) {
                 CharaAdminPlayableDisplay(0);
                 SCNowDemoEventSwitch(sh2jms.player, 1);
                 EV_PROG_STEP(24);
@@ -812,7 +812,7 @@ INCLUDE_ASM("asm/nonmatchings/Event/stage/stg_apart_e2f", stg_apart_e2f_EvProgSu
 }
 
 /* static */ int stg_apart_e2f_EvProgUseEmergencyKey(void) {
-    return EvSubItemUse0(27, 24, 0, 0, 0, 1);
+    return EvSubItemUse0(Sh2Item_CourtyardKey, 24, 0, 0, 0, 1);
 }
 
 /* static */ int stg_apart_e2f_EvProgAnyoneInHole(void) {
