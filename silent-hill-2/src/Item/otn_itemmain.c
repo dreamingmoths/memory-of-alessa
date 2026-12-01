@@ -836,19 +836,19 @@ void command_main(int command_step) {
                         
                         t.fade_flag = 2;
                         ScreenEffectFadeStart(1, 0.5f);
-                        if (t.item_kind == 18) {
+                        if (t.item_kind == Sh2Item_LetterFromMary) {
                                 t.examine_msg = 184;
                                 FcRead(data_pic_etc_p_letterm_tex, get_gp_data_buf_addr());
                         } else 
-                            if (t.item_kind == 19) {
+                            if (t.item_kind == Sh2Item_19) {
                                     t.examine_msg = 185;
                                     FcRead(data_pic_etc_p_laura_letter_tex, get_gp_data_buf_addr());
                             } else 
-                                if (t.item_kind == 71) {
+                                if (t.item_kind == Sh2Item_BookOfLostMemories) {
                                         t.examine_msg = 186;
                                         FcRead(data_pic_out_p_lostmemory_tex, get_gp_data_buf_addr());
                                 } else 
-                                    if (t.item_kind == 72) {
+                                    if (t.item_kind == Sh2Item_CrimsonCeremonyBook) {
                                             t.examine_msg = 187;
                                             FcRead(data_pic_htl_p_redreling_tex, get_gp_data_buf_addr());
                                     }
@@ -966,7 +966,7 @@ void item_main_setup(void) {
     t.command_volume = 0;
     t.command_light = 0;
     t.item_no = 0;
-    t.item_kind = 0;
+    t.item_kind = Sh2Item_None;
     t.item_count = 0;
     t.turnf = 0.0f;
     t.volume_time = 0;
@@ -1583,8 +1583,8 @@ void font_print(void) {
     f = (1.0 - t.fade) * 128.0 * (1.0 - t.fade);
     fontSetColorDirect((u_char) f, (u_char) f, (u_char) f, 255);
     fontCrushOn();
-    if (((t.item_kind != 0) || (t.use_item == 8)) && ((t.step == 1) || (t.step == 6) || (t.step == 9) || (t.step == 8) || (t.step == 11) || (t.step == 12) || (t.step == 13))) {
-        if ((t.item_kind != 0) && (t.use_item == 0)) {
+    if (((t.item_kind != Sh2Item_None) || (t.use_item == 8)) && ((t.step == 1) || (t.step == 6) || (t.step == 9) || (t.step == 8) || (t.step == 11) || (t.step == 12) || (t.step == 13))) {
+        if ((t.item_kind != Sh2Item_None) && (t.use_item == 0)) {
             kage_font(msg_buffer, ((((short) t.item_kind - 1) * 2) + 20), 20, 325);
         }
         if (t.use_item == 0) {
@@ -1623,22 +1623,22 @@ void font_print(void) {
             } else if ((u_char) t.use_item == 4) {
                 t.use_item++;
             } else if ((u_char) t.use_item == 5) {
-                if (t.item_kind == 21) {
+                if (t.item_kind == Sh2Item_21) {
                     t.use_item++;
-                } else if (t.item_kind == 28) {
+                } else if (t.item_kind == Sh2Item_LyneHouseKey) {
                     t.use_item++;
-                } else if (t.item_kind == 40) {
+                } else if (t.item_kind == Sh2Item_Room312Key) {
                     t.use_item++;
-                } else if (t.item_kind == 74) {
+                } else if (t.item_kind == Sh2Item_ObsidianGoblet) {
                     t.use_item++;
-                } else if (t.item_kind == 26) {
+                } else if (t.item_kind == Sh2Item_EmergencyStairwellKey) {
                     t.use_item++;
-                } else if (t.item_kind == 20) {
+                } else if (t.item_kind == Sh2Item_VideoTape) {
                     kage_font(msg_buffer, 181, 45, 340);
                     if ((shPadTrigger(0, key_config.enter) != 0) && (!t.prs_btn)) {
                         t.use_item++;
                     }
-                } else if (t.item_kind == 27) {
+                } else if (t.item_kind == Sh2Item_CourtyardKey) {
                     kage_font(msg_buffer, 175, 45, 340);
                     if ((shPadTrigger(0, key_config.enter) != 0) && (!t.prs_btn)) {
                         t.use_item++;
@@ -1647,19 +1647,19 @@ void font_print(void) {
                     t.use_item++;
                 }
             } else if ((u_char) t.use_item == 6) {
-                if (t.item_kind == 21) {
+                if (t.item_kind == Sh2Item_21) {
                     kage_font(msg_buffer, 168, 45, 340);
-                } else if (t.item_kind == 28) {
+                } else if (t.item_kind == Sh2Item_LyneHouseKey) {
                     kage_font(msg_buffer, 177, 45, 340);
-                } else if (t.item_kind == 40) {
+                } else if (t.item_kind == Sh2Item_Room312Key) {
                     kage_font(msg_buffer, 180, 45, 340);
-                } else if (t.item_kind == 74) {
+                } else if (t.item_kind == Sh2Item_ObsidianGoblet) {
                     kage_font(msg_buffer, 183, 45, 340);
-                } else if (t.item_kind == 26) {
+                } else if (t.item_kind == Sh2Item_EmergencyStairwellKey) {
                     kage_font(msg_buffer, 173, 45, 340);
-                } else if (t.item_kind == 20) {
+                } else if (t.item_kind == Sh2Item_VideoTape) {
                     kage_font(msg_buffer, 182, 45, 340);
-                } else if (t.item_kind == 27) {
+                } else if (t.item_kind == Sh2Item_CourtyardKey) {
                     kage_font(msg_buffer, 174, 45, 340);
                 } else {
                     t.step     = 1;
@@ -1671,112 +1671,112 @@ void font_print(void) {
                     t.prs_btn  = 1;
                 }
             } else if ((u_char) t.use_item == 7) {
-                if (t.item_kind == 29) {
+                if (t.item_kind == Sh2Item_NorthsideStairwayKey) {
                     kage_font(msg_buffer, 178, 45, 340);
-                } else if (t.item_kind == 25) {
+                } else if (t.item_kind == Sh2Item_25) {
                     kage_font(msg_buffer, 169, 45, 340);
-                } else if (t.item_kind == 38) {
+                } else if (t.item_kind == Sh2Item_SpiralWritingKey) {
                     kage_font(msg_buffer, 179, 45, 340);
-                } else if (t.item_kind == 47) {
+                } else if (t.item_kind == Sh2Item_CoinOfSnake) {
                     kage_font(msg_buffer, 170, 45, 340);
-                } else if (t.item_kind == 48) {
+                } else if (t.item_kind == Sh2Item_CoinOfElder) {
                     kage_font(msg_buffer, 171, 45, 340);
-                } else if (t.item_kind == 49) {
+                } else if (t.item_kind == Sh2Item_CoinOfPrisoner) {
                     kage_font(msg_buffer, 172, 45, 340);
                 }
                 if (t.step == 1) {
                     t.use_item = 0;
                 }
             } else if ((u_char) t.use_item == 8) {
-                if (t.item_kind != 0) {
+                if (t.item_kind != Sh2Item_None) {
                     t.use_item_kind = t.item_kind;
                 }
-                if ((t.item_kind == t.use_item_kind) || (t.item_kind == 0)) {
-                    if (t.use_item_kind == 1) {
+                if ((t.item_kind == t.use_item_kind) || (t.item_kind == Sh2Item_None)) {
+                    if (t.use_item_kind == Sh2Item_HealthDrink) {
                         fontPrintStrNum(msg_buffer, 190, 45, 360);
                     }
-                    if (t.use_item_kind == 2) {
+                    if (t.use_item_kind == Sh2Item_FirstAidKit) {
                         fontPrintStrNum(msg_buffer, 191, 45, 360);
                     }
-                    if (t.use_item_kind == 3) {
+                    if (t.use_item_kind == Sh2Item_Ampoule) {
                         fontPrintStrNum(msg_buffer, 192, 45, 360);
                     }
-                    if (t.use_item_kind == 4) {
+                    if (t.use_item_kind == Sh2Item_Handgun) {
                         fontPrintStrNum(msg_buffer, 193, 45, 360);
                     }
-                    if (t.use_item_kind == 5) {
+                    if (t.use_item_kind == Sh2Item_HandgunBullet) {
                         fontPrintStrNum(msg_buffer, 194, 45, 360);
                     }
-                    if (t.use_item_kind == 6) {
+                    if (t.use_item_kind == Sh2Item_Shotgun) {
                         fontPrintStrNum(msg_buffer, 195, 45, 360);
                     }
-                    if (t.use_item_kind == 7) {
+                    if (t.use_item_kind == Sh2Item_ShotgunBullet) {
                         fontPrintStrNum(msg_buffer, 196, 45, 360);
                     }
-                    if (t.use_item_kind == 8) {
+                    if (t.use_item_kind == Sh2Item_Rifle) {
                         fontPrintStrNum(msg_buffer, 197, 45, 360);
                     }
-                    if (t.use_item_kind == 9) {
+                    if (t.use_item_kind == Sh2Item_RifleBullet) {
                         fontPrintStrNum(msg_buffer, 198, 45, 360);
                     }
-                    if (t.use_item_kind == 10) {
+                    if (t.use_item_kind == Sh2Item_HyperSpray) {
                         fontPrintStrNum(msg_buffer, 199, 45, 360);
                     }
-                    if (t.use_item_kind == 11) {
+                    if (t.use_item_kind == Sh2Item_WoodenPlank) {
                         fontPrintStrNum(msg_buffer, 200, 45, 360);
                     }
-                    if (t.use_item_kind == 12) {
+                    if (t.use_item_kind == Sh2Item_SteelPipe) {
                         fontPrintStrNum(msg_buffer, 201, 45, 360);
                     }
-                    if (t.use_item_kind == 13) {
+                    if (t.use_item_kind == Sh2Item_13) {
                         fontPrintStrNum(msg_buffer, 202, 45, 360);
                     }
-                    if (t.use_item_kind == 14) {
+                    if (t.use_item_kind == Sh2Item_Chainsaw) {
                         fontPrintStrNum(msg_buffer, 203, 45, 360);
                     }
-                    if (t.use_item_kind == 15) {
+                    if (t.use_item_kind == Sh2Item_JamesLight) {
                         fontPrintStrNum(msg_buffer, 204, 45, 360);
                     }
-                    if (t.use_item_kind == 16) {
+                    if (t.use_item_kind == Sh2Item_Radio) {
                         fontPrintStrNum(msg_buffer, 205, 45, 360);
                     }
-                    if (t.use_item_kind == 17) {
+                    if (t.use_item_kind == Sh2Item_PhotoOfMary) {
                         fontPrintStrNum(msg_buffer, 206, 45, 360);
                     }
-                    if (t.use_item_kind == 18) {
+                    if (t.use_item_kind == Sh2Item_LetterFromMary) {
                         fontPrintStrNum(msg_buffer, 207, 45, 360);
                     }
-                    if (t.use_item_kind == 19) {
+                    if (t.use_item_kind == Sh2Item_19) {
                         fontPrintStrNum(msg_buffer, 208, 45, 360);
                     }
-                    if (t.use_item_kind == 21) {
+                    if (t.use_item_kind == Sh2Item_21) {
                         fontPrintStrNum(msg_buffer, 209, 45, 360);
                     }
-                    if (t.use_item_kind == 22) {
+                    if (t.use_item_kind == Sh2Item_22) {
                         fontPrintStrNum(msg_buffer, 218, 45, 360);
                     }
-                    if (t.use_item_kind == 30) {
+                    if (t.use_item_kind == Sh2Item_30) {
                         fontPrintStrNum(msg_buffer, 210, 45, 360);
                     }
-                    if (t.use_item_kind == 40) {
+                    if (t.use_item_kind == Sh2Item_Room312Key) {
                         fontPrintStrNum(msg_buffer, 211, 45, 360);
                     }
-                    if (t.use_item_kind == 63) {
+                    if (t.use_item_kind == Sh2Item_PaintThinner) {
                         fontPrintStrNum(msg_buffer, 212, 45, 360);
                     }
-                    if (t.use_item_kind == 64) {
+                    if (t.use_item_kind == Sh2Item_LittleMermaidMusicBox) {
                         fontPrintStrNum(msg_buffer, 213, 45, 360);
                     }
-                    if (t.use_item_kind == 65) {
+                    if (t.use_item_kind == Sh2Item_CinderellaMusicBox) {
                         fontPrintStrNum(msg_buffer, 214, 45, 360);
                     }
-                    if (t.use_item_kind == 71) {
+                    if (t.use_item_kind == Sh2Item_BookOfLostMemories) {
                         fontPrintStrNum(msg_buffer, 215, 45, 360);
                     }
-                    if (t.use_item_kind == 73) {
+                    if (t.use_item_kind == Sh2Item_WhiteChrism) {
                         fontPrintStrNum(msg_buffer, 216, 45, 360);
                     }
-                    if (t.use_item_kind == 74) {
+                    if (t.use_item_kind == Sh2Item_ObsidianGoblet) {
                         fontPrintStrNum(msg_buffer, 217, 45, 360);
                     }
                 }
@@ -1959,7 +1959,7 @@ void font_print(void) {
         }
     }
     fontSetColorDirect((u_char) f, (u_char) f, (u_char) f, 255);
-    if ((t.item_kind != 0) && ((command_kind((short) t.item_kind) == 2) || (command_kind((s32) t.item_kind) == 4) || (command_kind((s32) t.item_kind) == 5)) && (!t.prs_btn2)) {
+    if ((t.item_kind != Sh2Item_None) && ((command_kind((short) t.item_kind) == 2) || (command_kind((s32) t.item_kind) == 4) || (command_kind((s32) t.item_kind) == 5)) && (!t.prs_btn2)) {
         if (item.number[t.item_kind] < 10) {
             fontPrintDec(item.number[t.item_kind], 236, 289, 3, 0);
             stock_line(31, 0);
@@ -1972,14 +1972,14 @@ void font_print(void) {
         }
     }
     if (!t.prs_btn2) {
-        if (t.item_kind == 15) {
+        if (t.item_kind == Sh2Item_JamesLight) {
             if (item.light_switch != 0) {
                 fontPrintStrNum(msg_buffer, 4U, 264, 290);
             } else {
                 fontPrintStrNum(msg_buffer, 5U, 261, 290);
             }
             stock_line(50, 0);
-        } else if (t.item_kind == 16) {
+        } else if (t.item_kind == Sh2Item_Radio) {
             if (item.radio_switch != 0) {
                 fontPrintStrNum(msg_buffer, 4U, 264, 290);
             } else {
