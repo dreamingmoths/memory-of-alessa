@@ -6,20 +6,21 @@
 
 #pragma fast_fptosi off
 
-// @todo: find a proper home for these
-#define MATERIAL_TYPE_0  0
-#define MATERIAL_TYPE_1  1
-#define MATERIAL_TYPE_2  2
-#define MATERIAL_TYPE_3  3
-#define MATERIAL_TYPE_4  4
-#define MATERIAL_TYPE_5  5
-#define MATERIAL_TYPE_6  6
-#define MATERIAL_TYPE_7  7
-#define MATERIAL_TYPE_8  8
-#define MATERIAL_TYPE_9  9
-#define MATERIAL_TYPE_10 10
-#define MATERIAL_TYPE_11 11
-#define MATERIAL_TYPE_12 12
+typedef enum {
+    Sh2Material_HardFloor   = 0,
+    Sh2Material_Dirt        = 1,
+    Sh2Material_Grass       = 2,
+    Sh2Material_Wood        = 3,
+    Sh2Material_4           = 4,
+    Sh2Material_5           = 5,
+    Sh2Material_6           = 6,
+    Sh2Material_7           = 7,
+    Sh2Material_SoftFloor   = 8,
+    Sh2Material_9           = 9,
+    Sh2Material_BrokenGlass = 10,
+    Sh2Material_11          = 11,
+    Sh2Material_12          = 12
+} SilentHill2MaterialKind;
 
 #define SH2_SOUND_1012                  1012
 #define SH2_SOUND_1015                  1015
