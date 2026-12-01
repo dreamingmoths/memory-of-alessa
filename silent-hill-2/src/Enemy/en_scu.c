@@ -302,7 +302,95 @@ static void enSCUCtrlBackward(EnLOCAL_DATA* dp) {
     enSCUSoundLife(dp);
 }
 
-INCLUDE_ASM("asm/nonmatchings/Enemy/en_scu", enSCUCtrlAmbush);
+static void enSCUCtrlAmbush(EnLOCAL_DATA* dp) {
+    int t;
+    sceVu0FVECTOR vec; 
+    short px; short pz; 
+    float a; float d; 
+    EnAMBUSH_DATA* pa = dp->scu.ambush; 
+    if (enCheckDamage(dp)) {
+        ENEMY_STEP(8);
+        return;
+    }
+    switch (dp->sslv) {
+        case 0:
+            enSCUAnimeSet(dp, 1);
+            enInitPath(&dp->path, dp->scp->rot.y);
+            ENEMY_NEXT_SUB_STEP();
+            break;
+        case 1:
+        case 2:
+            vec[0] = pa->pos_x;
+            vec[2] = pa->pos_z;
+            vec[1] = dp->scp->pos.y;
+            enSetPath(dp, vec, &dp->scp->pos);
+            if (dp->type & 2) {
+                if ((dp->sslv == 1) && (enCalcAngleDifference(dp->path.markangle, dp->scp->rot.y) > QUARTER_TURN)) {
+                    
+                    enInitPath(&dp->path, PI + dp->scp->rot.y);
+                    ENEMY_SUB_STEP(2);
+                    return;
+                }
+                if ((dp->sslv == 2) && (enCalcAngleDifference(dp->path.markangle, dp->scp->rot.y) < QUARTER_TURN)) {
+                    
+                    enInitPath(&dp->path, dp->scp->rot.y);
+                    ENEMY_SUB_STEP(1);
+                    return;
+                }
+            }
+
+            enMoveAngle(&dp->path, enSCUGetRotSpeed());
+            a = dp->path.angle;
+            if (dp->sslv == 1) {
+                dp->scp->rot.y = a;
+            } else {
+                dp->scp->rot.y = shAngleRegulate(PI + a);
+            }
+            enSCUGetWalkSpeed(dp);
+            if (dp->sslv == 2) dp->anim_s = -dp->anim_s;
+            d = shVectorDistXz_reverse(vec, &dp->scp->pos);
+            if (d < 50.0f) {
+                enSCUAnimeSet(dp, 2);
+                shVectorCopyXyz(&dp->scp->pos, vec);
+                enInitPath(&dp->path, dp->scp->rot.y);
+                dp->sslv = 3;
+            } else if (d > 1250.0f) {
+                ENEMY_STEP(0);
+            }
+            break;
+        
+        case 3:
+            dp->path.markangle = shAngleRegulate(pa->dir + (0.5f * shAngleRegulate(enGetPlayerDirection(dp) - pa->dir)));
+            
+            enMoveAngle(&dp->path, enSCUGetRotSpeed());
+            dp->scp->rot.y = dp->path.angle;
+            
+            shScaleVector(vec, enGetPlayerPos(dp), 0.02f);
+            px = shFloatToInt(vec[0]);
+            pz = shFloatToInt(vec[2]);
+            if ((px < pa->pl_x_min) || (pz < pa->pl_z_min) ||
+                (px > pa->pl_x_max) || (pz > pa->pl_z_max)) {
+                
+                ENEMY_STEP(0);
+                return;
+            }
+            if (dp->anim_n == -1) {
+                enSCUAnimeReset(dp, 2);
+                enAddHP(dp, 10.0f);
+                dp->anim_loop++;
+            }
+            break;
+    }
+    enSCUAutoRecovery(dp);
+    
+    t = enSCUCanSeePlayer(dp);
+    if ((t == 2) && dp->anim_loop) {
+        ENEMY_STEP(7);
+    } else if ((t == 1) && (dp->sslv <= 2)) {
+       
+        ENEMY_STEP(2);
+    }
+}
 
 static void enSCUCtrlWaitCar(EnLOCAL_DATA* dp) {
     if (dp->sslv == 0) {
