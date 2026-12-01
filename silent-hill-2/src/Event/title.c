@@ -541,7 +541,7 @@ void titleSetDataStartPoint(void) {
                     ItemGet(Sh2Item_HyperSpray);
                     ItemGet(Sh2Item_WoodenPlank);
                     ItemGet(Sh2Item_SteelPipe);
-                    ItemGet(Sh2Item_13);
+                    ItemGet(Sh2Item_GreatKnife);
                     for (i = 0; i < 16; i++) {
                         ItemGet(Sh2Item_HealthDrink);
                     }

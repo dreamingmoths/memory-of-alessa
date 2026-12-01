@@ -62,7 +62,7 @@ void CheckModeJumpDataSet(void) {
             ItemGet(Sh2Item_HyperSpray);
             ItemGet(Sh2Item_WoodenPlank);
             ItemGet(Sh2Item_SteelPipe);
-            ItemGet(Sh2Item_13);
+            ItemGet(Sh2Item_GreatKnife);
             ItemGet(Sh2Item_Chainsaw);
             for (i = 0; i < 16; i++) ItemGet(Sh2Item_HealthDrink);           
             for (i = 0; i < 16; i++) ItemGet(Sh2Item_FirstAidKit);            
@@ -132,7 +132,7 @@ void CheckModeJumpDataSet(void) {
                 ItemGet(Sh2Item_HyperSpray);
                 ItemGet(Sh2Item_WoodenPlank);
                 ItemGet(Sh2Item_SteelPipe);
-                ItemGet(Sh2Item_13);
+                ItemGet(Sh2Item_GreatKnife);
                 for (i = 0; i < 16; i++) ItemGet(Sh2Item_HealthDrink);    
                 ItemGet(Sh2Item_JamesLight);
                 ItemGet(Sh2Item_Radio);
@@ -188,7 +188,7 @@ void CheckModeJumpDataSet(void) {
                 SET_GAME_FLAG(GAME_FLAG_95);
                 break;
             case 47:
-                ItemGet(Sh2Item_25);
+                ItemGet(Sh2Item_ClockKey);
                 SET_GAME_FLAG(GAME_FLAG_69);
                 break;
             case 48:
@@ -339,9 +339,9 @@ void CheckModeJumpDataSet(void) {
                 ItemGet(Sh2Item_PhotoOfMary);
                 ItemGet(Sh2Item_LetterFromMary);
                 ItemGet(Sh2Item_19);
-                ItemGet(Sh2Item_21);
-                ItemGet(Sh2Item_22);
-                ItemGet(Sh2Item_30);
+                ItemGet(Sh2Item_AngelasKnife);
+                ItemGet(Sh2Item_DogKey);
+                ItemGet(Sh2Item_ExaminationRoomKey);
                 ItemGet(Sh2Item_Room312Key);
                 ItemGet(Sh2Item_PaintThinner);
                 ItemGet(Sh2Item_LittleMermaidMusicBox);
@@ -370,15 +370,15 @@ void CheckModeJumpDataSet(void) {
             case 146:
                 SET_GAME_FLAG(GAME_FLAG_483);
                 SET_GAME_FLAG(GAME_FLAG_484);
-                ItemGet(Sh2Item_70);
-                ItemGet(Sh2Item_69);
+                ItemGet(Sh2Item_ScarletEgg);
+                ItemGet(Sh2Item_RustEgg);
                 break;
             case 147:
                 SET_GAME_FLAG(GAME_FLAG_10);
                 UNSET_ITEM_FLAG(15);
                 break;
             case 139:
-                ItemGet(Sh2Item_22);
+                ItemGet(Sh2Item_DogKey);
                 SET_GAME_FLAG(GAME_FLAG_11);
             case 140:
             case 142:

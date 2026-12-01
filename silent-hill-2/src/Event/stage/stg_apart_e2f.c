@@ -577,7 +577,7 @@ extern DramaDemo_PlayInfo stg_apart_e2f_info_2; // @ 0x01F07350
             break;
         case 10:
             
-            if (EvSubItemUse0(Sh2Item_25, 22, 16001, 0, (sceVu0FVECTOR){0.0f}, 0)) {
+            if (EvSubItemUse0(Sh2Item_ClockKey, 22, 16001, 0, (sceVu0FVECTOR){0.0f}, 0)) {
                 CharaAdminPlayableDisplay(0);
                 SCNowDemoEventSwitch(sh2jms.player, 1);
                 EV_PROG_STEP(24);
@@ -864,14 +864,14 @@ INCLUDE_ASM("asm/nonmatchings/Event/stage/stg_apart_e2f", stg_apart_e2f_EvProgSu
             }
             break;
         case 9:
-            ret = EvSubItemGetAndAnim(Sh2Item_25, 19); // @todo: add item.h define
+            ret = EvSubItemGetAndAnim(Sh2Item_ClockKey, 19); // @todo: add item.h define
             if ((DramaDemoMain(&stg_apart_e2f_hole_01F07500) != 0) && (ret != 0)) {
                 EV_PROG_STEP(6);
             }
             break;
         case 18:
             DramaDemoSkipLast(&stg_apart_e2f_hole_01F07500);
-            if (EvSubItemGetAndAnim(Sh2Item_25, 19)) {
+            if (EvSubItemGetAndAnim(Sh2Item_ClockKey, 19)) {
                 EV_PROG_STEP(6);
             }
             break;

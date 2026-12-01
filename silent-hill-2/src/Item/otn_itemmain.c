@@ -1208,9 +1208,9 @@ int move_near(float f0, float f1, float f2, float f3) {
 #line 1519
 int command_kind(int kind) {
     switch (kind) {
-        case Sh2Item_22:
+        case Sh2Item_DogKey:
         case Sh2Item_Apart202Key:
-        case Sh2Item_30:
+        case Sh2Item_ExaminationRoomKey:
         case Sh2Item_RoofKey:
         case Sh2Item_PurpleBull:
         case Sh2Item_HospitalElevatorKey:
@@ -1218,7 +1218,7 @@ int command_kind(int kind) {
         case Sh2Item_HospitalKey:
         case Sh2Item_OldBronzeKey:
         case Sh2Item_FalseKey:
-        case Sh2Item_41:
+        case Sh2Item_HotelRoom204Key:
         case Sh2Item_EmployeeElevatorKey:
         case Sh2Item_VenusTearsBarKey:
         case Sh2Item_FishKey:
@@ -1238,8 +1238,8 @@ int command_kind(int kind) {
         case Sh2Item_SnowWhiteMusicBox:
         case Sh2Item_CanOpener:
         case Sh2Item_Lightbulb:
-        case Sh2Item_69:
-        case Sh2Item_70:
+        case Sh2Item_RustEgg:
+        case Sh2Item_ScarletEgg:
         case Sh2Item_WhiteChrism:
             return 1;
 
@@ -1251,7 +1251,7 @@ int command_kind(int kind) {
         case Sh2Item_HyperSpray:
         case Sh2Item_WoodenPlank:
         case Sh2Item_SteelPipe:
-        case Sh2Item_13:
+        case Sh2Item_GreatKnife:
         case Sh2Item_Chainsaw:
             return 3;
 
@@ -1272,7 +1272,7 @@ int command_kind(int kind) {
             return 7;
 
         case Sh2Item_VideoTape:
-        case Sh2Item_21:
+        case Sh2Item_AngelasKnife:
         case Sh2Item_EmergencyStairwellKey:
         case Sh2Item_CourtyardKey:
         case Sh2Item_LyneHouseKey:
@@ -1287,7 +1287,7 @@ int command_kind(int kind) {
             return 9;
 
         case Sh2Item_ApartGateKey:
-        case Sh2Item_25:
+        case Sh2Item_ClockKey:
         case Sh2Item_NorthsideStairwayKey:
         case Sh2Item_LapisEyeKey:
         case Sh2Item_SpiralWritingKey:
@@ -1449,7 +1449,7 @@ void examine_file_load(void) {
             FcRead(data_pic_item_x_coinprisoner_tex, layer_adr);
             return;
 
-        case Sh2Item_25:
+        case Sh2Item_ClockKey:
             FcRead(data_pic_item_x_keyclock_tex, layer_adr);
             return;
 
@@ -1507,13 +1507,13 @@ void examine2_main(void) {
             if (fsSync(1, -1) >= 0)
                 t.examine_step++;
             if (t.item_kind == Sh2Item_NorthsideStairwayKey   || 
-                t.item_kind == Sh2Item_25   || 
+                t.item_kind == Sh2Item_ClockKey   || 
                 t.item_kind == Sh2Item_SpiralWritingKey   || 
                 t.item_kind == Sh2Item_CoinOfSnake || 
                 t.item_kind == Sh2Item_CoinOfElder   || 
                 t.item_kind == Sh2Item_CoinOfPrisoner)
                 t.use_item = 7;
-            if (t.item_kind == Sh2Item_25 && !GET_GAME_FLAG(GAME_FLAG_77))
+            if (t.item_kind == Sh2Item_ClockKey && !GET_GAME_FLAG(GAME_FLAG_77))
                 
                 t.use_item = 0;
             
@@ -1623,7 +1623,7 @@ void font_print(void) {
             } else if ((u_char) t.use_item == 4) {
                 t.use_item++;
             } else if ((u_char) t.use_item == 5) {
-                if (t.item_kind == Sh2Item_21) {
+                if (t.item_kind == Sh2Item_AngelasKnife) {
                     t.use_item++;
                 } else if (t.item_kind == Sh2Item_LyneHouseKey) {
                     t.use_item++;
@@ -1647,7 +1647,7 @@ void font_print(void) {
                     t.use_item++;
                 }
             } else if ((u_char) t.use_item == 6) {
-                if (t.item_kind == Sh2Item_21) {
+                if (t.item_kind == Sh2Item_AngelasKnife) {
                     kage_font(msg_buffer, 168, 45, 340);
                 } else if (t.item_kind == Sh2Item_LyneHouseKey) {
                     kage_font(msg_buffer, 177, 45, 340);
@@ -1673,7 +1673,7 @@ void font_print(void) {
             } else if ((u_char) t.use_item == 7) {
                 if (t.item_kind == Sh2Item_NorthsideStairwayKey) {
                     kage_font(msg_buffer, 178, 45, 340);
-                } else if (t.item_kind == Sh2Item_25) {
+                } else if (t.item_kind == Sh2Item_ClockKey) {
                     kage_font(msg_buffer, 169, 45, 340);
                 } else if (t.item_kind == Sh2Item_SpiralWritingKey) {
                     kage_font(msg_buffer, 179, 45, 340);
@@ -1728,7 +1728,7 @@ void font_print(void) {
                     if (t.use_item_kind == Sh2Item_SteelPipe) {
                         fontPrintStrNum(msg_buffer, 201, 45, 360);
                     }
-                    if (t.use_item_kind == Sh2Item_13) {
+                    if (t.use_item_kind == Sh2Item_GreatKnife) {
                         fontPrintStrNum(msg_buffer, 202, 45, 360);
                     }
                     if (t.use_item_kind == Sh2Item_Chainsaw) {
@@ -1749,13 +1749,13 @@ void font_print(void) {
                     if (t.use_item_kind == Sh2Item_19) {
                         fontPrintStrNum(msg_buffer, 208, 45, 360);
                     }
-                    if (t.use_item_kind == Sh2Item_21) {
+                    if (t.use_item_kind == Sh2Item_AngelasKnife) {
                         fontPrintStrNum(msg_buffer, 209, 45, 360);
                     }
-                    if (t.use_item_kind == Sh2Item_22) {
+                    if (t.use_item_kind == Sh2Item_DogKey) {
                         fontPrintStrNum(msg_buffer, 218, 45, 360);
                     }
-                    if (t.use_item_kind == Sh2Item_30) {
+                    if (t.use_item_kind == Sh2Item_ExaminationRoomKey) {
                         fontPrintStrNum(msg_buffer, 210, 45, 360);
                     }
                     if (t.use_item_kind == Sh2Item_Room312Key) {

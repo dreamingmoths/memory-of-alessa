@@ -411,7 +411,7 @@ INCLUDE_ASM("asm/nonmatchings/Event/stage/stg_apart_w1f", stg_apart_w1f_EvProgSu
             CharaAdminPlayableDisplay(1);
             vcReturnPreAutoCamWork(1);
             ScreenEffectFadeStart(4, 0.0f);
-            ItemGet(Sh2Item_21);
+            ItemGet(Sh2Item_AngelasKnife);
             return true;
     }
 
