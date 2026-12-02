@@ -424,7 +424,7 @@ segments:
       - { start: 0x00120e00,    type: c,          name: Chacter/m3_tyu                                   }
       - { start: 0x00121210,    type: asm,        name: Chacter/m3_bos                                   }
       - { start: 0x00121750,    type: c,          name: Chacter/m3_oni                                   }
-      - { start: 0x00121c30,    type: asm,        name: sound/snd_select                                 }
+      - { start: 0x00121c30,    type: c,          name: sound/snd_select                                 }
       - { start: 0x00122340,    type: c,          name: Chacter/m3_nik                                   }
       - { start: 0x00122560,    type: c,          name: Multi_thr/loadinit/loadinit                      }
       - { start: 0x00122690,    type: c,          name: DBG/dbswitch                                     }
@@ -735,7 +735,7 @@ segments:
       - { start: 0x0024c980,    type: .data,      name: Chacter/m3_tyu                                   }
       - { start: 0x0024c990,    type: data,       name: Chacter/m3_bos                                   }
       - { start: 0x0024ca00,    type: .data,      name: Chacter/m3_oni                                   }
-      - { start: 0x0024ca40,    type: data,       name: sound/snd_select                                 }
+      - { start: 0x0024ca40,    type: .data,      name: sound/snd_select                                 }
       - { start: 0x0024cb70,    type: .data,      name: Chacter/m3_nik                                   }
       - { start: 0x0024cba8,    type: .data,      name: DBG/dbswitch                                     }
       - { start: 0x0024cbc0,    type: .data,      name: Chacter/m3_maria_sub                             }
@@ -1043,7 +1043,7 @@ segments:
       - { start: 0x002973f0,    type: rodata,     name: Chacter/m3_tyu_rodata                            }
       - { start: 0x00297420,    type: rodata,     name: Chacter/m3_bos                                   }
       - { start: 0x002975a0,    type: .rodata,    name: Chacter/m3_oni                                   }
-      - { start: 0x002976e0,    type: rodata,     name: sound/snd_select                                 }
+      - { start: 0x002976e0,    type: .rodata,    name: sound/snd_select                                 }
       - { start: 0x00297720,    type: .rodata,    name: Chacter/m3_nik                                   }
       - { start: 0x00297760,    type: .rodata,    name: DBG/dbswitch                                     }
       - { start: 0x00297790,    type: rodata,     name: Chacter/m3_maria_sub_rodata                      }
