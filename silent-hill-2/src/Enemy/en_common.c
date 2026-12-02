@@ -438,17 +438,17 @@ int enGetPlace(void) {
     int place = stage->glb_crd; // r2
     
     switch (place) {
-        case 9:
+        case Glb_crd_apart:
             ret = 1; break;
-        case 10:
+        case Glb_crd_hospital:
             ret = 2; break;
-        case 11:
+        case Glb_crd_delusion:
             ret = 3;
         break;
-        case 12:
+        case Glb_crd_hotel_face:
             ret = 4;
         break;
-        case 13:
+        case Glb_crd_hotel_back:
             ret = 5;
         break;
     }
@@ -460,24 +460,24 @@ int enGetStage(void) {
     int ret = 0;
     int s = stage->glb_crd; // r2
     switch (s) { 
-        case 1:
+        case Glb_crd_forest:
             ret = 0;
             break;
-        case 2:
+        case Glb_crd_town_east:
             if (GET_GAME_FLAG(GAME_FLAG_251)) {
                 ret = 2;
                 break;
             }
             ret = 1;
             break;
-        case 3:
+        case Glb_crd_town_west:
             if (GET_GAME_FLAG(GAME_FLAG_251)) {
                 ret = 4;
                 break;
             }
             ret = 3;
             break;
-        case 4:
+        case Glb_crd_lake:
             ret = 5;
             break;
     }
@@ -2267,33 +2267,33 @@ void enRoomForbiddenArea(void) {
             break;
         default:
             switch (RoomNameJms()) {
-            case 48:
-            case 101:
-            case 187:
-                f = 1;
-                break;
-            case 7:
-                enSetForbiddenArea(83500.0f, -71300.0f, 85000.0f, -69600.0f);
-                break;
-            case 146:
-                enSetForbiddenArea(-20800.0f, 18400.0f, -19200.0f, 22800.0f);
-                break;
-            case 153:
-                enSetForbiddenArea(-64000.0f, 20800.0f, -63200.0f, 23500.0f);
-                enSetForbiddenArea(-60750.0f, 20750.0f, -59250.0f, 25600.0f);
-                break;
-            case 160:
-            case 178:
-                enSetForbiddenArea(60000.0f, -19400.0f, 60750.0f, -16800.0f);
-                enSetForbiddenArea(61200.0f, -19400.0f, 62000.0f, -16800.0f);
-                break;
-            case 163:
-            case 181:
-                enSetForbiddenArea(16000.0f, 20000.0f, 16800.0f, 22600.0f);
-                break;
-            case 168:
-                enSetForbiddenArea(-20800, -60000.0f, -19200.0f, -55600.0f);
-                break;
+                case 48:
+                case 101:
+                case 187:
+                    f = 1;
+                    break;
+                case 7:
+                    enSetForbiddenArea(83500.0f, -71300.0f, 85000.0f, -69600.0f);
+                    break;
+                case 146:
+                    enSetForbiddenArea(-20800.0f, 18400.0f, -19200.0f, 22800.0f);
+                    break;
+                case 153:
+                    enSetForbiddenArea(-64000.0f, 20800.0f, -63200.0f, 23500.0f);
+                    enSetForbiddenArea(-60750.0f, 20750.0f, -59250.0f, 25600.0f);
+                    break;
+                case 160:
+                case 178:
+                    enSetForbiddenArea(60000.0f, -19400.0f, 60750.0f, -16800.0f);
+                    enSetForbiddenArea(61200.0f, -19400.0f, 62000.0f, -16800.0f);
+                    break;
+                case 163:
+                case 181:
+                    enSetForbiddenArea(16000.0f, 20000.0f, 16800.0f, 22600.0f);
+                    break;
+                case 168:
+                    enSetForbiddenArea(-20800, -60000.0f, -19200.0f, -55600.0f);
+                    break;
             }
     } 
     if (f != 0) {
