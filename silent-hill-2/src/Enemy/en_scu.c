@@ -1,4 +1,4 @@
-#include "Enemy/en_scu"
+#include "Enemy/en_scu.h"
 #include "Enemy/en_common.h"
 
 #include "Chacter/sh2_battle_list.h"
@@ -15,7 +15,7 @@ static void enSCUCtrlAutomatic(EnLOCAL_DATA* dp);
 static void enSCUCtrlSleep(EnLOCAL_DATA* dp);
 static void enSCUCtrlGoPlayable(EnLOCAL_DATA* dp);
 static void enSCUCtrlEvent(EnLOCAL_DATA* dp);
-static void enSCUCtrlHand(void);
+static void enSCUCtrlHand(EnLOCAL_DATA* dp); // @note: arg not present in DWARF
 static void enSCUCtrlWander(EnLOCAL_DATA* dp);
 static void enSCUCtrlPrecaution(EnLOCAL_DATA* dp);
 static void enSCUCtrlChase(EnLOCAL_DATA* dp);
@@ -75,7 +75,7 @@ void enSCUInitData(EnLOCAL_DATA* dp) {
     
     
     ENEMY_MLV(1);
-    ENEMY_STEP(0);
+    ENEMY_STEP(ENEMY_SCU_STATE_WANDER);
     
     enSetBattleTarget(dp, 0);
     shVectorCopy(dp->scu.stpos, &dp->scp->pos);
@@ -114,27 +114,27 @@ void enSCUInitData(EnLOCAL_DATA* dp) {
             dp->type = -1;
         case 3:
             rate = 0.3f;
-            ENEMY_STEP(10);
+            ENEMY_STEP(ENEMY_SCU_STATE_DOWN);
             enSCUAnimeSet(dp, 26);
             enSetSize(dp, 250.0f, 200.0f, 100.0f, 200.0f);
             break;
         case 5:
-            ENEMY_STEP(11);
+            ENEMY_STEP(ENEMY_SCU_STATE_DYING);
             enSCUAnimeSet(dp, dp->lie + 26);
             return;
         case 8:
             rate = 1.0f;
             dp->type |= (1 << 3);
-            ENEMY_STEP(5);
+            ENEMY_STEP(ENEMY_SCU_STATE_WAIT_CAR);
             break;
         case 7:
             rate = 1.0f;
             dp->type |= (1 << 4);
-            ENEMY_STEP(6);
+            ENEMY_STEP(ENEMY_SCU_STATE_CRAWL);
             break;
         case 13:
             enSCUAnimeSet(dp, 30);
-            ENEMY_STEP(11);
+            ENEMY_STEP(ENEMY_SCU_STATE_DYING);
             enSetHP(dp, 0.0f, 0.0f);
             return;
         case 15:
@@ -153,7 +153,7 @@ void enSCUInitData(EnLOCAL_DATA* dp) {
             return;
         case 14:
             enSCUAnimeSet(dp, 32);
-            ENEMY_STEP(11);
+            ENEMY_STEP(ENEMY_SCU_STATE_DYING);
             enSetHP(dp, 0.0f, 0.0f);
             return;
         case 0: case 6: case 9: case 10: case 11: case 12: default:
@@ -167,9 +167,49 @@ void enSCUInitData(EnLOCAL_DATA* dp) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/Enemy/en_scu", enSCUCtrlMain);
+void enSCUCtrlMain(EnLOCAL_DATA* dp) {
+    void (*enCtrlSCUFunc[7])(EnLOCAL_DATA*) = {
+        enDummyCtrl,
+        enSCUCtrlAutomatic,
+        enSCUCtrlSleep,
+        enSCUCtrlGoPlayable,
+        enSCUCtrlEvent,
+        enSCUCtrlHand,
+        enWaitRegenerate
+    };
 
-INCLUDE_ASM("asm/nonmatchings/Enemy/en_scu", enSCUCtrlAutomatic);
+    enCtrlSCUFunc[dp->mlv](dp);
+}
+
+static void enSCUCtrlAutomatic(EnLOCAL_DATA* dp) {
+    void (*enCtrlSCUSubFunc[12])(EnLOCAL_DATA*) = {
+        enSCUCtrlWander,
+        enSCUCtrlPrecaution,
+        enSCUCtrlChase,
+        enSCUCtrlBackward,
+        enSCUCtrlAmbush,
+        enSCUCtrlWaitCar,
+        enSCUCtrlCrawl,
+        enSCUCtrlAttack,
+        enSCUCtrlDamage,
+        enSCUCtrlConfuse,
+        enSCUCtrlDown,
+        enDyingExec,
+    };
+
+    enSetBattleTarget(dp, 0);
+    
+    enCtrlSCUSubFunc[dp->slv](dp);
+    
+    
+    enSCUAnimeExec(dp);
+    
+    enMoveExec(dp);
+    if ((dp->slv < 11) && (enCheckSleepIn(dp))) {
+    
+        enSleepIn(dp);
+    }
+}
 
 static void enSCUCtrlSleep(EnLOCAL_DATA* dp) {
     if (enCheckSleepOut(dp)) {
@@ -186,14 +226,14 @@ static void enSCUCtrlGoPlayable(EnLOCAL_DATA* dp) {
     ENEMY_MLV(1);
     if (dp->type != -1) {
         if (dp->type & (1 << 4)) {
-            ENEMY_STEP(6); 
+            ENEMY_STEP(ENEMY_SCU_STATE_CRAWL); 
         } else if (dp->type & (1 << 3)) {
-            ENEMY_STEP(5);
+            ENEMY_STEP(ENEMY_SCU_STATE_WAIT_CAR);
         } else {
-            ENEMY_STEP(0);
+            ENEMY_STEP(ENEMY_SCU_STATE_WANDER);
         }
     } else {
-        ENEMY_STEP(11);
+        ENEMY_STEP(ENEMY_SCU_STATE_DYING);
     } 
 }
 
@@ -202,24 +242,26 @@ static void enSCUCtrlEvent(EnLOCAL_DATA* dp) {
     enMoveExec(dp);
 }
 
-INCLUDE_ASM("asm/nonmatchings/Enemy/en_scu", enSCUCtrlHand);
+static void enSCUCtrlHand(EnLOCAL_DATA* dp) {
+
+}
 
 static void enSCUCtrlWander(EnLOCAL_DATA* dp) {
     float d; 
     int t;
     sceVu0FVECTOR vec;
     if (enCheckDamage(dp)) {
-        ENEMY_STEP(8);
+        ENEMY_STEP(ENEMY_SCU_STATE_DAMAGE);
         return;
     }
     if (enSCUCheckAmbush(dp)) {
-        ENEMY_STEP(4);
+        ENEMY_STEP(ENEMY_SCU_STATE_AMBUSH);
         return;
     }
     
     if ((enCommunicateTribe(1, &dp->scp->pos) != NULL) || (enCheckPlayerSound(dp))) {
         
-        ENEMY_STEP(1);
+        ENEMY_STEP(ENEMY_SCU_STATE_PRECAUTION);
         return;
     }
     
@@ -227,7 +269,7 @@ static void enSCUCtrlWander(EnLOCAL_DATA* dp) {
     
     if ((dp->p_dist < enSCUGetFeelRange()) && (enGetMode() >= SH2_BATTLE_LEVEL_EASY) && !(enLocalWork.Status & 1)) {
     
-        ENEMY_STEP(1);
+        ENEMY_STEP(ENEMY_SCU_STATE_PRECAUTION);
         return;
     }
     switch (dp->sslv) {
@@ -291,9 +333,9 @@ static void enSCUCtrlWander(EnLOCAL_DATA* dp) {
     dp->scp->rot.y = dp->path.angle;
     enSCUAutoRecovery(dp);
     if ((t == 2) && (dp->anim_loop != 0)) {
-        ENEMY_STEP(7);
+        ENEMY_STEP(ENEMY_SCU_STATE_ATTACK);
     } else if (t == 1) {
-        ENEMY_STEP(2);
+        ENEMY_STEP(ENEMY_SCU_STATE_CHASE);
     }
     enSCUSoundLife(dp);
 }
@@ -301,7 +343,7 @@ static void enSCUCtrlWander(EnLOCAL_DATA* dp) {
 static void enSCUCtrlPrecaution(EnLOCAL_DATA* dp) {
     int t;
     if (enCheckDamage(dp)) {
-        ENEMY_STEP(8);
+        ENEMY_STEP(ENEMY_SCU_STATE_DAMAGE);
         return;
     }
     if (dp->sslv == 0) {
@@ -310,21 +352,21 @@ static void enSCUCtrlPrecaution(EnLOCAL_DATA* dp) {
         ENEMY_NEXT_SUB_STEP();
     }
     if (enSCUCheckAmbush(dp)) {
-        ENEMY_STEP(4);
+        ENEMY_STEP(ENEMY_SCU_STATE_AMBUSH);
         return;
     }
     if (dp->anim_n == -1) {
         
         t = enSCUCanSeePlayer(dp);
         if (t == 2) {
-            ENEMY_STEP(7);
+            ENEMY_STEP(ENEMY_SCU_STATE_ATTACK);
         } else if ((t == 1) && (dp->p_dist > 500.0f)) {
             
-            ENEMY_STEP(2);
+            ENEMY_STEP(ENEMY_SCU_STATE_CHASE);
         } else if (enCommunicateTribe(1, &dp->scp->pos) == NULL) {
             
             if (dp->p_dist > enSCUGetAttackRange()) {
-                ENEMY_STEP(0);
+                ENEMY_STEP(ENEMY_SCU_STATE_WANDER);
             }
         } else {
             enSCUAnimeReset(dp, 2);
@@ -339,7 +381,7 @@ static void enSCUCtrlPrecaution(EnLOCAL_DATA* dp) {
 static void enSCUCtrlChase(EnLOCAL_DATA* dp) {
     int t;
     if (enCheckDamage(dp)) {
-        ENEMY_STEP(8);
+        ENEMY_STEP(ENEMY_SCU_STATE_DAMAGE);
         return;
     }
     if (dp->sslv == 0) {
@@ -363,18 +405,18 @@ static void enSCUCtrlChase(EnLOCAL_DATA* dp) {
     
     t = enSCUCanSeePlayer(dp);
     if ((t == 2) && (dp->anim_loop != 0)) {
-        ENEMY_STEP(7);
+        ENEMY_STEP(ENEMY_SCU_STATE_ATTACK);
     } else if ((t == 0) && ((dp->p_dist > enSCUGetFeelRange()) || (enLocalWork.Status & 1))) {
         
         if (enCommunicateTribe(1, &dp->scp->pos) == NULL) {
             
-            ENEMY_STEP(0);
+            ENEMY_STEP(ENEMY_SCU_STATE_WANDER);
         } else {
-            ENEMY_STEP(1);
+            ENEMY_STEP(ENEMY_SCU_STATE_PRECAUTION);
         }
     } else if ((dp->type & 2) && (dp->p_dist < 750.0f) && (dp->anim_loop != 0) && (enGetMode() >= SH2_BATTLE_LEVEL_EASY)) {
         
-        ENEMY_STEP(3);
+        ENEMY_STEP(ENEMY_SCU_STATE_BACKWARD);
     }
     enSCUSoundLife(dp);
 }
@@ -382,7 +424,7 @@ static void enSCUCtrlChase(EnLOCAL_DATA* dp) {
 static void enSCUCtrlBackward(EnLOCAL_DATA* dp) {
     int t;
     if (enCheckDamage(dp)) {
-        ENEMY_STEP(8);
+        ENEMY_STEP(ENEMY_SCU_STATE_DAMAGE);
         return;
     }
     if (dp->sslv == 0) {
@@ -399,18 +441,18 @@ static void enSCUCtrlBackward(EnLOCAL_DATA* dp) {
     t = enSCUCanSeePlayer(dp);
     if ((t == 2) && ((dp->anim_loop >= 2) || (enGetMode() >= 4))) {
        
-        ENEMY_STEP(7);
+        ENEMY_STEP(ENEMY_SCU_STATE_ATTACK);
     } else if ((t == 0) && (dp->anim_loop >= 2) && (dp->p_dist > enSCUGetFeelRange())) {
         
         if (enCommunicateTribe(1, &dp->scp->pos) == NULL) {
         
-            ENEMY_STEP(0);
+            ENEMY_STEP(ENEMY_SCU_STATE_WANDER);
         } else {
-            ENEMY_STEP(1);
+            ENEMY_STEP(ENEMY_SCU_STATE_PRECAUTION);
         }
     } else if ((dp->anim_loop >= 3) && (dp->p_dist > 750.0f)) {
         
-        ENEMY_STEP(1);
+        ENEMY_STEP(ENEMY_SCU_STATE_PRECAUTION);
     }
     enSCUSoundLife(dp);
 }
@@ -422,7 +464,7 @@ static void enSCUCtrlAmbush(EnLOCAL_DATA* dp) {
     float a; float d; 
     EnAMBUSH_DATA* pa = dp->scu.ambush; 
     if (enCheckDamage(dp)) {
-        ENEMY_STEP(8);
+        ENEMY_STEP(ENEMY_SCU_STATE_DAMAGE);
         return;
     }
     switch (dp->sslv) {
@@ -468,7 +510,7 @@ static void enSCUCtrlAmbush(EnLOCAL_DATA* dp) {
                 enInitPath(&dp->path, dp->scp->rot.y);
                 dp->sslv = 3;
             } else if (d > 1250.0f) {
-                ENEMY_STEP(0);
+                ENEMY_STEP(ENEMY_SCU_STATE_WANDER);
             }
             break;
         
@@ -484,7 +526,7 @@ static void enSCUCtrlAmbush(EnLOCAL_DATA* dp) {
             if ((px < pa->pl_x_min) || (pz < pa->pl_z_min) ||
                 (px > pa->pl_x_max) || (pz > pa->pl_z_max)) {
                 
-                ENEMY_STEP(0);
+                ENEMY_STEP(ENEMY_SCU_STATE_WANDER);
                 return;
             }
             if (dp->anim_n == -1) {
@@ -498,10 +540,10 @@ static void enSCUCtrlAmbush(EnLOCAL_DATA* dp) {
     
     t = enSCUCanSeePlayer(dp);
     if ((t == 2) && dp->anim_loop) {
-        ENEMY_STEP(7);
+        ENEMY_STEP(ENEMY_SCU_STATE_ATTACK);
     } else if ((t == 1) && (dp->sslv <= 2)) {
        
-        ENEMY_STEP(2);
+        ENEMY_STEP(ENEMY_SCU_STATE_CHASE);
     }
 }
 
@@ -520,7 +562,7 @@ static void enSCUCtrlWaitCar(EnLOCAL_DATA* dp) {
         enFlagSetMoved(dp);
         dp->flag &= ~(1 << 3);
         dp->type &= ~(1 << 3);
-        ENEMY_STEP(6);
+        ENEMY_STEP(ENEMY_SCU_STATE_CRAWL);
     }
 }
 
@@ -542,7 +584,7 @@ static void enSCUCtrlCrawl(EnLOCAL_DATA* dp) {
             enSetHitBack(dp);
             if (enCheckInstantDeath(dp)) {
                 enKillCountUp(dp);
-                ENEMY_STEP(11);
+                ENEMY_STEP(ENEMY_SCU_STATE_DYING);
                 return;
             }
             dp->sslv = 5;
@@ -605,7 +647,7 @@ static void enSCUCtrlCrawl(EnLOCAL_DATA* dp) {
                         
                             dp->scp->battle.hp = dp->scp->battle.hp_rate = 0.0f;
                             enKillCountUp(dp);
-                            ENEMY_STEP(11);
+                            ENEMY_STEP(ENEMY_SCU_STATE_DYING);
                             break;
                         }
                         enSCUAnimeSet(dp, 22);
@@ -655,9 +697,9 @@ static void enSCUCtrlCrawl(EnLOCAL_DATA* dp) {
                 enResetDamage(dp);
                 enFlagResetNoDamage(dp);
                 if (enSCUCanSeePlayer(dp) <= 0) {
-                    ENEMY_STEP(1);
+                    ENEMY_STEP(ENEMY_SCU_STATE_PRECAUTION);
                 } else {
-                    ENEMY_STEP(2);
+                    ENEMY_STEP(ENEMY_SCU_STATE_CHASE);
                 }
                 dp->flag &= ~(1 << 9);
             }
@@ -679,7 +721,7 @@ static void enSCUCtrlCrawl(EnLOCAL_DATA* dp) {
                         enSCUAnimeSet(dp, 26);
                         dp->scp->battle.hp = dp->scp->battle.hp_rate = 0.0f;
                         enKillCountUp(dp);
-                        ENEMY_STEP(11);
+                        ENEMY_STEP(ENEMY_SCU_STATE_DYING);
                         break;
                     }
                         
@@ -714,7 +756,7 @@ static void enSCUCtrlCrawl(EnLOCAL_DATA* dp) {
             break;
         case 5:
             if (dp->hb_s == 0.0f && enReduceTimer(dp) <= 0) {
-                ENEMY_STEP(10);
+                ENEMY_STEP(ENEMY_SCU_STATE_DOWN);
                 dp->flag &= ~(1 << 9);
             }
             break;
@@ -731,7 +773,7 @@ static void enSCUCtrlCrawl(EnLOCAL_DATA* dp) {
 
 static void enSCUCtrlAttack(EnLOCAL_DATA* dp) {
     if (enCheckDamage(dp)) {
-        ENEMY_STEP(8);
+        ENEMY_STEP(ENEMY_SCU_STATE_DAMAGE);
         return;
     }
     switch (dp->sslv) {
@@ -766,12 +808,12 @@ static void enSCUCtrlAttack(EnLOCAL_DATA* dp) {
                     if (dp->type & 2) {
                         if ((enGetPlayerDistance(dp) < 750.0f) && (enGetMode() >= SH2_BATTLE_LEVEL_EASY)) {
                             
-                            ENEMY_STEP(3);
+                            ENEMY_STEP(ENEMY_SCU_STATE_BACKWARD);
                         } else {
-                            ENEMY_STEP(2);
+                            ENEMY_STEP(ENEMY_SCU_STATE_CHASE);
                         }
                 } else {
-                    ENEMY_STEP(2);
+                    ENEMY_STEP(ENEMY_SCU_STATE_CHASE);
                 }
             }
             
@@ -783,10 +825,10 @@ static void enSCUCtrlAttack(EnLOCAL_DATA* dp) {
                     if (enGetPlayerDistance(dp) < 750.0f) {
                         ENEMY_SUB_STEP(0);
                     } else {
-                        ENEMY_STEP(2);
+                        ENEMY_STEP(ENEMY_SCU_STATE_CHASE);
                     }
                 } else {
-                    ENEMY_STEP(2);
+                    ENEMY_STEP(ENEMY_SCU_STATE_CHASE);
                 }
             }
             break;
@@ -801,10 +843,10 @@ static void enSCUCtrlDamage(EnLOCAL_DATA* dp) { // @note: missing a nop at the e
             d = enReduceHP(dp);
             if (enCheckSpray(dp)) {
                 if (enGetSprayPower()) {
-                    ENEMY_STEP(6);
+                    ENEMY_STEP(ENEMY_SCU_STATE_CRAWL);
                     dp->sslv = -1; // ???
                 } else {
-                    ENEMY_STEP(9);
+                    ENEMY_STEP(ENEMY_SCU_STATE_CONFUSE);
                 }                
                 break;
             }
@@ -825,7 +867,7 @@ static void enSCUCtrlDamage(EnLOCAL_DATA* dp) { // @note: missing a nop at the e
             break;
         case 1:
             if ((dp->anim_n == -1) && (dp->hb_s == 0.0f)) {
-                ENEMY_STEP(1);
+                ENEMY_STEP(ENEMY_SCU_STATE_PRECAUTION);
             } else if (enCheckDamage(dp)) {
                 ENEMY_SUB_STEP(0);
             }
@@ -842,9 +884,9 @@ static void enSCUCtrlDamage(EnLOCAL_DATA* dp) { // @note: missing a nop at the e
                     enKillCountUp(dp);
                     SET_GAME_FLAG(GAME_FLAG_41);
                     enSCUAnimeSet(dp, 32);
-                    ENEMY_STEP(11);
+                    ENEMY_STEP(ENEMY_SCU_STATE_DYING);
                 } else {
-                    ENEMY_STEP(10);
+                    ENEMY_STEP(ENEMY_SCU_STATE_DOWN);
                 }
                 
             }
@@ -857,7 +899,7 @@ static void enSCUCtrlConfuse(EnLOCAL_DATA* dp) {
         if (enCheckSpray(dp)) {
             ENEMY_SUB_STEP(0);
         } else {
-            ENEMY_STEP(8);
+            ENEMY_STEP(ENEMY_SCU_STATE_DAMAGE);
             return;
         }
     }
@@ -870,7 +912,7 @@ static void enSCUCtrlConfuse(EnLOCAL_DATA* dp) {
         ENEMY_NEXT_SUB_STEP();
         enSetTimer(dp, 600 - (enGetMode() * 90));
     } else if ((dp->sslv == 2) && (enReduceTimer(dp) <= 0)) {
-        ENEMY_STEP(1);
+        ENEMY_STEP(ENEMY_SCU_STATE_PRECAUTION);
     } 
 }
 
@@ -884,7 +926,7 @@ static void enSCUCtrlDown(EnLOCAL_DATA* dp) {
                 enFlagResetMoved(dp);
                 if (!(enCheckAimedByHuman(dp)) || (enCheckInstantDeath(dp))) {
                     enKillCountUp(dp);
-                    ENEMY_STEP(11);
+                    ENEMY_STEP(ENEMY_SCU_STATE_DYING);
                 } else {
                     enSCUSetDc(dp);
                     ENEMY_SUB_STEP(4);
@@ -908,7 +950,7 @@ static void enSCUCtrlDown(EnLOCAL_DATA* dp) {
                     enFlagResetMoved(dp);
                     if (!(enCheckAimedByHuman(dp)) || (enCheckInstantDeath(dp))) {
                         enKillCountUp(dp);
-                        ENEMY_STEP(11);                       
+                        ENEMY_STEP(ENEMY_SCU_STATE_DYING);                       
                     } else {
                         enSCUSetDc(dp);
                         ENEMY_SUB_STEP(4);
@@ -922,7 +964,7 @@ static void enSCUCtrlDown(EnLOCAL_DATA* dp) {
                     
                     dp->scp->battle.hp = dp->scp->battle.hp_rate = 0.0f;
                     enKillCountUp(dp);
-                    ENEMY_STEP(11);
+                    ENEMY_STEP(ENEMY_SCU_STATE_DYING);
                     break;
                 }
                 
@@ -930,7 +972,7 @@ static void enSCUCtrlDown(EnLOCAL_DATA* dp) {
                 if (((dp->lie == 0) && (((shRandF() < enSCUGetCrawlProbability())) || (dp->type == -1))) || (enSCUCheckUpper(dp))) {
                     
                     
-                    ENEMY_STEP(6);
+                    ENEMY_STEP(ENEMY_SCU_STATE_CRAWL);
                     break;
                 }
                 enSCUAnimeSet(dp, dp->lie + 22);
@@ -946,7 +988,7 @@ static void enSCUCtrlDown(EnLOCAL_DATA* dp) {
                         enSetTimer(dp, 60);
                         ENEMY_SUB_STEP(5);
                     } else {
-                        ENEMY_STEP(6);
+                        ENEMY_STEP(ENEMY_SCU_STATE_CRAWL);
                     }                
                     break;                    
                 }
@@ -971,9 +1013,9 @@ static void enSCUCtrlDown(EnLOCAL_DATA* dp) {
                 enResetDamage(dp);
                 enFlagResetNoDamage(dp);
                 if (enSCUCanSeePlayer(dp) <= 0) {
-                    ENEMY_STEP(1);
+                    ENEMY_STEP(ENEMY_SCU_STATE_PRECAUTION);
                 } else {
-                    ENEMY_STEP(2);
+                    ENEMY_STEP(ENEMY_SCU_STATE_CHASE);
                 }
             }
             break;
@@ -985,7 +1027,7 @@ static void enSCUCtrlDown(EnLOCAL_DATA* dp) {
                     enFlagResetMoved(dp);
                     if (!(enCheckAimedByHuman(dp)) || (enCheckInstantDeath(dp))) {
                         enKillCountUp(dp);
-                        ENEMY_STEP(11);
+                        ENEMY_STEP(ENEMY_SCU_STATE_DYING);
                     } else {
                         enSCUSetDc(dp);
                         ENEMY_SUB_STEP(4);
@@ -994,7 +1036,7 @@ static void enSCUCtrlDown(EnLOCAL_DATA* dp) {
                 }
                 if (enCheckInstantDeath(dp)) {
                     enKillCountUp(dp);
-                    ENEMY_STEP(11);
+                    ENEMY_STEP(ENEMY_SCU_STATE_DYING);
                 } else {                    
                     enSetTimer(dp, 90);
                 }
@@ -1003,7 +1045,7 @@ static void enSCUCtrlDown(EnLOCAL_DATA* dp) {
                     
                     dp->scp->battle.hp = dp->scp->battle.hp_rate = 0.0f;
                     enKillCountUp(dp);
-                    ENEMY_STEP(11);
+                    ENEMY_STEP(ENEMY_SCU_STATE_DYING);
                     break;
                 }
                 
@@ -1017,7 +1059,7 @@ static void enSCUCtrlDown(EnLOCAL_DATA* dp) {
                 }
                 if (enSCUCheckUpper(dp)) {
                     enKillCountUp(dp);
-                    ENEMY_STEP(11);
+                    ENEMY_STEP(ENEMY_SCU_STATE_DYING);
                     break;
                 }
                 enSCUAnimeSet(dp, dp->lie + 22);
@@ -1036,13 +1078,13 @@ static void enSCUCtrlDown(EnLOCAL_DATA* dp) {
                 dp->hb_s *= shIntToFloat(dp->scu.dcm - dp->scu.dc) / (dp->scu.dcm + 1);
                 if ((++dp->scu.dc >= dp->scu.dcm) || enCheckInstantDeath(dp)) {
                     enKillCountUp(dp);
-                    ENEMY_STEP(11);
+                    ENEMY_STEP(ENEMY_SCU_STATE_DYING);
                 } else 
                     
                     enSetTimer(dp, 200);                
             } else if (enReduceTimer(dp) <= 0) {
                 enKillCountUp(dp);
-                ENEMY_STEP(11);
+                ENEMY_STEP(ENEMY_SCU_STATE_DYING);
             }
             break;
         case 5:
@@ -1053,7 +1095,7 @@ static void enSCUCtrlDown(EnLOCAL_DATA* dp) {
                     enFlagResetMoved(dp);
                     if (!(enCheckAimedByHuman(dp)) || (enCheckInstantDeath(dp))) {
                         enKillCountUp(dp);
-                        ENEMY_STEP(11);
+                        ENEMY_STEP(ENEMY_SCU_STATE_DYING);
                         break;
                     }
                     enSCUSetDc(dp);
@@ -1063,7 +1105,7 @@ static void enSCUCtrlDown(EnLOCAL_DATA* dp) {
                 enSetTimer(dp, 90);
                 ENEMY_SUB_STEP(3);
             } else if (enReduceTimer(dp) <= 0) {
-                ENEMY_STEP(6);
+                ENEMY_STEP(ENEMY_SCU_STATE_CRAWL);
             }
             break;
         case 6:
@@ -1074,7 +1116,7 @@ static void enSCUCtrlDown(EnLOCAL_DATA* dp) {
                     enFlagResetMoved(dp);
                     if (!enCheckAimedByHuman(dp) || enCheckInstantDeath(dp)) {
                         enKillCountUp(dp);
-                        ENEMY_STEP(11);
+                        ENEMY_STEP(ENEMY_SCU_STATE_DYING);
                     } else {
                         enSCUSetDc(dp);
                         ENEMY_SUB_STEP(4);
