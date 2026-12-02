@@ -52,6 +52,10 @@ static void enSCUSoundLife(EnLOCAL_DATA* dp);
 static void enSCUSoundCrawlInit(EnLOCAL_DATA* dp);
 static void enSCUSoundCrawl(EnLOCAL_DATA* dp);
 
+// @todo: propertly migrate data
+extern /* static */ EnAMBUSH_DATA* ambush_data[6]; // size: 0x18, address: 0x2AB030
+extern /* static */ int ambush_num[6]; // size: 0x18, address: 0x2AB050
+
 INCLUDE_ASM("asm/nonmatchings/Enemy/en_scu", enSCUInitData);
 
 INCLUDE_ASM("asm/nonmatchings/Enemy/en_scu", enSCUCtrlMain);
@@ -1029,7 +1033,31 @@ static int enSCUCanSeePlayer(EnLOCAL_DATA* dp) {
 
 }
 
-INCLUDE_ASM("asm/nonmatchings/Enemy/en_scu", enSCUCheckAmbush);
+static int enSCUCheckAmbush(EnLOCAL_DATA* dp) { // @note: not line matched
+    EnAMBUSH_DATA* pa = ambush_data[enGetPlace()]; 
+    int num_max = num_max = ambush_num[enGetPlace()];
+    int i; 
+    float px; float pz; 
+    float* ppos; 
+    sceVu0FVECTOR pos; 
+    if (!(dp->type & 4) || (enGetMode() < SH2_BATTLE_LEVEL_HARD) || (num_max == 0) || (pa == NULL)) 
+        return 0;
+    ppos = enGetPlayerPos(dp);
+    px = ppos[0];
+    pz = ppos[2];
+    for (i = 0; i < num_max; i++, pa++) {
+        if ((px >= pa->pl_x_min) && (pz >= pa->pl_z_min) && (px <= pa->pl_x_max) && (pz <= pa->pl_z_max)) {
+    
+            pos[0] = pa->pos_x;
+            pos[2] = pa->pos_z;
+            if (shVectorDistXz_reverse(pos, &dp->scp->pos) <= 1250.0f) {
+                dp->scu.ambush = pa;
+                return 1;   
+            }
+        }
+    }
+    return 0;
+}
 
 static int enSCUCheckUpper(EnLOCAL_DATA* dp) {
     sceVu0FVECTOR pos1; sceVu0FVECTOR pos2;
