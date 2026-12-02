@@ -1,11 +1,11 @@
-#include "sh2_common.h"
-#include "SH2_common/sh_vu0.h"
+#include "Enemy/en_scu"
+#include "Enemy/en_common.h"
 
 #include "Chacter/sh2_battle_list.h"
 
-#include "Enemy/en_common.h"
-
 #include "Event/event.c"
+
+#include "SH2_common/sh_vu0.h"
 
 #include "vec.h"
 
@@ -56,7 +56,116 @@ static void enSCUSoundCrawl(EnLOCAL_DATA* dp);
 extern /* static */ EnAMBUSH_DATA* ambush_data[6]; // size: 0x18, address: 0x2AB030
 extern /* static */ int ambush_num[6]; // size: 0x18, address: 0x2AB050
 
-INCLUDE_ASM("asm/nonmatchings/Enemy/en_scu", enSCUInitData);
+void enSCUInitData(EnLOCAL_DATA* dp) {
+    float vitarity[5] = { 120.0f,
+                          400.0f,
+                          700.0f,
+                          1500.0f,
+                          9999.0f };
+    
+
+    float endurance[5] = { 10.0f,
+                           190.0f,
+                           285.0f,
+                           380.0f, 
+                           450.0f };
+    int mode;
+    float rate;
+    mode = enGetMode();
+    
+    
+    ENEMY_MLV(1);
+    ENEMY_STEP(0);
+    
+    enSetBattleTarget(dp, 0);
+    shVectorCopy(dp->scu.stpos, &dp->scp->pos);
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    switch (enGetPlace()) {
+        case 0:
+            dp->type = 3;
+            break;
+        default:
+            dp->type = 6;
+            break;
+    }
+    
+    
+    enSetSize(dp, 150.0f, 800.0f, 750.0f, 750.0f);
+    dp->weight = 2;
+    enSCUAnimeSet(dp, 1);
+    switch (dp->scp->en_first_status) {
+        case 1:
+            rate = 1.2f;
+            break;    
+        case 2:
+            rate = 0.5f;
+            break;
+        case 4:
+            dp->type = -1;
+        case 3:
+            rate = 0.3f;
+            ENEMY_STEP(10);
+            enSCUAnimeSet(dp, 26);
+            enSetSize(dp, 250.0f, 200.0f, 100.0f, 200.0f);
+            break;
+        case 5:
+            ENEMY_STEP(11);
+            enSCUAnimeSet(dp, dp->lie + 26);
+            return;
+        case 8:
+            rate = 1.0f;
+            dp->type |= (1 << 3);
+            ENEMY_STEP(5);
+            break;
+        case 7:
+            rate = 1.0f;
+            dp->type |= (1 << 4);
+            ENEMY_STEP(6);
+            break;
+        case 13:
+            enSCUAnimeSet(dp, 30);
+            ENEMY_STEP(11);
+            enSetHP(dp, 0.0f, 0.0f);
+            return;
+        case 15:
+            enSCUAnimeSet(dp, 31);
+            ENEMY_MLV(4);
+            enFlagSetMoved(dp);
+            enSetHP(dp, 1.0f, 1.0f);
+            return;
+        case 16:
+            dp->type = 32;
+            rate = 0.8f;
+            break;
+        case 17:
+            dp->type = 33;
+            ENEMY_MLV(4);
+            return;
+        case 14:
+            enSCUAnimeSet(dp, 32);
+            ENEMY_STEP(11);
+            enSetHP(dp, 0.0f, 0.0f);
+            return;
+        case 0: case 6: case 9: case 10: case 11: case 12: default:
+            rate = 1.0f;
+    }
+    enSetHP(dp, rate * vitarity[mode], rate * endurance[mode]);
+    enSetSeeLightStatus(dp, 1000.0f, 1500.0f);
+    enFlagSetMoved(dp);
+    if (enCheckSleepIn(dp)) {
+        enSleepIn(dp);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/Enemy/en_scu", enSCUCtrlMain);
 
@@ -1035,7 +1144,7 @@ static int enSCUCanSeePlayer(EnLOCAL_DATA* dp) {
 
 static int enSCUCheckAmbush(EnLOCAL_DATA* dp) { // @note: not line matched
     EnAMBUSH_DATA* pa = ambush_data[enGetPlace()]; 
-    int num_max = num_max = ambush_num[enGetPlace()];
+    int num_max = ambush_num[enGetPlace()];
     int i; 
     float px; float pz; 
     float* ppos; 
