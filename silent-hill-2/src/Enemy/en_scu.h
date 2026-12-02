@@ -1,28 +1,31 @@
 #ifndef EN_SCU_H
 #define EN_SCU_H
 
-void enFlagResetRotFloor(EnLOCAL_DATA* dp);
-int enSetPath(EnLOCAL_DATA* dp, float* target, float* pos);
-int enCheckSpray(EnLOCAL_DATA* dp);
-float enReduceHP(EnLOCAL_DATA* dp);
-int enCheckDamage(EnLOCAL_DATA* dp);
-void enSetHitBack(EnLOCAL_DATA* dp);
-void enInitPath(EnPATH_DATA* p, float angle);
-void enSetNewSize(EnLOCAL_DATA* dp, float size, float tall, float center, float eye);
-int enCheckInstantDeath(EnLOCAL_DATA* dp);
-int enCheckFinishedByHuman(EnLOCAL_DATA* dp);
-void enAnimePause(EnLOCAL_DATA* dp);
-void enFlagSetLieDown(EnLOCAL_DATA* dp);
-void enFlagSetRotFloor(EnLOCAL_DATA* dp);
-void enKillCountUp(EnLOCAL_DATA* dp);
-void enMoveAngle(EnPATH_DATA* p, float delta);
-void enResetDamage(EnLOCAL_DATA* dp);
-void enFlagSetNoDamage(EnLOCAL_DATA* dp);
-int enGetMode(void);
-void enSetTimer(EnLOCAL_DATA* dp, int t);
-void enFlagResetNoDamage(EnLOCAL_DATA* dp);
-int enReduceTimer(EnLOCAL_DATA* dp);
-void enFlagResetLieDown(EnLOCAL_DATA* dp);
-float enAddHP(EnLOCAL_DATA* dp, float n);
+#include "sh2_common.h"
+#include "Enemy/en_common.h"
+
+#define ENEMY_SCU_MODE_DUMMY                    0
+#define ENEMY_SCU_MODE_AUTOMATIC                1
+#define ENEMY_SCU_MODE_SLEEP                    2
+#define ENEMY_SCU_MODE_GO_PLAYABLE              3
+#define ENEMY_SCU_MODE_EVENT                    4
+#define ENEMY_SCU_MODE_HAND                     5
+#define ENEMY_SCU_MODE_WAIT_REGENERATE          6
+
+#define ENEMY_SCU_STATE_WANDER                  0
+#define ENEMY_SCU_STATE_PRECAUTION              1
+#define ENEMY_SCU_STATE_CHASE                   2
+#define ENEMY_SCU_STATE_BACKWARD                3
+#define ENEMY_SCU_STATE_AMBUSH                  4
+#define ENEMY_SCU_STATE_WAIT_CAR                5
+#define ENEMY_SCU_STATE_CRAWL                   6
+#define ENEMY_SCU_STATE_ATTACK                  7       
+#define ENEMY_SCU_STATE_DAMAGE                  8      
+#define ENEMY_SCU_STATE_CONFUSE                 9      
+#define ENEMY_SCU_STATE_DOWN                    10
+#define ENEMY_SCU_STATE_DYING                   11
+
+void enSCUInitData(EnLOCAL_DATA* dp);
+void enSCUCtrlMain(EnLOCAL_DATA* dp);
 
 #endif // EN_SCU_H
