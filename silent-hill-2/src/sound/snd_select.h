@@ -6,6 +6,6 @@
 
 void sndVolumeMain(void);
 
-void sndGetSoundAryByCharaPos(struct _SOUND_WORK* w_p);
+void sndGetSoundAryByCharaPos(SOUND_WORK* w_p);
 
 #endif // SND_SELECT_H
