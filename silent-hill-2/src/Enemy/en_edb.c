@@ -1,4 +1,7 @@
 #include "sh2_common.h"
+#include "vec.h"
+#include "SH2_common/sh2dt.h"
+#include "SH2_common/sh_vu0.h"
 #include "Font/fj_man.h"
 #include "MC/savedata.h"
 #include "Effect/ef_common.h"
@@ -8,12 +11,16 @@
 #include "Enemy/en_common.h"
 #include "Enemy/en_edb.h"
 
-
 #pragma mpwc_relax  on
 #pragma fast_fptosi on
 
 void EFCTSetDischargeCartridgeEddie(float* pos /* r18 */); // ef_cartridge.c
 
+#define FRAME_SIZE 2400
+#define ANIM_FRAME(_f) ((_f) * FRAME_SIZE)
+
+#define EDB_PLAY_ANIM_START 5900
+#define EDB_PLAY_ANIM(id)   (id + EDB_PLAY_ANIM_START)
 
 static void enEDBCtrlAutomatic(EnLOCAL_DATA* dp);
 static void enEDBCtrlGoPlayable(EnLOCAL_DATA* dp);
