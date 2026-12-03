@@ -1,7 +1,20 @@
+#include "sh2_common.h"
+
+#include "SH2_common/pad.h"
+#include "SH2_common/playing_info.h"
+#include "SH2_common/sh2dt.h"
+#include "SH2_common/sh_vu0.h"
+
+#include "vec.h"
+
+#include "sce/libvu0.h"
+
 #include "Chacter/m3_play.h"
 #include "Chacter/m3_rpjames.h"
 #include "Chacter/m3_sc.h"
 #include "Chacter/sh_character_status.h"
+#include "Chacter/sh2_battle_list.h"
+#include "Chacter/player_result.h"
 
 #include "Collision/cl_main.h"
 
@@ -11,18 +24,9 @@
 
 #include "Multi_thr/pad/keydata.h"
 
-#include "sce/libvu0.h"
-
-#include "SH2_common/pad.h"
-#include "SH2_common/playing_info.h"
-#include "SH2_common/sh2dt.h"
-#include "SH2_common/sh_vu0.h"
-
 #include "shPad/lib_sh_pad.h"
 
 #include "sound/sh_sound.h"
-
-#include "vec.h"
 
 static s_char PlayerCheckKeyInputRoundWay(void);
 static u_char PlayerCheckKeyInputL180(void);
@@ -839,7 +843,183 @@ INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play", PlayerSetHitColumn);
 
 INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play", PlayerSetSearchArea);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play", PlayerCheckDamage);
+static void PlayerCheckDamage(SubCharacter* this) {
+    AnimeInfo* a_info;
+    int se;
+
+    sh2jms.pos.z = sh2jms.pos.y = sh2jms.pos.x = 0.0f;
+    sh2jms.rot.z = sh2jms.rot.y = sh2jms.rot.x = 0.0f;
+
+    GameMoveDistanceCountUp(this, sh2jms.lower_now);
+
+    this->rot_spd.y = shAngleRegulate(this->rot.y - this->b_rot.y) * shGetFPS();
+
+    shVectorCopy(&this->b_pos, &this->pos);
+    shVectorCopy(&this->b_rot, &this->rot);
+
+    shBattleGetResult(this);
+
+    if (this->battle.atk_result) {
+
+        switch (playing.battle_level) {
+            case SH2_BATTLE_LEVEL_NORMAL:
+            case SH2_BATTLE_LEVEL_HARD:
+
+                a_info = shCharacterAnimeGetInfo_(this, 2);
+                switch (sh2jms.weapon) {
+                    // light weapons, one-handed
+                    case WEAPON_ID(WEAPON_KAKUZAI_CHARA_KIND):
+                    case WEAPON_ID(WEAPON_PIPE_CHARA_KIND): {
+                        int hanekaeri = FALSE; // 跳ね返す ?
+
+                        switch (this->battle.atk_result) {
+                            case 1:
+                                if ((sh2jms.lower_now == JMS_ST_L_ATTACK && a_info->speed > 0) && !(sh2jms.player->battle.target->battle.status & (1 << 2))) {
+
+                                    hanekaeri = TRUE;
+                                }
+                                break;
+                            default:
+                                if (playing.battle_level != SH2_BATTLE_LEVEL_NORMAL) {
+                                    if (sh2jms.lower_now == JMS_ST_L_ATTACK && a_info->speed > 0) {
+                                        hanekaeri = TRUE;
+                                    }
+                                }
+                        }
+                        if (hanekaeri) {
+                            player_flg_on(&sh2jms.lower_st_flg, 1 << JMS_ST_L_ATTACK);
+                            player_flg_on(&sh2jms.l_anime_st_flg, 1 << 6);
+                        }
+                        break;
+                    }
+                    case WEAPON_ID(WEAPON_CSAW_CHARA_KIND):
+                    case WEAPON_ID(WEAPON_NATA_CHARA_KIND):
+                        if (this->battle.atk_result != 1 && playing.battle_level != 2 && sh2jms.lower_now == JMS_ST_L_ATTACK && a_info->speed > 0) {
+                            player_flg_on(&sh2jms.lower_st_flg, 1 << JMS_ST_L_ATTACK);
+                            player_flg_on(&sh2jms.l_anime_st_flg, 1 << 6);
+                        }
+                        break;
+                }
+                a_info = shCharacterAnimeGetInfo_(this, 1);
+                switch (sh2jms.weapon) {
+                    case WEAPON_ID(WEAPON_KAKUZAI_CHARA_KIND):
+                    case WEAPON_ID(WEAPON_PIPE_CHARA_KIND): {
+                        int hanekaeri = FALSE;
+                        switch (this->battle.atk_result) {
+                            case 1:
+                                if ((sh2jms.upper_now == JMS_ST_U_ATTACK && a_info->speed > 0) && !(sh2jms.player->battle.target->battle.status & (1 << 2))) {
+
+                                    hanekaeri = TRUE;
+                                }
+                                break;
+                            default:
+                                if (playing.battle_level != SH2_BATTLE_LEVEL_NORMAL) {
+                                    if (sh2jms.upper_now == JMS_ST_U_ATTACK && a_info->speed > 0) {
+                                        hanekaeri = TRUE;
+                                    }
+                                }
+                        }
+                        if (hanekaeri) {
+                            sh2jms.strike_splash_flg = 1;
+                            if (this->battle.atk_result != 1) {
+                                switch (sh2jms.weapon) {
+                                    case WEAPON_ID(WEAPON_KAKUZAI_CHARA_KIND):
+                                        se = SH2_SOUND_11032;
+                                        break;
+                                    case WEAPON_ID(WEAPON_PIPE_CHARA_KIND):
+                                        se = SH2_SOUND_11040;
+                                        break;
+                                }
+                                SeCallPos(se, 0.8f, (float*) &this->pos, 0);
+                            }
+                            player_flg_on(&sh2jms.upper_st_flg, 1 << JMS_ST_U_ATTACK);
+                            player_flg_on(&sh2jms.u_anime_st_flg, 1 << 6);
+                        }
+                        break;
+                    }
+                    case WEAPON_ID(WEAPON_CSAW_CHARA_KIND):
+                    case WEAPON_ID(WEAPON_NATA_CHARA_KIND):
+                        switch (this->battle.atk_result) {
+                            case 1:
+                                if (sh2jms.upper_now == JMS_ST_U_ATTACK && a_info->speed > 0) {
+                                    switch (sh2jms.weapon) {
+                                        case WEAPON_ID(WEAPON_NATA_CHARA_KIND):
+                                            se = SH2_SOUND_11038;
+                                            break;
+                                        case WEAPON_ID(WEAPON_CSAW_CHARA_KIND):
+                                            se = SH2_SOUND_11046;
+                                            break;
+                                    }
+                                    SeCallPos(se, 0.8f, (float*) &this->pos, 0);
+                                }
+                                break;
+                            case 2:
+                            case 3:
+                                if (sh2jms.upper_now == JMS_ST_U_ATTACK && a_info->speed > 0 && playing.battle_level != 2) {
+                                    sh2jms.strike_splash_flg = 1;
+                                    player_flg_on(&sh2jms.upper_st_flg, 1 << JMS_ST_U_ATTACK);
+                                    player_flg_on(&sh2jms.u_anime_st_flg, 1 << 6);
+                                    switch (sh2jms.weapon) {
+                                        case WEAPON_ID(WEAPON_NATA_CHARA_KIND):
+                                            se = SH2_SOUND_11037;
+                                            break;
+                                        case WEAPON_ID(WEAPON_CSAW_CHARA_KIND):
+                                            se = SH2_SOUND_11056;
+                                            shSdSeStop(SH2_SOUND_11045);
+                                            break;
+                                    }
+                                    SeCallPos(se, 0.8f, (float*) &this->pos, 0);
+                                }
+                                break;
+                        }
+                        break;
+                }
+        }
+    }
+    if (sh2jms.hp_recover) {
+        this->battle.hp += sh2jms.hp_recover;
+        sh2jms.hp_recover = 0.0f;
+        this->battle.hp   = CLAMP(this->battle.hp, 0.0f, this->battle.hp_max);
+    }
+    if (PlayerChectGuardSuccess() && this->battle.damage && !sh2jms.no_damage) {
+        sh2jms.no_damage = 1;
+        player_flg_on(&sh2jms.lower_st_flg, 1 << JMS_ST_U_GUARD);
+        this->battle.hp -= 0.1f * this->battle.damage;
+        GameJamesDamagedCountUp(0.1f * this->battle.damage);
+        this->battle.damage = 0.0f;
+        sh2jms.shock        = this->battle.shock;
+    }
+    if (this->battle.damage && !sh2jms.no_damage) {
+        EventCancel();
+        sh2jms.no_damage = TRUE;
+        player_flg_on(&sh2jms.lower_st_flg, 1 << JMS_ST_U_DAMAGE);
+        if (this->battle.hp <= 0.0f) {
+            sh2jms.dead = TRUE;
+        }
+        sh2jms.damage_no = PlayerDamageMotionNo(this);
+        this->battle.hp -= this->battle.damage;
+        GameJamesDamagedCountUp(this->battle.damage);
+        PlayerCheckHuggingAttack();
+        if (sh2jms.dead) {
+            sh2jms.d_shock = 3;
+        } else {
+            sh2jms.d_shock = 2;
+        }
+        this->battle.damage = 0.0f;
+    }
+    if (this->battle.damage) {
+        this->battle.hp -= this->battle.damage;
+        GameJamesDamagedCountUp(this->battle.damage);
+    }
+    this->battle.hp      = CLAMP(this->battle.hp, 0.0f, this->battle.hp_max);
+    this->battle.damage  = 0.0f;
+    this->battle.shock   = 0.0f;
+    this->battle.hp_rate = (100.0f * this->battle.hp) / this->battle.hp_max;
+    sh2jms.hp            = this->battle.hp;
+    sh2jms.hp_max        = this->battle.hp_max;
+    sh2jms.tired_max     = (int) (600.0f * this->battle.hp_rate / 100.0f);
+    sh2jms.tired         = CLAMP(sh2jms.tired, 0, sh2jms.tired_max);
+}
 
 INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play", PlayerCheckNeckAngle);
 

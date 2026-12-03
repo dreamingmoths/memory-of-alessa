@@ -28,6 +28,13 @@ typedef enum {
 #define SH_SOUND_ENTER_SELECTION_10002  10002
 #define SH_SOUND_CANCEL_SELECTION_10003 10003
 #define SH2_SOUND_10006                 10006
+#define SH2_SOUND_11032                 11032
+#define SH2_SOUND_11037                 11037
+#define SH2_SOUND_11038                 11038
+#define SH2_SOUND_11040                 11040
+#define SH2_SOUND_11045                 11045
+#define SH2_SOUND_11046                 11046
+#define SH2_SOUND_11056                 11056
 #define SH2_SOUND_15002                 15002
 #define SH2_SOUND_16021                 16021
 #define SH2_SOUND_16502                 16502
