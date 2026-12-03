@@ -865,7 +865,7 @@ int enGetSprayPower(void) {
 }
 
 int enCheckPlayerBulletEmpty(void) {
-    if ((item.number[4] != 0) || (item.number[5] != 0) || (item.number[6] != 0) || (item.number[7] != 0) || (item.number[8] != 0) || (item.number[9] != 0)) {
+    if ((item.number[Sh2Item_Handgun] != 0) || (item.number[Sh2Item_HandgunBullet] != 0) || (item.number[Sh2Item_Shotgun] != 0) || (item.number[Sh2Item_ShotgunBullet] != 0) || (item.number[Sh2Item_Rifle] != 0) || (item.number[Sh2Item_RifleBullet] != 0)) {
         return 0;
     }
     return 1;
