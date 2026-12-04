@@ -16,7 +16,7 @@
 #define EDB_PLAY_ANIM(id)    (id + EDB_PLAY_ANIM_START)
 #define EDB_DRAMA_ANIM(id)   (id + EDB_DRAMA_ANIM_START)
 
-static int dedb_anime_adr_list[2] = {0, 197524}; // size: 0x8, address: 0x347FE0
+static int dedb_anime_adr_list[2] = {0, 197524};
 
 static const AnimeInfo edb_anim[22] = {
     {
@@ -417,8 +417,8 @@ void shGetEnemyEDBAttackPos(SubCharacter* scp, sceVu0FVECTOR s_pos, sceVu0FVECTO
             vec[3] = 0.0f;
             shNormalizeVector(vec, s_vec);
             return;
-        }
+    }
 
-    
+    return;
 }
 
