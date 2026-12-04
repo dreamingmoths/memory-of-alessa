@@ -139,7 +139,7 @@ static inline void vec_add(void* x, void* y, void* out) {
         : "+r"(x), "+r"(y), "+r"(out));
 }
 
-static inline void shAddVectorXyz(void* x, void* y, void* out) {
+static inline void shAddVectorXyz(sceVu0FVECTOR x, sceVu0FVECTOR y, sceVu0FVECTOR out) {
     asm("\
         lqc2 vf4, 0(%0)\n\
         lqc2 vf5, 0(%1)\n\
