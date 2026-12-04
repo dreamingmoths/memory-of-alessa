@@ -214,6 +214,9 @@ SH2_DATA: DataTable = [
     StructData(name="bos_anim",                             type=Sh2.AnimeInfo,                        count=10                       ),
     StructData(name="d_bos_anim",                           type=Sh2.AnimeInfo,                        count=21                       ),
     SimpleData(name="dbos_anime_adr_list",                  type="<21i",                               pattern=[21]                   ),
+    SimpleData(name="item_size",                            type="<80f",                               pattern=[80]                   ),
+    SimpleData(name="tex_457",                              type="<240h",                              pattern=[80, 3]                ),
+    SimpleData(name="item_list_459",                        type="<80i",                               pattern=[80]                   ),
 ]
 
 SH3_DATA: DataTable = []
