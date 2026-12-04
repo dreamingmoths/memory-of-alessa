@@ -4,6 +4,9 @@
 #include "sh2_common.h"
 #include "Chacter/character.h"
 
+#define EDB_PLAY_ANIM_START 5900
+#define EDB_PLAY_ANIM(id)   (id + EDB_PLAY_ANIM_START)
+
 void shCharacterSetEnemyEDBLow(SubCharacter* scp);
 int shCharacterEnemyEDBAnimeSet(SubCharacter* scp, int anime_id);
 int shCharacterEnemyEDBAnimeSetP(SubCharacter* scp, int anime_id, int comp);
