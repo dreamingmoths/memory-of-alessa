@@ -75,10 +75,361 @@ static int enEDBGetDefAfford();
 static int enEDBGetPunchLimit();
 static void enEDBAddAfford(EnLOCAL_DATA* dp);
 
-static EnANIME_DATA EnEDBAnime[22];
-static sceVu0FVECTOR door_pos;
-static sceVu0FVECTOR room_corner[6];
-static shStayObjectSettingData nik_pos_data[11];
+static sceVu0FVECTOR door_pos = { 100000.0f, 0.0f, -99100.0f, 0.0f };
+static sceVu0FVECTOR room_corner[6] = {
+    { 142500.0f, 0.0f, -103750.0f, 0.0f },
+    { 142500.0f, 0.0f, -96250.0f,  0.0f },
+    { 138250.0f, 0.0f, -103750.0f, 0.0f },
+    { 138250.0f, 0.0f, -97500.0f,  0.0f },
+    { 139500.0f, 0.0f, -96250.0f,  0.0f },
+    { 142500.0f, 0.0f, -97000.0f,  0.0f },
+};
+static shStayObjectSettingData nik_pos_data[11] = {
+    {
+        /* .charaId  = */ ITEM_B_NIK_CHARA_KIND,
+        /* .bgNameId = */ 0,
+        /* .index    = */ 0,
+        /* .scale    = */ {
+            /* .x = */ 1.0f,
+            /* .y = */ 1.0f,
+            /* .z = */ 1.0f,
+            /* .w = */ 0.0f,
+        },
+        /* .rot      = */ {
+            /* .x = */ 0.0f,
+            /* .y = */ 0.378405f,
+            /* .z = */ 0.0f,
+            /* .w = */ 1.0f,
+        },
+        /* .trans    = */ {
+            /* .x = */ 138900.0f,
+            /* .y = */ -2000.0f,
+            /* .z = */ -97760.61f,
+            /* .w = */ 1.0f,
+        },
+    },
+    {
+        /* .charaId  = */ ITEM_B_NIK_CHARA_KIND,
+        /* .bgNameId = */ 0,
+        /* .index    = */ 1,
+        /* .scale    = */ {
+            /* .x = */ 1.0f,
+            /* .y = */ 1.0f,
+            /* .z = */ 1.0f,
+            /* .w = */ 0.0f,
+        },
+        /* .rot      = */ {
+            /* .x = */ 0.0f,
+            /* .y = */ 0.442f,
+            /* .z = */ 0.0f,
+            /* .w = */ 1.0f,
+        },
+        /* .trans    = */ {
+            /* .x = */ 140200.0f,
+            /* .y = */ -2000.0f,
+            /* .z = */ -97561.61f,
+            /* .w = */ 1.0f,
+        },
+    },
+    {
+        /* .charaId  = */ ITEM_B_NIK_CHARA_KIND,
+        /* .bgNameId = */ 0,
+        /* .index    = */ 2,
+        /* .scale    = */ {
+            /* .x = */ 1.0f,
+            /* .y = */ 1.0f,
+            /* .z = */ 1.0f,
+            /* .w = */ 0.0f,
+        },
+        /* .rot      = */ {
+            /* .x = */ 0.0f,
+            /* .y = */ -0.534405f,
+            /* .z = */ 0.0f,
+            /* .w = */ 1.0f,
+        },
+        /* .trans    = */ {
+            /* .x = */ 141500.0f,
+            /* .y = */ -2000.0f,
+            /* .z = */ -96916.05f,
+            /* .w = */ 1.0f,
+        },
+    },
+    {
+        /* .charaId  = */ ITEM_B_NIK_CHARA_KIND,
+        /* .bgNameId = */ 0,
+        /* .index    = */ 3,
+        /* .scale    = */ {
+            /* .x = */ 1.0f,
+            /* .y = */ 1.0f,
+            /* .z = */ 1.0f,
+            /* .w = */ 0.0f,
+        },
+        /* .rot      = */ {
+            /* .x = */ 0.0f,
+            /* .y = */ -0.389594f,
+            /* .z = */ 0.0f,
+            /* .w = */ 1.0f,
+        },
+        /* .trans    = */ {
+            /* .x = */ 138900.0f,
+            /* .y = */ -2000.0f,
+            /* .z = */ -98986.56f,
+            /* .w = */ 1.0f,
+        },
+    },
+    {
+        /* .charaId  = */ ITEM_B_NIK_CHARA_KIND,
+        /* .bgNameId = */ 0,
+        /* .index    = */ 4,
+        /* .scale    = */ {
+            /* .x = */ 1.0f,
+            /* .y = */ 1.0f,
+            /* .z = */ 1.0f,
+            /* .w = */ 0.0f,
+        },
+        /* .rot      = */ {
+            /* .x = */ 0.0f,
+            /* .y = */ -0.534405f,
+            /* .z = */ 0.0f,
+            /* .w = */ 1.0f,
+        },
+        /* .trans    = */ {
+            /* .x = */ 141500.0f,
+            /* .y = */ -2000.0f,
+            /* .z = */ -98202.31f,
+            /* .w = */ 1.0f,
+        },
+    },
+    {
+        /* .charaId  = */ ITEM_B_NIK_CHARA_KIND,
+        /* .bgNameId = */ 0,
+        /* .index    = */ 5,
+        /* .scale    = */ {
+            /* .x = */ 1.0f,
+            /* .y = */ 1.0f,
+            /* .z = */ 1.0f,
+            /* .w = */ 0.0f,
+        },
+        /* .rot      = */ {
+            /* .x = */ 0.0f,
+            /* .y = */ -0.389594f,
+            /* .z = */ 0.0f,
+            /* .w = */ 1.0f,
+        },
+        /* .trans    = */ {
+            /* .x = */ 138900.0f,
+            /* .y = */ -2000.0f,
+            /* .z = */ -100236.04f,
+            /* .w = */ 1.0f,
+        },
+    },
+    {
+        /* .charaId  = */ ITEM_B_NIK_CHARA_KIND,
+        /* .bgNameId = */ 0,
+        /* .index    = */ 6,
+        /* .scale    = */ {
+            /* .x = */ 1.0f,
+            /* .y = */ 1.0f,
+            /* .z = */ 1.0f,
+            /* .w = */ 0.0f,
+        },
+        /* .rot      = */ {
+            /* .x = */ 0.0f,
+            /* .y = */ -1.073996f,
+            /* .z = */ 0.0f,
+            /* .w = */ 1.0f,
+        },
+        /* .trans    = */ {
+            /* .x = */ 140200.0f,
+            /* .y = */ -2000.0f,
+            /* .z = */ -99800.35f,
+            /* .w = */ 1.0f,
+        },
+    },
+    {
+        /* .charaId  = */ ITEM_B_NIK_CHARA_KIND,
+        /* .bgNameId = */ 0,
+        /* .index    = */ 7,
+        /* .scale    = */ {
+            /* .x = */ 1.0f,
+            /* .y = */ 1.0f,
+            /* .z = */ 1.0f,
+            /* .w = */ 0.0f,
+        },
+        /* .rot      = */ {
+            /* .x = */ 0.0f,
+            /* .y = */ 0.80919f,
+            /* .z = */ 0.0f,
+            /* .w = */ 1.0f,
+        },
+        /* .trans    = */ {
+            /* .x = */ 141500.0f,
+            /* .y = */ -2000.0f,
+            /* .z = */ -101270.47f,
+            /* .w = */ 1.0f,
+        },
+    },
+    {
+        /* .charaId  = */ ITEM_B_NIK_CHARA_KIND,
+        /* .bgNameId = */ 0,
+        /* .index    = */ 8,
+        /* .scale    = */ {
+            /* .x = */ 1.0f,
+            /* .y = */ 1.0f,
+            /* .z = */ 1.0f,
+            /* .w = */ 0.0f,
+        },
+        /* .rot      = */ {
+            /* .x = */ 0.0f,
+            /* .y = */ -0.357592f,
+            /* .z = */ 0.0f,
+            /* .w = */ 1.0f,
+        },
+        /* .trans    = */ {
+            /* .x = */ 138900.0f,
+            /* .y = */ -2000.0f,
+            /* .z = */ -102965.664f,
+            /* .w = */ 1.0f,
+        },
+    },
+    {
+        /* .charaId  = */ ITEM_B_NIK_CHARA_KIND,
+        /* .bgNameId = */ 0,
+        /* .index    = */ 9,
+        /* .scale    = */ {
+            /* .x = */ 1.0f,
+            /* .y = */ 1.0f,
+            /* .z = */ 1.0f,
+            /* .w = */ 0.0f,
+        },
+        /* .rot      = */ {
+            /* .x = */ 0.0f,
+            /* .y = */ -0.0404f,
+            /* .z = */ 0.0f,
+            /* .w = */ 1.0f,
+        },
+        /* .trans    = */ {
+            /* .x = */ 140200.0f,
+            /* .y = */ -2000.0f,
+            /* .z = */ -102423.51f,
+            /* .w = */ 1.0f,
+        },
+    },
+    {
+        /* .charaId  = */ ITEM_B_NIK_CHARA_KIND,
+        /* .bgNameId = */ 0,
+        /* .index    = */ 10,
+        /* .scale    = */ {
+            /* .x = */ 1.0f,
+            /* .y = */ 1.0f,
+            /* .z = */ 1.0f,
+            /* .w = */ 0.0f,
+        },
+        /* .rot      = */ {
+            /* .x = */ 0.0f,
+            /* .y = */ 1.325595f,
+            /* .z = */ 0.0f,
+            /* .w = */ 1.0f,
+        },
+        /* .trans    = */ {
+            /* .x = */ 141500.0f,
+            /* .y = */ -2000.0f,
+            /* .z = */ -102587.93f,
+            /* .w = */ 1.0f,
+        },
+    }
+};
+
+static EnANIME_DATA EnEDBAnime[22] = {
+    {
+        /* .anime = */ EDB_PLAY_ANIM(EnEDBAnim_01),
+        /* .loop  = */ FALSE,
+    },
+    {
+        /* .anime = */ EDB_PLAY_ANIM(EnEDBAnim_01),
+        /* .loop  = */ TRUE,
+    },
+    {
+        /* .anime = */ EDB_PLAY_ANIM(EnEDBAnim_02),
+        /* .loop  = */ TRUE,
+    },
+    {
+        /* .anime = */ EDB_PLAY_ANIM(EnEDBAnim_03),
+        /* .loop  = */ TRUE,
+    },
+    {
+        /* .anime = */ EDB_PLAY_ANIM(EnEDBAnim_04),
+        /* .loop  = */ FALSE,
+    },
+    {
+        /* .anime = */ EDB_PLAY_ANIM(EnEDBAnim_05),
+        /* .loop  = */ FALSE,
+    },
+    {
+        /* .anime = */ EDB_PLAY_ANIM(EnEDBAnim_06),
+        /* .loop  = */ FALSE,
+    },
+    {
+        /* .anime = */ EDB_PLAY_ANIM(EnEDBAnim_07),
+        /* .loop  = */ FALSE,
+    },
+    {
+        /* .anime = */ EDB_PLAY_ANIM(EnEDBAnim_08),
+        /* .loop  = */ FALSE,
+    },
+    {
+        /* .anime = */ EDB_PLAY_ANIM(EnEDBAnim_09),
+        /* .loop  = */ FALSE,
+    },
+    {
+        /* .anime = */ EDB_PLAY_ANIM(EnEDBAnim_10),
+        /* .loop  = */ FALSE,
+    },
+    {
+        /* .anime = */ EDB_PLAY_ANIM(EnEDBAnim_11),
+        /* .loop  = */ FALSE,
+    },
+    {
+        /* .anime = */ EDB_PLAY_ANIM(EnEDBAnim_12),
+        /* .loop  = */ FALSE,
+    },
+    {
+        /* .anime = */ EDB_PLAY_ANIM(EnEDBAnim_13),
+        /* .loop  = */ FALSE,
+    },
+    {
+        /* .anime = */ EDB_PLAY_ANIM(EnEDBAnim_14),
+        /* .loop  = */ FALSE,
+    },
+    {
+        /* .anime = */ EDB_PLAY_ANIM(EnEDBAnim_15),
+        /* .loop  = */ FALSE,
+    },
+    {
+        /* .anime = */ EDB_PLAY_ANIM(EnEDBAnim_16),
+        /* .loop  = */ FALSE,
+    },
+    {
+        /* .anime = */ EDB_PLAY_ANIM(EnEDBAnim_17),
+        /* .loop  = */ FALSE,
+    },
+    {
+        /* .anime = */ EDB_PLAY_ANIM(EnEDBAnim_18),
+        /* .loop  = */ FALSE,
+    },
+    {
+        /* .anime = */ EDB_PLAY_ANIM(EnEDBAnim_19),
+        /* .loop  = */ FALSE,
+    },
+    {
+        /* .anime = */ EDB_PLAY_ANIM(EnEDBAnim_20),
+        /* .loop  = */ FALSE,
+    },
+    {
+        /* .anime = */ EDB_PLAY_ANIM(EnEDBAnim_21),
+        /* .loop  = */ FALSE,
+    }
+};
 
 #line 195
 void enEDBInitData(EnLOCAL_DATA* dp) {

@@ -204,6 +204,9 @@ SH2_DATA: DataTable = [
     SimpleData(name="st_idx_conv",                          type="<6i"                                                                ),
     StructData(name="sndExData",                            type=Sh2.NearSoundData,                    count=9,                       ),
     SimpleData(name="snd_local_on_num",                     type="<9i"                                                                ),
+    SimpleData(name="door_pos",                             type="<4f",                                pattern=[4]                    ),
+    SimpleData(name="room_corner",                          type="<24f",                               pattern=[6, 4]                 ),
+    StructData(name="nik_pos_data",                         type=Sh2.ShStayObjectSettingData,          count=11                       )
 ]
 
 SH3_DATA: DataTable = []

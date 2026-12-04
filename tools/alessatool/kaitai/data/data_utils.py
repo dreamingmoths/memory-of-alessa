@@ -258,7 +258,7 @@ def c_print_kaitai(object: KaitaiStruct, options: KaitaiCFormatterOptions, inden
             if isinstance(value, int):
                 # number
                 kind_key = f"{value:X}"
-                if attr_str == "kind" and data.kinds and kind_key in preprocessor_defines:
+                if attr_str in ("kind", "charaId") and data.kinds and kind_key in preprocessor_defines:
                     stream_write(f"{preprocessor_defines[kind_key]},\n")
                 elif data.hex:
                     stream_write(f"{to_upper_hex(value)},\n")
