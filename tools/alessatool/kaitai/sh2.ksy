@@ -2813,6 +2813,28 @@ types:
         repeat: expr
         repeat-expr: 20
 
+  sh_stay_object_setting_data:
+    seq:
+      - id: chara_id
+        type: s4
+
+      - id: bg_name_id
+        type: s4
+
+      - id: index
+        type: s4
+
+      - size: 4
+
+      - id: scale
+        type: vector4
+
+      - id: rot
+        type: vector4
+
+      - id: trans
+        type: vector4
+
   cl_chara_list:
     seq:
       - id: col
@@ -5002,8 +5024,6 @@ types:
       - id: event
         type: s4
 
-      - size: 8
-
       - id: track
         type: f4
         repeat: expr
@@ -5017,7 +5037,7 @@ types:
       - id: volume
         type: f4
 
-      - size: 12
+      - size: 4
 
       - id: pos
         type: f4

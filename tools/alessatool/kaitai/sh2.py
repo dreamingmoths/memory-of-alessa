@@ -6933,7 +6933,6 @@ class Sh2(KaitaiStruct):
         def _read(self):
             self.se_call = self._io.read_s4le()
             self.event = self._io.read_s4le()
-            self._unnamed2 = self._io.read_bytes(8)
             self.track = []
             for i in range(4):
                 self.track.append(self._io.read_f4le())
@@ -6943,7 +6942,7 @@ class Sh2(KaitaiStruct):
                 self.pan.append(self._io.read_f4le())
 
             self.volume = self._io.read_f4le()
-            self._unnamed6 = self._io.read_bytes(12)
+            self._unnamed5 = self._io.read_bytes(4)
             self.pos = []
             for i in range(4):
                 self.pos.append(self._io.read_f4le())
@@ -11858,6 +11857,30 @@ class Sh2(KaitaiStruct):
                 self.work[i]._fetch_instances()
 
             self.free._fetch_instances()
+
+
+    class ShStayObjectSettingData(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.ShStayObjectSettingData, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.chara_id = self._io.read_s4le()
+            self.bg_name_id = self._io.read_s4le()
+            self.index = self._io.read_s4le()
+            self._unnamed3 = self._io.read_bytes(4)
+            self.scale = Sh2.Vector4(self._io, self, self._root)
+            self.rot = Sh2.Vector4(self._io, self, self._root)
+            self.trans = Sh2.Vector4(self._io, self, self._root)
+
+
+        def _fetch_instances(self):
+            pass
+            self.scale._fetch_instances()
+            self.rot._fetch_instances()
+            self.trans._fetch_instances()
 
 
     class ShSysKeyAdjustData(KaitaiStruct):
