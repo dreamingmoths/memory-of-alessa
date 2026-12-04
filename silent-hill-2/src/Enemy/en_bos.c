@@ -6,6 +6,8 @@
 #include "vec.h"
 #include "sce/libvu0.h"
 
+#include "Chacter/m3_bos.h"
+
 #include "Enemy/en_common.h"
 #include "Enemy/en_insect.h"
 #include "Enemy/en_bos.h"
@@ -19,17 +21,6 @@
 #define ENEMY_BOS_STATE_ATTACK   3
 #define ENEMY_BOS_STATE_ATTACK2  4
 #define ENEMY_BOS_STATE_DEAD     5
-
-#define ENEMY_BOS_ANIME_5801     5801
-#define ENEMY_BOS_ANIME_5801     5801
-#define ENEMY_BOS_ANIME_5802     5802
-#define ENEMY_BOS_ANIME_5803     5803
-#define ENEMY_BOS_ANIME_5804     5804
-#define ENEMY_BOS_ANIME_5805     5805
-#define ENEMY_BOS_ANIME_5806     5806
-#define ENEMY_BOS_ANIME_5808     5808
-#define ENEMY_BOS_ANIME_5807     5807
-#define ENEMY_BOS_ANIME_5809     5809
 
 #define ENEMY_BOS_SIGNS_SOUND    18862
 #define ENEMY_BOS_MOTH_COUNT     32
@@ -57,16 +48,16 @@ static void enBOSSoundSigns(EnLOCAL_DATA* dp);
 
 // size: 0x28, address: 0x2A9A60
 extern /* static */ EnANIME_DATA EnBOSAnime[10] = {
-    { ENEMY_BOS_ANIME_5801, false, },
-    { ENEMY_BOS_ANIME_5801, true,  },
-    { ENEMY_BOS_ANIME_5802, false, },
-    { ENEMY_BOS_ANIME_5803, false, },
-    { ENEMY_BOS_ANIME_5804, true,  },
-    { ENEMY_BOS_ANIME_5805, false, },
-    { ENEMY_BOS_ANIME_5806, false, },
-    { ENEMY_BOS_ANIME_5808, false, },
-    { ENEMY_BOS_ANIME_5807, false, },
-    { ENEMY_BOS_ANIME_5809, true   },
+    { BOS_PLAY_ANIM(EnBOSPlayAnim_01), false, },
+    { BOS_PLAY_ANIM(EnBOSPlayAnim_01), true,  },
+    { BOS_PLAY_ANIM(EnBOSPlayAnim_02), false, },
+    { BOS_PLAY_ANIM(EnBOSPlayAnim_03), false, },
+    { BOS_PLAY_ANIM(EnBOSPlayAnim_04), true,  },
+    { BOS_PLAY_ANIM(EnBOSPlayAnim_05), false, },
+    { BOS_PLAY_ANIM(EnBOSPlayAnim_06), false, },
+    { BOS_PLAY_ANIM(EnBOSPlayAnim_08), false, },
+    { BOS_PLAY_ANIM(EnBOSPlayAnim_07), false, },
+    { BOS_PLAY_ANIM(EnBOSPlayAnim_09), true   },
 };
 
 // @note inlines needed for match
@@ -614,7 +605,7 @@ static void enBOSAnimeSet(EnLOCAL_DATA* dp /* r17 */, int anim /* r16 */) {
 }
 
 static void enBOSAnimeExec(EnLOCAL_DATA* dp /* r16 */) {
-    enAnimeExec(dp, EnBOSAnime, ENEMY_BOS_ANIME_5801);
+    enAnimeExec(dp, EnBOSAnime, BOS_PLAY_ANIM(EnBOSPlayAnim_01));
     if ((dp->anim_n == -1) || ((dp->flag & 1) != 0)) {
         return;
     }
