@@ -4,8 +4,10 @@
 #include "sh2_common.h"
 #include "Chacter/character.h"
 
-#define EDB_PLAY_ANIM_START 5900
-#define EDB_PLAY_ANIM(id)   (id + EDB_PLAY_ANIM_START)
+#define EDB_PLAY_ANIM_START  5900
+#define EDB_DRAMA_ANIM_START 6800
+#define EDB_PLAY_ANIM(id)    (id + EDB_PLAY_ANIM_START)
+#define EDB_DRAMA_ANIM(id)   (id + EDB_DRAMA_ANIM_START)
 
 typedef enum {
     EnEDBAnim_01 = 1,

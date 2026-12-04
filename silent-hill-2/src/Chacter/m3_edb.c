@@ -11,11 +11,6 @@
 
 #include "Enemy/en_common.h"
 
-#define EDB_PLAY_ANIM_START  5900
-#define EDB_DRAMA_ANIM_START 6800
-#define EDB_PLAY_ANIM(id)    (id + EDB_PLAY_ANIM_START)
-#define EDB_DRAMA_ANIM(id)   (id + EDB_DRAMA_ANIM_START)
-
 static int dedb_anime_adr_list[2] = {0, 197524};
 
 static const AnimeInfo edb_anim[22] = {
