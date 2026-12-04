@@ -206,7 +206,10 @@ SH2_DATA: DataTable = [
     SimpleData(name="snd_local_on_num",                     type="<9i"                                                                ),
     SimpleData(name="door_pos",                             type="<4f",                                pattern=[4]                    ),
     SimpleData(name="room_corner",                          type="<24f",                               pattern=[6, 4]                 ),
-    StructData(name="nik_pos_data",                         type=Sh2.ShStayObjectSettingData,          count=11                       )
+    StructData(name="nik_pos_data",                         type=Sh2.ShStayObjectSettingData,          count=11                       ),
+    SimpleData(name="@972_0x00347FF0",                      type="<4f",                                pattern=[4]                    ),
+    StructData(name="edb_anim",                             type=Sh2.AnimeInfo,                        count=22                       ),
+    StructData(name="d_edb_anim",                           type=Sh2.AnimeInfo,                        count=2                        ),
 ]
 
 SH3_DATA: DataTable = []

@@ -407,7 +407,7 @@ segments:
       - { start: 0x00109850,    type: asm,        name: Item/item_tgs_tmp                                }
       - { start: 0x00109cc0,    type: c,          name: Multi_thr/intc/th_vbs                            }
       - { start: 0x00109e90,    type: c,          name: DBG/shDBG_fontHandle                             }
-      - { start: 0x0010a2b0,    type: asm,        name: Chacter/m3_edb                                   }
+      - { start: 0x0010a2b0,    type: c,          name: Chacter/m3_edb                                   }
       - { start: 0x0010a960,    type: c,          name: sh2_init                                         }
       - { start: 0x0010af50,    type: c,          name: gamemain                                         }
       - { start: 0x0010c460,    type: c,          name: connect                                          }
@@ -724,7 +724,7 @@ segments:
       - { start: 0x00246E30,    type: data,       name: Item/item_tgs_tmp                                }
       - { start: 0x00247290,    type: .data,      name: Multi_thr/intc/th_vbs                            }
       - { start: 0x002472A0,    type: data,       name: DBG/dbg_font8                                    }
-      - { start: 0x002486E0,    type: data,       name: Chacter/m3_edb                                   }
+      - { start: 0x002486E0,    type: .data,      name: Chacter/m3_edb                                   }
       - { start: 0x00248700,    type: .data,      name: Chacter/m3_nse                                   }
       - { start: 0x00248710,    type: data,       name: data_0x248710                                    }
       - { start: 0x0024c8a0,    type: .data,      name: jump_menu                                        }
@@ -1027,7 +1027,7 @@ segments:
       - { start: 0x00296130,    type: .rodata,    name: sdk/lib_00207E90                                 }
       - { start: 0x00296140,    type: .rodata,    name: sdk/lib_002081D8                                 }
       - { start: 0x002961b0,    type: .rodata,    name: DBG/shDBG_fontHandle                             }
-      - { start: 0x00296230,    type: rodata,     name: Chacter/m3_edb                                   }
+      - { start: 0x00296230,    type: .rodata,    name: Chacter/m3_edb                                   }
       - { start: 0x00296360,    type: .rodata,    name: sh2_init                                         }
       - { start: 0x002963c0,    type: .rodata,    name: gamemain                                         }
       - { start: 0x002969d0,    type: .rodata,    name: connect                                          }
