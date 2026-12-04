@@ -210,6 +210,10 @@ SH2_DATA: DataTable = [
     SimpleData(name="@972_0x00347FF0",                      type="<4f",                                pattern=[4]                    ),
     StructData(name="edb_anim",                             type=Sh2.AnimeInfo,                        count=22                       ),
     StructData(name="d_edb_anim",                           type=Sh2.AnimeInfo,                        count=2                        ),
+    SimpleData(name="@972_0x0034C2F0",                      type="<4f",                                pattern=[4]                    ),
+    StructData(name="bos_anim",                             type=Sh2.AnimeInfo,                        count=10                       ),
+    StructData(name="d_bos_anim",                           type=Sh2.AnimeInfo,                        count=21                       ),
+    SimpleData(name="dbos_anime_adr_list",                  type="<21i",                               pattern=[21]                   ),
 ]
 
 SH3_DATA: DataTable = []

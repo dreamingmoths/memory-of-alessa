@@ -9,7 +9,19 @@
 #include "Chacter/player_result.h"
 #include "Chacter/sh2_character_manage.h"
 #include "Chacter/m3_sc.h"
+
+#include "Chacter/m3_arm.h"
 #include "Chacter/m3_bos.h"
+#include "Chacter/m3_pap.h"
+#include "Chacter/m3_oni.h"
+#include "Chacter/m3_ike.h"
+#include "Chacter/m3_red.h"
+#include "Chacter/m3_tyu.h"
+#include "Chacter/m3_mkn.h"
+#include "Chacter/m3_edb.h"
+#include "Chacter/m3_scu.h"
+#include "Chacter/m3_nse.h"
+
 #include "Chacter_Draw/sh2gfw_model_light.h"
 
 #include "Collision/cl_main.h"
