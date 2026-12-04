@@ -12,6 +12,7 @@ static inline int shouldSetXy2(PicDraw_Data* pic) { return pic->status & (1 << 7
 static inline int getPictureBool(PicDraw_Data* pic, u_int flag) { return pic->status & flag ? 1 : 0; }
 static inline int getPictureFlag(PicDraw_Data* pic, u_int flag) { return pic->status & (1 << flag); }
 
+#line 36
 void PictureDraw(PicDraw_Data* pic /* r21 */) {
     sh2gfw_TEX_HEAD* tp; // r16
     int prim; // r20
@@ -46,7 +47,7 @@ void PictureDraw(PicDraw_Data* pic /* r21 */) {
         if (pic->tex == -1)
             pic->tex = sh2gfw_Get_BaseTBP0for2D();
         if (pic->clut == -1) pic->clut = 0x3640;
-        tp = (struct sh2gfw_TEX_HEAD *)((u8 *)pic->ap + pic->ap->toGlobalTexHead);
+        tp = (struct sh2gfw_TEX_HEAD *)((u_char*) pic->ap + pic->ap->toGlobalTexHead);
         
 
         if (!getPictureFlag(pic, 2) && !getPictureFlag(pic, 3)) {
@@ -93,7 +94,7 @@ void PictureDraw(PicDraw_Data* pic /* r21 */) {
         
         if (uvset) (*spack.pos++) = SCE_GS_SET_UV(pic->us0, pic->vt0);
         else (*spack.pos++) = SCE_GS_SET_ST(pic->us0, pic->vt0);
-        (*spack.pos++) = SCE_GS_SET_XYZ2(((int)(pic->x0 + 0x7FFF) + 1), ((int)(pic->y0 + 0x7FFF) + 1), 65533);
+        (*spack.pos++) = SCE_GS_SET_XYZ2(((int) (pic->x0 + 0x7FFF) + 1), ((int) (pic->y0 + 0x7FFF) + 1), 65533);
         
         
         if (xy2set) {
@@ -103,18 +104,18 @@ void PictureDraw(PicDraw_Data* pic /* r21 */) {
             if (uvset) (*spack.pos++) = SCE_GS_SET_UV(pic->us1, pic->vt1);
             else (*spack.pos++) = SCE_GS_SET_ST(pic->us1, pic->vt1);
         }
-        (*spack.pos++) = SCE_GS_SET_XYZ2((int)(pic->x1 + 0x7FFF) + 1, (int)(pic->y1 + 0x7FFF) + 1, 65533);
+        (*spack.pos++) = SCE_GS_SET_XYZ2((int) (pic->x1 + 0x7FFF) + 1, (int) (pic->y1 + 0x7FFF) + 1, 65533);
         
         
         if (xy2set) {
             if (uvset) (*spack.pos++) = SCE_GS_SET_UV(pic->us0, pic->vt1);
             else (*spack.pos++) = SCE_GS_SET_ST(pic->us0, pic->vt1);
-            (*spack.pos++) = SCE_GS_SET_XYZ2((int)(pic->x2 + 0x7FFF) + 1, (int)(pic->y2 + 0x7FFF) + 1, 65533);
+            (*spack.pos++) = SCE_GS_SET_XYZ2((int) (pic->x2 + 0x7FFF) + 1, (int) (pic->y2 + 0x7FFF) + 1, 65533);
             
             
             if (uvset) (*spack.pos++) = SCE_GS_SET_UV(pic->us1, pic->vt1);
             else (*spack.pos++) = SCE_GS_SET_ST(pic->us1, pic->vt1);
-            (*spack.pos++) = SCE_GS_SET_XYZ2((int)(pic->x3 + 0x7FFF) + 1, (int)(pic->y3 + 0x7FFF) + 1, 65533);
+            (*spack.pos++) = SCE_GS_SET_XYZ2((int) (pic->x3 + 0x7FFF) + 1, (int) (pic->y3 + 0x7FFF) + 1, 65533);
         }
 
         
@@ -129,7 +130,7 @@ void PictureDraw(PicDraw_Data* pic /* r21 */) {
         }
         
         
-        if (pic->status & 0x40) {
+        if (pic->status & (1 << 6)) {
             (*spack.pos++) = SCE_GS_SET_TEST_1(pic->test_ate, pic->test_atst, pic->test_aref, pic->test_afail, pic->test_date, pic->test_datm, pic->test_zte, pic->test_ztst); (*spack.pos++) = SCE_GS_TEST_1;
         }
         
@@ -142,13 +143,13 @@ void PictureDraw(PicDraw_Data* pic /* r21 */) {
     
         (*spack.pos++) = SCE_GS_SET_RGBAQ(pic->r, pic->g, pic->b, pic->a, FLOAT_ONE);
     
-        (*spack.pos++) = SCE_GS_SET_XYZ2((int)(pic->x0 + 0x7FFF) + 1, (int)(pic->y0 + 0x7FFF) + 1, 65533);
+        (*spack.pos++) = SCE_GS_SET_XYZ2((int) (pic->x0 + 0x7FFF) + 1, (int) (pic->y0 + 0x7FFF) + 1, 65533);
         
         
-        (*spack.pos++) = SCE_GS_SET_XYZ2((int)(pic->x1 + 0x7FFF) + 1, (int)(pic->y1 + 0x7FFF) + 1, 65533);
+        (*spack.pos++) = SCE_GS_SET_XYZ2((int) (pic->x1 + 0x7FFF) + 1, (int) (pic->y1 + 0x7FFF) + 1, 65533);
         
         
-        if (pic->status & 0x40) {
+        if (pic->status & (1 << 6)) {
             spkCloseOpenDGiftag(SCE_GIF_SET_TAG(0, SCE_GS_TRUE, SCE_GS_FALSE, 0, SCE_GS_FALSE, 1), SCE_GIF_PACKED_AD);
         
             
