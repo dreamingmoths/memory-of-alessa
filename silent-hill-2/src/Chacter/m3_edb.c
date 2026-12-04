@@ -11,6 +11,10 @@
 
 #include "Enemy/en_common.h"
 
+static int EnemyEDBInit(SubCharacter* this /* @note not in dwarf */);
+
+static void EnemyEDBFunction(SubCharacter* this);
+
 static int dedb_anime_adr_list[2] = {0, 197524};
 
 static const AnimeInfo edb_anim[22] = {
