@@ -689,7 +689,7 @@ static void enEDBCtrlShoot(EnLOCAL_DATA* dp) {
             }
             if (!enCheckIntoScreen(dp)) {
                 enEDBAnimeSet(dp, 1);
-                enSetTimer(dp, 0x96);
+                enSetTimer(dp, 150);
                 ENEMY_SUB_STEP(6);
                 break;
             }
