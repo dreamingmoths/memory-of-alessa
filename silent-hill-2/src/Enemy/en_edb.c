@@ -683,42 +683,43 @@ static void enEDBCtrlShoot(EnLOCAL_DATA* dp) {
     switch (dp->sslv) {
         case 0:
             if (dp->edb.bullet == 0) {
-                enEDBAnimeSet(dp, EnEDBAnim_09);
+                enEDBAnimeSet(dp, 9);
                 ENEMY_SUB_STEP(5);
                 break;
             }
             if (!enCheckIntoScreen(dp)) {
-                enEDBAnimeSet(dp, EnEDBAnim_01);
-                enSetTimer(dp, 150);
+                enEDBAnimeSet(dp, 1);
+                enSetTimer(dp, 0x96);
                 ENEMY_SUB_STEP(6);
                 break;
             }
             if (enCalcAngleDifference(dp->scp->rot.y, enGetPlayerDirection(dp)) > TO_RAD(90) && dp->type == 1) {
             
-                ENEMY_STEP(ENEMY_EDB_STATE_SEARCH);
-            } else {
-                
-                ENEMY_NEXT_SUB_STEP();
-            }
-            
-            case 1:
-                d = shAngleRegulate(enGetPlayerDirection(dp) - dp->scp->rot.y);
-                if (d < -TO_RAD(90)) {
-                    enEDBAnimeSet(dp, EnEDBAnim_05);
-                    ENEMY_SUB_STEP(7);
-                    break;
-                } else if (d > TO_RAD(90)) {
-                    enEDBAnimeSet(dp, EnEDBAnim_04);
-                    ENEMY_SUB_STEP(7);
-                    break;
-                }
-                    
-                enEDBAddAfford(dp);
-                enEDBAnimeSet(dp, EnEDBAnim_06);
-                enInitPath(&dp->path, dp->scp->rot.y);
-                enFlagSetCritical(dp);
-                ENEMY_NEXT_SUB_STEP();
+                ENEMY_STEP(4);
                 break;
+            }
+                
+            ENEMY_NEXT_SUB_STEP();
+            
+        case 1:
+            d = shAngleRegulate(enGetPlayerDirection(dp) - dp->scp->rot.y);
+            if (d < -TO_RAD(90)) {
+                enEDBAnimeSet(dp, 5);
+                ENEMY_SUB_STEP(7);
+                break;
+            } else if (d > TO_RAD(90)) {
+                enEDBAnimeSet(dp, 4);
+                ENEMY_SUB_STEP(7);
+                break;
+            }
+                
+            enEDBAddAfford(dp);
+            enEDBAnimeSet(dp, 6);
+            enInitPath(&dp->path, dp->scp->rot.y);
+            enFlagSetCritical(dp);
+            ENEMY_NEXT_SUB_STEP();
+            break;
+
         case 2:
             enEDBGetHoldSpeed(dp);
             enMoveAngleToPlayer(dp, enEDBGetAimingSpeed(dp)); // @note i guess they added dp to enEDBGetAimingSpeed by mistake(?)
