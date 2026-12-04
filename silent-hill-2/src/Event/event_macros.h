@@ -162,6 +162,8 @@ do {                                 \
 #define GAME_FLAG_323  323
 #define GAME_FLAG_324  324
 #define GAME_FLAG_368  368
+#define GAME_FLAG_373  373
+#define GAME_FLAG_374  374
 #define GAME_FLAG_379  379
 #define GAME_FLAG_380  380
 #define GAME_FLAG_406  406
