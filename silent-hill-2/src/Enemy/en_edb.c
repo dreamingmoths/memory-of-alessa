@@ -15,12 +15,10 @@
 
 #include "Font/fj_man.h"
 #include "MC/savedata.h"
-#include "Effect/ef_common.h"
+#include "Effect/ef_cartridge.h"
 
 #pragma mpwc_relax  on
 #pragma fast_fptosi on
-
-void EFCTSetDischargeCartridgeEddie(float* pos /* r18 */); // ef_cartridge.c
 
 #define FRAME_SIZE 2400
 #define ANIM_FRAME(_f) ((_f) * FRAME_SIZE)
@@ -472,18 +470,21 @@ static void enEDBCtrlEscape(EnLOCAL_DATA* dp) {
             if (a >= TO_RAD(0) && a < TO_RAD(90)) {
                 enEDBAnimeSet(dp, EnEDBAnim_05);
                 ENEMY_SUB_STEP(1);
-            } 
-            else if (a <= TO_RAD(0) && a > -TO_RAD(90)) {
+                break;
+            }
+            if (a <= TO_RAD(0) && a > -TO_RAD(90)) {
                 enEDBAnimeSet(dp, EnEDBAnim_04);
                 ENEMY_SUB_STEP(1);
-            } 
-            else {
-                enEDBAnimeSet(dp, EnEDBAnim_03);
-                enInitPath(&dp->path, dp->scp->rot.y);
-                dp->edb.ccount = 0;
-                enSetTimer(dp, 60);
-                ENEMY_SUB_STEP(2);
-                break;}
+                break;
+            }
+
+            enEDBAnimeSet(dp, EnEDBAnim_03);
+            enInitPath(&dp->path, dp->scp->rot.y);
+            dp->edb.ccount = 0;
+            enSetTimer(dp, 60);
+            ENEMY_SUB_STEP(2);
+            break;
+
             case 1: 
             enEDBGetSpeed(dp);
             if (dp->anim_n == -1) {
@@ -527,12 +528,12 @@ static void enEDBCtrlEscape(EnLOCAL_DATA* dp) {
             }
             if (dp->p_dist < 1000.0f) {
                 if (enReduceTimer(dp) <= 0) {
-                    
                     ENEMY_STEP(ENEMY_EDB_STATE_PUNCH);
                     break;
                 }
+            } else {
+                enSetTimer(dp, 60);
             }
-            enSetTimer(dp, 60);
             
             enMoveAngle(&dp->path, TO_RAD(3));
             shSinCosV_Scale(dp->vec, dp->scp->rot.y = dp->path.angle, enEDBGetRunSpeed(dp));
@@ -564,11 +565,10 @@ static void enEDBCtrlEscape(EnLOCAL_DATA* dp) {
             break;
         case 5:
             enEDBGetSpeed(dp);
-            if (dp->anim_n == -1) {
-                if ((enCheckPlayerCondition(dp) & 7) == 3) {
-                    ENEMY_SUB_STEP(0);
-                    break;
-                }
+            if (dp->anim_n != -1) break;
+            if ((enCheckPlayerCondition(dp) & 7) == 3) {
+                ENEMY_SUB_STEP(0);
+                break;
             } else if (++dp->edb.turn < 3) {
                 a = shAngleRegulate(enGetPlayerDirection(dp) - dp->scp->rot.y);
                 if (a > TO_RAD(50)) {
@@ -579,7 +579,7 @@ static void enEDBCtrlEscape(EnLOCAL_DATA* dp) {
                     break;
                 }
             }
-            enEDBAnimeSet(dp, EnEDBAnim_06);
+            enEDBAnimeSet(dp, 6);
             enInitPath(&dp->path, dp->scp->rot.y);
             enSetTimer(dp, (60 * 3) + (enGetMode() * 60));
             ENEMY_NEXT_SUB_STEP();
@@ -589,22 +589,22 @@ static void enEDBCtrlEscape(EnLOCAL_DATA* dp) {
             enEDBGetHoldSpeed(dp);
             t = enEDBCanSeePlayer(dp, dp->scp->rot.y);
             if (t == 3) {
-                ENEMY_STEP(ENEMY_EDB_STATE_PUNCH);
+                ENEMY_STEP(6);
                 break;
             }
             if ((enReduceTimer(dp) <= 0) || (dp->p_dist < 1500.0f)) {
                 
                 dp->edb.afford = enEDBGetDefAfford();
                 if (t > 0) {
-                    ENEMY_STEP(ENEMY_EDB_STATE_PUNCH);
+                    ENEMY_STEP(6);
                     break;
                 }
-                ENEMY_STEP(ENEMY_EDB_STATE_SEARCH);
+                ENEMY_STEP(4);
                 break;
             } 
-            if (dp->anim_n == -1 && t < 2 && (enCheckPlayerCondition(dp) & 3) == 3) {
+            if (dp->anim_n == -1 && (t >= 2 || (enCheckPlayerCondition(dp) & 3) == 3)) {
                 
-                ENEMY_STEP(ENEMY_EDB_STATE_SHOOT);
+                ENEMY_STEP(5);
                 break;
             }
 
