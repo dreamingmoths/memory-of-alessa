@@ -8,6 +8,7 @@
 #include "Chacter/bg_obj_stay.h"
 #include "Chacter/chara_list.h"
 #include "Chacter/m3_edb.h"
+#include "Chacter/m3_sc.h"
 
 #include "Enemy/en_common.h"
 #include "Enemy/en_edb.h"
@@ -136,7 +137,7 @@ void enEDBInitData(EnLOCAL_DATA* dp) {
     enEDBClearMark(dp);
     dp->edb.afford = enEDBGetDefAfford();
     dp->edb.speed = 1.0f;
-    enEDBAnimeSet(dp, 1);
+    enEDBAnimeSet(dp, EnEDBAnim_01);
     dp->flag |= (1 << 10);
 }
 
@@ -228,7 +229,7 @@ static void enEDBCtrlApproach(EnLOCAL_DATA* dp) {
     }
     if (dp->sslv == 0) {
         enInitPath(&dp->path, dp->scp->rot.y);
-        enEDBAnimeSet(dp, 2);
+        enEDBAnimeSet(dp, EnEDBAnim_02);
         ENEMY_NEXT_SUB_STEP();
     }
     enMoveAngleToPlayer(dp, TO_RAD(3));
@@ -251,7 +252,7 @@ static void enEDBCtrlAway(EnLOCAL_DATA* dp) {
     }
     switch (dp->sslv) {
         case 0:
-            enEDBAnimeSet(dp, 2);
+            enEDBAnimeSet(dp, EnEDBAnim_02);
             enInitPath(&dp->path, dp->scp->rot.y);
             enSetTimer(dp, 120);
             ENEMY_NEXT_SUB_STEP();
@@ -311,7 +312,7 @@ static void enEDBCtrlAway(EnLOCAL_DATA* dp) {
             if (dp->anim_n == -1) {
                 shSinCosV_Scale(vec, dp->scp->rot.y, 500.0f);
                 if (enCheckPath(dp, vec, ENEMY_POS()) < 0.0f) {
-                    enEDBAnimeSet(dp, 2);
+                    enEDBAnimeSet(dp, EnEDBAnim_02);
                     enInitPath(&dp->path, dp->scp->rot.y);
                     ENEMY_SUB_STEP(1);
                 } else {
@@ -334,7 +335,7 @@ static void enEDBCtrlHidden(EnLOCAL_DATA* dp) {
     }
     switch (dp->sslv) {
         case 0:
-            enEDBAnimeSet(dp, 3);
+            enEDBAnimeSet(dp, EnEDBAnim_03);
             if (enEDBGetNearMeat(dp) == -1) {
                 ENEMY_STEP(ENEMY_EDB_STATE_ESCAPE);
                 break;
@@ -354,11 +355,11 @@ static void enEDBCtrlHidden(EnLOCAL_DATA* dp) {
             if (enReduceTimer(dp) <= 0) {
                 a = shAngleRegulate(dp->path.markangle - dp->scp->rot.y);
                 if (a > TO_RAD(50)) {
-                    enEDBAnimeSet(dp, 4);
+                    enEDBAnimeSet(dp, EnEDBAnim_04);
                     ENEMY_SUB_STEP(2);
                     break;
                 } else if (a < -TO_RAD(50)) {
-                    enEDBAnimeSet(dp, 5);
+                    enEDBAnimeSet(dp, EnEDBAnim_05);
                     ENEMY_SUB_STEP(2);
                     break;
                 }
@@ -370,7 +371,7 @@ static void enEDBCtrlHidden(EnLOCAL_DATA* dp) {
         case 2:
             enEDBGetSpeed(dp);
             if (dp->anim_n == -1) {
-                enEDBAnimeSet(dp, 3);
+                enEDBAnimeSet(dp, EnEDBAnim_03);
                 enInitPath(&dp->path, dp->scp->rot.y);
                 enSetTimer(dp, 60);
                 ENEMY_SUB_STEP(1);
@@ -380,10 +381,10 @@ static void enEDBCtrlHidden(EnLOCAL_DATA* dp) {
         case 3:        
             enEDBAddAfford(dp);
             if (dp->edb.bullet == 0) {
-                enEDBAnimeSet(dp, 9);
+                enEDBAnimeSet(dp, EnEDBAnim_09);
                 ENEMY_SUB_STEP(4);
             } else {
-                enEDBAnimeSet(dp, 1);
+                enEDBAnimeSet(dp, EnEDBAnim_01);
                 enSetTimer(dp, 60 * 10);
                 ENEMY_SUB_STEP(5);
             }
@@ -392,10 +393,10 @@ static void enEDBCtrlHidden(EnLOCAL_DATA* dp) {
             enEDBGetSpeed(dp);
             if (dp->anim_n == -1) {
                 if (dp->edb.bullet == 0) {
-                    enEDBAnimeSet(dp, 9);
+                    enEDBAnimeSet(dp, EnEDBAnim_09);
                     ENEMY_SUB_STEP(4);
                 } else {
-                    enEDBAnimeSet(dp, 1);
+                    enEDBAnimeSet(dp, EnEDBAnim_01);
                     enSetTimer(dp, 60 * 10);
                     ENEMY_SUB_STEP(5);
                 }
@@ -407,7 +408,7 @@ static void enEDBCtrlHidden(EnLOCAL_DATA* dp) {
                 if (enEDBGetNearMeat(dp) == -1) {
                     ENEMY_STEP(ENEMY_EDB_STATE_SEARCH);
                 } else {
-                    enEDBAnimeSet(dp, 3);
+                    enEDBAnimeSet(dp, EnEDBAnim_03);
                     enSetTimer(dp, 60);
                     ENEMY_SUB_STEP(1);
                 }
@@ -425,7 +426,7 @@ static void enEDBCtrlHidden(EnLOCAL_DATA* dp) {
                             if (enEDBGetNearMeat(dp) == -1) {
                                 ENEMY_STEP(ENEMY_EDB_STATE_ESCAPE);
                             } else {
-                                enEDBAnimeSet(dp, 3);
+                                enEDBAnimeSet(dp, EnEDBAnim_03);
                                 enSetTimer(dp, 60);
                                 ENEMY_SUB_STEP(1);
                             }
@@ -469,15 +470,15 @@ static void enEDBCtrlEscape(EnLOCAL_DATA* dp) {
         case 0:
             a = shAngleRegulate(enGetPlayerDirection(dp) - dp->scp->rot.y);
             if (a >= TO_RAD(0) && a < TO_RAD(90)) {
-                enEDBAnimeSet(dp, 5);
+                enEDBAnimeSet(dp, EnEDBAnim_05);
                 ENEMY_SUB_STEP(1);
             } 
             else if (a <= TO_RAD(0) && a > -TO_RAD(90)) {
-                enEDBAnimeSet(dp, 4);
+                enEDBAnimeSet(dp, EnEDBAnim_04);
                 ENEMY_SUB_STEP(1);
             } 
             else {
-                enEDBAnimeSet(dp, 3);
+                enEDBAnimeSet(dp, EnEDBAnim_03);
                 enInitPath(&dp->path, dp->scp->rot.y);
                 dp->edb.ccount = 0;
                 enSetTimer(dp, 60);
@@ -486,7 +487,7 @@ static void enEDBCtrlEscape(EnLOCAL_DATA* dp) {
             case 1: 
             enEDBGetSpeed(dp);
             if (dp->anim_n == -1) {
-                enEDBAnimeSet(dp, 3);
+                enEDBAnimeSet(dp, EnEDBAnim_03);
                 enInitPath(&dp->path, dp->scp->rot.y);
                 dp->edb.ccount = 0;
                 enSetTimer(dp, 60);
@@ -500,7 +501,7 @@ static void enEDBCtrlEscape(EnLOCAL_DATA* dp) {
                 enEDBSetMark(dp, t);
                 enEDBAddAfford(dp);
                 if (dp->edb.bullet == 0) {
-                    enEDBAnimeSet(dp, 9);
+                    enEDBAnimeSet(dp, EnEDBAnim_09);
                     ENEMY_SUB_STEP(3);
                 } else {
                     ENEMY_SUB_STEP(4);
@@ -509,13 +510,13 @@ static void enEDBCtrlEscape(EnLOCAL_DATA* dp) {
             }  
             shSinCosV_Scale(vec, dp->scp->rot.y, 1000.0f);
             shAddVector(vec, ENEMY_POS(), vec);
-            if (enSetPath(dp, &vec, ENEMY_POS())) {
+            if (enSetPath(dp, vec, ENEMY_POS())) {
                 if (((++dp->timer) > 10) && (dp->path.dist < 500.0f)) {
                     
                     if (shFloatAbs(dp->scp->rot.y) < TO_RAD(90)) {
-                        enEDBAnimeSet(dp, 5);
+                        enEDBAnimeSet(dp, EnEDBAnim_05);
                     } else {
-                        enEDBAnimeSet(dp, 4);
+                        enEDBAnimeSet(dp, EnEDBAnim_04);
                     }
                     ENEMY_SUB_STEP(1);
                     break;
@@ -554,9 +555,9 @@ static void enEDBCtrlEscape(EnLOCAL_DATA* dp) {
             }
             a = shAngleRegulate(enGetPlayerDirection(dp) - dp->scp->rot.y);
             if (a > 0) {
-                enEDBAnimeSet(dp, 4);   
+                enEDBAnimeSet(dp, EnEDBAnim_04);   
             } else {
-                enEDBAnimeSet(dp, 5); 
+                enEDBAnimeSet(dp, EnEDBAnim_05); 
             }
             dp->edb.turn = 0;
             ENEMY_NEXT_SUB_STEP();
@@ -578,7 +579,7 @@ static void enEDBCtrlEscape(EnLOCAL_DATA* dp) {
                     break;
                 }
             }
-            enEDBAnimeSet(dp, 6);
+            enEDBAnimeSet(dp, EnEDBAnim_06);
             enInitPath(&dp->path, dp->scp->rot.y);
             enSetTimer(dp, (60 * 3) + (enGetMode() * 60));
             ENEMY_NEXT_SUB_STEP();
@@ -625,7 +626,7 @@ static void enEDBCtrlSearch(EnLOCAL_DATA* dp) {
         }
     }
     if (dp->sslv == 0) {
-        enEDBAnimeSet(dp, 2);
+        enEDBAnimeSet(dp, EnEDBAnim_02);
         enInitPath(&dp->path, dp->scp->rot.y);
         enEDBClearMark(dp);
         dp->edb.rot = dp->edb.arot = 0.0f;
@@ -682,13 +683,13 @@ static void enEDBCtrlShoot(EnLOCAL_DATA* dp) {
     switch (dp->sslv) {
         case 0:
             if (dp->edb.bullet == 0) {
-                enEDBAnimeSet(dp, 9);
+                enEDBAnimeSet(dp, EnEDBAnim_09);
                 ENEMY_SUB_STEP(5);
                 break;
             }
             if (!enCheckIntoScreen(dp)) {
-                enEDBAnimeSet(dp, 1);
-                enSetTimer(dp, 0x96);
+                enEDBAnimeSet(dp, EnEDBAnim_01);
+                enSetTimer(dp, 150);
                 ENEMY_SUB_STEP(6);
                 break;
             }
@@ -703,17 +704,17 @@ static void enEDBCtrlShoot(EnLOCAL_DATA* dp) {
             case 1:
                 d = shAngleRegulate(enGetPlayerDirection(dp) - dp->scp->rot.y);
                 if (d < -TO_RAD(90)) {
-                    enEDBAnimeSet(dp, 5);
+                    enEDBAnimeSet(dp, EnEDBAnim_05);
                     ENEMY_SUB_STEP(7);
                     break;
                 } else if (d > TO_RAD(90)) {
-                    enEDBAnimeSet(dp, 4);
+                    enEDBAnimeSet(dp, EnEDBAnim_04);
                     ENEMY_SUB_STEP(7);
                     break;
                 }
                     
                 enEDBAddAfford(dp);
-                enEDBAnimeSet(dp, 6);
+                enEDBAnimeSet(dp, EnEDBAnim_06);
                 enInitPath(&dp->path, dp->scp->rot.y);
                 enFlagSetCritical(dp);
                 ENEMY_NEXT_SUB_STEP();
@@ -732,7 +733,7 @@ static void enEDBCtrlShoot(EnLOCAL_DATA* dp) {
                 return;
             }
             if (dp->anim_n == -1) {
-                enEDBAnimeSet(dp, 7);
+                enEDBAnimeSet(dp, EnEDBAnim_07);
                 enAttackStart(dp);
                 
                 dp->edb.pcount = 0;
@@ -742,7 +743,7 @@ static void enEDBCtrlShoot(EnLOCAL_DATA* dp) {
             break;
         case 3:
             enEDBGetSpeed(dp);
-            enAttackCheck(dp, 0x34);
+            enAttackCheck(dp, 52);
             if (dp->anim_n == -1) {
                 enEDBAddAfford(dp);
                 enFlagResetCritical(dp);
@@ -753,9 +754,9 @@ static void enEDBCtrlShoot(EnLOCAL_DATA* dp) {
                && enCheckIntoScreen(dp) 
                && enEDBCanSeePlayer(dp, dp->scp->rot.y) >= 2 
                && !(enCheckPlayerCondition(dp) & 1)) {
-                    enEDBAnimeSet(dp, 6);
+                    enEDBAnimeSet(dp, EnEDBAnim_06);
                     enFlagSetCritical(dp);
-                    enSetTimer(dp, 0x12C);
+                    enSetTimer(dp, 300);
                     ENEMY_NEXT_SUB_STEP();
                     break;
                 } else if (dp->scp->battle.hp_rate < 20.0f) {
@@ -778,7 +779,7 @@ static void enEDBCtrlShoot(EnLOCAL_DATA* dp) {
                         ENEMY_STEP(ENEMY_EDB_STATE_PUNCH);
                         break;
                     }
-                    enEDBAnimeSet(dp, 7);
+                    enEDBAnimeSet(dp, EnEDBAnim_07);
                     enAttackStart(dp);
 
                     dp->edb.pcount = 0;
@@ -862,17 +863,17 @@ static void enEDBCtrlPunch(EnLOCAL_DATA* dp) {
             }
             t = enEDBCanSeePlayer(dp, dp->scp->rot.y);
             if (t == 3) {
-                enEDBAnimeSet(dp, 8);
+                enEDBAnimeSet(dp, EnEDBAnim_08);
                 enAttackStart(dp);
                 ENEMY_SUB_STEP(3);
             } else {
                 enInitPath(&dp->path, dp->scp->rot.y);
                 enSetTimer(dp, 60 + 30);
                 if (enGetPlayerWeapon() != 8) {
-                    enEDBAnimeSet(dp, 3);
+                    enEDBAnimeSet(dp, EnEDBAnim_03);
                     ENEMY_NEXT_SUB_STEP();
                 } else {
-                    enEDBAnimeSet(dp, 2);
+                    enEDBAnimeSet(dp, EnEDBAnim_02);
                     ENEMY_SUB_STEP(2);
                 }
             }
@@ -886,7 +887,7 @@ static void enEDBCtrlPunch(EnLOCAL_DATA* dp) {
                     ENEMY_STEP(ENEMY_EDB_STATE_AWAY);
                     break;
                 }
-                enEDBAnimeSet(dp, 8);
+                enEDBAnimeSet(dp, EnEDBAnim_08);
                 enAttackStart(dp);
                 enFlagSetCritical(dp);
                 ENEMY_SUB_STEP(3);
@@ -925,7 +926,7 @@ static void enEDBCtrlPunch(EnLOCAL_DATA* dp) {
                 enEDBAddAfford(dp);
                 enFlagResetCritical(dp);
                 if (dp->edb.bullet == 0) {
-                    enEDBAnimeSet(dp, 9);
+                    enEDBAnimeSet(dp, EnEDBAnim_09);
                     enFlagSetCritical(dp);
                     ENEMY_SUB_STEP(4);
                 }
@@ -973,11 +974,11 @@ static void enEDBCtrlPunch(EnLOCAL_DATA* dp) {
                     enEDBAnimeSet(dp,5);
                 }
             } else if (d1 < 0.0f) {
-                enEDBAnimeSet(dp, 4);
+                enEDBAnimeSet(dp, EnEDBAnim_04);
             } else if (d2 < 0.0f || d2 > d1) {
-                enEDBAnimeSet(dp, 5);
+                enEDBAnimeSet(dp, EnEDBAnim_05);
             } else {
-                enEDBAnimeSet(dp, 4);
+                enEDBAnimeSet(dp, EnEDBAnim_04);
             }
             ENEMY_NEXT_SUB_STEP();
             break;
@@ -985,7 +986,7 @@ static void enEDBCtrlPunch(EnLOCAL_DATA* dp) {
             enEDBGetSpeed(dp);
             if (dp->anim_n != -1) break;
             enInitPath(&dp->path, dp->scp->rot.y);
-            enEDBAnimeSet(dp, 3);
+            enEDBAnimeSet(dp, EnEDBAnim_03);
             enSetTimer(dp, 300);
             ENEMY_NEXT_SUB_STEP();
     
@@ -1087,7 +1088,7 @@ static void enEDBCtrlEscape2(EnLOCAL_DATA* dp) {
     }
     switch (dp->sslv) {
         case 0:
-            enEDBAnimeSet(dp, 3);
+            enEDBAnimeSet(dp, EnEDBAnim_03);
             enInitPath(&dp->path, dp->scp->rot.y);
             enSetTimer(dp, 60);
             ENEMY_NEXT_SUB_STEP();
@@ -1096,7 +1097,7 @@ static void enEDBCtrlEscape2(EnLOCAL_DATA* dp) {
             if (enReduceTimer(dp) <= 0) {
                 t = enEDBCanSeePlayer(dp, dp->scp->rot.y); 
                 if (t == 3) {
-                    enEDBAnimeSet(dp, 8);
+                    enEDBAnimeSet(dp, EnEDBAnim_08);
                     enAttackStart(dp);
                     ENEMY_SUB_STEP(2);
                     break;
@@ -1107,7 +1108,7 @@ static void enEDBCtrlEscape2(EnLOCAL_DATA* dp) {
                 shFloatAbs(enCalcAngleDifference(dp->scp->rot.y, dp->path.markangle)) < TO_RAD(90)) {
                 
                 
-                game_flag.flag[0xB] |= 0x200000;
+                SET_GAME_FLAG(GAME_FLAG_373);
             }
             
             enMoveAngle(&dp->path, TO_RAD(3));
@@ -1116,28 +1117,28 @@ static void enEDBCtrlEscape2(EnLOCAL_DATA* dp) {
         case 2:
             enEDBGetSpeed(dp);
             enMoveAngleToPlayer(dp, TO_RAD(3));
-            enAttackCheck(dp, 0x35);
+            enAttackCheck(dp, 53);
             if (dp->anim_n == -1) {
                 t = enEDBCanSeePlayer(dp, dp->scp->rot.y);
                 if (t == 3) {
                     ENEMY_SUB_STEP(0);
                 } else if (t == 2) {
-                    if (dp->edb.bullet != 0) {
-                        enEDBAnimeSet(dp, 6);
+                    if (dp->edb.bullet) {
+                        enEDBAnimeSet(dp, EnEDBAnim_06);
                         ENEMY_SUB_STEP(4);
                     } else {
-                        enEDBAnimeSet(dp, 9);
+                        enEDBAnimeSet(dp, EnEDBAnim_09);
                         ENEMY_SUB_STEP(3);
                     }
                 } else {
-                    enEDBAnimeSet(dp, 3);
+                    enEDBAnimeSet(dp, EnEDBAnim_03);
                     ENEMY_SUB_STEP(1);
                 }
             }
             break;
         case 3:
             if (dp->anim_n == -1) {
-                enEDBAnimeSet(dp, 3);
+                enEDBAnimeSet(dp, EnEDBAnim_03);
                 ENEMY_SUB_STEP(1);
             }
             break;
@@ -1151,10 +1152,10 @@ static void enEDBCtrlEscape2(EnLOCAL_DATA* dp) {
             break;
         case 5:
             if (enCheckPath(dp, &door_pos, ENEMY_POS()) < 0) {
-                enEDBAnimeSet(dp, 3);
+                enEDBAnimeSet(dp, EnEDBAnim_03);
                 ENEMY_SUB_STEP(1);
             } else if (enReduceTimer(dp) <= 0) {
-                enEDBAnimeSet(dp, 7);
+                enEDBAnimeSet(dp, EnEDBAnim_07);
                 enAttackStart(dp);
                 dp->edb.bullet--;
                 ENEMY_NEXT_SUB_STEP();
@@ -1164,7 +1165,7 @@ static void enEDBCtrlEscape2(EnLOCAL_DATA* dp) {
             enEDBGetSpeed(dp);
             enAttackCheck(dp, 52);
             if (dp->anim_n == -1) {
-                enEDBAnimeSet(dp, 3);
+                enEDBAnimeSet(dp, EnEDBAnim_03);
                 ENEMY_SUB_STEP(1);
             }            
     }
@@ -1183,7 +1184,7 @@ static void enEDBCtrlDead(EnLOCAL_DATA* dp) {
     }
     if (enReduceTimer(dp) <= 0) {
         enResetFilter();
-        game_flag.flag[0xB] |= 0x400000;
+        SET_GAME_FLAG(GAME_FLAG_374);
     }
 }
 
@@ -1306,7 +1307,7 @@ static int enEDBGetDamageMotion(EnLOCAL_DATA* dp) {
 
 #line 1603
 static int enEDBSetDamage(EnLOCAL_DATA* dp) {
-    if (enCheckSpray(dp) != 0) {
+    if (enCheckSpray(dp)) {
         enReduceHP(dp);
         dp->edb.speed = 0.5f;
         if ((dp->type == 0) && (enGetSprayPower() >= 2)) {
@@ -1322,7 +1323,7 @@ static int enEDBSetDamage(EnLOCAL_DATA* dp) {
     } else if (dp->last_atk == 23) {
         
         dp->scp->battle.damage *= 5.0f;
-    } else if ((enCheckCritical(dp) != 0) && (((dp->last_atk <= 0)) || (dp->last_atk > 6))) {
+    } else if (enCheckCritical(dp) && (((dp->last_atk <= 0)) || (dp->last_atk > 6))) {
         
         dp->scp->battle.damage *= 2.0f;
     }
@@ -1350,7 +1351,7 @@ static int enEDBCanSeePlayer(EnLOCAL_DATA* dp, float angle) {
     float dist = enCheckPath2(dp, ppos, ENEMY_POS()); float a;
     if (dist >= 0.0f) {
         sceVu0FVECTOR vec;
-        shSinCosV_Scale(&vec, enCalcDirection(ppos, ENEMY_POS()), dist);
+        shSinCosV_Scale(vec, enCalcDirection(ppos, ENEMY_POS()), dist);
         shAddVector(vec, ENEMY_POS(), vec);
         return 0;
     }
@@ -1539,18 +1540,18 @@ static void enEDBAnimeExec(EnLOCAL_DATA* dp) {
 #line 1845
 void enEDBSetGunFire(EnLOCAL_DATA* dp) {
     sceVu0FVECTOR vec1, vec2;
-    enGetSkeletonVector(&vec1, dp, 0x1E);
-    enGetSkeletonVector(&vec2, dp, 0x1F);
+    enGetSkeletonVector(vec1, dp, 30);
+    enGetSkeletonVector(vec2, dp, 31);
     shAddVector(vec1, vec1, vec2);
     vec_scale(0.5f, vec1, vec1);
     vec1[2] += 225.0f;
     vec1[1] -= 75.0f;
-    shRotVectorY(&vec1, &vec1, dp->scp->rot.y);
-    shVectorCopy(&vec2, &vec1);
+    shRotVectorY(vec1, vec1, dp->scp->rot.y);
+    shVectorCopy(vec2, vec1);
     shAddVectorXyz(ENEMY_POS(), vec1, vec1);
     vec2[1] = 0;
     shNormalizeVector(vec2, vec2);
-    EFCTSetGunFireEddie(&vec1, &vec2);
+    EFCTSetGunFireEddie(vec1, vec2);
 }
 
 #line 1863
@@ -1710,8 +1711,8 @@ void enNIKCtrlMain(EnLOCAL_DATA* dp) {
     #line 2060 
     vwGetViewPosition(vec);
     if (shVectorDistXz_reverse(vec, ENEMY_POS()) < 300.0f) {
-        dp->scp->status &= ~0x10;
+        dp->scp->status &= ~(1 << SCP_STATUS_BIT_4);
     } else {
-        dp->scp->status |= 0x10;
+        dp->scp->status |= 1 << SCP_STATUS_BIT_4;
     }
 }
