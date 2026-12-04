@@ -1,15 +1,20 @@
 #include "sh2_common.h"
-#include "vec.h"
 #include "SH2_common/sh2dt.h"
 #include "SH2_common/sh_vu0.h"
-#include "Font/fj_man.h"
-#include "MC/savedata.h"
-#include "Effect/ef_common.h"
+
+#include "vec.h"
+
 #include "Chacter/sh2_battle_list.h"
 #include "Chacter/bg_obj_stay.h"
 #include "Chacter/chara_list.h"
+#include "Chacter/m3_edb.h"
+
 #include "Enemy/en_common.h"
 #include "Enemy/en_edb.h"
+
+#include "Font/fj_man.h"
+#include "MC/savedata.h"
+#include "Effect/ef_common.h"
 
 #pragma mpwc_relax  on
 #pragma fast_fptosi on
@@ -19,8 +24,22 @@ void EFCTSetDischargeCartridgeEddie(float* pos /* r18 */); // ef_cartridge.c
 #define FRAME_SIZE 2400
 #define ANIM_FRAME(_f) ((_f) * FRAME_SIZE)
 
-#define EDB_PLAY_ANIM_START 5900
-#define EDB_PLAY_ANIM(id)   (id + EDB_PLAY_ANIM_START)
+#define ENEMY_EDB_MODE_DUMMY0     0
+#define ENEMY_EDB_MODE_AUTOMATIC  1
+#define ENEMY_EDB_MODE_DUMMY2     2
+#define ENEMY_EDB_MODE_GOPLAYABLE 3
+#define ENEMY_EDB_MODE_DUMMY4     4
+
+#define ENEMY_EDB_STATE_APPROACH  0
+#define ENEMY_EDB_STATE_AWAY      1
+#define ENEMY_EDB_STATE_HIDDEN    2
+#define ENEMY_EDB_STATE_ESCAPE    3
+#define ENEMY_EDB_STATE_SEARCH    4
+#define ENEMY_EDB_STATE_SHOOT     5
+#define ENEMY_EDB_STATE_PUNCH     6
+#define ENEMY_EDB_STATE_DAMAGE    7
+#define ENEMY_EDB_STATE_ESCAPE2   8
+#define ENEMY_EDB_STATE_DEAD      9
 
 static void enEDBCtrlAutomatic(EnLOCAL_DATA* dp);
 static void enEDBCtrlGoPlayable(EnLOCAL_DATA* dp);
@@ -57,11 +76,10 @@ static int enEDBGetDefAfford();
 static int enEDBGetPunchLimit();
 static void enEDBAddAfford(EnLOCAL_DATA* dp);
 
-static struct EnANIME_DATA EnEDBAnime[22];
-static float door_pos[4];
-static float room_corner[6][4];
-static struct shStayObjectSettingData nik_pos_data[11];
-
+static EnANIME_DATA EnEDBAnime[22];
+static sceVu0FVECTOR door_pos;
+static sceVu0FVECTOR room_corner[6];
+static shStayObjectSettingData nik_pos_data[11];
 
 #line 195
 void enEDBInitData(EnLOCAL_DATA* dp) {
@@ -89,13 +107,13 @@ void enEDBInitData(EnLOCAL_DATA* dp) {
     int mode = enGetMode(); 
     float hp;
     
-    ENEMY_MLV(1);
+    ENEMY_MLV(ENEMY_EDB_MODE_AUTOMATIC);
     enSetBattleTarget(dp, 1);
     dp->edb.bullet = 6;
 
     switch(dp->scp->en_first_status) {
         case 6:
-            ENEMY_STEP(4);
+            ENEMY_STEP(ENEMY_EDB_STATE_SEARCH);
             dp->type = 1;
             hp = vitarity2[mode];
             dp->flag |= (1 << 8);
@@ -104,7 +122,7 @@ void enEDBInitData(EnLOCAL_DATA* dp) {
             
             break;
         default:
-            ENEMY_STEP(0);
+            ENEMY_STEP(ENEMY_EDB_STATE_APPROACH);
             dp->type = 0;
             dp->edb.bullet--;
             hp = vitarity1[mode];
@@ -179,8 +197,8 @@ static void enEDBCtrlAutomatic(EnLOCAL_DATA* dp) {
 
 #line 314
 static void enEDBCtrlGoPlayable(EnLOCAL_DATA* dp) {
-    ENEMY_MLV(1);
-    ENEMY_STEP(4);
+    ENEMY_MLV(ENEMY_EDB_MODE_AUTOMATIC);
+    ENEMY_STEP(ENEMY_EDB_STATE_SEARCH);
 }
 
 #line 451
@@ -193,7 +211,7 @@ static void enEDBCtrlApproach(EnLOCAL_DATA* dp) {
     int t; int c;
     if (enCheckDamage(dp)) {
         if (enEDBSetDamage(dp)) {
-            ENEMY_STEP(7);
+            ENEMY_STEP(ENEMY_EDB_STATE_DAMAGE);
             return;
         }
     }
@@ -201,11 +219,11 @@ static void enEDBCtrlApproach(EnLOCAL_DATA* dp) {
     c = enCheckPlayerCondition(dp);
     if ((t == 2) && (!(c & 1) || (c & 3) == 3) && enCheckPlayerWeapon()) {
     
-        ENEMY_STEP(5);
+        ENEMY_STEP(ENEMY_EDB_STATE_SHOOT);
         return;
     }
     if (dp->p_dist < 1000.0f) {
-        ENEMY_STEP(6);
+        ENEMY_STEP(ENEMY_EDB_STATE_PUNCH);
         return;
     }
     if (dp->sslv == 0) {
@@ -223,11 +241,11 @@ static void enEDBCtrlAway(EnLOCAL_DATA* dp) {
     sceVu0FVECTOR vec; float d1; float d2; sceVu0FVECTOR vec2; int dir;
     if (enCheckDamage(dp)) {
         if (enEDBSetDamage(dp)) {
-            ENEMY_STEP(7);
+            ENEMY_STEP(ENEMY_EDB_STATE_DAMAGE);
             return;
         }
         if ((dp->p_dist > 750.0f) && (enGetMode() >= SH2_BATTLE_LEVEL_HARD)) {
-            ENEMY_STEP(5);
+            ENEMY_STEP(ENEMY_EDB_STATE_SHOOT);
             return;
         }
     }
@@ -246,16 +264,16 @@ static void enEDBCtrlAway(EnLOCAL_DATA* dp) {
                     if (enCheckPlayerWeapon() || dp->p_dist > 1500.0f) {
                         if (enCalcAngleDifference(dp->scp->rot.y, enGetPlayerDirection(dp)) < TO_RAD(80)) {
                             
-                            ENEMY_STEP(5);
+                            ENEMY_STEP(ENEMY_EDB_STATE_SHOOT);
                         } else {
                             dp->path.dist = 0.0f;
                         }
                     } else {
-                        ENEMY_STEP(0);
+                        ENEMY_STEP(ENEMY_EDB_STATE_APPROACH);
                     }
                 } else {
                     if (enGetPlayerWeapon() != WEAPON_ID(WEAPON_NATA_CHARA_KIND)) {
-                        ENEMY_STEP(6);
+                        ENEMY_STEP(ENEMY_EDB_STATE_PUNCH);
                     }
                 }
             }
@@ -297,7 +315,7 @@ static void enEDBCtrlAway(EnLOCAL_DATA* dp) {
                     enInitPath(&dp->path, dp->scp->rot.y);
                     ENEMY_SUB_STEP(1);
                 } else {
-                    ENEMY_STEP(0);
+                    ENEMY_STEP(ENEMY_EDB_STATE_APPROACH);
                 }
             }
         break;
@@ -310,7 +328,7 @@ static void enEDBCtrlHidden(EnLOCAL_DATA* dp) {
     float a; float* npos;
     if (enCheckDamage(dp)) {
         if (enEDBSetDamage(dp)) {
-            ENEMY_STEP(7);
+            ENEMY_STEP(ENEMY_EDB_STATE_DAMAGE);
             return;
         }
     }
@@ -318,14 +336,14 @@ static void enEDBCtrlHidden(EnLOCAL_DATA* dp) {
         case 0:
             enEDBAnimeSet(dp, 3);
             if (enEDBGetNearMeat(dp) == -1) {
-                ENEMY_STEP(3);
+                ENEMY_STEP(ENEMY_EDB_STATE_ESCAPE);
                 break;
             }
             enSetTimer(dp, 60);
             ENEMY_NEXT_SUB_STEP();
         case 1:
             if (dp->p_dist < 1000.0f) {
-                ENEMY_STEP(6);
+                ENEMY_STEP(ENEMY_EDB_STATE_PUNCH);
                 break;
             }
             if (shVectorDistXz(ENEMY_POS(), dp->edb.target) < 150.0f) {
@@ -387,7 +405,7 @@ static void enEDBCtrlHidden(EnLOCAL_DATA* dp) {
             enEDBGetSpeed(dp);
             if (enReduceTimer(dp) <= 0) {
                 if (enEDBGetNearMeat(dp) == -1) {
-                    ENEMY_STEP(4);
+                    ENEMY_STEP(ENEMY_EDB_STATE_SEARCH);
                 } else {
                     enEDBAnimeSet(dp, 3);
                     enSetTimer(dp, 60);
@@ -397,15 +415,15 @@ static void enEDBCtrlHidden(EnLOCAL_DATA* dp) {
     
                 switch (enEDBCanSeePlayer(dp, dp->scp->rot.y)) {
                     case 3:
-                        ENEMY_STEP(6);
+                        ENEMY_STEP(ENEMY_EDB_STATE_PUNCH);
                         break;
                     case 2:
-                        ENEMY_STEP(5);
+                        ENEMY_STEP(ENEMY_EDB_STATE_SHOOT);
                         break;
                     case 0:
                         if (dp->p_dist < 1500.0f) {
                             if (enEDBGetNearMeat(dp) == -1) {
-                                ENEMY_STEP(3);
+                                ENEMY_STEP(ENEMY_EDB_STATE_ESCAPE);
                             } else {
                                 enEDBAnimeSet(dp, 3);
                                 enSetTimer(dp, 60);
@@ -443,7 +461,7 @@ static void enEDBCtrlEscape(EnLOCAL_DATA* dp) {
     
     if (enCheckDamage(dp)) {
         if (enEDBSetDamage(dp)) {
-            ENEMY_STEP(7);
+            ENEMY_STEP(ENEMY_EDB_STATE_DAMAGE);
             return;
         }
     }
@@ -509,7 +527,7 @@ static void enEDBCtrlEscape(EnLOCAL_DATA* dp) {
             if (dp->p_dist < 1000.0f) {
                 if (enReduceTimer(dp) <= 0) {
                     
-                    ENEMY_STEP(6);
+                    ENEMY_STEP(ENEMY_EDB_STATE_PUNCH);
                     break;
                 }
             }
@@ -519,7 +537,7 @@ static void enEDBCtrlEscape(EnLOCAL_DATA* dp) {
             shSinCosV_Scale(dp->vec, dp->scp->rot.y = dp->path.angle, enEDBGetRunSpeed(dp));
             
             if (enEDBCanSeePlayer(dp, dp->scp->rot.y) >= 2) {
-                ENEMY_STEP(6);
+                ENEMY_STEP(ENEMY_EDB_STATE_PUNCH);
             }
             break;
         case 3:
@@ -531,7 +549,7 @@ static void enEDBCtrlEscape(EnLOCAL_DATA* dp) {
         case 4:
             enEDBGetSpeed(dp);
             if (enGetMode() <= SH2_BATTLE_LEVEL_EASY) {
-                ENEMY_STEP(2);
+                ENEMY_STEP(ENEMY_EDB_STATE_HIDDEN);
                 break;
             }
             a = shAngleRegulate(enGetPlayerDirection(dp) - dp->scp->rot.y);
@@ -570,22 +588,22 @@ static void enEDBCtrlEscape(EnLOCAL_DATA* dp) {
             enEDBGetHoldSpeed(dp);
             t = enEDBCanSeePlayer(dp, dp->scp->rot.y);
             if (t == 3) {
-                ENEMY_STEP(6);
+                ENEMY_STEP(ENEMY_EDB_STATE_PUNCH);
                 break;
             }
             if ((enReduceTimer(dp) <= 0) || (dp->p_dist < 1500.0f)) {
                 
                 dp->edb.afford = enEDBGetDefAfford();
                 if (t > 0) {
-                    ENEMY_STEP(6);
+                    ENEMY_STEP(ENEMY_EDB_STATE_PUNCH);
                     break;
                 }
-                ENEMY_STEP(4);
+                ENEMY_STEP(ENEMY_EDB_STATE_SEARCH);
                 break;
             } 
             if (dp->anim_n == -1 && t < 2 && (enCheckPlayerCondition(dp) & 3) == 3) {
                 
-                ENEMY_STEP(5);
+                ENEMY_STEP(ENEMY_EDB_STATE_SHOOT);
                 break;
             }
 
@@ -602,7 +620,7 @@ static void enEDBCtrlSearch(EnLOCAL_DATA* dp) {
     sceVu0FVECTOR vec;
     if (enCheckDamage(dp)){
         if( enEDBSetDamage(dp)) {
-            ENEMY_STEP(7);
+            ENEMY_STEP(ENEMY_EDB_STATE_DAMAGE);
             return;
         }
     }
@@ -618,24 +636,24 @@ static void enEDBCtrlSearch(EnLOCAL_DATA* dp) {
     dp->edb.rot += dp->edb.arot;
     switch (enEDBCanSeePlayer(dp, dp->scp->rot.y)) {
         case 3:
-            ENEMY_STEP(6);
+            ENEMY_STEP(ENEMY_EDB_STATE_PUNCH);
             return;
         case 2:
-            ENEMY_STEP(5);
+            ENEMY_STEP(ENEMY_EDB_STATE_SHOOT);
             return;
         case 1:
             if (dp->edb.pcount < enEDBGetPunchLimit()) {
-                ENEMY_STEP(6);
+                ENEMY_STEP(ENEMY_EDB_STATE_PUNCH);
                 return;
             }
             break;
         default:
             if (shRandF() < 0.001f) {
-                ENEMY_STEP(5);
+                ENEMY_STEP(ENEMY_EDB_STATE_SHOOT);
                 return;
             }
             if (dp->p_dist < 1500.0f) {
-                ENEMY_STEP(6);
+                ENEMY_STEP(ENEMY_EDB_STATE_PUNCH);
                 return;
             }
     }
@@ -657,7 +675,7 @@ static void enEDBCtrlShoot(EnLOCAL_DATA* dp) {
     int t; float d;
     if (enCheckDamage(dp)) {
         if (enEDBSetDamage(dp)) {
-            ENEMY_STEP(7);
+            ENEMY_STEP(ENEMY_EDB_STATE_DAMAGE);
             return;
         }
     }
@@ -676,7 +694,7 @@ static void enEDBCtrlShoot(EnLOCAL_DATA* dp) {
             }
             if (enCalcAngleDifference(dp->scp->rot.y, enGetPlayerDirection(dp)) > TO_RAD(90) && dp->type == 1) {
             
-                ENEMY_STEP(4);
+                ENEMY_STEP(ENEMY_EDB_STATE_SEARCH);
             } else {
                 
                 ENEMY_NEXT_SUB_STEP();
@@ -707,9 +725,9 @@ static void enEDBCtrlShoot(EnLOCAL_DATA* dp) {
                 
                 enFlagResetCritical(dp);
                 if (dp->edb.pcount < 3) {
-                    ENEMY_STEP(6);
+                    ENEMY_STEP(ENEMY_EDB_STATE_PUNCH);
                 } else {
-                    ENEMY_STEP(4);
+                    ENEMY_STEP(ENEMY_EDB_STATE_SEARCH);
                 }
                 return;
             }
@@ -729,7 +747,7 @@ static void enEDBCtrlShoot(EnLOCAL_DATA* dp) {
                 enEDBAddAfford(dp);
                 enFlagResetCritical(dp);
                 if (dp->type == 0) {
-                    ENEMY_STEP(0);
+                    ENEMY_STEP(ENEMY_EDB_STATE_APPROACH);
                     break;
                 } else if (dp->edb.afford > 0 && dp->edb.bullet > 0 
                && enCheckIntoScreen(dp) 
@@ -741,9 +759,9 @@ static void enEDBCtrlShoot(EnLOCAL_DATA* dp) {
                     ENEMY_NEXT_SUB_STEP();
                     break;
                 } else if (dp->scp->battle.hp_rate < 20.0f) {
-                    ENEMY_STEP(2);
+                    ENEMY_STEP(ENEMY_EDB_STATE_HIDDEN);
                 } else {
-                    ENEMY_STEP(4);
+                    ENEMY_STEP(ENEMY_EDB_STATE_SEARCH);
                 }
             }
             
@@ -757,7 +775,7 @@ static void enEDBCtrlShoot(EnLOCAL_DATA* dp) {
             if (dp->anim_n == -1) {
                 if (dp->timer <= 0 || enCheckPlayerCondition(dp) & 2 || t == 3) {
                     if (!enCheckIntoScreen(dp)) {
-                        ENEMY_STEP(6);
+                        ENEMY_STEP(ENEMY_EDB_STATE_PUNCH);
                         break;
                     }
                     enEDBAnimeSet(dp, 7);
@@ -770,14 +788,14 @@ static void enEDBCtrlShoot(EnLOCAL_DATA* dp) {
                 break;
             } else if (!t) {
                 if (dp->scp->battle.hp_rate < 20.0f) {
-                    ENEMY_STEP(2);
+                    ENEMY_STEP(ENEMY_EDB_STATE_HIDDEN);
                 } else {
-                    ENEMY_STEP(4);
+                    ENEMY_STEP(ENEMY_EDB_STATE_SEARCH);
                 }
                 enFlagResetCritical(dp);
             } else if (t == 3) {
                 enFlagResetCritical(dp);
-                ENEMY_STEP(6);
+                ENEMY_STEP(ENEMY_EDB_STATE_PUNCH);
             
             }
             break;
@@ -794,14 +812,14 @@ static void enEDBCtrlShoot(EnLOCAL_DATA* dp) {
                     ENEMY_SUB_STEP(1);
                     break;
                 case 3:
-                    ENEMY_STEP(6);
+                    ENEMY_STEP(ENEMY_EDB_STATE_PUNCH);
                     break;
                 default:
                     if (enCheckIntoScreen(dp)) {
                         if (!dp->type) {
                             ENEMY_SUB_STEP(1);
                         } else {
-                            ENEMY_STEP(4);
+                            ENEMY_STEP(ENEMY_EDB_STATE_SEARCH);
                         }
                     } else if (enReduceTimer(dp) <= 0) {
                         ENEMY_SUB_STEP(1);
@@ -827,19 +845,19 @@ static void enEDBCtrlPunch(EnLOCAL_DATA* dp) {
     
     if (enCheckDamage(dp)) {
         if (enEDBSetDamage(dp)) {
-            ENEMY_STEP(7);
+            ENEMY_STEP(ENEMY_EDB_STATE_DAMAGE);
             return;
         }
         if (dp->sslv == 6 && dp->p_dist > 750.0f && enGetPlayerWeapon()) {
             
-            ENEMY_STEP(5);
+            ENEMY_STEP(ENEMY_EDB_STATE_SHOOT);
             return;
         }
     }
     switch (dp->sslv) {
         case 0:
             if (dp->edb.pcount >= enEDBGetPunchLimit()) {
-                ENEMY_STEP(5);
+                ENEMY_STEP(ENEMY_EDB_STATE_SHOOT);
                 return;
             }
             t = enEDBCanSeePlayer(dp, dp->scp->rot.y);
@@ -865,7 +883,7 @@ static void enEDBCtrlPunch(EnLOCAL_DATA* dp) {
             if (t == 3) {
                 if (enGetPlayerWeapon() == 8 && (shRandF() > enGetMode() * 0.2f)) {
                     
-                    ENEMY_STEP(1);
+                    ENEMY_STEP(ENEMY_EDB_STATE_AWAY);
                     break;
                 }
                 enEDBAnimeSet(dp, 8);
@@ -887,15 +905,15 @@ static void enEDBCtrlPunch(EnLOCAL_DATA* dp) {
                 && (dp->p_dist < 1000.0f)) {
             
                 if (dp->type == 0) {
-                    ENEMY_STEP(0);
+                    ENEMY_STEP(ENEMY_EDB_STATE_APPROACH);
                 }
                 else if (dp->scp->battle.hp_rate < 20.0f) {
-                    ENEMY_STEP(2);
+                    ENEMY_STEP(ENEMY_EDB_STATE_HIDDEN);
                 }
             }
             
             if ((dp->type == 0) && (enReduceTimer(dp) < 1)) {
-                ENEMY_STEP(1);
+                ENEMY_STEP(ENEMY_EDB_STATE_AWAY);
             }
             break;
         case 3:
@@ -912,10 +930,10 @@ static void enEDBCtrlPunch(EnLOCAL_DATA* dp) {
                     ENEMY_SUB_STEP(4);
                 }
                 else if (dp->type == 0) {
-                    ENEMY_STEP(1);
+                    ENEMY_STEP(ENEMY_EDB_STATE_AWAY);
                 }
                 else if (dp->edb.afford < 1) {
-                    ENEMY_STEP(3);
+                    ENEMY_STEP(ENEMY_EDB_STATE_ESCAPE);
                 } else {
                     ENEMY_SUB_STEP(5);
                 }
@@ -928,14 +946,14 @@ static void enEDBCtrlPunch(EnLOCAL_DATA* dp) {
             if (dp->anim_n == -1) {
                 enFlagResetCritical(dp);
                 if (dp->type == 0) {
-                    ENEMY_STEP(1);
+                    ENEMY_STEP(ENEMY_EDB_STATE_AWAY);
                 }
                 else if (dp->edb.afford < 1) {
-                    ENEMY_STEP(3);
+                    ENEMY_STEP(ENEMY_EDB_STATE_ESCAPE);
                 } else {
                     ENEMY_SUB_STEP(5);
                     if (enEDBCanSeePlayer(dp,dp->scp->rot.y) >= 2) {
-                        ENEMY_STEP(5);
+                        ENEMY_STEP(ENEMY_EDB_STATE_SHOOT);
                     }
                 }
             }
@@ -981,12 +999,12 @@ static void enEDBCtrlPunch(EnLOCAL_DATA* dp) {
     
             if (dp->scp->battle.hp_rate < 20.0f) {
                 if (dp->p_dist > 1500.0f) {
-                    ENEMY_STEP(2);
+                    ENEMY_STEP(ENEMY_EDB_STATE_HIDDEN);
                 } else if (enReduceTimer(dp) <= 0) {
-                    ENEMY_STEP(3);
+                    ENEMY_STEP(ENEMY_EDB_STATE_ESCAPE);
                 }
             } else {
-                ENEMY_STEP(5);
+                ENEMY_STEP(ENEMY_EDB_STATE_SHOOT);
             }
             break;
     }
@@ -999,7 +1017,7 @@ static void enEDBCtrlDamage(EnLOCAL_DATA* dp) {
         case 0:
             if (dp->type == 0 && enCheckSpray(dp) && enGetSprayPower() >= 2) {
                 
-                ENEMY_STEP(8);
+                ENEMY_STEP(ENEMY_EDB_STATE_ESCAPE2);
                 break;
             }
             enEDBAnimeReset(dp, enEDBGetDamageMotion(dp));
@@ -1017,38 +1035,38 @@ static void enEDBCtrlDamage(EnLOCAL_DATA* dp) {
             if ((dp->type == 1) && (enCheckDeath(dp))) {
                 
                 
-                enSoundStop(18203);
-                enSoundStop(18204);
-                enSoundStop(18205);
-                enSoundStop(18206);
+                enSoundStop(Sh2Sound_EnEDBGroan);
+                enSoundStop(Sh2Sound_EnEDBSmackAndLaugh);
+                enSoundStop(Sh2Sound_EnEDBDamaged);
+                enSoundStop(Sh2Sound_EnEDBGunFire2);
                 
-                enSoundCall(18207, 1.0f, ENEMY_POS());
+                enSoundCall(Sh2Sound_EnEDBDeath, 1.0f, ENEMY_POS());
                 
                 enKillCountUp(dp);
-                ENEMY_STEP(9);
+                ENEMY_STEP(ENEMY_EDB_STATE_DEAD);
             }
             
             else if (dp->anim_n == -1) {
                 if (dp->type == 0) {
                     if (enCheckDeath(dp)) {
-                        ENEMY_STEP(8);
+                        ENEMY_STEP(ENEMY_EDB_STATE_ESCAPE2);
                     } else {
                         int w = enGetPlayerWeapon();
                         if (w == 2 && enGetMode() > SH2_BATTLE_LEVEL_EASY) {
-                            ENEMY_STEP(5);
+                            ENEMY_STEP(ENEMY_EDB_STATE_SHOOT);
                         } else if (w == 6 && enGetMode() > SH2_BATTLE_LEVEL_EASY) {
-                            ENEMY_STEP(6);
+                            ENEMY_STEP(ENEMY_EDB_STATE_PUNCH);
                         } else {  
-                            ENEMY_STEP(1);
+                            ENEMY_STEP(ENEMY_EDB_STATE_AWAY);
                         }
                     }
                 }
                 else if (dp->edb.afford <= 0) {
-                    ENEMY_STEP(2);
+                    ENEMY_STEP(ENEMY_EDB_STATE_HIDDEN);
                 } else if (dp->p_dist < 1500.0f) {
-                    ENEMY_STEP(6);
+                    ENEMY_STEP(ENEMY_EDB_STATE_PUNCH);
                 } else {
-                    ENEMY_STEP(5);
+                    ENEMY_STEP(ENEMY_EDB_STATE_SHOOT);
                 }
             }
     
@@ -1063,7 +1081,7 @@ static void enEDBCtrlEscape2(EnLOCAL_DATA* dp) {
         if (enCheckSpray(dp)) {
             enReduceHP(dp);
         } else {
-            ENEMY_STEP(7);
+            ENEMY_STEP(ENEMY_EDB_STATE_DAMAGE);
             return;
         }
     }
