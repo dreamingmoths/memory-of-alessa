@@ -598,7 +598,7 @@ segments:
       - { start: 0x001a9aa0,    type: .data,      name: Chacter/m3_red                                   }
       - { start: 0x001a9ad0,    type: .data,      name: Chacter/m3_sc                                    }
       - { start: 0x001a9ae0,    type: .data,      name: Chacter/m3_scu                                   }
-      - { start: 0x001a9b10,    type: data,       name: Chacter/m3_wep                                   }
+      - { start: 0x001a9b10,    type: .data,      name: Chacter/m3_wep                                   }
       - { start: 0x001a9ba0,    type: .data,      name: Chacter_Draw/vifot/sh_kt_vif1ot2                 }
       - { start: 0x001a9bb0,    type: data,       name: Chacter_Draw/_3d_n                               }
       - { start: 0x001a9c30,    type: .data,      name: Chacter_Draw/clani                               }

@@ -1,11 +1,11 @@
 #include "Chacter/m3_wep.h"
-#include "sce/libvu0.h"
 #include "Chacter/m3_sc.h"
-#include "Chacter/chara_list.h"
 #include "Chacter/m3_play.h"
+#include "Chacter/chara_list.h"
+#include "sce/libvu0.h"
 #include "vec.h"
 
-/* static */ const AnimeInfo weapon_anim[9] = { // but does this belong here?
+static const AnimeInfo weapon_anim[9] = {
     // name,  frame, speed, start, end, loop, pad
     { 0x0000, 0,     0,     0,     0,   0,    0 }, // [0]
     { 0x1B59, 1,     0,     0,     0,   0,    0 }, // [1] handgun
@@ -18,43 +18,44 @@
     { 0x1B60, 1,     0,     7,     7,   0,    0 }  // [8] chainsaw
 };
 
-/* static */ void WeaponFunction(SubCharacter* this);
+static void WeaponFunction(SubCharacter* this);
+static void shGetJamesWeaponPos(sceVu0FVECTOR pos, sceVu0FVECTOR vec, int kind);
 
-/* static */ void WeaponFunction(SubCharacter* this) {
-    AnimeInfo* aip; // r16
-    float scale; // r29+0x30 how is this used?
+static void WeaponFunction(SubCharacter* this) {
+    AnimeInfo* aip;
+    float scale; // @note: present in DWARF but unused
 
     switch (this->step) {
         case 0:
             SCAnimeTypeSwitch(this, 0);
             switch (shCharacterGetModelID(this)) {
                 case WEAPON_HANDGUN_CHARA_KIND:
-                    aip = (AnimeInfo*)&weapon_anim[1];
+                    aip = (AnimeInfo*) &weapon_anim[1];
                     break;
                 case WEAPON_SHOTGUN_CHARA_KIND:
-                    aip = (AnimeInfo*)&weapon_anim[2];
+                    aip = (AnimeInfo*) &weapon_anim[2];
                     break;
                 case WEAPON_RIFLGUN_CHARA_KIND:
-                    aip = (AnimeInfo*)&weapon_anim[3];
+                    aip = (AnimeInfo*) &weapon_anim[3];
                     break;
                 case WEAPON_KAKUZAI_CHARA_KIND:
-                    aip = (AnimeInfo*)&weapon_anim[5];
+                    aip = (AnimeInfo*) &weapon_anim[5];
                     break;
                 case WEAPON_PIPE_CHARA_KIND:
-                    aip = (AnimeInfo*)&weapon_anim[6];
+                    aip = (AnimeInfo*) &weapon_anim[6];
                     break;
                 case WEAPON_SP_CHARA_KIND:
-                    aip = (AnimeInfo*)&weapon_anim[4];
+                    aip = (AnimeInfo*) &weapon_anim[4];
                     break;
                 case WEAPON_CSAW_CHARA_KIND:
-                    aip = (AnimeInfo*)&weapon_anim[8];
+                    aip = (AnimeInfo*) &weapon_anim[8];
                     break;
                 case WEAPON_NATA_CHARA_KIND:
-                    aip = (AnimeInfo*)&weapon_anim[7];
+                    aip = (AnimeInfo*) &weapon_anim[7];
                     break;
                 }
         
-        shCharacterAnimeSet(this, 0, 0, aip, (int)shCharacterGetAnimeAdrForPlay(this));
+        shCharacterAnimeSet(this, 0, 0, aip, (int) shCharacterGetAnimeAdrForPlay(this));
         this->step++;
         /* fallthrough */
         case 1:
@@ -64,14 +65,14 @@
 
 void shUpdateWeaponMatrixAfterAnime(SubCharacter* this, short kind) {
     SubCharacter* player;
-    sceVu0FMATRIX mat;
+    Matrix4 mat;
 
     
     if (this != NULL) {
         
-        GetPlayerPartsLocalMatrix(mat, 0x23);    
-        this->sk_top->src_m.d = mat;    
-        this->sk_top->src_t = *(Vector4*)mat[3];
+        GetPlayerPartsLocalMatrix(&mat, 35);    
+        this->sk_top->src_m.d = mat.d;    
+        this->sk_top->src_t = *(Vector4*) mat.d[3];
     
         player = shCharacterGetSubCharacter(kind, -1);        
         if (player != NULL) {
@@ -85,13 +86,113 @@ void shUpdateWeaponMatrixAfterAnime(SubCharacter* this, short kind) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_wep", shGetJamesWeaponPos);
+static void shGetJamesWeaponPos(sceVu0FVECTOR pos, sceVu0FVECTOR vec, int kind) {
+    sceVu0FVECTOR pos0; sceVu0FVECTOR pos1; 
+    sceVu0FVECTOR vec0; 
+    Matrix4 lw_mat; Matrix4 mat; 
+    u_char weapon;
+    SubCharacter* scp; 
+    shSkelton* stp;
+    sceVu0FVECTOR wep_range_test[9] = {
+        { 0.0f,     0.0f,     0.0f,     0.0f }, 
+        { 500.0f,   0.0f,     0.0f,     0.0f },
+        { 500.0f,   0.0f,     0.0f,     0.0f }, 
+        { 500.0f,   0.0f,     0.0f,     0.0f },
+        { 500.0f,   0.0f,     0.0f,     0.0f },
+        { 0.0f,     500.0f,   0.0f,     0.0f },
+        { 0.0f,     500.0f,   0.0f,     0.0f },
+        { 0.0f,     500.0f,   0.0f,     0.0f },
+        { 0.0f,     500.0f,   0.0f,     0.0f }
+    };
 
-void shGetJamesWeaponStartPos(float* pos, float* vec) {
+    
+    
+    
+    
+    
+    
+    weapon = PlayerGetJamesWeapon();
+    
+    scp = shCharacterGetSubCharacter((WEAPON_ID_START + weapon), -1);
+    
+    if (scp != NULL) {
+        lw_mat.d = scp->mat;
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        stp = scp->sk_top;
+        
+        switch (kind) {
+            case 0:
+                mat.d = stp->src_m.d;
+                shVectorCopy(pos0, stp->src_m.d[3]);
+                break;
+            case 1:
+                mat.d = stp->next->src_m.d;
+                shVectorCopy(pos0, stp->next->src_m.d[3]);
+                break;
+        }
+        mat.d[3][0] = mat.d[3][1] = mat.d[3][2] = 0.0f;
+        mat.d[3][3] = 1.0f;
+        
+        sceVu0ApplyMatrix(pos0, &lw_mat, pos0);
+        shVectorCopy(pos, pos0);
+
+        switch (kind) {
+            case 0:
+                mat = stp->next->src_m;
+                shVectorCopy(pos1, stp->next->src_m.d[3]);
+                mat.d[3][0] = mat.d[3][1] = mat.d[3][2] = 0.0f;
+                mat.d[3][3] = 1.0f;
+                break;
+            case 1:
+                sceVu0CopyVector(pos1, wep_range_test[(u_char) sh2jms.weapon]);
+                sceVu0ApplyMatrix(pos1, &mat, pos1);
+                pos1[0] += stp->next->src_m.d[3][0];
+                pos1[1] += stp->next->src_m.d[3][1];
+                pos1[2] += stp->next->src_m.d[3][2];
+                pos1[3] = stp->next->src_m.d[3][3];
+                break;
+        }
+
+        sceVu0ApplyMatrix(pos1, &lw_mat, pos1);
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        shSubVector(vec0, pos1, pos0);
+        shNormalizeVector(vec0, vec);
+}}
+
+void shGetJamesWeaponStartPos(sceVu0FVECTOR pos, sceVu0FVECTOR vec) {
     shGetJamesWeaponPos(pos, vec, 0);
 }
 
-void shGetJamesWeaponEndPos(float* pos, float* vec) {
+void shGetJamesWeaponEndPos(sceVu0FVECTOR pos, sceVu0FVECTOR vec) {
     shGetJamesWeaponPos(pos, vec, 1);
 }
 
