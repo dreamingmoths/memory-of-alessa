@@ -1,20 +1,20 @@
 MEMORY
 {
 	main	(RWX) : ORIGIN = 0x0100000,	  LENGTH = 0x0
-	heap	(RW)  : ORIGIN = 0x1FA0000,   LENGTH = 0x0
-	aee.bin (RWX) : ORIGIN = 0x1F01E00,   LENGTH = 0x0 > aee.bin
-	aew.bin (RWX) : ORIGIN = 0x1F01E00,   LENGTH = 0x0 > aew.bin
-	aex.bin (RWX) : ORIGIN = 0x1F01E00,   LENGTH = 0x0 > aex.bin
-	aey.bin (RWX) : ORIGIN = 0x1F01E00,   LENGTH = 0x0 > aey.bin
-	aot.bin (RWX) : ORIGIN = 0x1F01E00,   LENGTH = 0x0 > aot.bin
-	ast.bin (RWX) : ORIGIN = 0x1F01E00,   LENGTH = 0x0 > ast.bin
-	awx.bin (RWX) : ORIGIN = 0x1F01E00,   LENGTH = 0x0 > awx.bin
-	awy.bin (RWX) : ORIGIN = 0x1F01E00,   LENGTH = 0x0 > awy.bin
-	fst.bin (RWX) : ORIGIN = 0x1F01E00,   LENGTH = 0x0 > fst.bin
-	obs.bin (RWX) : ORIGIN = 0x1F01E00,   LENGTH = 0x0 > obs.bin
-	toi.bin (RWX) : ORIGIN = 0x1F01E00,   LENGTH = 0x0 > toi.bin
-	twe.bin (RWX) : ORIGIN = 0x1F01E00,   LENGTH = 0x0 > twe.bin
-	xxx.bin (RWX) : ORIGIN = 0x1F01E00,   LENGTH = 0x0 > xxx.bin
+	aee.bin (RWXO) : ORIGIN = AFTER(main),   LENGTH = 0x0 > aee.bin
+	aew.bin (RWXO) : ORIGIN = AFTER(main),   LENGTH = 0x0 > aew.bin
+	aex.bin (RWXO) : ORIGIN = AFTER(main),   LENGTH = 0x0 > aex.bin
+	aey.bin (RWXO) : ORIGIN = AFTER(main),   LENGTH = 0x0 > aey.bin
+	aot.bin (RWXO) : ORIGIN = AFTER(main),   LENGTH = 0x0 > aot.bin
+	ast.bin (RWXO) : ORIGIN = AFTER(main),   LENGTH = 0x0 > ast.bin
+	awx.bin (RWXO) : ORIGIN = AFTER(main),   LENGTH = 0x0 > awx.bin
+	awy.bin (RWXO) : ORIGIN = AFTER(main),   LENGTH = 0x0 > awy.bin
+	fst.bin (RWXO) : ORIGIN = AFTER(main),   LENGTH = 0x0 > fst.bin
+	obs.bin (RWXO) : ORIGIN = AFTER(main),   LENGTH = 0x0 > obs.bin
+	toi.bin (RWXO) : ORIGIN = AFTER(main),   LENGTH = 0x0 > toi.bin
+	twe.bin (RWXO) : ORIGIN = AFTER(main),   LENGTH = 0x0 > twe.bin
+	xxx.bin (RWXO) : ORIGIN = AFTER(main),   LENGTH = 0x0 > xxx.bin
+	heap	(RW)   : ORIGIN = AFTER(main, aee.bin, aew.bin, aex.bin, aey.bin, aot.bin, ast.bin, awx.bin, awy.bin, fst.bin, obs.bin, toi.bin, twe.bin, xxx.bin),   LENGTH = 0x0
 }
 
 KEEP_SECTION
@@ -27,15 +27,13 @@ KEEP_SECTION
 
 SECTIONS
 {
-	_heap_size = 0x10000;
-	_stack = 0x1FB0000;
+	_heap_size	= -1;
+	_stack	= -1;
 	_stack_size	= 0x4ff00;
 	_root = 0x1000b0;
 
 	.main	:
 	{
-		_ovl_start_addr      = 0x01F01E00;
-		_ovl_align_addr		 = 0x01F08E00;
 		## linker symbols for overlays deleted from the prototype ##
 		stage_town_west      = 0x01F07060;
 		stage_bowling        = 0x01F02A80;
@@ -85,14 +83,14 @@ SECTIONS
 		__bss_size	= __bss_end - __bss_start;
 		.	= ALIGN(0x80);
 
-	}	>	main
 
-	.heap	:
-	{
-		#	to get the address for heap
-		end	= .;
-		_end	= .;
-	}	>	heap
+		_ovl_start_addr      = .;
+
+		# @todo how was this computed? game has 0x01F08E00
+		# check other versions maybe?
+		_ovl_align_addr		 = 0;
+
+	}	>	main
 
 	.aot.bin :
 	{
@@ -329,4 +327,11 @@ SECTIONS
         stg_ovservation.c.o (.bss)
         stg_ovservation_bss_0x1F02EB0.bss.s.o (.bss)
 	}	>	obs.bin
+
+	.heap	:
+	{
+		#	to get the address for heap
+		end	= .;
+		_end	= .;
+	}	>	heap
 }
