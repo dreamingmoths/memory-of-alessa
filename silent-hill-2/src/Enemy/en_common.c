@@ -447,7 +447,7 @@ int enGetWorldCondition(void) {
 
 int enGetPlace(void) {
     u_int ret = 0;
-    int place = stage->glb_crd; // r2
+    int place = stage->glb_crd; 
     
     switch (place) {
         case Glb_crd_apart:
@@ -470,7 +470,7 @@ int enGetPlace(void) {
 
 int enGetStage(void) {
     int ret = 0;
-    int s = stage->glb_crd; // r2
+    int s = stage->glb_crd;
     switch (s) { 
         case Glb_crd_forest:
             ret = 0;
@@ -500,7 +500,7 @@ int enGetMode(void) {
     return playing.battle_level;
 }
 
-int enCheckDarkOrBright(SubCharacter* scp /* r2 */) {
+int enCheckDarkOrBright(SubCharacter* scp) {
     return sh2gfw_Check_CharaDarkOrBright(scp);
 }
 
@@ -550,7 +550,7 @@ int enCheckWater(EnLOCAL_DATA* dp) {
 
 }
 
-void enSetBattleTarget(EnLOCAL_DATA* dp /* r16 */, u_int type /* r2 */) {
+void enSetBattleTarget(EnLOCAL_DATA* dp, u_int type) {
     dp->scp->battle.target = shBattleGetTargetHuman(dp->scp, type);
 }
 
@@ -581,8 +581,8 @@ void enSetHP(EnLOCAL_DATA* dp, float hp, float endurance) {
     bi->damage = 0.0f;
 }
 
-float enReduceHP(EnLOCAL_DATA* dp /* r2 */) {
-    shBattleInfo* bi = &dp->scp->battle; // r16
+float enReduceHP(EnLOCAL_DATA* dp) {
+    shBattleInfo* bi = &dp->scp->battle;
     
     bi->hp -= bi->damage;
     if (bi->hp < 0.0f) {
@@ -597,8 +597,8 @@ float enReduceHP(EnLOCAL_DATA* dp /* r2 */) {
     return dp->endurance;
 }
 
-float enAddHP(EnLOCAL_DATA* dp /* r2 */, float n /* r29 */) {
-    shBattleInfo* bi = &dp->scp->battle; // r16
+float enAddHP(EnLOCAL_DATA* dp, float n) {
+    shBattleInfo* bi = &dp->scp->battle;
     if ((bi->hp += n) > bi->hp_max) {
         bi->hp = bi->hp_max;
     }
@@ -610,9 +610,9 @@ float enAddHP(EnLOCAL_DATA* dp /* r2 */, float n /* r29 */) {
     return bi->hp;
 }
 
-float enAddEnduranceDT(EnLOCAL_DATA* dp /* r17 */, float n /* r20 */) {
-    shBattleInfo* bi = &dp->scp->battle; // r16
-    float en; // r29+0x40
+float enAddEnduranceDT(EnLOCAL_DATA* dp, float n) {
+    shBattleInfo* bi = &dp->scp->battle;
+    float en;
 
     en = dp->endurance + (n * shGetDT());
     if (en > dp->endurance_max) {
@@ -626,7 +626,7 @@ float enAddEnduranceDT(EnLOCAL_DATA* dp /* r17 */, float n /* r20 */) {
 
 //#line 777
 int enCheckDamage(EnLOCAL_DATA* dp) {
-   shBattleInfo * bi = &dp->scp->battle;
+   shBattleInfo* bi = &dp->scp->battle;
    if (bi->damage == 0.0f) {
         dp->d_count = (char) 0;
         return 0;
@@ -744,8 +744,8 @@ void enAttackStart(EnLOCAL_DATA* dp) {
     ENEMY_FLAG_SET(ENEMY_FLAG_2);
 }
 
-int enAttackCheck(EnLOCAL_DATA* dp /* r2 */, int ID /* r2 */) {
-    int result; // r16
+int enAttackCheck(EnLOCAL_DATA* dp, int ID) {
+    int result;
     if (!ENEMY_FLAG_CHECK(ENEMY_FLAG_2)) return 0;
     result = dp->scp->battle.atk_result;
     if (result != NULL) {
@@ -795,7 +795,7 @@ void enSleepOut(EnLOCAL_DATA* dp) {
     ENEMY_BATTLE_FLAG_SET(MOVED_FLAG);
 }
 
-void enKillCountUp(EnLOCAL_DATA* dp /* r2 */) {
+void enKillCountUp(EnLOCAL_DATA* dp) {
     GameKillEnemyCountUp(dp->last_atk);
 }
 
@@ -803,7 +803,7 @@ float* enGetPlayerPos(EnLOCAL_DATA* dp) {
     if (dp->scp->battle.target == sh2jms.player) {
         return &sh2jms.column_mov.p;
     }
-    return (float*)&dp->scp->battle.target->pos;
+    return (float*) &dp->scp->battle.target->pos;
 }
 
 float enGetPlayerDistance(EnLOCAL_DATA* dp) {
@@ -821,7 +821,7 @@ int enGetPlayerWeapon(void) {
 }
 
 int enCheckPlayerWeapon(void) {
-    switch ((u_char)sh2jms.weapon) {
+    switch ((u_char) sh2jms.weapon) {
         case 1:
         case 2:
         case 3: return 1;            
@@ -1772,38 +1772,35 @@ void enGetSkeletonMatrix(float (*mat)[4], EnLOCAL_DATA* dp, int n) {
 }
 
 #ifdef HOLY_CANDLE
-int enGetDamageMotion(EnLOCAL_DATA* dp) { // @note: left like this since I dont know how those variables were used
+int enGetDamageMotion(EnLOCAL_DATA* dp) { // @todo: fix rodata (?)
     shBattleInfo* bi; // r16   
     int m; // r18
     int id; // r2
     int dd; // r2    
     float a; // r29+0x40
     
-    int var_s2;
-    int var_v0;
-
     bi = &dp->scp->battle;
     a = shAngleRegulate(shAtanV(&bi->vec) - dp->scp->rot.y);
     if (shFloatAbs(a) > QUARTER_TURN) {
-        var_v0 = 0;
+        dd = 0;
     } else {
-        var_v0 = 1;
+        dd = 1;
     }
 
     switch (dp->last_atk) {
         case 2:
         case 1:
         case 36:
-            var_s2 = 5;
+            m = 5;
             break;
         case 4:
         case 6:
-            var_s2 = var_v0 + 6;
+            m = dd + 6;
             break;
         case 23:
             bi->shock = 0.0f;
             dp->hb_s = 0.0f;
-            /* fallthrough */
+
         case 12:
         case 13:
         case 15:
@@ -1815,46 +1812,46 @@ int enGetDamageMotion(EnLOCAL_DATA* dp) { // @note: left like this since I dont 
         case 46:
         case 50:
             if (a < 0.0f) {
-                var_s2 = 8;
+                m = 8;
             } else {
-                var_s2 = 9;
+                m = 9;
             }
             break;
         case 14:
         case 17:
-            var_s2 = 0xA;
+            m = 10;
             break;
         case 18:
         case 41:
         case 49:
-            var_s2 = var_v0 + 0xB;
+            m = dd + 11;
             bi->shock = 0.0f;
             dp->hb_s = 0.0f;
             break;
         case 19:
         case 20:
             if (a < 0.0f) {
-                var_s2 = 0x11;
+                m = 17;
             } else {
-                var_s2 = 0x12;
+                m = 18;
             }
             break;
         case 21:
         case 22:
         case 45:
-            var_s2 = 0x13;
+            m = 19;
             break;
         case 24:
-            var_s2 = 0xD;
+            m = 13;
             bi->shock = 0.0f;
             dp->hb_s = 0.0f;
             break;
         default:
-            var_s2 = 5;
+            m = 5;
             printf("Illegal damage type!(%d)\n", dp->last_atk);
             break;
     }
-    return var_s2;
+    return m;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/Enemy/en_common", enGetDamageMotion)
@@ -1961,7 +1958,7 @@ INCLUDE_ASM("asm/nonmatchings/Enemy/en_common", enGetLieDirection)
 void enAnimeSet(EnLOCAL_DATA* dp /* r17 */, int anim /* r18 */, int id /* r16 */) {
     enAnimeRestart(dp);
     dp->anim = anim;
-    dp->anim_s = 0x1000;
+    dp->anim_s = 4096;
     dp->anim_n = 0;
     dp->anim_loop = 0;
     dp->anim_step = 0;
@@ -1978,7 +1975,7 @@ void enAnimeSetDirectFrame(EnLOCAL_DATA* dp, int anim, int id, int frame) {
     AnimeInfo* ai; // r2    
     enAnimeRestart(dp);
     dp->anim = anim;
-    dp->anim_s = 0x1000;
+    dp->anim_s = 4096;
     dp->anim_loop = 0;
     dp->anim_step = 0;
     ENEMY_FLAG_UNSET((ENEMY_FLAG_14 | ENEMY_FLAG_7));
@@ -2075,18 +2072,17 @@ void enAnimeExec(EnLOCAL_DATA* dp /* r22 */, EnANIME_DATA * pa /* r21 */, short 
 }
 
 #line 2633
-void enSetTrans(EnLOCAL_DATA* dp /* r16 */) {
-    EnSKELETON_DATA* sd = &EnSkeletonData + dp->kind; // r17
-    float vec1[4]; /* r29+0x30 */ float vec2[4]; /* r29+0x40 */
+void enSetTrans(EnLOCAL_DATA* dp) {
+    EnSKELETON_DATA* sd = &EnSkeletonData[dp->kind];
+    sceVu0FVECTOR vec1; sceVu0FVECTOR vec2;
     if (sd->rate != 0.0f) {
         enGetSkeletonVector(vec1, dp, sd->num1);
         enGetSkeletonVector(vec2, dp, sd->num2);
-        vec_add(vec1, vec2, vec1);
-        vec_scale(sd->rate, vec1, vec1);
+        shAddVector(vec1, vec1, vec2);
+        shScaleVector(vec1, vec1, sd->rate);
         dp->tx = vec1[0];
         dp->tz = vec1[2];
-    }
-}
+}}
 
 void enSetTransN(EnLOCAL_DATA* dp, int n) {
     sceVu0FVECTOR vec;
@@ -2165,7 +2161,7 @@ void enEfctPoisonFog(float* pos /* r2 */, float* vec /* r2 */) {
 }
 
 void enSetBlur(void) {
-    sh2gfw_Set_FilterBlur(0x60); // 96
+    sh2gfw_Set_FilterBlur(96);
 }
 
 void enSetFadeOut(void) {
@@ -2434,7 +2430,7 @@ void enEventDriven(int event, int id) {
             break;
         case 4:
             for (i = 0; i < ENEMY_MAX; i++, dp++) {
-                if (dp->kind == 5 && dp->mlv == 4) {
+                if (dp->kind == EnKIND_ONI && dp->mlv == 4) {
                     dp->slv = event;
                     dp->sslv = id;
                 }
