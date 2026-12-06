@@ -67,7 +67,7 @@ segments:
       - { start: 0x0002c4e0,    type: c,          name: Chacter_Draw/model3_vu1_n                        }
       - { start: 0x0002e4c0,    type: c,          name: Chacter_Draw/model_common                        }
       - { start: 0x0002e540,    type: c,          name: Chacter_Draw/model_n                             }
-      - { start: 0x0002e580,    type: asm,        name: Chacter_Draw/sh2gfw_CharacterOT                  }
+      - { start: 0x0002e580,    type: c,          name: Chacter_Draw/sh2gfw_CharacterOT                  }
       - { start: 0x0002e8d0,    type: c,          name: Chacter_Draw/sh2gfw_Draw_Character               }
       - { start: 0x0002f7a0,    type: asm,        name: Chacter_Draw/sh2gfw_md_spclmapping               }
       - { start: 0x0002fad0,    type: c,          name: Chacter_Draw/sh2gfw_model_light                  }
@@ -886,7 +886,7 @@ segments:
       - { start: 0x0028dee0,    type: .rodata,    name: Chacter_Draw/light_n                             }
       - { start: 0x0028dfd0,    type: rodata,     name: Chacter_Draw/model3_vu0_n_0x28dfd0               }
       - { start: 0x0028e0b0,    type: .rodata,    name: Chacter_Draw/model3_vu1_n                        }
-      - { start: 0x0028e2c0,    type: rodata,     name: Chacter_Draw/sh2gfw_CharacterOT                  }
+      - { start: 0x0028e2c0,    type: .rodata,    name: Chacter_Draw/sh2gfw_CharacterOT                  }
       - { start: 0x0028e2e0,    type: .rodata,    name: Chacter_Draw/sh2gfw_model_light                  }
       - { start: 0x0028e380,    type: .rodata,    name: Collision/cl_main                                }
       - { start: 0x0028e510,    type: .rodata,    name: Effect/ef_broken_glass                           }
@@ -1158,7 +1158,7 @@ segments:
       - { vram:  0x00419fa8,    type: bss,        name: bss_0x0419fa8                                    }
       - { vram:  0x0041ac68,    type: .bss,       name: Chacter_Draw/model3_vu1_n                        }
       - { vram:  0x0041bf10,    type: .bss,       name: Chacter_Draw/model_common                        }
-      - { vram:  0x00438588,    type: bss,        name: Chacter_Draw/sh2gfw_CharacterOT                  }
+      - { vram:  0x00438588,    type: .bss,       name: Chacter_Draw/sh2gfw_CharacterOT                  }
       - { vram:  0x004896c0,    type: bss,        name: Chacter_Draw/sh2gfw_Draw_Character               }
       - { vram:  0x00489740,    type: bss,        name: Chacter_Draw/sh2gfw_model_light                  }
       - { vram:  0x00489ba0,    type: .bss,       name: Collision/cl_main                                }
