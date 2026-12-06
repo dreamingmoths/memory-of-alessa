@@ -181,7 +181,7 @@ void mizResetUntouchWithoutKnee(shSkelton* stp) {
 }
 
 void MariaSetUntouchWithoutNeck(shSkelton* stp) {
-    int i; // r5
+    int i;
 
     for (i = 0; stp->next != NULL; stp = stp->next, i++)
         if (i != MariaSkeleton_Neck && i != MariaSkeleton_Head)
@@ -189,7 +189,7 @@ void MariaSetUntouchWithoutNeck(shSkelton* stp) {
 }
 
 void MariaResetUntouchWithoutNeck(shSkelton* stp) {
-    int i; // r5
+    int i;
 
     for (i = 0; stp->next != NULL; stp = stp->next, i++)
         if (i != MariaSkeleton_Neck && i != MariaSkeleton_Head)
