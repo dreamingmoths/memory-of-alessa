@@ -27,6 +27,15 @@ static inline void shSubVector(sceVu0FVECTOR v0, sceVu0FVECTOR v1, sceVu0FVECTOR
 	": : "r" (v0) , "r" (v1), "r" (v2) : "memory");
 }
 
+static inline void shSubVectorXyz(sceVu0FVECTOR v0, sceVu0FVECTOR v1, sceVu0FVECTOR v2) {
+    asm volatile("\
+	lqc2      vf4,0x0(%1)\n\
+	lqc2      vf5,0x0(%2)\n\
+	vsub.xyz  vf4,vf4,vf5\n\
+	sqc2      vf4,0x0(%0)\n\
+	": : "r" (v0) , "r" (v1), "r" (v2) : "memory");
+}
+
 static inline void shScaleVector(sceVu0FVECTOR v0, sceVu0FVECTOR v1, float t) {
     asm volatile("\
         mfc1        t7,  %2;\

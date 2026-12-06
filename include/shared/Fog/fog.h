@@ -5,7 +5,7 @@
 
 #define WALL_MAX 188
 #define PART_MAX 700
-#define OBJ_MAX 168
+#define OBJ_MAX  168
 
 typedef struct FOG_PART_DATA {
     // total size: 0x60
@@ -118,19 +118,19 @@ typedef struct FOG_PACK_WORK {
 
 typedef struct FOG_WALL_DATA {
     // total size: 0x40
-    float normal[4]; // offset 0x0, size 0x10
-    float v0[4];     // offset 0x10, size 0x10
-    float min[4];    // offset 0x20, size 0x10
-    float max[4];    // offset 0x30, size 0x10
+    sceVu0FVECTOR normal; // offset 0x0, size 0x10
+    sceVu0FVECTOR v0;     // offset 0x10, size 0x10
+    sceVu0FVECTOR min;    // offset 0x20, size 0x10
+    sceVu0FVECTOR max;    // offset 0x30, size 0x10
 } FOG_WALL_DATA;
 
 typedef struct FOG_OBJ_DATA {
     // total size: 0x30
-    float pos[4]; // offset 0x0, size 0x10
-    float mv[4];  // offset 0x10, size 0x10
-    int type;     // offset 0x20, size 0x4
-    float rer;    // offset 0x24, size 0x4
-    u_long id;    // offset 0x28, size 0x4
+    sceVu0FVECTOR pos; // offset 0x0, size 0x10
+    sceVu0FVECTOR mv;  // offset 0x10, size 0x10
+    int type;          // offset 0x20, size 0x4
+    float rer;         // offset 0x24, size 0x4
+    u_long id;         // offset 0x28, size 0x4
 } FOG_OBJ_DATA;
 
 typedef struct FOG_COLIS_HEAD {

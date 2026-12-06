@@ -4,6 +4,27 @@
 #include "sh2_common.h"
 #include "shared/Fog/fog.h"
 
+typedef enum {
+    WindKind_RandomXz01     = 1,
+    WindKind_Still          = 2,
+    WindKind_RandomXz03     = 3,
+    WindKind_FastRandomX    = 4,
+    WindKind_Circular05     = 5,
+    WindKind_Circular06     = 6,
+    WindKind_Circular07     = 7,
+    WindKind_Circular08     = 8,
+    WindKind_Circular09     = 9,
+    WindKind_Circular10     = 10,
+    WindKind_Circular11     = 11,
+    WindKind_Circular12     = 12,
+    WindKind_GentleBreeze   = 13,
+    WindKind_RandomXyz14    = 14,
+    WindKind_SlowCircular   = 15,
+    WindKind_SlowerRandomXz = 16,
+    WindKind_SlowRandomXz   = 17,
+    WindKind_RandomXyz18    = 18,
+} WindKind;
+
 void fogInit(void);
 
 void fog_set_defpacket(void);

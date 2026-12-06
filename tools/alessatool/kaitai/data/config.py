@@ -217,6 +217,12 @@ SH2_DATA: DataTable = [
     SimpleData(name="item_size",                            type="<80f",                               pattern=[80]                   ),
     SimpleData(name="tex_457",                              type="<240h",                              pattern=[80, 3]                ),
     SimpleData(name="item_list_459",                        type="<80i",                               pattern=[80]                   ),
+    StructData(name="@930_0x002AB510",                      type=Sh2.SceGifTag,                        count=1                        ),
+    StructData(name="@931_0x002AB520",                      type=Sh2.SceGifTag,                        count=1                        ),
+    StructData(name="fog_asm_data1",                        type=Sh2.FogAsmData1,                      count=1                        ),
+    StructData(name="fog_asm_data2",                        type=Sh2.FogAsmData2,                      count=1                        ),
+#   StructData(name="fog_asm_data_p",                       type=Sh2.FogAsmDataP,                      count=1                        ),
+    StructData(name="fog_asm_data3",                        type=Sh2.FogAsmData3,                      count=1                        ),
 ]
 
 SH3_DATA: DataTable = []

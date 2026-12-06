@@ -1,9 +1,16 @@
 #include "sh2_common.h"
+#include "SH2_common/sh_vu0.h"
+
+#include "vec.h"
+#include "gs.h"
+
+#include "sce/libgraph.h"
+
 #include "shared/Fog/fog.h"
 #include "Fog/fog.h"
-#include "SH2_common/sh_vu0.h"
+#include "Fog/spack.h"
+
 #include "Font/fj_man.h"
-#include "vec.h"
 
 #pragma force_active on
 #pragma fast_fptosi on
@@ -17,31 +24,117 @@ extern /* static */ FOG_ASM_DATA2 fog_asm_data2; // size: 0x70, address: 0x2AB47
 extern /* static */ FOG_ASM_DATA_P fog_asm_data_p; // size: 0x20, address: 0x2AB4E0
 extern /* static */ FOG_ASM_DATA3 fog_asm_data3; // size: 0x10, address: 0x2AB500
 
+#line 85
 void fogInit(void) {
     shQzero(&fwork, sizeof fwork);
     shQzero(&fwork2, sizeof fwork2);
+    
     if (!pwork.pk_env) {
         fog_set_defpacket();
     }
-    fog_asm_data_p.packet = UNCACHED(&pwork);
+    
+    fog_asm_data_p.packet = (u_long128*) UNCACHED(&pwork);
+    
     fogSetAreaEnvironment();
     fogSetCollision();
-    fogSetColor(0x80, 0x80, 0x80, 0x80);
+    
+    fogSetColor(128, 128, 128, 128);
+    
     fogInitScreen();
 }
 
-INCLUDE_RODATA("asm/nonmatchings/Fog/fog", @966_0x0038E910);
+#line 105
+void fog_set_defpacket(void) {
+    u_long giftag[2]  = { SCE_GIF_SET_TAG(0, SCE_GS_TRUE, SCE_GS_FALSE, 0, SCE_GS_TRUE, 15),
+                          GIF_REGLIST(SCE_GS_PRIM, SCE_GS_RGBAQ, SCE_GS_ST, SCE_GS_XYZ3, SCE_GS_RGBAQ, SCE_GS_ST, SCE_GS_XYZ3, SCE_GS_ST, SCE_GS_XYZ2, SCE_GS_ST, SCE_GS_XYZ2, SCE_GS_ST, SCE_GS_XYZ2, SCE_GS_ST, SCE_GS_XYZ2) }; // r29+0x30
+    u_long giftag2[2] = { SCE_GIF_SET_TAG(0, SCE_GS_TRUE, SCE_GS_FALSE, 0, SCE_GS_TRUE, 6),
+                          GIF_REGLIST(SCE_GS_PRIM, SCE_GS_RGBAQ, SCE_GS_ST, SCE_GS_XYZ3, SCE_GS_ST, SCE_GS_XYZ2) }; // r29+0x40
+    int i; // r16
+    u_long128* pos; // r17
+    u_long128* epos; // r16
 
-INCLUDE_ASM("asm/nonmatchings/Fog/fog", fog_set_defpacket);
+    SyncDCache(&pwork, &pwork.pk_env);
+    InvalidDCache(&pwork, &pwork.pk_env);
+    pos = pwork.packet;
+    for (i = 0; i < 700; i++) {
+        // send a lot of triangle fans
+        spkStartPacketS(pos);
+        spkOpenGiftagS(&giftag);
+        
+        (*spack.pos++) = SCE_GS_SET_PRIM(SCE_GS_PRIM_TRIFAN, 
+                                         SCE_GS_TRUE /* gouraud */, 
+                                         SCE_GS_TRUE /* texture mapping */, 0, 
+                                         SCE_GS_TRUE /* alpha blending */, 0, 0, 0, 0);
+        (*spack.pos++) = SCE_GS_SET_RGBAQ(128, 128, 128, 128, FLOAT_ONE);
+        spack.pos += 2;
+        (*spack.pos++) = SCE_GS_SET_RGBAQ(128, 128, 128, 0, FLOAT_ONE);
+        spack.pos += 10;
+        spkCloseGiftagS();
+        pos = spkEndPacketS();
+    }
+    
+    pwork.pk_screen = pos;
+    spkStartPacketS(pos);
+    spkOpenGiftagS(&giftag2);
+    
+    (*spack.pos++) = SCE_GS_SET_PRIM(SCE_GS_PRIM_SPRITE, 
+                                     SCE_GS_FALSE /* no gouraud */, 
+                                     SCE_GS_TRUE /* texture mapping */, 0, 
+                                     SCE_GS_TRUE /* alpha blending */, 0, 0, 0, 0);
+    (*spack.pos++) = SCE_GS_SET_RGBAQ(128, 128, 128, 128, FLOAT_ONE);
+    spack.pos++;
+    (*spack.pos++) = SCE_GS_SET_XYZ3(X_COORD(64), Y_COORD(-16), 0xFFFFFF);
+    
+    spack.pos++;
+    (*spack.pos++) = SCE_GS_SET_XYZ3(X_COORD(576), Y_COORD(496), 0xFFFFFF);
+    
+    spkCloseGiftagS();
+    pos = spkEndPacketS();
+    
+    pwork.pk_env = pos;
+    spkStartPacketS(pos);
+    spkOpenDGiftagS(SCE_GIF_SET_TAG(0, SCE_GS_TRUE, 0, 0, SCE_GIF_PACKED, 1), SCE_GIF_PACKED_AD);
+    spkAddressData(0, SCE_GS_TEXFLUSH);
+    spkAddressData(SCE_GS_FALSE, SCE_GS_PABE);
+    spkAddressData(SCE_GS_CLAMP, SCE_GS_COLCLAMP);
+    
+    spkAddressData(
+        SCE_GS_SET_ZBUF(0xE0000 / 2048, SCE_GS_PSMZ16S, SCE_GS_TRUE),
+        SCE_GS_ZBUF_1
+    );
+    spkCloseGiftagS();
+    pos = spkEndPacketS();
+    
+    epos = pos;
+    spkStartPacketS(pos);
+    spkOpenDGiftagS(SCE_GIF_SET_TAG(0, 0, 0, 0, SCE_GIF_PACKED, 1), SCE_GIF_PACKED_AD);
+    pwork.pk_tex0 = spack.pos;
+    
+    spkAddressData(0, SCE_GS_TEX0_1);
+    spkAddressData(0, SCE_GS_CLAMP_1);
+    spkAddressData(SCE_GS_SET_ALPHA(0, 1, 0, 1, 0), SCE_GS_ALPHA_1);
+    spkAddressData(SCE_GS_SET_TEX1(1 /* fixed LOD */, 0 /* no mip */, SCE_GS_LINEAR, SCE_GS_LINEAR, 0, /* L */ 0, /* K */ -1), SCE_GS_TEX1_1);
+    spkAddressData(SCE_GS_SET_TEST_1(0, 0, 0, 0, 0, 0, SCE_GS_TRUE /* depth test */, SCE_GS_DEPTH_GEQUAL), SCE_GS_TEST_1);
 
+    
+    #define FOG_PACKET_SIZE(_packet) ((u_int) MAIN_RAM_POINTER(_packet) - (u_int) &pwork)
+    #define TO_KILOBYTES(_bytes) ((_bytes) / 1024 + (((_bytes) % 1024) ? 1 : 0))
+    
+    
+    #line 183
+    spkCloseGiftagS();
+    pos = spkEndPacketS();
+    spkSetEnvPacket(epos, 1);
+
+    
+    printf("fog packet size = %#x(%dkb)\n",  FOG_PACKET_SIZE(pos), TO_KILOBYTES(FOG_PACKET_SIZE(pos)));
+}
+
+#line 195
 void fogSetEnvironment(FOG_ENV_DATA* edata) {
-    float d; // r1
-    float m; // r20
-    u_char f; // r16
-    u_char f2; // r17
-    char Double; // r2
-    int old; // r2
-
+    float d, m; // r1
+    u_char f, f2; // r16
+    char Double; /* r2 */
     if (edata == fwork.EnvNow) {
         if ((fwork.WindTimer -= shGetDF()) <= 0) {
             fogChangeWind(fwork.WindDef);
@@ -60,7 +153,6 @@ void fogSetEnvironment(FOG_ENV_DATA* edata) {
     if (edata->MaxPos > 2000.0f + fwork.MaxPos) f2 = 1;
     fwork.MaxPos = m;
     fog_asm_data1.maxpos = m;
-
     fog_asm_data1.maxpos_x2 = 2.0f * m;
     fog_asm_data1.screendiv = 4.0f / m;
     fog_asm_data1.r_maxpos = 2.0f / m;
@@ -79,14 +171,15 @@ void fogSetEnvironment(FOG_ENV_DATA* edata) {
     fwork.FloorY = d;
     fog_asm_data2.floor_y = d;
     fwork.WaterY = edata->WaterY;
-    
-    old = fwork.WindDef;
-    fwork.WindDef = edata->WindDef;
-    if (fwork.WindDef != old) {
-        if (fwork.Global == 5) {
-            fogInitWind();
-        } else {
-            fogChangeWind(fwork.WindDef);
+    {
+        int old = fwork.WindDef;
+        fwork.WindDef = edata->WindDef;
+        if (fwork.WindDef != old) {
+            if (fwork.Global == 5) {
+                fogInitWind();
+            } else {
+                fogChangeWind(fwork.WindDef);
+            }
         }
     }
     if (f & 1) {
@@ -125,113 +218,109 @@ void fogSetEnvironment(FOG_ENV_DATA* edata) {
     if (f2) fogInitParticle();
 }
 
+#line 285
 void fogInitScreen(void) {
     fogInitWind();
     fogInitParticle();
     fogInitParticle2();
 }
 
+#line 294
 void fogInitWind(void) {
     shVectorZero(fwork.WindV);
     fogChangeWind(fwork.WindDef);
-    shFill(&fwork.GridDense, 0x3f800000 /* 1.0f */, 512);
+    shFill(&fwork.GridDense, FLOAT_ONE, 512);
 }
 
+#line 304
 void fogChangeWind(int wind) {
-    float* Wind;      // r2
-    float* Wind2;     // r2
-    float WindSpeed;  // r29+0x40
-    float WindRandom; // r29+0x40
-    float a1;         // r20
-    float a2;         // r29+0x40
-
-    Wind = ((ScratchpadFog*) SCRATCHPAD_START)->Wind; // scratchapd+0x3ff0
-    Wind2 = ((ScratchpadFog*) SCRATCHPAD_START)->Wind2;
-    WindSpeed = 0.4f;
-    WindRandom = 0.1f;
-
+    float* Wind = ((ScratchpadFog*) SCRATCHPAD_START)->Wind;      // r2
+    float* Wind2 = ((ScratchpadFog*) SCRATCHPAD_START)->Wind2;     // r2
+    float WindSpeed = 0.4f;  // r29+0x40
+    float WindRandom = 0.1f; // r29+0x40
+    float a1, a2;
     switch (wind) {
-        case 1:
-        case 3:
+        case WindKind_RandomXz01:
+        case WindKind_RandomXz03:
             Wind[0] = (shRandF() - 0.5f);
             Wind[1] = 0.0f;
             Wind[2] = (shRandF() - 0.5f);
             break;
-        case 2:
+        case WindKind_Still:
             shVectorZero(Wind);
             WindRandom = 0.0f;
             break;
-        case 17:
+        case WindKind_SlowRandomXz:
             Wind[0] = (shRandF() - 0.5f);
             Wind[1] = 0.0f;
             Wind[2] = (shRandF() - 0.5f);
             WindSpeed = 0.2f;
             WindRandom = 0.0f;
             break;
-        case 5:
+        case WindKind_Circular05:
             shSinCosV(Wind, PI + ((PI * (shRandF() - 0.5f)) / 4.0f));
             Wind[1] = (0.1f * shRandF());
             break;
-        case 6:
+        case WindKind_Circular06:
             shSinCosV(Wind, (PI * (shRandF() - 0.5f)) / 4.0f);
             Wind[1] = (0.1f * shRandF());
             break;
-        case 7:
+        case WindKind_Circular07:
             shSinCosV(Wind, ((PI * (shRandF() - 0.5f)) / 4.0f) - QUARTER_TURN);
             Wind[1] = (0.1f * shRandF());
             break;
-        case 8:
+        case WindKind_Circular08:
             shSinCosV(Wind, QUARTER_TURN + ((PI * (shRandF() - 0.5f)) / 4.0f));
             Wind[1] = (0.1f * shRandF());
             break;
-        case 9:
+        case WindKind_Circular09:
             shSinCosV(Wind, (PI * 0.75f) + ((PI * (shRandF() - 0.5f)) / 4.0f));
             Wind[1] = (0.1f * shRandF());
             break;
-        case 10:
+        case WindKind_Circular10:
             shSinCosV(Wind, (PI / 4) + ((PI * (shRandF() - 0.5f)) / 4.0f));
             Wind[1] = (0.1f * shRandF());
             break;
-        case 11:
+        case WindKind_Circular11:
             shSinCosV(Wind, ((PI * (shRandF() - 0.5f)) / 4.0f) - (PI / 4));
             Wind[1] = (0.1f * shRandF());
             break;
-        case 12:
+        case WindKind_Circular12:
             shSinCosV(Wind, ((PI * (shRandF() - 0.5f)) / 4.0f) - (PI * 0.75f));
             Wind[1] = (0.1f * shRandF());
             break;
-        case 4:
+        case WindKind_FastRandomX:
             Wind[0] = (shRandF() - (WindSpeed = 0.5f)) * 0.1f;
             Wind[1] = 0.0f;
             Wind[2] = 1.0f;
             WindRandom = 0.0f;
             break;
-        case 13:
+        case WindKind_GentleBreeze:
             Wind[0] = 0.5f;
             Wind[1] = 0.1f;
             Wind[2] = 0.0f;
             WindSpeed = 0.2f;
             break;
-        case 14:
+        case WindKind_RandomXyz14:
             Wind[0] = (-(0.2f * shRandF()) - 0.2f);
             Wind[1] = (0.1f + (0.2f * shRandF()));
             Wind[2] = (0.8f + (0.5f * shRandF()));
             WindSpeed = 1.5f;
             break;
-        case 15:
-            shSinCosV(Wind, 2.6179938f + (0.08726646f * (shRandF() - 0.5f)));
+        case WindKind_SlowCircular:
+            shSinCosV(Wind, TO_RAD(150) + (TO_RAD(5) * (shRandF() - 0.5f)));
             Wind[1] = -0.1f;
             WindSpeed = 0.3f;
             WindRandom = 0.0f;
             break;
-        case 16:
+        case WindKind_SlowerRandomXz:
             Wind[0] = (shRandF() - 0.5f);
             Wind[1] = 0.0f;
             Wind[2] = (shRandF() - 0.5f);
             WindSpeed = 0.1f;
             WindRandom = 0.0f;
             break;
-        case 18:
+        case WindKind_RandomXyz18:
             Wind[0] = (1.0f + shRandF());
             Wind[1] = (0.1f * shRandF());
             Wind[2] = (0.1f + (0.1f * shRandF()));
@@ -245,17 +334,18 @@ void fogChangeWind(int wind) {
     }
     Wind[3] = 0;
     shNormalizeVector(Wind, Wind);
-    vec_scale(WindSpeed, Wind, Wind);
+    shScaleVector(Wind, Wind, WindSpeed);
     shRandV_Scale(Wind2, 0.5f);
     shNormalizeVector(Wind2, Wind2);
-    vec_scale(WindRandom, Wind2, Wind2);
-    vec_add(Wind, Wind2, Wind);
-    if ((fwork.WindV[0] != 0.0f) || (fwork.WindV[1] != 0.0f) || (fwork.WindV[2] != 0.0f)) {
-        a1 = shAtanV(&fwork.WindV);
-        a2 = shAngleRegulate(a1 - shAtanV(Wind));
+    shScaleVector(Wind2, Wind2, WindRandom);
+    shAddVector(Wind, Wind, Wind2);
+    if (fwork.WindV[0] != 0.0f || fwork.WindV[1] != 0.0f || fwork.WindV[2] != 0.0f) {
+        a1 = shAtanV(fwork.WindV);
+        a2 = shAtanV(Wind);
+        a2 = shAngleRegulate(a1 - a2);
         if (shFloatAbs(a2) > (PI / 3)) {
             a1 += ((PI / 3) * shFloatSign(a2));
-            shSinCosV_Scale(Wind2, a1, vec2_length(&Wind[0], &Wind[2]));
+            shSinCosV_Scale(Wind2, a1, shVectorLength(Wind));
             Wind[0] = Wind2[0];
             Wind[2] = Wind2[2];
         }
@@ -267,13 +357,14 @@ void fogChangeWind(int wind) {
     }
 }
 
+#line 431
 void fogInitParticle(void) {
     int i;
     FOG_PART_DATA* pd = &fwork;
     for (i = fwork.PartNum; i > 0; i--) {
         fog_init_part_sub(pd++);
     }
-    *(u_long128*) &fwork.sc_degree = 0;
+    shVectorZero(fwork.sc_degree);
     fwork.sc_degree[2] = -1.0f;
     fwork.sc_tdx = shRandF();
     fwork.sc_tdy = shRandF();
@@ -283,16 +374,18 @@ INCLUDE_ASM("asm/nonmatchings/Fog/fog", fog_init_part_sub);
 
 INCLUDE_ASM("asm/nonmatchings/Fog/fog", fog_part_newpos);
 
+#line 588
 void fogResetWall(void) {
     fwork.WallNum = 0;
 }
 
+#line 597
 void fogSetWall(void* Vector) {
-    float (* wv)[4] = Vector; // r16
+    sceVu0FVECTOR* wv = (sceVu0FVECTOR*) Vector; // r16
     FOG_WALL_DATA* wall = &fwork.Wall[fwork.WallNum++]; // r17
     int i; // r3
-    float cv[4]; // r29+0x30
-    fjAssert(fwork.WallNum <= WALL_MAX, "fog.c", 602);
+    sceVu0FVECTOR cv; // r29+0x30
+    FJ_ASSERT_ON_LINE(fwork.WallNum <= WALL_MAX, 602);
     shSetMiniMaxN(wall->min, wall->max, wv, 4);
     wall->min[0] -= 10.0f;
     wall->min[2] -= 10.0f;
@@ -301,18 +394,22 @@ void fogSetWall(void* Vector) {
     wall->max[3] = 0.0f, wall->min[3] = 0.0f;
     *(u_long128*) &cv = 0;
     for (i = 0; i < 4; i++) {
-        vec_add(cv, wv[i], cv);
+        shAddVector(cv, cv, wv[i]);
     }
-    vec_scale(0.25, cv, wall->v0);
+    shScaleVector(wall->v0, cv, 0.25f);
     shCreateNormal(wall->normal, wv[0], wv[1], wv[2]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/Fog/fog", fogResetObj);
+#line 620
+void fogResetObj(void) {
+    fwork.ObjMax = 0;
+}
 
+#line 631
 void fogSetObj(u_long ID, void* Center, float Size) {
-    FOG_OBJ_DATA* od = fogGetObj(ID);;
+    FOG_OBJ_DATA* od = fogGetObj(ID);
     if (!od) {
-        fjAssert(fwork.ObjMax < OBJ_MAX, "fog.c", 634);
+        FJ_ASSERT_ON_LINE(fwork.ObjMax < OBJ_MAX, 634);
         od = &fwork.Obj[fwork.ObjMax++];
     }
     shVectorCopy(od->pos, Center);
@@ -324,12 +421,22 @@ void fogSetObj(u_long ID, void* Center, float Size) {
     od->type = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/Fog/fog", fogMoveObj);
+#line 652
+void fogMoveObj(u_long ID, void* Center) {
+    FOG_OBJ_DATA* od = fogGetObj(ID); // r2
+    float es; // r29+0x20
+    if (od == NULL) return;
+    es = od->mv[3];
+    shSubVectorXyz(od->mv, Center, od->pos);
+    od->mv[3] = es;
+    shVectorCopyXyz(od->pos, Center);
+}
 
+#line 682
 void fogSetObj2(u_long ID, void* Center, float Size) {
     FOG_OBJ_DATA* od = fogGetObj(ID);
     if (!od) {
-        fjAssert(fwork.ObjMax < OBJ_MAX, "fog.c", 685);
+        FJ_ASSERT_ON_LINE(fwork.ObjMax < OBJ_MAX, 685);
         od = &fwork.Obj[fwork.ObjMax++];
     }
     shVectorCopy(od->pos, Center);
@@ -341,13 +448,39 @@ void fogSetObj2(u_long ID, void* Center, float Size) {
     od->type = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/Fog/fog", fogEraseObj);
+#line 702
+void fogEraseObj(u_long ID) {
+    FOG_OBJ_DATA* od = fogGetObj(ID); // r2
+    FOG_OBJ_DATA* od2; // r2
+    if (od == NULL) return;
+    od2 = &fwork.Obj[--fwork.ObjMax];
+    if (od2->id == ID) return;
+    #line 707
+    #ifdef __MWERKS__
+    asm volatile(
+        "lq $t0, 0x00(%1);\
+         lq $t1, 0x10(%1);\
+         lq $t2, 0x20(%1);\
+         sq $t0, 0x00(%0);\
+         sq $t1, 0x10(%0);\
+         sq $t2, 0x20(%0);" 
+    :: "r"(od), "r"(od2));
+    #else
+    *od = *od2;
+    #endif
+}
 
-INCLUDE_ASM("asm/nonmatchings/Fog/fog", fogSetObjSize);
+#line 723
+void fogSetObjSize(u_long ID, float Size) {
+    FOG_OBJ_DATA* od = fogGetObj(ID); // r2
+    if (od != NULL)
+        od->pos[3] = Size;
+}
 
+#line 745
 FOG_OBJ_DATA* fogGetObj(u_long ID) {
-    FOG_OBJ_DATA* pObj = fwork.Obj;
-    int i;
+    FOG_OBJ_DATA* pObj = fwork.Obj; // r2
+    int i; // r5
     for (i = fwork.ObjMax; i > 0; i--) {
         if (pObj->id == ID) {
             return pObj;
