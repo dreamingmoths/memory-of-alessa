@@ -4932,6 +4932,51 @@ class Sh2(KaitaiStruct):
             pass
 
 
+    class JumpMenuList(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.JumpMenuList, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.string = []
+            for i in range(128):
+                self.string.append(self._io.read_s1())
+
+            self.pos_x = self._io.read_f4le()
+            self.pos_y = self._io.read_f4le()
+            self.pos_z = self._io.read_f4le()
+            self.rot = self._io.read_f4le()
+            self.stg = self._io.read_s4le()
+
+
+        def _fetch_instances(self):
+            pass
+            for i in range(len(self.string)):
+                pass
+
+
+
+    class JumpMenuUserData(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.JumpMenuUserData, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.x = self._io.read_s4le()
+            self.z = self._io.read_s4le()
+            self.flg = self._io.read_s4le()
+            self.trg = self._io.read_s4le()
+            self.glb_crd = self._io.read_s4le()
+
+
+        def _fetch_instances(self):
+            pass
+
+
     class Kanri(KaitaiStruct):
         def __init__(self, _io, _parent=None, _root=None):
             super(Sh2.Kanri, self).__init__(_io)

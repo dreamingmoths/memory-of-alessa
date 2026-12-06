@@ -123,6 +123,7 @@ NOTE: currently two lines in `sh2.py` need fixups after this last step as they u
 #include "gamemain.h"
 #include "gs.h"
 #include "logo.h"
+#include "jump_menu.h"
 
 #include "movie/movie_main.h"
 #include "movie/pss_common.h"
