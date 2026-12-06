@@ -1,7 +1,10 @@
 #ifndef SH2GFW_SYNCDBG_H
 #define SH2GFW_SYNCDBG_H
 
-#define DRAW_MAIN_PERF_MD 8
+#define DRAW_MAIN_PERF_MD            8
+#define ANIME_PERF_MD                10
+#define COLLISION_PERF_MD            12
+#define BATTLE_PERF_MD               13
 
 void sh2gfw_Init_AllVertCounter(void);
 

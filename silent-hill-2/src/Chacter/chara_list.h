@@ -204,6 +204,11 @@
 #define RLXX_MAR_NOTEX_CHARA_KIND                                                     0x12e
 
 /**
+ * Number of character models.
+ */
+#define HUMAN_CHARACTER_MAX                                                           0x12e
+
+/**
  * Checks whether this character kind is a James model.
  */
 #define IS_PLAYER_KIND(_kind) ((_kind) >= 0x100 && (_kind) <= 0x103)

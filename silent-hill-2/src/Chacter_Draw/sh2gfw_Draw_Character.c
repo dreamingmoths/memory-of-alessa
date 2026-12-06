@@ -1,47 +1,374 @@
-#include "Chacter_Draw/sh2gfw_Draw_Character.h"
+#include "sh2_common.h"
+
+#include "gs.h"
+#include "ee.h"
+#include "vec.h"
+
+#include "sce/libgraph.h"
+
 #include "Chacter/character.h"
-#include "GFW/sh2gfw_Init_ModelDrawData.h"
+#include "Chacter/chara_list.h"
+#include "Chacter_Draw/sh2gfw_Draw_Character.h"
+#include "DBG/sh2gfw_SyncDBG.h"
+
 #include "GFW/sh2gfw_structs.h"
+#include "GFW/sh2gfw_macros.h"
+#include "GFW/sh2gfw_Init_ModelDrawData.h"
 #include "GFW/sh2gfw_Texpacket.h"
 #include "GFW/sh2gfw_globaldef.h"
+#include "GFW/sh2_DrawEnvData.h"
 
-INCLUDE_ASM("asm/nonmatchings/Chacter_Draw/sh2gfw_Draw_Character", Init_CheckDrawChara_Work);
+#include "view/vb_main.h"
 
-INCLUDE_ASM("asm/nonmatchings/Chacter_Draw/sh2gfw_Draw_Character", Check_Draw_Chara);
+void Model3Draw_n(void* scp_d_, void* model_, void* work_, float (* mwm)[4], Matrix4*, int);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter_Draw/sh2gfw_Draw_Character", sh2gfw_init_Chara_SyncCid);
+CheckDrawChara_Work CheckCD_W;
+sh2gfw_Chara_SyncCid Chr_SyncCid; // size: 0x10, address: 0x489700
+Q_WORDDATA dummy_OTFake_packet[4]; // size: 0x40, address: 0x4896C0
 
-INCLUDE_ASM("asm/nonmatchings/Chacter_Draw/sh2gfw_Draw_Character", sh2gfw_set_d1cid);
+static float chr_clip_cos = 0.15f;
 
-INCLUDE_ASM("asm/nonmatchings/Chacter_Draw/sh2gfw_Draw_Character", sh2gfw_sync_d1cid);
+static inline float invSqrt(float d) {
+    float x;
+    asm volatile(
+       "lui t7, 0x3f80;     \
+        mtc1 t7, %0;        \
+        nop;                \
+        rsqrt.s %0, %0, %1; \
+    " : "=f"(x): "f"(d));
 
-INCLUDE_ASM("asm/nonmatchings/Chacter_Draw/sh2gfw_Draw_Character", sh2gfw_Draw_Character_Pre);
+    return x;
+}
 
-INCLUDE_ASM("asm/nonmatchings/Chacter_Draw/sh2gfw_Draw_Character", sh2_CharacterDrawOne);
+#line 88
+static void Init_CheckDrawChara_Work(void) {
+    // clipCS = screenZ / sqrt(hsx^2 + screenZ^2)
+    vwGetViewPosition(CheckCD_W.camera_pos);
+    sh2gde_getCameraDir(CheckCD_W.camera_dir);
+    CheckCD_W.farz = Env_ctl.camera_parms2[2];
+    CheckCD_W.scz = VbScreenInfo.scr_z;
+    CheckCD_W.hsx = 2048.0f;
+    CheckCD_W.clip_cs = CheckCD_W.scz * invSqrt(CheckCD_W.hsx * CheckCD_W.hsx + CheckCD_W.scz * CheckCD_W.scz);
+}
 
-INCLUDE_ASM("asm/nonmatchings/Chacter_Draw/sh2gfw_Draw_Character", sh2gfw_Character_DrawOne);
+#line 112
+static int Check_Draw_Chara(SubCharacter* scp) {
+    sceVu0FVECTOR vec; // r29+0x20
+    sceVu0FVECTOR dir; // r29+0x30
+    float len; // r29+0x40
+    float inp; // r29+0x40
 
-INCLUDE_ASM("asm/nonmatchings/Chacter_Draw/sh2gfw_Draw_Character", sh2gfw_Exec_AnimeAndCollision);
+    // always draw if clipping is off
+    if (!sh2gfw_Get_ChrClip_FLG()) return TRUE;
 
-INCLUDE_ASM("asm/nonmatchings/Chacter_Draw/sh2gfw_Draw_Character", sh2gfw_Exec_Character_Draw);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter_Draw/sh2gfw_Draw_Character", sh2gfw_Exec_Character_Draw_ShadowOnly);
+    // certain character kinds & maps don't get clipped
+    if (!sh2gfw_Check_ClipOKChar(scp)) return TRUE;
 
-INCLUDE_ASM("asm/nonmatchings/Chacter_Draw/sh2gfw_Draw_Character", sh2_Model_SyncOT);
+    shSubVector(vec, (float*) &scp->pos, CheckCD_W.camera_pos);
+    
+    // camera culling
+    // here we clip objects that are far away
+    #define CULL_DISTANCE           500.0f
+    #define CHARACTER_CULL_DISTANCE 2000.0f
+    len = shVectorLengthXyz(vec);
+    
+    if (len > CULL_DISTANCE + CheckCD_W.farz)
+        // too far from the camera
+        return FALSE;
+    if (len < CHARACTER_CULL_DISTANCE) {
+        // human characters have different culling depending on whether we are outside or not
+        if (scp->kind < HUMAN_CHARACTER_MAX) { // @bug should be <= ?
+            // normalize the vector (faster than reusing shNormalizeVector)
+            sceVu0ScaleVector(vec, vec, 1.0f / len);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter_Draw/sh2gfw_Draw_Character", sh2_Model_DummySyncOT);
+            inp = shVectorDotProductXyz(vec, CheckCD_W.camera_dir);
+            
+            // check if pointing away from the camera
+            if (inp < chr_clip_cos) {
+                if (BgIsOut(0)) return FALSE;
+                return TRUE;
+            }
+            return TRUE;
+        }
+        return TRUE;
+    }
 
-INCLUDE_ASM("asm/nonmatchings/Chacter_Draw/sh2gfw_Draw_Character", sh2gfw_get_ModelChangeTB);
+    // non-character model clipping
+    
+    shNormalizeVector(vec, dir); // @bug??? the result is not used
 
-INCLUDE_ASM("asm/nonmatchings/Chacter_Draw/sh2gfw_Draw_Character", sh2gfw_get_ModelIndexTB);
+    inp = shVectorDotProductXyz(dir, CheckCD_W.camera_dir);
+    
+    if (inp >= CheckCD_W.clip_cs) 
+        // within view of the camera
+        return TRUE;
 
-INCLUDE_ASM("asm/nonmatchings/Chacter_Draw/sh2gfw_Draw_Character", sh2gfw_Thr_Chracter_d1d2SyncKick);
+    // pointing away from the camera
+    return FALSE;
 
-INCLUDE_ASM("asm/nonmatchings/Chacter_Draw/sh2gfw_Draw_Character", sh2gfw_get_Charaid);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter_Draw/sh2gfw_Draw_Character", sh2gfw_get_TBChangeVU1num);
+}
 
-INCLUDE_ASM("asm/nonmatchings/Chacter_Draw/sh2gfw_Draw_Character", sh2gfw_set_CharaD1CID);
+#line 199
+static void sh2gfw_init_Chara_SyncCid(void) {
+    // resets character page ID & counter
+    memset(&Chr_SyncCid, 0, sizeof(Chr_SyncCid));
+}
+
+#line 215
+void sh2gfw_set_d1cid(void) {
+    Chr_SyncCid.SyncCid[Chr_SyncCid.page_id] = UniModelDW_Man.d1cid;
+    
+    Chr_SyncCid.page_id ^= 1; // flip double buffer page
+    
+    Chr_SyncCid.counter++;
+}
+
+#line 228
+void sh2gfw_sync_d1cid(void) {
+    #line 230
+    if (Chr_SyncCid.counter >= 2) {
+        // sync when we've flipped the page twice or more
+        d1sSync(0, Chr_SyncCid.SyncCid[Chr_SyncCid.page_id]);
+        
+    #line 235
+    } else return;
+
+
+
+    #line 240
+}
+
+#line 251
+static void sh2gfw_Draw_Character_Pre(void) {
+    
+    sh2gfw_init_Chara_SyncCid();
+    
+    
+    
+    
+    
+    sh2_Model_MakeMatrixParams();
+    
+    
+    
+    
+    Model3DrawPre();
+    
+    
+    
+    
+    
+    sh2gfw_set_CommonCharacterLight();
+    
+    
+    
+    
+    
+    Init_CheckDrawChara_Work();
+}
+
+#line 318
+static void sh2_CharacterDrawOne(void* vscp, Matrix4* ws_mat) {
+    SubCharacterDisp* scp_d; // r16
+    SubCharacter* scp; // r2
+    Matrix4* mwm; // r17
+    int i; // r8
+    int n_skeletons; // r18
+    Matrix4* mat;
+    shSkelton* sp; // r19
+
+
+
+    
+    scp    = (SubCharacter*) vscp;
+    mat    = scp->mat;
+    scp_d  = (SubCharacterDisp*) vscp;
+
+    if (scp_d->models[0] == NULL || scp_d->work == NULL) {
+        return;
+    }
+    sp = scp_d->anime.top;
+    if (sp != NULL) {
+    
+        
+        
+        
+        n_skeletons = Model3NSkeletons(scp_d->models[0]);
+        mwm = (Matrix4*) Model3WorkMatrices(scp_d->work);
+        for (i = 0; i < n_skeletons; i++) {
+            sp->src_m = mwm[i];
+            sp = sp->next;
+        }
+        
+        
+        Model3Draw_n(vscp, scp_d->models, scp_d->work, mat, ws_mat, 0);
+    }
+}
+
+#line 369
+static void sh2gfw_Character_DrawOne(void* subchar, sh2gfw_ModelDraw_MAN* pMD, sceVu0FMATRIX wld_scr) {
+    SubCharacter* pSubc;
+    
+    
+    
+    pSubc = (SubCharacter*) subchar; // r16
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    UniModelDW_Man = *pMD;
+    UniModelDW_Man.nowtex = 0;
+    UniModelDW_Man.testSubChar = pSubc;
+    
+    
+    
+    
+    
+    sh2gfw_change_lights(UniModelDW_Man.Model_Head);
+    
+    sh2gfw_sync_d1cid();
+    
+    sh2_CharacterDrawOne(pSubc, (Matrix4*) wld_scr);
+
+    
+}
+
+#line 444
+void sh2gfw_Exec_AnimeAndCollision(void) {
+    // order of events:
+
+    // 1. run collision, init battle, run character & enemy tasks
+    // 2. execute all animations
+    // 3. execute battle
+    clFrameInitCollisionData();
+    
+    shBattleInit();
+    
+    shCharacterExecFunctionAll();
+    
+    enExecTask();
+    
+    clCollectCharaPosition();
+    sh2gfw_Store_Perf2(*T0_COUNT, COLLISION_PERF_MD);
+    
+    shCharacterExecAnimeAll();
+    sh2gfw_Store_Perf2(*T0_COUNT, ANIME_PERF_MD);
+    
+    shBattleExec();
+    
+    clBattleCheckExec();
+    
+    sh2gfw_Store_Perf2(*T0_COUNT, BATTLE_PERF_MD);
+
+}
+
+int sh2_Model_SyncOT(void* pktop) {
+    
+    sh2gfw_ModelDraw_MAN* pMD = &UniModelDW_Man; // r17
+    int d1cid; // r2
+    int i; // r18
+    int id;
+    if (pMD->TB_change_VU0num) {
+        
+        
+        
+        for (i = -1; i < pMD->TB_change_VU0num - 1; i++) {
+            
+            id = pMD->TB_change_VU0num + i + pMD->TB_change_VU1num;
+            
+            d1cid = sh2gfw_Thr_d1d2SyncKick(
+                MAIN_RAM_POINTER(pktop),
+                pMD->chr_cid[id],
+                pMD->chr_slotid[id]
+            );
+        }
+    
+    } else {
+    
+        d1cid = d1cSend(MAIN_RAM_POINTER(pktop));
+    }
+   
+    pMD->d1cid = d1cid;
+
+    return d1cid;
+}
+
+int sh2_Model_DummySyncOT(void) {
+    int d1cid; // r2
+    sh2gfw_ModelDraw_MAN* pMD = &UniModelDW_Man; // r16
+    Q_WORDDATA* qwd = UNCACHED_POINTER(dummy_OTFake_packet); // r2
+    int i; /* r17 */ int id = 0; // r2
+    SET_DMATAG(qwd, id, DMAcnt | 2, 0, SCE_VIF1_SET_FLUSH(0), SCE_VIF1_SET_DIRECT(2, 0));
+    SET_GIFTAG(qwd, id, SCE_GIF_SET_TAG(1, SCE_GS_TRUE, 0, 0, SCE_GIF_PACKED, 1), SCE_GIF_PACKED_AD);
+    SET_ADDRESS_DATA(qwd, id, SCE_GS_TEXFLUSH, 0);
+    qwd[id].ui32[0] = DMAend; qwd[id].ui32[1] = 0; qwd[id].ul64[1] = 0;
+
+
+
+    
+    if (pMD->TB_change_VU0num) {
+        
+        
+        
+        for (i = -1; i < pMD->TB_change_VU0num - 1; i++) {
+
+            
+            id = pMD->TB_change_VU0num + i + pMD->TB_change_VU1num;
+
+            
+            d1cid = sh2gfw_Thr_d1d2SyncKick(
+                dummy_OTFake_packet,
+                pMD->chr_cid[id],
+                pMD->chr_slotid[id]
+            );
+        }
+        pMD->d1cid = d1cid;
+    }
+
+    return pMD->d1cid;
+}
+
+int sh2gfw_get_ModelChangeTB(int texno) {
+    return UniModelDW_Man.TB_change_VU1[texno];
+}
+
+int sh2gfw_get_ModelIndexTB(int texno) {
+    return UniModelDW_Man.TB_index_VU1[texno];
+}
+
+void sh2gfw_Thr_Chracter_d1d2SyncKick(void* pktop, int index) {
+    sh2gfw_Thr_d1d2SyncKick(MAIN_RAM_POINTER(pktop), UniModelDW_Man.chr_cid[index], UniModelDW_Man.chr_slotid[index]);
+
+}
+
+int sh2gfw_get_Charaid(void) {
+    return UniModelDW_Man.chara_id;
+
+}
+
+int sh2gfw_get_TBChangeVU1num(void) {
+    return UniModelDW_Man.TB_change_VU1num;
+
+}
+
+void sh2gfw_set_CharaD1CID(int cid) {
+    UniModelDW_Man.d1cid = cid;
+
+}
 
 void sh2gfw_SetNoise_CharaTexture(int charaid) {
     int i;  
