@@ -6,5 +6,4 @@ typedef enum {
     MariaSkeleton_Head = 9
 } MariaSkeleton;
 
-
 #endif // SH2_MARIA__SKELETON_H
