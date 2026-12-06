@@ -134,7 +134,7 @@ INCLUDE_ASM("asm/nonmatchings/Chacter/anime", func_0013FF50);
 INCLUDE_ASM("asm/nonmatchings/Chacter/anime", func_00140060);
 
 
-void sh_HEATHER_SetUntouchUpper(shSkelton* stp) {
+void shHeatherSetUntouchUpper(shSkelton* stp) {
     stp[HeatherSkeleton_RightFunnyBone].untouchable     = (void*) 1;
     stp[HeatherSkeleton_RightWrist].untouchable         = (void*) 1;
     stp[HeatherSkeleton_LeftFunnyBone].untouchable      = (void*) 1;
@@ -180,7 +180,7 @@ void sh_HEATHER_SetUntouchUpper(shSkelton* stp) {
     stp[HeatherSkeleton_LowerRoot].untouchable          = (void*) 0;
 }
 
-void sh_HEATHER_SetUntouchUnder(shSkelton* stp) {
+void shHeatherSetUntouchUnder(shSkelton* stp) {
     stp[HeatherSkeleton_RightFoot].untouchable          = (void*) 1;
     stp[HeatherSkeleton_LeftFoot].untouchable           = (void*) 1;
     stp[HeatherSkeleton_RightAnkle].untouchable         = (void*) 1;
@@ -224,7 +224,7 @@ void sh_HEATHER_SetUntouchUnder(shSkelton* stp) {
     stp[HeatherSkeleton_UpperRoot].untouchable          = (void*) 0;
 }
 
-void sh_HEATHER_ResetUntouchUnder(shSkelton* stp) {
+void shHeatherSetUntouch(shSkelton* stp) {
     stp[HeatherSkeleton_BackRightSkirt].untouchable     = (void*) 0;
     stp[HeatherSkeleton_FrontRightSkirt].untouchable    = (void*) 0;
     stp[HeatherSkeleton_BackLeftSkirt].untouchable      = (void*) 0;
