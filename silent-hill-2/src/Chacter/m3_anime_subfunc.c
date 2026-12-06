@@ -32,6 +32,7 @@ void sh_PJMS_SetUntouchUpper(shSkelton* stp) {
     stp[JamesSkeleton_RightSleeve].untouchable      = 
     stp[JamesSkeleton_LeftHand].untouchable         = (void*) 1;
 }
+
 #line 105
 void sh_PJMS_SetUntouchUnder(shSkelton* stp) {
     stp[JamesSkeleton_LowerRoot].untouchable         = 
