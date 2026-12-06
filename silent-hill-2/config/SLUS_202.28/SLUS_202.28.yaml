@@ -32,7 +32,7 @@ segments:
       - { start: 0x00003580,    type: c,          name: Chacter/bg_obj_stay                              }
       - { start: 0x00003670,    type: c,          name: Chacter/item_screen_obj                          }
       - { start: 0x00003d10,    type: c,          name: Chacter/m3_angela                                }
-      - { start: 0x00004290,    type: asm,        name: Chacter/m3_anime_subfunc                         }
+      - { start: 0x00004290,    type: c,          name: Chacter/m3_anime_subfunc                         }
       - { start: 0x00004620,    type: c,          name: Chacter/m3_bgobj                                 }
       - { start: 0x00004bd0,    type: c,          name: Chacter/m3_djames                                }
       - { start: 0x00005250,    type: c,          name: Chacter/m3_dmaria                                }

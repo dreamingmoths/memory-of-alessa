@@ -75,11 +75,11 @@ void shCharacterExecAnimeOne(SubCharacter* scp) {
     switch (scp_d->sc.kind) {
         case HEATHER_CHARA_KIND:
             func_001326B0();
-            sh_HEATHER_SetUntouchUpper(scp_d->anime.top);
+            shHeatherSetUntouchUpper(scp_d->anime.top);
             shCharacterExecAnimeMain(&scp_d->anime, 2);
-            sh_HEATHER_SetUntouchUnder(scp_d->anime2.top);
+            shHeatherSetUntouchUnder(scp_d->anime2.top);
             shCharacterExecAnimeMain(&scp_d->anime2, 1);
-            sh_HEATHER_ResetUntouchUnder(scp_d->anime2.top);
+            shHeatherSetUntouch(scp_d->anime2.top);
             func_00140060(&scp_d->anime2);
             func_00140330(scp_d->anime2.top);
             func_00132620();
