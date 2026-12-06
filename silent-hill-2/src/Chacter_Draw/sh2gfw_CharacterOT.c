@@ -7,7 +7,7 @@
 
 sh2gfw_CharacterOT_Man ChrOT_Man_dblbuf[2];
 sh2gfw_CharacterOT_Man* pChrOT_Man;
-CharacterOTBuffer CharacterOT_Data[2] __attribute__((aligned(128)));
+CharacterOTBuffer CharacterOT_Data[2];
 static int otbuffer_page;
 
 #line 64

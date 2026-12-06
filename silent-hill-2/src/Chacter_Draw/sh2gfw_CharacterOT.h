@@ -4,7 +4,7 @@
 #include "sce/libgraph.h"
 #include "Chacter_Draw/vifot/sh_kt_vif1ot2.h"
 
-typedef u_long128 CharacterOTBuffer[10240];
+typedef u_long128 CharacterOTBuffer[10240] __attribute__((aligned(128)));
 
 typedef struct sh2gfw_CharacterOT_Man {
     // total size: 0x840
