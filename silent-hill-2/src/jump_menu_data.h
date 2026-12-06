@@ -1,10 +1,11 @@
 #ifndef JUMP_MENU_DATA_H
 #define JUMP_MENU_DATA_H
 
+#include "math.h"
 #include "jump_menu.h"
 #include "Event/stg_overlay.h"
 
-static struct JumpMenu_List list[32] = {
+static JumpMenu_List list[32] = {
     {
         /* .string = */ "■タイトルから標準スタート",
         /* .posX   = */ -20400.0f,
@@ -90,7 +91,7 @@ static struct JumpMenu_List list[32] = {
         /* .posX   = */ 59200.0f,
         /* .posY   = */ 0.0f,
         /* .posZ   = */ -61000.0f,
-        /* .rot    = */ 3.1415927f,
+        /* .rot    = */ TO_RAD(180),
         /* .stg    = */ Stg_apart_w1f,
     },
     {
@@ -114,7 +115,7 @@ static struct JumpMenu_List list[32] = {
         /* .posX   = */ 16400.0f,
         /* .posY   = */ 0.0f,
         /* .posZ   = */ -23200.0f,
-        /* .rot    = */ 3.1415927f,
+        /* .rot    = */ TO_RAD(180),
         /* .stg    = */ Stg_hospital_rf_f,
     },
     {
@@ -130,7 +131,7 @@ static struct JumpMenu_List list[32] = {
         /* .posX   = */ -60000.0f,
         /* .posY   = */ 0.0f,
         /* .posZ   = */ 59400.0f,
-        /* .rot    = */ 3.1415927f,
+        /* .rot    = */ TO_RAD(180),
         /* .stg    = */ Stg_hospital_2f_f,
     },
     {
@@ -146,7 +147,7 @@ static struct JumpMenu_List list[32] = {
         /* .posX   = */ 139800.0f,
         /* .posY   = */ 0.0f,
         /* .posZ   = */ 99200.0f,
-        /* .rot    = */ 3.1415927f,
+        /* .rot    = */ TO_RAD(180),
         /* .stg    = */ Stg_hospital_3f_f,
     },
     {
@@ -170,7 +171,7 @@ static struct JumpMenu_List list[32] = {
         /* .posX   = */ 19800.0f,
         /* .posY   = */ 0.0f,
         /* .posZ   = */ -301200.0f,
-        /* .rot    = */ 3.1415927f,
+        /* .rot    = */ TO_RAD(180),
         /* .stg    = */ Stg_hospital_bf_b,
     },
     {
@@ -258,7 +259,7 @@ static struct JumpMenu_List list[32] = {
         /* .posX   = */ -20000.0f,
         /* .posY   = */ 0.0f,
         /* .posZ   = */ 24800.0f,
-        /* .rot    = */ 3.1415927f,
+        /* .rot    = */ TO_RAD(180),
         /* .stg    = */ Stg_hotel_1f_f,
     }
 };
