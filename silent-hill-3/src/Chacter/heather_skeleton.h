@@ -37,7 +37,7 @@ typedef enum {
     HeatherSkeleton_RightShoulder      = 32,
     HeatherSkeleton_LeftFoot           = 33,
     HeatherSkeleton_UpperLeftElbow     = 34,
-    shHeatherSetUntouchUnder          = 35,
+    HeatherSkeleton_RightFoot          = 35,
     HeatherSkeleton_UpperRightElbow    = 36,
     HeatherSkeleton_LowerLefElbow      = 37,
     HeatherSkeleton_LowerRightElbow    = 38,
