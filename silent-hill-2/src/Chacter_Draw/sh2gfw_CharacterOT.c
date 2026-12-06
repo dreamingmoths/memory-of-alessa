@@ -12,10 +12,10 @@ static int otbuffer_page;
 
 #line 64
 void sh2gfw_AllInit_CharacterOT(void) {
-    int i; // r16
+    int i;
 
     for (i = 0; i < 2; i++) {
-        ktVif1Ot2* ot; // r2
+        ktVif1Ot2* ot;
         ot = &ChrOT_Man_dblbuf[i].vif1ot2;
         ktVif1Ot2Init(
             ot,
@@ -36,7 +36,7 @@ void sh2gfw_AllInit_CharacterOT(void) {
 
 #line 95
 void sh2gfw_Init_CharacterOT(void) {
-    ktVif1Ot2* ot; // r2
+    ktVif1Ot2* ot;
     pChrOT_Man = &ChrOT_Man_dblbuf[otbuffer_page];
     ot = &pChrOT_Man->vif1ot2;
     
@@ -64,7 +64,7 @@ ktVif1Ot2* CharacterOt_KtVif1Ot2(void) {
 
 #line 144
 u_long128* CharacterOt_RequestPacket(int qwc) {
-    u_long128* pp = pChrOT_Man->pp_end; // r2
+    u_long128* pp = pChrOT_Man->pp_end;
     if (pp + qwc > pChrOT_Man->pp_max) {
         printf("CharacterOT: over\n");
         return NULL;
@@ -76,7 +76,7 @@ u_long128* CharacterOt_RequestPacket(int qwc) {
 
 #line 159
 void CharacterOt_Append(u_int depth, u_long128* packet) {
-    ktVif1Ot2* ot = &pChrOT_Man->vif1ot2; // r2
+    ktVif1Ot2* ot = &pChrOT_Man->vif1ot2;
     ktVif1Ot2Append(ot, depth, packet);
 }
 
@@ -87,7 +87,7 @@ int CharacterOt_IsEmpty(void) {
 
 #line 209
 void CharacterOt_ExecPre(void) {
-    ktVif1Ot2* ot = &pChrOT_Man->vif1ot2; // r2
+    ktVif1Ot2* ot = &pChrOT_Man->vif1ot2;
     
     ktVif1Ot2KickPre(ot);
 
@@ -96,7 +96,7 @@ void CharacterOt_ExecPre(void) {
 
 #line 242
 int CharacterOt_ExecPost(void) {
-    ktVif1Ot2* ot = &pChrOT_Man->vif1ot2; // r2
+    ktVif1Ot2* ot = &pChrOT_Man->vif1ot2;
   
     #line 271
     sh2_Model_SyncOT(ot->top_2);
