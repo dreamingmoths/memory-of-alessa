@@ -1,5 +1,5 @@
-#ifndef SH3_HEATHER_H
-#define SH3_HEATHER_H
+#ifndef SH3_HEATHER_SKELETON_H
+#define SH3_HEATHER_SKELETON_H
 
 typedef enum {
     HeatherSkeleton_UpperRoot          = 0,
@@ -47,4 +47,4 @@ typedef enum {
     HeatherSkeleton_RightFunnyBone     = 42
 } HeatherSkeleton;
 
-#endif // SH3_HEATHER_H
+#endif // SH3_HEATHER_SKELETON_H
