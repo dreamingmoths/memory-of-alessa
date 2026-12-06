@@ -1,5 +1,5 @@
-#ifndef SH2_MARIA__SKELETON_H
-#define SH2_MARIA__SKELETON_H
+#ifndef SH2_MARIA_SKELETON_H
+#define SH2_MARIA_SKELETON_H
 
 typedef enum {
     MariaSkeleton_Neck = 6,
