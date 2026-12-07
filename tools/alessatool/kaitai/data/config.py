@@ -217,6 +217,7 @@ SH2_DATA: DataTable = [
     SimpleData(name="item_size",                            type="<80f",                               pattern=[80]                   ),
     SimpleData(name="tex_457",                              type="<240h",                              pattern=[80, 3]                ),
     SimpleData(name="item_list_459",                        type="<80i",                               pattern=[80]                   ),
+    SimpleData(name="cmb_check_1042",                       type="<44i",                               pattern=[11, 4]                ),
 ]
 
 SH3_DATA: DataTable = []

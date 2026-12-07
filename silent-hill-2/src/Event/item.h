@@ -87,6 +87,20 @@ typedef enum {
     Sh2Item_Max                    = 75
 } SilentHill2ItemKind;
 
+typedef enum {
+    Sh2Item_PurpleBullAndLapisEyeKeys           = 75,
+    Sh2Item_HairAndNeedle                       = 76,
+    Sh2Item_CopperAndLeadRings                  = 77,
+    Sh2Item_TabletsOfOppressorAndGluttonousPig  = 78,
+    Sh2Item_TabletsOfOppressorAndSeductress     = 79,
+    Sh2Item_TabletsOfGluttonousPigAndSeductress = 80,
+    Sh2Item_AllThreeTablets                     = 81,
+    Sh2Item_HorseshoeAndLighter                 = 82,
+    Sh2Item_HorseshoeAndWaxDoll                 = 83,
+    Sh2Item_LighterAndWaxDoll                   = 84,
+    Sh2Item_HorseshoeLighterAndWaxDoll          = 85,
+} SilentHill2ItemCombination;
+
 // total size: 0x34
 typedef struct Item {
     // Members

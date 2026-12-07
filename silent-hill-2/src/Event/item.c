@@ -5,6 +5,20 @@
 #include "Event/item.h"
 #include "Event/event.h"
 
+UNLINKED(int cmb_check[11][4], {
+    {Sh2Item_None,              Sh2Item_PurpleBull,            Sh2Item_LapisEyeKey,            /* => */  Sh2Item_PurpleBullAndLapisEyeKeys          },
+    {Sh2Item_None,              Sh2Item_Hair,                  Sh2Item_Needle,                 /* => */  Sh2Item_HairAndNeedle                      },
+    {Sh2Item_None,              Sh2Item_CopperRing,            Sh2Item_LeadRing,               /* => */  Sh2Item_CopperAndLeadRings                 },
+    {Sh2Item_None,              Sh2Item_TabletOfOppressor,     Sh2Item_TabletOfGluttonousPig,  /* => */  Sh2Item_TabletsOfOppressorAndGluttonousPig },
+    {Sh2Item_None,              Sh2Item_TabletOfOppressor,     Sh2Item_TabletOfSeductress,     /* => */  Sh2Item_TabletsOfOppressorAndSeductress    },
+    {Sh2Item_None,              Sh2Item_TabletOfGluttonousPig, Sh2Item_TabletOfSeductress,     /* => */  Sh2Item_TabletsOfGluttonousPigAndSeductress},
+    {Sh2Item_TabletOfOppressor, Sh2Item_TabletOfGluttonousPig, Sh2Item_TabletOfSeductress,     /* => */  Sh2Item_AllThreeTablets                    },
+    {Sh2Item_None,              Sh2Item_Horseshoe,             Sh2Item_Lighter,                /* => */  Sh2Item_HorseshoeAndLighter                },
+    {Sh2Item_None,              Sh2Item_Horseshoe,             Sh2Item_WaxDoll,                /* => */  Sh2Item_HorseshoeAndWaxDoll                },
+    {Sh2Item_None,              Sh2Item_Lighter,               Sh2Item_WaxDoll,                /* => */  Sh2Item_LighterAndWaxDoll                  },
+    {Sh2Item_Horseshoe,         Sh2Item_Lighter,               Sh2Item_WaxDoll,                /* => */  Sh2Item_HorseshoeLighterAndWaxDoll         },
+});
+
 void ItemDataInit(void) {
     shQzero(&item, sizeof(Item));
     ItemGet(Sh2Item_PhotoOfMary);
