@@ -1,0 +1,48 @@
+name: Silent Hill 2 E3 Trial Version (Japan, April 25th, 2001)
+sha1: 50c664c525736619215654186446a5d6b211fb31
+options:
+  basename: SLPM_123.45
+  base_path: .
+  target_path: rom/SLPM_123.45
+  elf_path: SLPM_123.45
+  find_file_boundaries: False
+  asm_path: asm
+  rodata_string_guesser_level: 0
+  ld_script_path: linkers/SLPM_123.45.ld
+  undefined_funcs_auto_path: linkers/sh2_undefined_funcs_auto.main.txt
+  undefined_syms_auto_path: linkers/sh2_undefined_syms_auto.main.txt
+  symbol_addrs_path: symbol_addrs.txt
+  reloc_addrs_path: reloc_addrs.txt
+  migrate_rodata_to_functions: True
+  pair_rodata_to_text: True
+  section_order: [".text", ".vutext", ".data", ".rodata", ".lit4", ".sdata", ".sbss", ".bss"]
+segments:
+  - [0x0]
+  - name: engine
+    type: code
+    start: 0x80
+    vram: 0x00100000
+    bss_size: 0x1817880
+    subsegments:
+      # ------------------------------------------    text   ------------------------------------------- #
+      - { start: 0x00000088,    type: asm,        name: crt0                                             }
+      - { start: 0x000007c0,    type: asm,        name: text                                             }
+      # -----------------------------------------    vutext   ------------------------------------------ #
+      - { start: 0x0015c480,    type: vutext,     name: vsm/vutext                                       }
+      # ------------------------------------------    data   ------------------------------------------- #
+      - { start: 0x001a7b00,    type: data,       name: data                                             }
+      # -----------------------------------------    vudata   ------------------------------------------ #
+      - { start: 0x00444280,    type: vudata,     name: vsm/vudata                                       }
+      # -----------------------------------------    rodata   ------------------------------------------ #
+      - { start: 0x0044f700,    type: rodata,     name: rodata                                           }
+      - { start: 0x0045c200,    type: rodata,     name: data/cd/05010530/rodata                          }
+      # ------------------------------------------    lit4   ------------------------------------------- #
+      - { start: 0x00463600,    type: lit4,       name: lit4                                             }
+      # ------------------------------------------    sdata   ------------------------------------------ #
+      - { start: 0x00463680,    type: sdata,      name: SH2_common/sh_vu0                                }
+      - { start: 0x004636d0,    type: sdata,      name: sound/shd_vs_sp                                  }
+      # -------------------------------------------   sbss   ------------------------------------------- #
+      - { vram:  0x00563680,    type: sbss,       name: sound/shd_vs_sp                                  }
+      # -------------------------------------------    bss   ------------------------------------------- #
+      - { vram:  0x00563688,    type: bss,        name: bss_0x0563688                                    }
+  - [0x463700]
