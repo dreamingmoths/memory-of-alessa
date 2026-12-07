@@ -8941,6 +8941,45 @@ types:
         repeat: expr
         repeat-expr: 1456
 
+  jump_menu_user_data:
+    seq:
+      - id: x
+        type: s4
+
+      - id: z
+        type: s4
+
+      - id: flg
+        type: s4
+
+      - id: trg
+        type: s4
+
+      - id: glb_crd
+        type: s4
+
+  jump_menu_list:
+    seq:
+      - id: string
+        type: s1
+        repeat: expr
+        repeat-expr: 128
+
+      - id: pos_x
+        type: f4
+
+      - id: pos_y
+        type: f4
+
+      - id: pos_z
+        type: f4
+
+      - id: rot
+        type: f4
+
+      - id: stg
+        type: s4
+
   sce_cd_clock:
     seq:
       - id: stat
