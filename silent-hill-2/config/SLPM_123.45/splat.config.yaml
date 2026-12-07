@@ -1,7 +1,7 @@
 options:
   compiler: MWCCPS2
   platform: ps2
-  gp_value: 0x3cfc70
+  gp_value: 0x56b570
   ld_dependencies: False
   base_path: .
   src_path: ../../src

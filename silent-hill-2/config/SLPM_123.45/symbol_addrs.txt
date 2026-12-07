@@ -9744,7 +9744,6 @@ _fwalk                                             = 0x001E3AB0; // size:0x94 al
 _fstat_r                                           = 0x001E3678; // size:0x5C allow_duplicated:True
 _fbss                                              = 0x00563680; // allow_duplicated:True
 _flushBuf                                          = 0x00202820; // size:0x114
-_gp                                                = 0x0056B570;
 _getpid_r                                          = 0x001E7920; // size:0x1C
 _groupOfPicturesHeader                             = 0x00203168; // size:0xE4
 _getRef0                                           = 0x001FFDB8; // size:0x420
