@@ -211,7 +211,7 @@ INCLUDE_ASM("asm/nonmatchings/Enemy/en_red", enREDCtrlAutomatic); // matched htt
         shScaleVector(vec, vec, 250.0f / d);
         shAddVector(vec, pos, vec);
     }
-    enSetPath(dp, vec, (float*) &dp->scp->pos.x);
+    enSetPath(dp, vec, &dp->scp->pos);
     enMoveAngle(&dp->path, enREDGetRotSpeed());
     dp->scp->rot.y = dp->path.angle;
     
@@ -222,7 +222,90 @@ INCLUDE_ASM("asm/nonmatchings/Enemy/en_red", enREDCtrlAutomatic); // matched htt
     enREDSoundLife(dp);
 }
 
-INCLUDE_ASM("asm/nonmatchings/Enemy/en_red", enREDCtrlStair);
+static void enREDCtrlStair(EnLOCAL_DATA* dp) { // @note: ENEMY_SUB_STEP generate extra nops
+    float* target = NULL;
+    if (enCheckDamage(dp)) {
+        if (enREDSetDamage(dp)) {
+            ENEMY_STEP(7);
+            return;
+        }
+        if (enCheckSpray(dp)) {
+            ENEMY_STEP(6);
+            return;
+        }
+    }
+    if (enGetPlayerPos(dp)[2] < -99400.0f) {
+        ENEMY_STEP(1);
+        return;
+    }
+    switch (dp->sslv) {
+        case 0:
+            enREDAnimeSet(dp, 1);
+            enInitPath(&dp->path, dp->scp->rot.y);
+            ENEMY_NEXT_SUB_STEP();        
+        case 1:
+            target = ap_boss_point[1];
+            if (shVectorDistXz(target, &dp->scp->pos) < 50.0f) {
+                ENEMY_NEXT_SUB_STEP();
+            }
+            break;
+        case 2:
+            target = ap_boss_point[2];
+            if (shVectorDistXz(target, &dp->scp->pos) < 50.0f) {
+                ENEMY_NEXT_SUB_STEP();
+            }
+            break;
+        case 3:
+            target = enGetPlayerPos(dp);
+            break;
+        case 4:
+            enAttackCheck(dp, (dp->anim == 3) ? (u_char) 44 : (u_char) 45);
+            
+            if (dp->anim_n == -1) {
+                enREDAnimeSet(dp, 1);
+                enREDGetWalkSpeed(dp);
+                enInitPath(&dp->path, dp->scp->rot.y);
+                if (dp->scp->pos.z < -99300.0f) {
+                    ENEMY_SUB_STEP(6);
+                } else {
+                    ENEMY_SUB_STEP(5);
+                }
+            }
+            return;
+        case 5:
+            target = ap_boss_point[1];
+            if (shVectorDistXz(target, &dp->scp->pos) < 50.0f) {
+                ENEMY_NEXT_SUB_STEP();
+            }
+            break;
+        case 6:
+            target = ap_boss_point[0];
+            if (shVectorDistXz(target, &dp->scp->pos) < 50.0f) {
+                ENEMY_STEP(1);
+            }
+            break;
+    }
+    if ((dp->sslv < 4) && (dp->p_dist < 1500.0f) &&
+        (enCalcAngleDifference(dp->scp->rot.y, enGetPlayerDirection(dp)) < TO_RAD(7)) &&
+        (dp->anim_n >= 48000)) {
+        if (dp->red.attack_count < 3) {
+            enREDAnimeSet(dp, 3);
+        } else {
+            enREDAnimeSet(dp, 4);
+        }
+        enAttackStart(dp);
+        dp->red.attack_count++;
+        ENEMY_SUB_STEP(4);
+    }
+    enREDGetWalkSpeed(dp);
+    dp->path.markangle = enCalcDirection(target, &dp->scp->pos);
+    enMoveAngle(&dp->path, enREDGetRotSpeed());
+    dp->scp->rot.y = dp->path.angle;
+    if ((dp->sslv >= 5) && (dp->p_dist < 500.0f)) {
+        ENEMY_STEP(1);
+    }
+    enREDSoundLife(dp);
+}
 
 /* static */ void enREDCtrlAttack(EnLOCAL_DATA* dp) { // not line matched
     int t; // r2
