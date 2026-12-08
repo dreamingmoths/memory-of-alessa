@@ -1,4 +1,5 @@
 #include "Enemy/en_red.h"
+#include "Enemy/en_common.h"
 #include "Font/fj_man.h"
 #include "SH2_common/sh_vu0.h"
 #include "sce/libvu0.h"
@@ -11,7 +12,9 @@
 
 extern /* static */ EnANIME_DATA EnREDAnime[11]; 
 
-extern /* static */ float hp_roof_pos[4];
+static sceVu0FVECTOR ap_boss_point[3]; // size: 0x30, address: 0x2AA9D0
+static sceVu0FVECTOR ap_boss_end_point[6]; // size: 0x60, address: 0x2AAA00
+static sceVu0FVECTOR hp_roof_pos; // size: 0x10, address: 0x2AAA60
 
 /* static */ void enREDCtrlSleep(EnLOCAL_DATA* dp /* r16 */);
 /* static */ void enREDCtrlGoPlayable(EnLOCAL_DATA* dp /* r2 */);
