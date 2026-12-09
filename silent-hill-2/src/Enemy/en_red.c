@@ -363,7 +363,83 @@ static void enREDCtrlStair(EnLOCAL_DATA* dp) { // @note: ENEMY_SUB_STEP generate
     enREDGetAttackSpeed(dp);
 }
 
-INCLUDE_ASM("asm/nonmatchings/Enemy/en_red", enREDCtrlSeize);
+static void enREDCtrlSeize(EnLOCAL_DATA* dp) {
+    int t;
+    if (enCheckDamage(dp)) {
+        if (enCheckHuggedPlayer()) {
+            
+            enResetDamage(dp);
+        } else if (enREDSetDamage(dp)) {
+            ENEMY_STEP(7);
+            return;
+        }
+    }
+    switch (dp->sslv) {
+        case 0:
+            enREDCanSeePlayer(dp);
+            enREDAnimeSet(dp, 6);
+            enSetNewSize(dp, 250.0f, 900.0f, 800.0f, 850.0f);
+            enFlagSetCritical(dp);
+            enAttackStart(dp);
+            dp->red.attack_count++;
+            enInitPath(&dp->path, dp->scp->rot.y);
+            ENEMY_NEXT_SUB_STEP();
+            break;
+        
+        case 1:
+            dp->path.markangle = enGetPlayerDirection(dp);
+            enMoveAngle(&dp->path, TO_RAD(10));
+            dp->scp->rot.y = dp->path.angle;
+            
+            enAttackCheck(dp, 47);
+            if (!(dp->flag & (1 << 2))) {
+                dp->flag |= (1 << 3);
+            }
+            if (dp->anim_n == -1) {
+                enSetNewSize(dp, 150.0f, 900.0f, 800.0f, 850.0f);
+                enFlagResetCritical(dp);
+                dp->flag |= (1 << 15);
+                if (dp->flag & (1 << 2)) {
+                    enREDAnimeSet(dp, 9);
+                    ENEMY_SUB_STEP(4);
+                } else {
+                    enREDAnimeSet(dp, 7);
+                    enAttackStart(dp);
+                    ENEMY_SUB_STEP(2);
+                }
+                dp->flag &= ~(1 << 15);
+            }
+            break;
+        
+        case 2:
+            if (dp->anim_n == -1) {
+                enREDAnimeSet(dp, 8);
+                ENEMY_NEXT_SUB_STEP();
+            }
+            break;
+        case 3:
+            enAttackCheckHug(dp, 48);
+            if (!enCheckHuggedPlayer()) {
+                enREDAnimeSet(dp, 9);
+                ENEMY_NEXT_SUB_STEP();
+            }
+            break;
+        case 4:
+            if (dp->anim_n == -1) {
+                dp->flag &= ~(1 << 3);
+                if (dp->type == 2) {
+                    ENEMY_STEP(1);
+                } else if (dp->type == 1) {
+                    dp->type = 0;
+                    ENEMY_STEP(0);
+                } else 
+                    ENEMY_STEP(0);
+            }
+            break;
+    }
+
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/Enemy/en_red", enREDCtrlConfuse);
 
