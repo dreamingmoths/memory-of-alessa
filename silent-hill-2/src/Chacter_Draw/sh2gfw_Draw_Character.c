@@ -25,8 +25,8 @@
 #include "DBG/sh2gfw_SyncDBG.h"
 
 CheckDrawChara_Work CheckCD_W;
-sh2gfw_Chara_SyncCid Chr_SyncCid; // size: 0x10, address: 0x489700
-Q_WORDDATA dummy_OTFake_packet[4] __attribute__((aligned(64))); // size: 0x40, address: 0x4896C0
+sh2gfw_Chara_SyncCid Chr_SyncCid;
+Q_WORDDATA dummy_OTFake_packet[4] __attribute__((aligned(64)));
 
 static float chr_clip_cos = 0.15f;
 
