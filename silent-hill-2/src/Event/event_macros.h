@@ -122,6 +122,7 @@ do {                                 \
 #define GAME_FLAG_140  140
 #define GAME_FLAG_141  141
 #define GAME_FLAG_142  142
+#define GAME_FLAG_144  144
 #define GAME_FLAG_146  146
 #define GAME_FLAG_147  147
 #define GAME_FLAG_148  148
