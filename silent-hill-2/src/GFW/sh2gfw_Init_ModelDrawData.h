@@ -4,6 +4,8 @@
 #include "Chacter/character.h"
 #include "FilesList/fileslist_bg.h"
 
+#define SH2_MODEL_DRAWWORK_COUNT 48
+
 typedef struct Part {
     // total size: 0x90
     u_int size;                       // offset 0x0, size 0x4
@@ -75,5 +77,8 @@ int sh2gfw_Delete_Model_from_CharaID(int chara_id);
 void sh2gfw_kari_clear_LM(void);
 
 void sh2gfw_init_CharaModel_TextureData(struct sh2gfw_ModelDraw_MAN* pMD);
+
+extern sh2gfw_ModelDraw_MAN ModelDW_Man[SH2_MODEL_DRAWWORK_COUNT]; // size: 0x1BC0, address: 0x616EA0
+extern sh2gfw_ModelDraw_MAN UniModelDW_Man; // size: 0x94, address: 0x616E00
 
 #endif

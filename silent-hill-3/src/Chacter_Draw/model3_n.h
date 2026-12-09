@@ -77,7 +77,6 @@ typedef struct TailEnvPacket {
     u_long fba_a;      // offset 0x28, size 0x4
 } TailEnvPacket;
 
-// src\Chacter_Draw\model3_n.c
 typedef struct EnvPacket {
     // total size: 0xC0
     struct HeadEnvPacket head_ep; // offset 0x0, size 0x90
@@ -95,10 +94,8 @@ void Model3InitWork(void* model_, void* work_);
 struct sceVu0FMATRIX Model3WorkMatrices(void* work_);
 float* Model3WorkClusterWeights(void* work_);
 
-// src\Chacter_Draw\model3_n.c
 extern Model3Junk model3_junk; // size: 0x1C0
 
-// src\Chacter_Draw\model3_n.c
 extern EnvPacket envpacketdata;
 
 /* true externs */

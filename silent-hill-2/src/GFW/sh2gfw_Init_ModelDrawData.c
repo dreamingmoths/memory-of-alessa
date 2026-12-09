@@ -15,7 +15,6 @@
 #include "data/fs_structs.h"
 #include "data/daily.thu/data_chr_jms.h"
 
-#define SH2_MODEL_DRAWWORK_COUNT 48
 #define MODEL_ID 0xFFFF0003
 #define MWORK_ID 0xFFFE0003
 
@@ -29,8 +28,6 @@ extern chr_mge_files Character_Mge_files[21]; // size: 0x1A4, address: 0x0
 extern chr_mge_files hhh_jms_TGS_turi; // size: 0x14, address: 0x0
 extern sh2gfw_AllModelData_Man All_MDW; // size: 0x308, address: 0x616AD0
 
-extern sh2gfw_ModelDraw_MAN ModelDW_Man[SH2_MODEL_DRAWWORK_COUNT]; // size: 0x1BC0, address: 0x616EA0
-
 extern /* static */ int MDL_iniflg; // size: 0x4, address: 0x616AC0
 
 extern sh2gfw_LoadModel_MEMMAN LoadModel_MemMan; // size: 0x18, address: 0x616DE0
@@ -41,7 +38,6 @@ extern fsFileIndex data_chr_mkn_mkn_anm[1]; // size: 0x8, address: 0x3A0FD8
 extern fsFileIndex data_chr_mkn_mkn_mdl[1]; // size: 0x8, address: 0x3A0FE8
 
 extern Q_WORDDATA ANIME_DATA[1024]; // size: 0x4000, address: 0x618A80
-extern sh2gfw_ModelDraw_MAN UniModelDW_Man; // size: 0x94, address: 0x616E00
 
 void sh2gfw_srInit_ModelDrawWork(void) {
     int i; // r16

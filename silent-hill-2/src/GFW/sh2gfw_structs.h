@@ -278,6 +278,23 @@ typedef struct DynamicLight {
 } DynamicLight;
 
 
+typedef struct CheckDrawChara_Work {
+    // total size: 0x30
+    sceVu0FVECTOR camera_pos; // offset 0x0, size 0x10
+    sceVu0FVECTOR camera_dir; // offset 0x10, size 0x10
+    float farz; // offset 0x20, size 0x4
+    float scz; // offset 0x24, size 0x4
+    float hsx; // offset 0x28, size 0x4
+    float clip_cs; // offset 0x2C, size 0x4
+} CheckDrawChara_Work;
+
+typedef struct sh2gfw_Chara_SyncCid {
+    // total size: 0x10
+    int page_id; // offset 0x0, size 0x4
+    int counter; // offset 0x4, size 0x4
+    int SyncCid[2]; // offset 0x8, size 0x8
+} sh2gfw_Chara_SyncCid;
+
 // @note: may belong elsewhere
 extern sh2gfw_Area_Data_Man Area_Data_Man;
 extern sh2gfw_TRANS_MAN sh2_TR_MAN;
