@@ -24,11 +24,9 @@
 #include "view/vb_main.h"
 #include "DBG/sh2gfw_SyncDBG.h"
 
-void Model3Draw_n(void* scp_d_, void* model_, void* work_, sceVu0FMATRIX mwm, Matrix4*, int);
-
 CheckDrawChara_Work CheckCD_W;
 sh2gfw_Chara_SyncCid Chr_SyncCid; // size: 0x10, address: 0x489700
-Q_WORDDATA dummy_OTFake_packet[4]; // size: 0x40, address: 0x4896C0
+Q_WORDDATA dummy_OTFake_packet[4] __attribute__((aligned(64))); // size: 0x40, address: 0x4896C0
 
 static float chr_clip_cos = 0.15f;
 
@@ -256,33 +254,15 @@ static void sh2_CharacterDrawOne(void* vscp, Matrix4* ws_mat) {
 static void sh2gfw_Character_DrawOne(void* subchar, sh2gfw_ModelDraw_MAN* pMD, sceVu0FMATRIX wld_scr) {
     SubCharacter* pSubc;
     
-    
-    
+
     pSubc = (SubCharacter*) subchar;
     
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
+    #line 391
     UniModelDW_Man = *pMD;
     UniModelDW_Man.nowtex = 0;
     UniModelDW_Man.testSubChar = pSubc;
-    
-    
-    
-    
-    
+
+    #line 399
     sh2gfw_change_lights(UniModelDW_Man.Model_Head);
     
     sh2gfw_sync_d1cid();
@@ -405,13 +385,7 @@ void sh2gfw_Exec_Character_Draw_ShadowOnly(void) {
                 
                 
                 if (Check_Draw_Chara(scp)) {
-                
-
-
-
-
-
-
+                    #line 598
                     if ((isNpcKind(scp->kind)   ||
                          isEnemyKind(scp->kind) ||
                          isWorldKind(scp->kind))) {
@@ -469,6 +443,7 @@ int sh2_Model_SyncOT(void* pktop) {
     return d1cid;
 }
 
+#line 847
 int sh2_Model_DummySyncOT(void) {
     int d1cid;
     sh2gfw_ModelDraw_MAN* pMD = &UniModelDW_Man;
