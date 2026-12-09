@@ -49,14 +49,40 @@ static inline void* mainRamPointer(void* addr) {
     return MAIN_RAM_POINTER(addr);
 }
 
-static inline int isInRange(int x, int low, int high) { if (x >= low && x < high) return 1; return 0; }
-static inline int isInRangeBroken(int x, int low, int high) { if (x >= low && x <= high) return 1; }
+static inline int isInRange(int x, int low, int high) {
+    if (x >= low && x < high)
+        return TRUE;
 
-#define isNpcKind(_kind)   (isInRange((_kind), LAU_CHARA_KIND, ENEMY_CHARA_KIND_START))
+    return FALSE;
+}
 
-#define isEnemyKind(_kind) (isInRange((_kind), ENEMY_CHARA_KIND_START, OBJECT_SKELETAL_OUTDOOR_CHARA_KIND_START))
+static inline int isNpcKind(int kind) {  
+    return isInRange(kind, LAU_CHARA_KIND, ENEMY_CHARA_KIND_START);
+}
 
-#define isWorldKind(_kind) (isInRange((_kind), OBJECT_ANIMATED_CHARA_KIND_START, OBJECT_G_CHARA_KIND_START))
+static inline int isEnemyKind(int kind) {
+    return isInRange(kind, ENEMY_CHARA_KIND_START, OBJECT_SKELETAL_OUTDOOR_CHARA_KIND_START);
+}
+
+static inline int isWorldKind(int kind) {
+    return isInRange(kind, OBJECT_ANIMATED_CHARA_KIND_START, OBJECT_G_CHARA_KIND_START);
+}
+
+/**
+ * @bug! these last couple of inlines have undefined behavior in the v0.10
+ * prototype. causes reads from uninitialized registers in
+ * `sh2gfw_Exec_Character_Draw`, and `sh2gfw_Exec_Character_Draw_ShadowOnly`,
+ * but seems to work as intended anyway.
+ */
+static inline int isInRangeBroken(int x, int low, int high) { if (x >= low && x <= high) return TRUE; }
+
+static inline int isPlayerKind(int kind) {
+    return isInRangeBroken(kind, LLL_JMS_CHARA_KIND, HHH_JMS_CHARA_KIND);
+}
+
+static inline int isWeaponKind(int kind) {
+    return isInRangeBroken(kind, WEAPON_ID_START, RWEAPON_ID_END + 1);
+}
 
 /* ==== main functions ==== */
 #line 88
@@ -343,7 +369,7 @@ void sh2gfw_Exec_Character_Draw(sceVu0FMATRIX wld_scr, int comm) {
 
                     #line 546
                     } else if (comm) {
-                        if (isInRangeBroken(scp->kind, LLL_JMS_CHARA_KIND, HHH_JMS_CHARA_KIND) || isInRangeBroken(scp->kind, WEAPON_ID_START, RWEAPON_ID_END + 1)) {
+                        if (isPlayerKind(scp->kind) || isWeaponKind(scp->kind)) {
                             Draw_Jms_Shadow(0, &ModelDW_Man[i], scp);
                         }
                     }
@@ -400,7 +426,7 @@ void sh2gfw_Exec_Character_Draw_ShadowOnly(void) {
                         }
                         continue;
                     }
-                    if (isInRangeBroken(scp->kind, LLL_JMS_CHARA_KIND, HHH_JMS_CHARA_KIND) || isInRangeBroken(scp->kind, WEAPON_ID_START, RWEAPON_ID_END + 1)) {
+                    if (isPlayerKind(scp->kind) || isWeaponKind(scp->kind)) {
                         Draw_Jms_Shadow(1, &ModelDW_Man[i], scp);
                     }
                 }
