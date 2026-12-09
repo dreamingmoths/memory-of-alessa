@@ -28,7 +28,7 @@ Q_WORDDATA dummy_OTFake_packet[4]; // size: 0x40, address: 0x4896C0
 
 static float chr_clip_cos = 0.15f;
 
-static inline float invSqrt(float d) {
+static inline float fastInvSqrt(float d) {
     float x;
     asm volatile(
        "lui t7, 0x3f80;     \
@@ -40,6 +40,10 @@ static inline float invSqrt(float d) {
     return x;
 }
 
+static inline void* mainRamPointer(void* addr) {
+    return MAIN_RAM_POINTER(addr);
+}
+
 #line 88
 static void Init_CheckDrawChara_Work(void) {
     // clipCS = screenZ / sqrt(hsx^2 + screenZ^2)
@@ -48,7 +52,7 @@ static void Init_CheckDrawChara_Work(void) {
     CheckCD_W.farz = Env_ctl.camera_parms2[2];
     CheckCD_W.scz = VbScreenInfo.scr_z;
     CheckCD_W.hsx = 2048.0f;
-    CheckCD_W.clip_cs = CheckCD_W.scz * invSqrt(CheckCD_W.hsx * CheckCD_W.hsx + CheckCD_W.scz * CheckCD_W.scz);
+    CheckCD_W.clip_cs = CheckCD_W.scz * fastInvSqrt(CheckCD_W.hsx * CheckCD_W.hsx + CheckCD_W.scz * CheckCD_W.scz);
 }
 
 #line 112
@@ -276,6 +280,7 @@ void sh2gfw_Exec_AnimeAndCollision(void) {
 
 }
 
+#line 803
 int sh2_Model_SyncOT(void* pktop) {
     
     sh2gfw_ModelDraw_MAN* pMD = &UniModelDW_Man; // r17
@@ -291,7 +296,7 @@ int sh2_Model_SyncOT(void* pktop) {
             id = pMD->TB_change_VU0num + i + pMD->TB_change_VU1num;
             
             d1cid = sh2gfw_Thr_d1d2SyncKick(
-                MAIN_RAM_POINTER(pktop),
+                mainRamPointer(pktop),
                 pMD->chr_cid[id],
                 pMD->chr_slotid[id]
             );
@@ -299,7 +304,7 @@ int sh2_Model_SyncOT(void* pktop) {
     
     } else {
     
-        d1cid = d1cSend(MAIN_RAM_POINTER(pktop));
+        d1cid = d1cSend(mainRamPointer(pktop));
     }
    
     pMD->d1cid = d1cid;
@@ -351,7 +356,7 @@ int sh2gfw_get_ModelIndexTB(int texno) {
 }
 
 void sh2gfw_Thr_Chracter_d1d2SyncKick(void* pktop, int index) {
-    sh2gfw_Thr_d1d2SyncKick(MAIN_RAM_POINTER(pktop), UniModelDW_Man.chr_cid[index], UniModelDW_Man.chr_slotid[index]);
+    sh2gfw_Thr_d1d2SyncKick(mainRamPointer(pktop), UniModelDW_Man.chr_cid[index], UniModelDW_Man.chr_slotid[index]);
 
 }
 
