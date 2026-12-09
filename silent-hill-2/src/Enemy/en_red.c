@@ -443,7 +443,95 @@ static void enREDCtrlSeize(EnLOCAL_DATA* dp) {
 
 INCLUDE_ASM("asm/nonmatchings/Enemy/en_red", enREDCtrlConfuse);
 
-INCLUDE_ASM("asm/nonmatchings/Enemy/en_red", enREDCtrlBattleEnd);
+static void enREDCtrlBattleEnd(EnLOCAL_DATA* dp) {
+    float* target;
+    if (enCheckDamage(dp)) {
+        enResetDamage(dp);
+    }
+    switch (dp->sslv) {
+        case 0:
+            enREDAnimeSet(dp, 1);
+            enInitPath(&dp->path, dp->scp->rot.y);
+            SET_GAME_FLAG(GAME_FLAG_144);
+            enSetTimer(dp, 300);
+            ENEMY_NEXT_SUB_STEP();
+            break;
+        case 1:
+            enMoveAngleToPlayer(dp, enREDGetRotSpeed());
+            if ((enGetPlayerPos(dp)[2] > -99400.0f) && (enREDCanSeePlayer(dp) >= 2)) {
+                enREDAnimeSet(dp, 3);
+                enAttackStart(dp);
+                ENEMY_SUB_STEP(2);
+            } else if ((enReduceTimer(dp) <= 0) && (enGetPlayerPos(dp)[2] < -99400.0f)) {
+                if (dp->scp->pos.z < -99400.0f) {
+                    ENEMY_SUB_STEP(4);
+                } else if (dp->scp->pos.z < -99150.0f) {
+                    ENEMY_SUB_STEP(5);
+                } else {
+                    ENEMY_SUB_STEP(6);
+                    dp->flag |= (1 << 4);
+                }                
+            }
+            break;
+        case 2:
+            enReduceTimer(dp);
+            enMoveAngleToPlayer(dp, enREDGetRotSpeed());
+            enAttackCheck(dp, 44);
+            if (dp->anim_n == -1) {
+                if ((enGetPlayerPos(dp)[2] > -99400.0f) && (enREDCanSeePlayer(dp) >= 2)) {
+                    enREDAnimeSet(dp, 4);
+                    enAttackStart(dp);
+                    ENEMY_SUB_STEP(3);
+                } else {
+                    enREDAnimeSet(dp, 1);
+                    ENEMY_SUB_STEP(1);
+                }
+            }
+            break;
+        case 3:
+            enReduceTimer(dp);
+            enMoveAngleToPlayer(dp, enREDGetRotSpeed());
+            enAttackCheck(dp, 45);
+            if (dp->anim_n == -1) {
+                if ((enGetPlayerPos(dp)[2] > -99400.0f) && (enREDCanSeePlayer(dp) >= 2)) {
+                    enREDAnimeReset(dp, 4);
+                    enAttackStart(dp);
+                } else {
+                    enREDAnimeSet(dp, 1);
+                    ENEMY_SUB_STEP(1);
+                }
+            }
+            break;
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+            enREDGetWalkSpeed(dp); // ok bro
+            target = ap_boss_end_point[dp->sslv - 4];
+            dp->path.markangle = enCalcDirection(target, &dp->scp->pos);
+            enMoveAngle(&dp->path, enREDGetRotSpeed());
+            dp->scp->rot.y = dp->path.angle;
+            if (dp->sslv >= 9) {
+                dp->vec[1] = 500.0f;
+            }
+            if (shVectorDistXz(target, &dp->scp->pos) < 50.0f) {
+                if (dp->sslv <= 8) {
+                    if (++dp->sslv == 6) {
+                        dp->flag |= (1 << 4);
+                    }
+                    if (dp->sslv == 9) {
+                        dp->flag |= (1 << 1);
+                    }
+                } else {
+                    SET_GAME_FLAG(GAME_FLAG_146);
+                }
+            }
+            break;
+    }
+}
+
 
 /* static */ void enREDCtrlOnlyWalk(EnLOCAL_DATA* dp /* r16 */) {
     if (dp->sslv == 0) {
