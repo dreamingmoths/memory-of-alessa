@@ -180,36 +180,36 @@ static void sh2_CharacterDrawOne(void* vscp, Matrix4* ws_mat) {
     Matrix4* mwm; // r17
     int i; // r8
     int n_skeletons; // r18
-    Matrix4* mat;
+    Matrix4* mat; // r2
     shSkelton* sp; // r19
 
 
 
     
     scp    = (SubCharacter*) vscp;
-    mat    = scp->mat;
+    mwm    = scp->mat;
     scp_d  = (SubCharacterDisp*) vscp;
 
     if (scp_d->models[0] == NULL || scp_d->work == NULL) {
         return;
     }
     sp = scp_d->anime.top;
-    if (sp != NULL) {
+    if (sp == NULL) return;
     
         
         
         
-        n_skeletons = Model3NSkeletons(scp_d->models[0]);
-        mwm = (Matrix4*) Model3WorkMatrices(scp_d->work);
-        for (i = 0; i < n_skeletons; i++) {
-            sp->src_m = mwm[i];
-            sp = sp->next;
-        }
-        
-        
-        Model3Draw_n(vscp, scp_d->models, scp_d->work, mat, ws_mat, 0);
+    n_skeletons = Model3NSkeletons(scp_d->models[0]);
+    mat = (Matrix4*) Model3WorkMatrices(scp_d->work);
+    for (i = 0; i < n_skeletons; i++) {
+        mat[i] = sp->src_m;
+        sp = sp->next;
     }
+    
+    
+    Model3Draw_n(scp_d, scp_d->models[0], scp_d->work, mwm, ws_mat, 0);
 }
+
 
 #line 369
 static void sh2gfw_Character_DrawOne(void* subchar, sh2gfw_ModelDraw_MAN* pMD, sceVu0FMATRIX wld_scr) {
