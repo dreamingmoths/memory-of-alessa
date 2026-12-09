@@ -14,23 +14,23 @@ void sh2shd_init_shadow(void);
 
 void sh2shd_reset_shadow(void);
 
-int sh2shd_add_char(SubCharacter* scp, Q_WORDDATA* raw_data, short light_kind, float* light_pos, float* light_dir, float* light_param);
+int sh2shd_add_char(SubCharacter* scp, Q_WORDDATA* raw_data, short light_kind, sceVu0FVECTOR light_pos, sceVu0FVECTOR light_dir, sceVu0FVECTOR light_param);
 
-int sh2shd_Draw_ShadowChar(SubCharacter* scp, void* kg1, short light_kind, float* light_pos, float* light_dir, float* light_param);
+int sh2shd_Draw_ShadowChar(SubCharacter* scp, void* kg1, u_short kind  /* @note not in dwarf */, u_short id /* @note not in dwarf */, short light_kind, sceVu0FVECTOR light_pos, sceVu0FVECTOR light_dir, sceVu0FVECTOR light_param);
 
-int sh2shd_add_map(u_short id, Q_WORDDATA* raw_data, short light_kind, float* light_pos, float* light_dir, float* light_param);
+int sh2shd_add_map(u_short id, Q_WORDDATA* raw_data, short light_kind, sceVu0FVECTOR light_pos, sceVu0FVECTOR light_dir, sceVu0FVECTOR light_param);
 
 Q_WORDDATA* sh2shd_exe_shadow(CAMERA_DAT* cam);
 
-float get_distance_from_light_to_chara(SHADOW_CHAR_MAN* man, float* iv);
+float get_distance_from_light_to_chara(SHADOW_CHAR_MAN* man, sceVu0FVECTOR iv);
 
 Q_WORDDATA* sh2shd_exe_drop_shadow(CAMERA_DAT* cam);
 
 // void sh2shd_renew_drop_shadow_man(SPOT_LIGHT* spot, CAMERA_DAT* cam, int glb_coord, int map_id);
 
-void sh2shd_make_stencil_drop_shadow_plane(float* plane, float* pos, float* normal);
+void sh2shd_make_stencil_drop_shadow_plane(sceVu0FVECTOR plane, sceVu0FVECTOR pos, sceVu0FVECTOR normal);
 
-void sh2shd_make_drop_shadow_plane(float* plane, float* pos, float* normal);
+void sh2shd_make_drop_shadow_plane(sceVu0FVECTOR plane, sceVu0FVECTOR pos, sceVu0FVECTOR normal);
 
 void sh2shd_reset_shadow_off_work(void);
 

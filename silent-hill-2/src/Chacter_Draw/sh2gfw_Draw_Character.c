@@ -8,9 +8,11 @@
 
 #include "Chacter/character.h"
 #include "Chacter/chara_list.h"
-#include "Chacter_Draw/sh2gfw_Draw_Character.h"
-#include "DBG/sh2gfw_SyncDBG.h"
+#include "Chacter/m3_sc.h"
 
+#include "Chacter_Draw/sh2gfw_Draw_Character.h"
+
+#include "GFW/sh2gfw_Init_ModelDrawData.h"
 #include "GFW/sh2gfw_structs.h"
 #include "GFW/sh2gfw_macros.h"
 #include "GFW/sh2gfw_Init_ModelDrawData.h"
@@ -18,9 +20,11 @@
 #include "GFW/sh2gfw_globaldef.h"
 #include "GFW/sh2_DrawEnvData.h"
 
+#include "sh2shd/sh2shd_shadow_model.h"
 #include "view/vb_main.h"
+#include "DBG/sh2gfw_SyncDBG.h"
 
-void Model3Draw_n(void* scp_d_, void* model_, void* work_, float (* mwm)[4], Matrix4*, int);
+void Model3Draw_n(void* scp_d_, void* model_, void* work_, sceVu0FMATRIX mwm, Matrix4*, int);
 
 CheckDrawChara_Work CheckCD_W;
 sh2gfw_Chara_SyncCid Chr_SyncCid; // size: 0x10, address: 0x489700
@@ -28,6 +32,7 @@ Q_WORDDATA dummy_OTFake_packet[4]; // size: 0x40, address: 0x4896C0
 
 static float chr_clip_cos = 0.15f;
 
+/* ==== inlines ==== */
 static inline float fastInvSqrt(float d) {
     float x;
     asm volatile(
@@ -44,6 +49,16 @@ static inline void* mainRamPointer(void* addr) {
     return MAIN_RAM_POINTER(addr);
 }
 
+static inline int isInRange(int x, int low, int high) { if (x >= low && x < high) return 1; return 0; }
+static inline int isInRangeBroken(int x, int low, int high) { if (x >= low && x <= high) return 1; }
+
+#define isNpcKind(_kind)   (isInRange((_kind), LAU_CHARA_KIND, ENEMY_CHARA_KIND_START))
+
+#define isEnemyKind(_kind) (isInRange((_kind), ENEMY_CHARA_KIND_START, OBJECT_SKELETAL_OUTDOOR_CHARA_KIND_START))
+
+#define isWorldKind(_kind) (isInRange((_kind), OBJECT_ANIMATED_CHARA_KIND_START, OBJECT_G_CHARA_KIND_START))
+
+/* ==== main functions ==== */
 #line 88
 static void Init_CheckDrawChara_Work(void) {
     // clipCS = screenZ / sqrt(hsx^2 + screenZ^2)
@@ -57,10 +72,10 @@ static void Init_CheckDrawChara_Work(void) {
 
 #line 112
 static int Check_Draw_Chara(SubCharacter* scp) {
-    sceVu0FVECTOR vec; // r29+0x20
-    sceVu0FVECTOR dir; // r29+0x30
-    float len; // r29+0x40
-    float inp; // r29+0x40
+    sceVu0FVECTOR vec;
+    sceVu0FVECTOR dir;
+    float len;
+    float inp;
 
     // always draw if clipping is off
     if (!sh2gfw_Get_ChrClip_FLG()) return TRUE;
@@ -116,7 +131,7 @@ static int Check_Draw_Chara(SubCharacter* scp) {
 
 #line 199
 static void sh2gfw_init_Chara_SyncCid(void) {
-    // resets character page ID & counter
+
     memset(&Chr_SyncCid, 0, sizeof(Chr_SyncCid));
 }
 
@@ -175,13 +190,13 @@ static void sh2gfw_Draw_Character_Pre(void) {
 
 #line 318
 static void sh2_CharacterDrawOne(void* vscp, Matrix4* ws_mat) {
-    SubCharacterDisp* scp_d; // r16
-    SubCharacter* scp; // r2
-    Matrix4* mwm; // r17
-    int i; // r8
-    int n_skeletons; // r18
-    Matrix4* mat; // r2
-    shSkelton* sp; // r19
+    SubCharacterDisp* scp_d;
+    SubCharacter* scp;
+    Matrix4* mwm;
+    int i;
+    int n_skeletons;
+    Matrix4* mat;
+    shSkelton* sp;
 
 
 
@@ -217,7 +232,7 @@ static void sh2gfw_Character_DrawOne(void* subchar, sh2gfw_ModelDraw_MAN* pMD, s
     
     
     
-    pSubc = (SubCharacter*) subchar; // r16
+    pSubc = (SubCharacter*) subchar;
     
     
     
@@ -280,12 +295,128 @@ void sh2gfw_Exec_AnimeAndCollision(void) {
 
 }
 
+#line 473
+void sh2gfw_Exec_Character_Draw(sceVu0FMATRIX wld_scr, int comm) {
+    int i;
+    int imax;
+    sceVu0FVECTOR spot_pos;
+    sceVu0FVECTOR spot_dir;
+    sceVu0FVECTOR spot_pam;
+    SubCharacter* scp;
+    int ix;
+
+    #line 483
+    sh2gfw_Draw_Character_Pre();
+
+    #line 498
+    for (scp = sh2chara.head; scp != NULL; scp = scp->next) {
+        
+        if (scp->status & (1 << SCP_STATUS_BIT_4)) {
+            imax = SH2_MODEL_DRAWWORK_COUNT - 16 /* @todo */;
+            
+            
+            for (i = 0; i < imax; i++) {
+            
+                
+                if (scp->kind != ModelDW_Man[i].chara_id) continue;
+                
+                
+                if (Check_Draw_Chara(scp)) {
+                    sh2gfw_Character_DrawOne(scp, &ModelDW_Man[i], wld_scr);
+                
+
+                    #line 522
+                    if (comm && 
+                        (isNpcKind(scp->kind)   ||
+                         isEnemyKind(scp->kind) ||
+                         isWorldKind(scp->kind))) {
+
+                        #line 533
+                        if (ModelDW_Man[i].pKg1Work != NULL) {
+
+                            
+                            ix = sh2gfw_Get_ShadowLight(0, spot_pos, spot_dir, spot_pam, scp);
+                            if (ix>= 0) {
+                                sh2shd_Draw_ShadowChar(scp, ModelDW_Man[i].pKg1Work, scp->kind, scp->id, ix, spot_pos, spot_dir, spot_pam);
+                            }
+                        }
+
+                    #line 546
+                    } else if (comm) {
+                        if (isInRangeBroken(scp->kind, LLL_JMS_CHARA_KIND, HHH_JMS_CHARA_KIND) || isInRangeBroken(scp->kind, WEAPON_ID_START, RWEAPON_ID_END + 1)) {
+                            Draw_Jms_Shadow(0, &ModelDW_Man[i], scp);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    ModelDrawPost();
+    sh2gfw_Store_Perf2(*T0_COUNT, CHARACTER_DRAW_PERF_MD);
+}
+
+#line 566
+void sh2gfw_Exec_Character_Draw_ShadowOnly(void) {
+    int i;
+    int imax;
+    sceVu0FVECTOR spot_pos;
+    sceVu0FVECTOR spot_dir;
+    sceVu0FVECTOR spot_pam;
+    SubCharacter* scp;
+    int ix;
+
+    #line 585
+    for (scp = sh2chara.head; scp != NULL; scp = scp->next) {
+        
+        if (scp->status & (1 << SCP_STATUS_BIT_4)) {
+            imax = SH2_MODEL_DRAWWORK_COUNT - 16 /* @todo */;
+            
+            
+            for (i = 0; i < imax; i++) {
+            
+                
+                if (scp->kind != ModelDW_Man[i].chara_id) continue;
+                
+                
+                if (Check_Draw_Chara(scp)) {
+                
+
+
+
+
+
+
+                    if ((isNpcKind(scp->kind)   ||
+                         isEnemyKind(scp->kind) ||
+                         isWorldKind(scp->kind))) {
+
+
+                        if (ModelDW_Man[i].pKg1Work != NULL) {
+
+                            ix = sh2gfw_Get_ShadowLight(1, spot_pos, spot_dir, spot_pam, scp);
+                            if (ix>= 0) {
+                                sh2shd_Draw_ShadowChar(scp, ModelDW_Man[i].pKg1Work, scp->kind, scp->id, ix, spot_pos, spot_dir, spot_pam);
+                            }
+                        }
+                        continue;
+                    }
+                    if (isInRangeBroken(scp->kind, LLL_JMS_CHARA_KIND, HHH_JMS_CHARA_KIND) || isInRangeBroken(scp->kind, WEAPON_ID_START, RWEAPON_ID_END + 1)) {
+                        Draw_Jms_Shadow(1, &ModelDW_Man[i], scp);
+                    }
+                }
+            }
+        }
+    }
+
+}
+
+
 #line 803
 int sh2_Model_SyncOT(void* pktop) {
     
-    sh2gfw_ModelDraw_MAN* pMD = &UniModelDW_Man; // r17
-    int d1cid; // r2
-    int i; // r18
+    sh2gfw_ModelDraw_MAN* pMD = &UniModelDW_Man;
+    int d1cid;
+    int i;
     int id;
     if (pMD->TB_change_VU0num) {
         
@@ -313,10 +444,10 @@ int sh2_Model_SyncOT(void* pktop) {
 }
 
 int sh2_Model_DummySyncOT(void) {
-    int d1cid; // r2
-    sh2gfw_ModelDraw_MAN* pMD = &UniModelDW_Man; // r16
-    Q_WORDDATA* qwd = UNCACHED_POINTER(dummy_OTFake_packet); // r2
-    int i; /* r17 */ int id = 0; // r2
+    int d1cid;
+    sh2gfw_ModelDraw_MAN* pMD = &UniModelDW_Man;
+    Q_WORDDATA* qwd = UNCACHED_POINTER(dummy_OTFake_packet);
+    int i; /* r17 */ int id = 0;
     SET_DMATAG(qwd, id, DMAcnt | 2, 0, SCE_VIF1_SET_FLUSH(0), SCE_VIF1_SET_DIRECT(2, 0));
     SET_GIFTAG(qwd, id, SCE_GIF_SET_TAG(1, SCE_GS_TRUE, 0, 0, SCE_GIF_PACKED, 1), SCE_GIF_PACKED_AD);
     SET_ADDRESS_DATA(qwd, id, SCE_GS_TEXFLUSH, 0);

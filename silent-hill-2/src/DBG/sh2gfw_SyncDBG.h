@@ -1,6 +1,7 @@
 #ifndef SH2GFW_SYNCDBG_H
 #define SH2GFW_SYNCDBG_H
 
+#define CHARACTER_DRAW_PERF_MD       3
 #define DRAW_MAIN_PERF_MD            8
 #define ANIME_PERF_MD                10
 #define COLLISION_PERF_MD            12

@@ -629,6 +629,7 @@
 #define RWEAPON_PIPE_CHARA_KIND                                                       0x826
 #define RWEAPON_CSAW_CHARA_KIND                                                       0x827
 #define RWEAPON_NATA_CHARA_KIND                                                       0x828
+#define RWEAPON_ID_END                                                                0x828
 #define RWEAPON_COLT_CHARA_KIND                                                       0x829
 #define RWEAPON_COLT_NOTEX_CHARA_KIND                                                 0x829
 #define RWEAPON_CHINANIFE_CHARA_KIND                                                  0x82a
