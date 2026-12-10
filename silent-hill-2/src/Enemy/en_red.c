@@ -440,8 +440,63 @@ static void enREDCtrlSeize(EnLOCAL_DATA* dp) {
 
 }
 
-
-INCLUDE_ASM("asm/nonmatchings/Enemy/en_red", enREDCtrlConfuse);
+static void enREDCtrlConfuse(EnLOCAL_DATA* dp) {
+    EnLOCAL_DATA* tp;
+    if (enCheckDamage(dp)) {
+        if (enCheckSpray(dp)) {
+            if (dp->sslv != 4) {
+                ENEMY_SUB_STEP(0);
+            }
+        } else  {
+            if (enREDSetDamage(dp)) {
+                ENEMY_STEP(7);
+            } else {
+                ENEMY_STEP(0);
+            }
+            return;
+        }        
+    }
+    if (dp->sslv == 0) {
+        enReduceHP(dp);
+        enREDAnimeSet(dp, 2);
+        ENEMY_NEXT_SUB_STEP();
+    }
+    if (dp->sslv >= 4) {
+        tp = dp->red.tp;
+        dp->path.markangle = enCalcDirection(&tp->scp->pos, &dp->scp->pos);
+        enMoveAngle(&dp->path, enREDGetRotSpeed());
+        dp->scp->rot.y = dp->path.angle;
+        enAttackCheck(dp, 44);
+        if (dp->anim_n == -1) {
+            if ((++dp->sslv <= 5) && (shVectorDistXz(&tp->scp->pos, &dp->scp->pos) < 900.0f)) {
+                
+                enAttackStart(dp);
+                enREDAnimeReset(dp, 3);
+            } else {
+                ENEMY_STEP(0);
+            }
+        }
+        return;
+    }
+    if ((dp->sslv == 1) && (dp->anim_n == -1)) {
+        tp = enGetNearOtherEnemy(dp);
+        if ((tp != NULL) && (enGetSprayPower()) && (shFloatAbs(tp->scp->pos.y - dp->scp->pos.y) < 250.0f) && (shVectorDistXz(&tp->scp->pos, &dp->scp->pos) < 900.0f)) {
+            
+            
+            dp->red.tp = tp;
+            enAttackStart(dp);
+            enREDAnimeSet(dp, 3);
+            enInitPath(&dp->path, dp->scp->rot.y);
+            ENEMY_SUB_STEP(4);
+        } else {
+            ENEMY_NEXT_SUB_STEP();
+            enSetTimer(dp, 600 - (enGetMode() * 90));
+        }
+    } else if ((dp->sslv == 2) && (enReduceTimer(dp) <= 0)) {
+        ENEMY_STEP(0);
+    }
+    enREDSoundLife(dp);
+}
 
 static void enREDCtrlBattleEnd(EnLOCAL_DATA* dp) {
     float* target;
