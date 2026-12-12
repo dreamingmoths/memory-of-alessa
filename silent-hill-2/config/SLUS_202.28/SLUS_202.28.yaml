@@ -924,7 +924,7 @@ segments:
       - { start: 0x00290160,    type: .rodata,    name: Multi_thr/dma/sh_dma1                            }
       - { start: 0x00290270,    type: .rodata,    name: Multi_thr/dma/sh_dma2                            }
       - { start: 0x00290370,    type: .rodata,    name: Multi_thr/dma/texslot                            }
-      - { start: 0x002903a0,    type: rodata,     name: Multi_thr/util/cmd_serv_rodata                   }
+      - { start: 0x002903a0,    type: .rodata,    name: Multi_thr/util/cmd_serv                          }
       - { start: 0x00290488,    type: .rodata,    name: Multi_thr/util/utilstr                           }
       - { start: 0x00290490,    type: .rodata,     name: shPad/lib_sh_pad                                }
       - { start: 0x002904a0,    type: .rodata,    name: sh2shd/sh2shd_char_jms                           }
