@@ -241,6 +241,7 @@ Sequencer_Type_Lowspeed_Edit = 0x13BA30;
 
 RoomName  = 0x170810;
 room_name = 0x1d41ef0; // type:s64
+D_0035FDD0 = 0x0035FDD0;
 
 SetActionLevel = 0x199760;
 GetActionLevel = 0x199770;
