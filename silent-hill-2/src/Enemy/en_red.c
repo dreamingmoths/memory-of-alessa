@@ -8,7 +8,7 @@
 
 #include "vec.h"
 
-// @todo: migrate data
+// @todo: migrate data & massive clean-up
 
 extern /* static */ EnANIME_DATA EnREDAnime[11]; 
 
@@ -16,31 +16,35 @@ static sceVu0FVECTOR ap_boss_point[3]; // size: 0x30, address: 0x2AA9D0
 static sceVu0FVECTOR ap_boss_end_point[6]; // size: 0x60, address: 0x2AAA00
 static sceVu0FVECTOR hp_roof_pos; // size: 0x10, address: 0x2AAA60
 
-/* static */ void enREDCtrlSleep(EnLOCAL_DATA* dp /* r16 */);
-/* static */ void enREDCtrlGoPlayable(EnLOCAL_DATA* dp /* r2 */);
-/* static */ void enREDCtrlEvent(EnLOCAL_DATA* dp);
-/* static */ void enREDCtrlWander(EnLOCAL_DATA* dp);
-/* static */ void enREDCtrlChase(EnLOCAL_DATA* dp);
-/* static */ void enREDCtrlBerserk(EnLOCAL_DATA* dp);
-/* static */ void enREDCtrlHand(void);
-
-/* static */ void enREDCtrlAttack(EnLOCAL_DATA* dp);
-
-/* static */ void enREDCtrlOnlyWalk(EnLOCAL_DATA* dp /* r16 */);
-/* static */ void enREDCheckPlayerWeapon(EnLOCAL_DATA* dp);
-/* static */ int enREDSetDamage(EnLOCAL_DATA* dp);
-/* static */ int enREDCanSeePlayer(EnLOCAL_DATA* dp);
-
-/* static */ void enREDAnimeSet(EnLOCAL_DATA* dp /* r17 */, int anim /* r16 */);
-/* static */ void enREDAnimeReset(EnLOCAL_DATA* dp, int anim);
-/* static */ void enREDAnimeExec(EnLOCAL_DATA* dp);
-/* static */ float enREDGetSpeed(EnLOCAL_DATA* dp);
-/* static */ float enREDGetWalkSpeed(EnLOCAL_DATA* dp);
-
-/* static */ float enREDGetRotSpeed(void);
-/* static */ void enREDSetSlowTime(EnLOCAL_DATA* dp /* r16 */);
-/* static */ void enREDSetMoveCount(EnLOCAL_DATA* dp);
-/* static */ void enREDSoundLife(EnLOCAL_DATA* dp /* r16 */);
+static void enREDCtrlAutomatic(EnLOCAL_DATA* dp);
+static void enREDCtrlSleep(EnLOCAL_DATA* dp);
+static void enREDCtrlGoPlayable(EnLOCAL_DATA* dp);
+static void enREDCtrlEvent(EnLOCAL_DATA* dp);
+static void enREDCtrlHand(void);
+static void enREDCtrlWander(EnLOCAL_DATA* dp);
+static void enREDCtrlChase(EnLOCAL_DATA* dp);
+static void enREDCtrlBerserk(EnLOCAL_DATA* dp);
+static void enREDCtrlStair(EnLOCAL_DATA* dp);
+static void enREDCtrlAttack(EnLOCAL_DATA* dp);
+static void enREDCtrlSeize(EnLOCAL_DATA* dp);
+static void enREDCtrlConfuse(EnLOCAL_DATA* dp);
+static void enREDCtrlBattleEnd(EnLOCAL_DATA* dp);
+static void enREDCtrlOnlyWalk(EnLOCAL_DATA* dp);
+static void enREDCheckPlayerWeapon(EnLOCAL_DATA* dp);
+static int enREDSetDamage(EnLOCAL_DATA* dp);
+static int enREDCanSeePlayer(EnLOCAL_DATA* dp);
+static int enREDCanSeeCharacter(EnLOCAL_DATA* dp, SubCharacter* scp);
+static void enREDAnimeSet(EnLOCAL_DATA* dp, int anim);
+static void enREDAnimeReset(EnLOCAL_DATA* dp, int anim);
+static void enREDAnimeExec(EnLOCAL_DATA* dp);
+static float enREDGetSpeed(EnLOCAL_DATA* dp);
+static float enREDGetWalkSpeed(EnLOCAL_DATA* dp);
+static float enREDGetAttackSpeed(EnLOCAL_DATA* dp);
+static float enREDGetFeelRange(void);
+static float enREDGetRotSpeed(void);
+static void enREDSetSlowTime(EnLOCAL_DATA* dp);
+static void enREDSetMoveCount(EnLOCAL_DATA* dp);
+static void enREDSoundLife(EnLOCAL_DATA* dp);
 
 INCLUDE_ASM("asm/nonmatchings/Enemy/en_red", enREDInitData); // matched https://decomp.me/scratch/N1mXg
 
@@ -658,9 +662,36 @@ static int enREDCanSeePlayer(EnLOCAL_DATA* dp) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/Enemy/en_red", enREDCanSeeCharacter);
+static int enREDCanSeeCharacter(EnLOCAL_DATA* dp, SubCharacter* scp) {
+    float* ppos = &scp->pos;
+    float dist; float a; float a1; int wcd; int i; EnFORBIDDENAREA* fa;  
+    wcd = enGetWorldCondition();
+    dist = enCheckPath2(dp, ppos, &dp->scp->pos);
+    if (dist >= 0.0f) return 0;
+    dist = shVectorDistXz(&dp->scp->pos, ppos);
+    if (dist > enREDGetFeelRange()) return 0;
+    
+    a = enCalcDirection(ppos, &dp->scp->pos);
+    a1 = a = shAngleRegulate(a - dp->scp->rot.y);
+    a = shFloatAbs(a);
+    if ((dist < 900.0f) && (a < TO_RAD(10))) return 2;
+    if ((dist < 1500.0f) && (a < TO_RAD(7))) return 3;
+    if ((dist < 500.0f) && (a1 < TO_RAD(30)) && (a1 > -TO_RAD(40)) && (shRandF() < 0.05f)) {
+        return 4;
+    }
+    
+    fa = enLocalWork.ForbiddenArea;
+    for (i = 0; i < enLocalWork.ForbiddenNum; i++, fa++) {
+        if ((ppos[0] >= fa->x0) && (ppos[0] <= fa->x1) &&
+            (ppos[2] >= fa->z0) && (ppos[2] <= fa->z1)) {
+            return 0;
+        }
+    }
+    
+    return 1;
+}
 
-/* static */ void enREDAnimeSet(EnLOCAL_DATA* dp /* r17 */, int anim /* r16 */) {
+static void enREDAnimeSet(EnLOCAL_DATA* dp, int anim) {
     if (anim == dp->anim) {
         enAnimeRestart(dp);
         if (anim == 2) {
