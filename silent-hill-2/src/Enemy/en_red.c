@@ -5,6 +5,7 @@
 #include "sce/libvu0.h"
 #include "SH2_common/sh2dt.h"
 #include "Event/event.h"
+#include "Chacter/sh2_battle_list.h"
 
 #include "vec.h"
 
@@ -46,7 +47,72 @@ static void enREDSetSlowTime(EnLOCAL_DATA* dp);
 static void enREDSetMoveCount(EnLOCAL_DATA* dp);
 static void enREDSoundLife(EnLOCAL_DATA* dp);
 
-INCLUDE_ASM("asm/nonmatchings/Enemy/en_red", enREDInitData); // matched https://decomp.me/scratch/N1mXg
+void enREDInitData(EnLOCAL_DATA* dp) {
+    float vitarity[5] = { 
+        1200.0f, // beginner
+        3000.0f, // easy
+        4000.0f, // normal
+        5000.0f, // hard
+        7000.0f, // extra
+    };  
+    float endurance[5] = {
+        500.0f,  // beginner
+        700.0f,  // easy
+        1000.0f, // normal
+        2000.0f, // hard
+        5000.0f, // extra
+    };
+    int mode = enGetMode();
+    float hp; 
+    float ep;
+    enSetSize(dp, 150.0f, 900.0f, 800.0f, 850.0f);
+    dp->weight = 3;
+    shCharacterSetWeaponRED(dp->scp, TRUE);
+
+    switch (dp->scp->en_first_status) {
+        case 6:
+            ENEMY_STEP(1);
+            dp->type = 2;
+            hp = vitarity[mode];
+            ep = endurance[mode] * 0.3f;
+            if (mode <= SH2_BATTLE_LEVEL_NORMAL) {
+                dp->red.boss_timer = 10800;
+            } else {
+                dp->red.boss_timer = 18000;
+            }
+            break;
+        case 12:
+            ENEMY_MLV(4);
+            dp->type = 0;
+            enSetHP(dp, 1000000.0f, 1000000.0f);
+            shCharacterSetWeaponRED(dp->scp, FALSE);
+            enFlagSetMoved(dp);
+            return;
+        case 15:
+            ENEMY_MLV(4);
+            dp->type = 1;
+            enSetHP(dp, 1000000.0f, 1000000.0f);
+            return;
+        default:
+            ENEMY_STEP(0);
+            dp->type = 0;
+            hp = 1000000.0f;
+            ep = endurance[mode];
+            enFlagSetMoved(dp);
+            dp->red.attack_count = 2;
+            break;
+    }
+    ENEMY_MLV(1);
+    enSetHP(
+        dp,
+        hp,
+        ep
+    );
+    enREDAnimeSet(dp, 1);
+    if (enCheckSleepIn(dp)) {
+        enSleepIn(dp);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/Enemy/en_red", enREDCtrlMain); // matched https://decomp.me/scratch/IGw2E
 
