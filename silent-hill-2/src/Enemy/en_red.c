@@ -624,7 +624,39 @@ static void enREDCtrlBattleEnd(EnLOCAL_DATA* dp) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/Enemy/en_red", enREDCanSeePlayer);
+static int enREDCanSeePlayer(EnLOCAL_DATA* dp) {
+    float* ppos = enGetPlayerPos(dp);
+    float dist; float a; float a1;  
+    int wcd = enGetWorldCondition();
+    dist = enCheckPath2(dp, ppos, &dp->scp->pos);
+    if (dist >= 0.0f) {
+        if ((wcd >= 2) && (enCheckSeeLight(dp))) {
+            return 1;
+        }
+        return 0;
+    }
+    if (dp->p_dist > enREDGetFeelRange()) return 0;
+    if (enCheckNoDamageHuman(dp)) return 1;
+    if (!enCheckIntoScreen(dp)) return 1;
+    if ((dp->anim == 1) &&
+        (dp->anim_n < 48000)) {
+        return 1;
+    }
+    
+    dist = shVectorDistXz(&dp->scp->pos, ppos);
+    a = enCalcDirection(ppos, &dp->scp->pos);
+    a1 = a = shAngleRegulate(a - dp->scp->rot.y);
+    a = shFloatAbs(a);
+    if ((dp->type == 2) && (dist < 500.0f) && (a < TO_RAD(30))) 
+        return 5;    
+    if ((dp->red.attack_count >= 3) && (dist < 1500.0f) && (a < TO_RAD(7))) 
+        return 3;
+    if ((dist < 900.0f) && (a < TO_RAD(10))) return 2;
+    if ((dist < 500.0f) && (a1 < TO_RAD(30)) && (a1 > -TO_RAD(40)) && (shRandF() < 0.05f)) 
+        return 4;    
+    if (enLocalWork.Status & 1) return 0;
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/Enemy/en_red", enREDCanSeeCharacter);
 
