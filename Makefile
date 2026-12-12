@@ -303,9 +303,9 @@ diff:
 
 expected: $(YAMLS)
 	@mkdir -p "$(@D)"
-	@$(MAKE) $(OBJDIFF_CONFIG)
-	@$(MAKE) NON_MATCHING=1 $(call get_c_objects)
-	@$(MAKE) $(call get_asm_objects)
+	$(Q)$(MAKE) $(OBJDIFF_CONFIG)
+	$(Q)$(MAKE) NON_MATCHING=1 $(call get_c_objects)
+	$(Q)$(MAKE) $(call get_asm_objects)
 
 relink:
 	@rm -f $(TARGET_EXECUTABLE)
