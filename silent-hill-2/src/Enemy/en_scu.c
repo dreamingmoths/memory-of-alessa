@@ -1267,11 +1267,52 @@ static float enSCUGetRepertAttackProbability(void) {
     return attack_rate[enGetMode()];
 }
 
-INCLUDE_ASM("asm/nonmatchings/Enemy/en_scu", enSCUGetAttackSpeed);
+static float enSCUGetAttackSpeed(EnLOCAL_DATA* dp) {
+    float speed_rate[5] = { 0.5f,
+                            0.5f,
+                            0.6f,
+                            0.8f,
+                            1.0f };
+    float r;
 
-INCLUDE_ASM("asm/nonmatchings/Enemy/en_scu", enSCUGetRotSpeed);
+    r = speed_rate[enGetMode()];
+    r *= (0.75f + (dp->scp->battle.hp_rate / 400.0f));
+    dp->anim_s = shFloatToInt(4096.0f * r);
+    return r;
+}
 
-INCLUDE_ASM("asm/nonmatchings/Enemy/en_scu", enSCUGetAimingSpeed);
+static float enSCUGetRotSpeed(void) {
+    float rot_rate[5] = { 0.5f,
+                          0.7f,
+                          1.0f,
+                          1.2f,
+                          1.5f };
+
+
+    return TO_RAD(3) * rot_rate[enGetMode()];
+}
+
+static float enSCUGetAimingSpeed(void) {
+    float speed_rate[5] = { 0.0f,
+                            0.1f,
+                            0.3f,
+                            0.7f,
+                            1.0f };
+    
+    
+    float speed_rate2[5] = { 0.0f,
+                             0.0f,
+                             0.1f,
+                             0.5f,
+                             1.0f };
+
+    
+    if (BgIsOut(0)) {
+        return TO_RAD(3) * speed_rate[enGetMode()];
+    }
+    return TO_RAD(3) * speed_rate2[enGetMode()];
+
+}
 
 INCLUDE_ASM("asm/nonmatchings/Enemy/en_scu", enSCUSetDownTime);
 
