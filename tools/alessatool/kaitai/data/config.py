@@ -2,6 +2,7 @@ from pathlib import Path
 
 from kaitai.data.data_includes import STG_APART_STAIR_EV_POS
 from kaitai.sh2 import Sh2
+from kaitai.sh3 import Sh3
 from kaitai.data.data_types import DataTable, SimpleData, StructData, StgName, ProjectDataConfig, Pointer
 
 from constants import ALESSATOOL
@@ -220,7 +221,9 @@ SH2_DATA: DataTable = [
     SimpleData(name="cmb_check_1042",                       type="<44i",                               pattern=[11, 4]                ),
 ]
 
-SH3_DATA: DataTable = []
+SH3_DATA: DataTable = [
+    SimpleData(name="D_0035FDD0",                           type="<21h",                               pattern=[21]                   ),
+]
 
 PROJECT_DATA_CONFIG = {
     "silent-hill-2": ProjectDataConfig(
@@ -230,11 +233,10 @@ PROJECT_DATA_CONFIG = {
         chara_list_path=Path("silent-hill-2/src/Chacter/chara_list.h")
     ),
 
-    # not yet configured
     "silent-hill-3": ProjectDataConfig(
         table=SH3_DATA,
-        namespace=None,
-        library_path=None,
+        namespace=Sh3,
+        library_path=Path(ALESSATOOL) / "kaitai/sh3.ksy",
         chara_list_path=Path("silent-hill-3/src/Chacter/chara_list.h")
     ),
 }
