@@ -114,21 +114,72 @@ void enREDInitData(EnLOCAL_DATA* dp) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/Enemy/en_red", enREDCtrlMain); // matched https://decomp.me/scratch/IGw2E
+void enREDCtrlMain(EnLOCAL_DATA* dp) {
+    void (*enCtrlREDFunc[6])(EnLOCAL_DATA*) = {
+        enDummyCtrl,
+        enREDCtrlAutomatic,
+        enREDCtrlSleep,
+        enREDCtrlGoPlayable,
+        enREDCtrlEvent,
+        enREDCtrlHand
+    };
+    
+    enCtrlREDFunc[dp->mlv](dp);
+}
 
-INCLUDE_ASM("asm/nonmatchings/Enemy/en_red", enREDCtrlAutomatic); // matched https://decomp.me/scratch/jZmHW
+static void enREDCtrlAutomatic(EnLOCAL_DATA* dp) {
+    void (*enCtrlREDSubFunc[9])(EnLOCAL_DATA*) = {
+        enREDCtrlWander,
+        enREDCtrlChase,
+        enREDCtrlBerserk,
+        enREDCtrlStair,
+        enREDCtrlAttack,
+        enREDCtrlSeize,
+        enREDCtrlConfuse,
+        enREDCtrlBattleEnd,
+        enREDCtrlOnlyWalk        
+    };
+    
+    
+    enSetBattleTarget(dp, 0);
+    
+    
+    enREDCheckPlayerWeapon(dp);
+    
+    enCtrlREDSubFunc[dp->slv](dp);
+    
+    if (enReduceTimer(dp) <= 0) {
+        if ((dp->endurance += 200.0f * shGetDT()) > dp->endurance_max) {
+            dp->endurance = dp->endurance_max;
+        }
+    }
+    if ((dp->type == 2) && (dp->slv != 7)) {
+        if ((dp->red.boss_timer -= shGetDF()) <= 0) {
+            ENEMY_STEP(7);
+            dp->endurance_max *= 1.5f;
+        }
+    }
+    
+    enREDAnimeExec(dp);
+    
+    enMoveExec(dp);
+    if ((dp->type != 2) && enCheckSleepIn(dp)) {
+        
+        enSleepIn(dp);
+    }
+}
 
-/* static */ void enREDCtrlSleep(EnLOCAL_DATA* dp /* r16 */) {
+static void enREDCtrlSleep(EnLOCAL_DATA* dp) {
     if (enCheckSleepOut(dp)) {
         enSleepOut(dp);
-        SET_DP_STATE_LV(dp, 0, 0);
+        ENEMY_STEP(0);
         dp->type = 0;
     }
 }
 
-/* static */ void enREDCtrlGoPlayable(EnLOCAL_DATA* dp /* r2 */) {
-    dp->mlv = 1;
-    SET_DP_STATE_LV(dp, 1, 0);
+static void enREDCtrlGoPlayable(EnLOCAL_DATA* dp) {
+    ENEMY_MLV(1);
+    ENEMY_STEP(1);
 }
 
 /* static */ void enREDCtrlEvent(EnLOCAL_DATA* dp) {
@@ -166,13 +217,13 @@ INCLUDE_ASM("asm/nonmatchings/Enemy/en_red", enREDCtrlAutomatic); // matched htt
     enMoveExec(dp);
 }
 
-/* static */ void enREDCtrlHand(void) {
+static void enREDCtrlHand(void) {
     return;
 }
 
-/* static */ void enREDCtrlWander(EnLOCAL_DATA* dp) {
-    sceVu0FVECTOR vec; // r29+0x20
-    int t; // r2
+static void enREDCtrlWander(EnLOCAL_DATA* dp) {
+    sceVu0FVECTOR vec;
+    int t;
     if (enCheckDamage(dp)) {
         if (enREDSetDamage(dp)) {
             ENEMY_STEP(7);
@@ -805,10 +856,10 @@ static void enREDAnimeSet(EnLOCAL_DATA* dp, int anim) {
             
             
             if (dp->p_dist > 5000.0f) {
-                enSoundCall3D((shFloatToInt(3.0f * shRandF()) * 2) + 0x3EE4, 1.0f, &dp->scp->pos.x);
+                enSoundCall3D(0x3EE4 + (shFloatToInt(3.0f * shRandF()) * 2), 1.0f, &dp->scp->pos);
             
             } else 
-                enSoundCall(shFloatToInt(6.0f * shRandF()) + 0x3EE4, 1.0f, &dp->scp->pos.x);
+                enSoundCall(0x3EE4 + shFloatToInt(6.0f * shRandF()), 1.0f, &dp->scp->pos);
         }
     
     
@@ -823,21 +874,67 @@ static void enREDAnimeSet(EnLOCAL_DATA* dp, int anim) {
 
 }
 
-/* static */ float enREDGetSpeed(EnLOCAL_DATA* dp /* r2 */) {
+static float enREDGetSpeed(EnLOCAL_DATA* dp) {
     return 0.25f + (0.75f * (dp->endurance / dp->endurance_max));
 }
 
-INCLUDE_ASM("asm/nonmatchings/Enemy/en_red", enREDGetWalkSpeed);
+static float enREDGetWalkSpeed(EnLOCAL_DATA* dp) {
+    float speed_rate[5] = { 0.3f,
+                            0.5f,
+                            0.8f,
+                            1.0f,
+                            1.2f };
+    float r;
 
-INCLUDE_ASM("asm/nonmatchings/Enemy/en_red", enREDGetAttackSpeed);
+    r = enREDGetSpeed(dp) * speed_rate[enGetMode()];
+    if (dp->type == 1) {
+        r *= 1.2f;
+    }
+    dp->anim_s = shFloatToInt(4096.0f * r);
+    return r;
+}
 
-INCLUDE_ASM("asm/nonmatchings/Enemy/en_red", enREDGetFeelRange);
+static float enREDGetAttackSpeed(EnLOCAL_DATA* dp) {
+    float speed_rate[5] = { 0.75f,
+                            0.8f,
+                            1.0f,
+                            1.1f,
+                            1.2f };
+    float r;
 
-INCLUDE_ASM("asm/nonmatchings/Enemy/en_red", enREDGetRotSpeed);
+    r = enREDGetSpeed(dp) * speed_rate[enGetMode()];
+    dp->anim_s = shFloatToInt(4096.0f * r);
+    return r;
+}
 
-#ifdef NON_MATCHING
-/* static */ void enREDSetSlowTime(EnLOCAL_DATA* dp /* r16 */) {
-    int timer[5] = { 180, 90, 60, 30, 1 }; // r29+0x20
+static float enREDGetFeelRange(void) {
+    float feel_range[5] = { 1000.0f,
+                            1500.0f,
+                            2000.0f,
+                            2500.0f,
+                            4000.0f };
+    float r;
+
+    r = feel_range[enGetMode()];
+    if (enGetWorldCondition() == 4) {
+        r *= 0.75f;
+    }
+    return r;
+}
+
+static float enREDGetRotSpeed(void) {
+    float rot_rate[5] = { 0.5f,
+                          0.7f,
+                          1.0f,
+                          1.5f,
+                          2.0f };
+
+    
+    return TO_RAD(3) * rot_rate[enGetMode()];
+}
+
+static void enREDSetSlowTime(EnLOCAL_DATA* dp) {
+    int timer[5] = { 180, 90, 60, 30, 1 };
 
 
 
@@ -846,9 +943,6 @@ INCLUDE_ASM("asm/nonmatchings/Enemy/en_red", enREDGetRotSpeed);
     
     enSetTimer(dp, timer[enGetMode()] * 2);
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/Enemy/en_red", enREDSetSlowTime)  // @note: data migration needed I guess
-#endif
 
 #pragma fast_fptosi on
 
@@ -864,7 +958,7 @@ INCLUDE_ASM("asm/nonmatchings/Enemy/en_red", enREDSetSlowTime)  // @note: data m
         return;
     }
     if ((dp->anim == 2) || (shRandF() < (0.2f * shGetDT()))) {
-        enSoundCall((int)(2.0f * shRandF()) + 0x3EF6, 1.0f, &dp->scp->pos.x);
+        enSoundCall(0x3EF6 + shFloatToInt(2.0f * shRandF()), 1.0f, &dp->scp->pos);
         dp->sound_wait = 0;
     }
 }
