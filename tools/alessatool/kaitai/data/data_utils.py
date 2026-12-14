@@ -149,7 +149,7 @@ def read_string(file: BytesIO, offset: int) -> str:
         c = file.read(1)
     return string
 
-def quote_string(value: str);
+def quote_string(value: str):
     return f'"{value}"'
 
 def pretty_print_kaitai(object: KaitaiStruct, indent=""):
