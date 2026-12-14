@@ -3,6 +3,46 @@
 
 #include "sh2_common.h"
 
+#define WORLD_WIDTH 32
+
+/**
+ * Sends four corners of a 2x2 square in a tiled grid to its top-left corner.
+ *
+ * For example, a square on an 32x32 grid whose top-left corner is (2, 4) has
+ * index
+ *
+ * ```
+ *
+ *index = 32x + z
+ *      = 32(2) + 4
+ *      = 68
+ *
+ *```
+ *
+ * and its other three corners are (2, 5), (3, 4), and (3, 5), which have
+ * indices 69, 100, and 101. Notice each ordered pair has at least one odd
+ * value, unlike the top-left corner.
+ *
+ * Since the lower 5 bits of the index belong to Z, while the 5 bits after
+ * belong to X, we can check the 0th and the 32nd bit to see if X and Z are odd.
+ * If those bits are set, this macro zeros them to make both coordinates even.
+ *
+ */
+#define SQUARE_GRID(tpwoin) ((tpwoin) - (((tpwoin) & 32) ? 32 : 0)) - (((tpwoin) & 1) ? 1 : 0)
+
+/**
+ * Given X and Z of a square on a grid, assign an index to the square.
+ *
+ * The first column along the Z axis is 0 - 31 (inclusive), and the next column
+ * is 32 - 63, etc.
+ *
+ * Negative numbers get mapped to 0 - 15 while nonnegative are mapped to 16 -
+ * 31, so that X and Z must be in the range [-16, 15].
+ */
+#define MAP_INDEX(x, z) (((x + 16) * 32) | ((z + 16)))
+
+
+
 /**
  * @note enum not found in dwarf information. Recovered partially from strings.
  */
