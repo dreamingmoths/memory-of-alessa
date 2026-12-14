@@ -8,7 +8,7 @@
 /**
  * Sends four corners of a 2x2 square in a tiled grid to its top-left corner.
  *
- * For example, a square on an 32x32 grid whose top-left corner is (2, 4) has
+ * For example, a square on a 32x32 grid whose top-left corner is (2, 4) has
  * index
  *
  * ```
