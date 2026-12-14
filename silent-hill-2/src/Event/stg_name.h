@@ -1,10 +1,6 @@
 #ifndef STG_NAME_H
 #define STG_NAME_H
 
-#include "sh2_common.h"
-
-#define WORLD_WIDTH 32
-
 /**
  * Sends four corners of a 2x2 square in a tiled grid to its top-left corner.
  *
@@ -40,8 +36,6 @@
  * 31, so that X and Z must be in the range [-16, 15].
  */
 #define MAP_INDEX(x, z) (((x + 16) * 32) | ((z + 16)))
-
-
 
 /**
  * @note enum not found in dwarf information. Recovered partially from strings.
