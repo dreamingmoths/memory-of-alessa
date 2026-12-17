@@ -20,8 +20,8 @@
  * value, unlike the top-left corner.
  *
  * Since the lower 5 bits of the index belong to Z, while the 5 bits after
- * belong to X, we can check the 0th and the 32nd bit to see if X and Z are odd.
- * If those bits are set, this macro zeros them to make both coordinates even.
+ * belong to X, we can check the 0th and 5th bits to see if X and Z are odd. If
+ * those bits are set, this macro zeros them to make both coordinates even.
  *
  */
 #define SQUARE_GRID(tpwoin) ((tpwoin) - (((tpwoin) & 32) ? 32 : 0)) - (((tpwoin) & 1) ? 1 : 0)
