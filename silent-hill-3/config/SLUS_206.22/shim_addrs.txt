@@ -61,6 +61,8 @@ func_01F6D680_hospital_f_01 = 0x1F6D680; // allow_duplicated:True
 func_01F6D680_hospital_f_00 = 0x1F6D680; // allow_duplicated:True
 func_01F6F550_amusement_02 = 0x01F6F550;
 
+stage_amusement_00 = 0x01F727F0;
+
 D_46D190 = 0x46D190;
 
 D_1D316AC = 0x1D316AC;

@@ -48,6 +48,7 @@ D_01F72C20_amusement_00 = 0x1F72C20;
 D_01F72C30_amusement_00 = 0x1F72C30;
 D_01F72C40_amusement_00 = 0x1F72C40;
 D_01F72C50_amusement_00 = 0x1F72C50;
+stage_amusement_00 = 0x1F727F0;
 jtbl_01F72C80_amusement_00 = 0x1F72C80;
 jtbl_01F72CB0_amusement_00 = 0x1F72CB0;
 jtbl_01F72CE0_amusement_00 = 0x1F72CE0;
