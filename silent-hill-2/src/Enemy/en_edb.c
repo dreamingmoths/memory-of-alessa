@@ -1561,21 +1561,21 @@ static int enEDBGetNearMeat(EnLOCAL_DATA* dp) {
     m = -1;
     for (i = 0; i < 11; i++) {
         j = i + 6;
-        if (enEDBCheckMark(dp, j) == 0) {
-            shVectorCopy(pos, &nik_pos_data[i].trans);
-            a = enCalcDirection(pos, ppos);
-            shSinCosV_Scale(vec, a, 500.0f);
-            shAddVector(pos, pos, vec);
-            d = enCheckPath(dp, pos, ENEMY_POS());
-            if (d < 0.0f) {
-                if (shVectorDistXz(ppos, pos) >= 2000.0f) {
-                    d = -d;
-                    if (d < dm) {
-                        dm = d;
-                        m = j;
-                        shVectorCopy(tpos, pos);
-                    }
-    }}}}
+        if (enEDBCheckMark(dp, j)) continue;
+        shVectorCopy(pos, &nik_pos_data[i].trans);
+        a = enCalcDirection(pos, ppos);
+        shSinCosV_Scale(vec, a, 500.0f);
+        shAddVector(pos, pos, vec);
+        d = enCheckPath(dp, pos, ENEMY_POS());
+        if (d >= 0.0f) continue;
+        if (shVectorDistXz(ppos, pos) < 2000.0f) continue;
+        d = -d;
+        if (d < dm) {
+            dm = d;
+            m = j;
+            shVectorCopy(tpos, pos);
+        }
+    }
     if (m != -1) {
         shVectorCopy(dp->edb.target, tpos);
         enEDBSetMark(dp, m);
