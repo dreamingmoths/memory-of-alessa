@@ -121,6 +121,13 @@ static inline u_long shFloatToIntXyz3(sceVu0FVECTOR v0) {
 #define SH_GIF_SET_AQ(c, a, q) ((u_long) (c) | ((u_long) (a) << 24) | ((u_long) (q) << 32))
 #define SH_GIF_SET_UV(u, v) (((u_long) (u) << 4) | ((u_long) (v) << 20))
 
+/* tex register */
+
+#define SH_GS_RGB  0
+#define SH_GS_RGBA 1
+#define SH_GS_CSM1 0
+#define SH_GS_CSM2 1
+
 #define PP_NARG(...) \
     PP_NARG_(__VA_ARGS__, PP_RSEQ_N())
 

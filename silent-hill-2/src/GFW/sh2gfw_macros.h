@@ -17,6 +17,12 @@ do {                                              \
     (qwd + (id))->ui32[3] = i3;                   \
     (id)++;                                       \
 } while (0)
+#define WRITE_QWORD_U64(qwd, i0, i1)              \
+do {                                              \
+    (qwd)->ul64[0] = i0;                          \
+    (qwd)->ul64[1] = i1;                          \
+    (qwd)++;                                      \
+} while (0)
 #define SET_QWORD_U64(qwd, i0, i1)                \
 do {                                              \
     (qwd)->ul64[0] = i0;                          \
