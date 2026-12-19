@@ -1,9 +1,11 @@
 #include "Enemy/en_scu.h"
 #include "Enemy/en_common.h"
 
+#include "Chacter/m3_scu.h"
 #include "Chacter/sh2_battle_list.h"
 
 #include "Event/event.c"
+#include "Event/stg_name.c"
 
 #include "SH2_common/sh_vu0.h"
 
@@ -55,6 +57,7 @@ static void enSCUSoundCrawl(EnLOCAL_DATA* dp);
 // @todo: propertly migrate data
 extern /* static */ EnAMBUSH_DATA* ambush_data[6]; // size: 0x18, address: 0x2AB030
 extern /* static */ int ambush_num[6]; // size: 0x18, address: 0x2AB050
+static struct EnANIME_DATA EnSCUAnime[33]; // size: 0x84, address: 0x2AABA0
 
 void enSCUInitData(EnLOCAL_DATA* dp) {
     float vitarity[5] = { 120.0f,
@@ -1226,7 +1229,57 @@ INCLUDE_ASM("asm/nonmatchings/Enemy/en_scu", enSCUAnimeSet);
 
 INCLUDE_ASM("asm/nonmatchings/Enemy/en_scu", enSCUAnimeReset);
 
-INCLUDE_ASM("asm/nonmatchings/Enemy/en_scu", enSCUAnimeExec);
+static void enSCUAnimeExec(EnLOCAL_DATA* dp) {
+    int of = dp->anim_n; sceVu0FVECTOR pos; sceVu0FVECTOR vec;
+    enAnimeExec(dp, EnSCUAnime, 5002);
+    if ((dp->anim_n == -1) || (dp->flag & 1)) return;
+    if ((dp->anim >= 14 && dp->anim <= 21) ||
+        (dp->anim == 29)) {
+        
+        enSetTrans(dp);
+    } else if ((dp->anim >= 11) &&
+               (dp->anim < 13)) {
+        enSetTransWalk(dp);
+    } else if (dp->anim == 3) {                  
+        
+        if ((dp->anim_step <= 1) && (dp->anim_n > 24000)) {
+            
+            shVectorCopy(pos, &dp->scp->pos);
+            pos[1] -= 700.0f;
+            shSinCosV_Scale(vec, dp->scp->rot.y, BgIsOut(0) ? 2500.0f : 1250.0f);
+            
+            vec[1] += (0.5f * (enGetPlayerPos(dp)[1] - dp->scp->pos.y));
+            enEfctPoisonFog(pos, vec);
+            if (dp->anim_n > 48000) {
+                dp->anim_step = 2;
+            }
+        } 
+    } else if (dp->anim == 1) {
+        
+        enSetTransWalk(dp);
+        
+        if (((dp->anim_s > 0) && (((of < 4800) && (dp->anim_n >= 4800)) || ((of < 43200) && (dp->anim_n >= 43200)))) ||
+            ((dp->anim_s < 0) && (((of > 2400) && (dp->anim_n <= 2400)) || ((of > 38400) && (dp->anim_n <= 38400))))) {
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            if (enCheckWater(dp)) {
+                enSoundCall(18808, 1.0f, &dp->scp->pos);
+            } else if (dp->flag & (1 << 12)) {
+                enSoundCall3D(12019, 1.0f, &dp->scp->pos);
+            } else {
+                enSoundCall(12019, 1.0f, &dp->scp->pos);
+            }
+            shEnemySCU_EffectFoot(dp->scp, (dp->anim_n < 38400) ? 0 : 1);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/Enemy/en_scu", enSCUAutoRecovery);
 
