@@ -6378,6 +6378,51 @@ types:
         repeat: expr
         repeat-expr: 4
 
+  micro_frame_data:
+    seq:
+      - id: mscaladdr
+        type: u4
+
+      - id: tslengmax
+        type: u2
+
+      - id: kickoffset
+        type: u2
+
+      - id: kickoffset2
+        type: u2
+
+      - id: base
+        type: u2
+
+      - id: offset
+        type: u2
+
+      - id: key
+        type: u1
+
+      - id: key2
+        type: u1
+
+  sh2gfw_vu1_all_micro_man:
+    seq:
+      - id: now_micro_code
+        type: pointer('data')
+
+      - id: before_vu
+        type: s4
+
+      - id: now_mode
+        type: s4
+
+      - id: now_vu
+        type: s4
+
+      - id: mf_data
+        type: micro_frame_data
+        repeat: expr
+        repeat-expr: 32
+
   pic_draw_data:
     seq:
       - id: ap

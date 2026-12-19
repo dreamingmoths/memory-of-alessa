@@ -198,7 +198,7 @@ def reflect_kaitai_structure(yaml: dict, type: Type[KaitaiStruct]):
         typename = camel_to_snake(name)
     return yaml["types"][typename]
 
-def c_print_kaitai(object: KaitaiStruct, options: KaitaiCFormatterOptions, indent=" " * (INDENT_SIZE * 2)):
+def c_print_kaitai(object: KaitaiStruct, options: KaitaiCFormatterOptions, indent=" " * (INDENT_SIZE * 2), count=None):
     '''
     Write a parsed KaitaiStruct out as plain old data.
     '''
@@ -215,7 +215,12 @@ def c_print_kaitai(object: KaitaiStruct, options: KaitaiCFormatterOptions, inden
     from_vram = options.from_vram
 
     index = options.index
-    not_last = index < data.count - 1
+
+    index_max = data.count - 1
+    if count is not None:
+        index_max = count - 1
+
+    not_last = index < index_max
 
     object._fetch_instances()
     object_class = object.__class__
@@ -284,14 +289,22 @@ def c_print_kaitai(object: KaitaiStruct, options: KaitaiCFormatterOptions, inden
                     stream_write("{},\n")
                 else:
                     element = value[0]
-                    definition = next(filter(lambda element : element["id"] == attr_str, type_attr_lookup))
-                    print(definition)
+                    definition = next(filter(lambda element : "id" in element and element["id"] == attr, type_attr_lookup))
                     if isinstance(element, float):
                         # float array
                         stream_write(f"{{{", ".join(map(alessaformat.formatter, value)).replace("\0", "")}}},\n")
                     elif isinstance(element, int) and definition["type"] not in ("s1"):
                         # int array
                         stream_write(f"{{{", ".join(map(str, value)).replace("\0", "")}}},\n")
+                    elif isinstance(element, KaitaiStruct):
+                        # struct array
+                        stream_write("{\n")
+                        stashed_index = -1
+                        for (struct_index, struct_element) in enumerate(value):
+                            options.index = struct_index
+                            c_print_kaitai(struct_element, options, indent=indent+"    " * 2, count=len(value))
+                        options.index = stashed_index
+                        stream.write(f"{indent}}},\n")
                     else:
                         # string array
                         if definition["type"] == "s1": map_function = lambda v : (v + 0x100) & 0xFF
@@ -362,6 +375,45 @@ def lookup_pointer(atlas: SplatSymbolAddrsAtlas, executable_file: BytesIO, from_
     assert val is not None, f"could not find symbol at {address:X}"
     return val
 
+def reshape_array_string(array: list, pattern=list[int]):
+    size = len(pattern)
+    if size == 0 or len(array) == 0:
+        return array
+
+    working_area = pattern[:]
+    element_index = size - 1
+    array_index = 0
+
+    size = len(working_area)
+
+    result = ""
+
+    for i in range(size):
+        result += "{"
+
+    while working_area[0] != 0:
+        result += str(array[array_index])
+        array_index += 1
+
+        working_area[element_index] -= 1
+        index = element_index
+        if working_area[index] == 0:
+            while working_area[index] <= 1:
+                if index < 0:
+                    return result
+                index -= 1
+                if working_area[index] > 1:
+                    working_area[index] -= 1
+                    working_area[index+1:] = pattern[index+1:]
+
+                    result += "},{"
+                    break
+                result += "}"
+        else:
+            result += ","
+
+    return result
+
 def migrate_simple_data(request: SimpleDataMigrationRequest):
     data = request.data
     stream = request.stream
@@ -430,7 +482,7 @@ def migrate_simple_data(request: SimpleDataMigrationRequest):
             result += "};\n"
             stream.write(result)
         else:
-            raise NotImplementedError("n > 2")
+            stream.write(reshape_array_string(list(map(lambda value : to_str(value), unpacked_values)), pattern))
 
 def migrate_asm_file(project: str, path: str | Path, stream: TextIO):
     with open(path) as asm_file:

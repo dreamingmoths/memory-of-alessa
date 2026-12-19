@@ -5589,6 +5589,28 @@ class Sh2(KaitaiStruct):
             pass
 
 
+    class MicroFrameData(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.MicroFrameData, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.mscaladdr = self._io.read_u4le()
+            self.tslengmax = self._io.read_u2le()
+            self.kickoffset = self._io.read_u2le()
+            self.kickoffset2 = self._io.read_u2le()
+            self.base = self._io.read_u2le()
+            self.offset = self._io.read_u2le()
+            self.key = self._io.read_u1()
+            self.key2 = self._io.read_u1()
+
+
+        def _fetch_instances(self):
+            pass
+
+
     class ModelList(KaitaiStruct):
         def __init__(self, _io, _parent=None, _root=None):
             super(Sh2.ModelList, self).__init__(_io)
@@ -10250,6 +10272,33 @@ class Sh2(KaitaiStruct):
             self.p_tr_tex_man._fetch_instances()
             for i in range(len(self.used_t_rgifnum)):
                 pass
+
+
+
+    class Sh2gfwVu1AllMicroMan(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.Sh2gfwVu1AllMicroMan, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.now_micro_code = Sh2.Pointer(u"data", self._io, self, self._root)
+            self.before_vu = self._io.read_s4le()
+            self.now_mode = self._io.read_s4le()
+            self.now_vu = self._io.read_s4le()
+            self.mf_data = []
+            for i in range(32):
+                self.mf_data.append(Sh2.MicroFrameData(self._io, self, self._root))
+
+
+
+        def _fetch_instances(self):
+            pass
+            self.now_micro_code._fetch_instances()
+            for i in range(len(self.mf_data)):
+                pass
+                self.mf_data[i]._fetch_instances()
 
 
 

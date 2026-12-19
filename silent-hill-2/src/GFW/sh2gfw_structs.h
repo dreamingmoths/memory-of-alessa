@@ -60,21 +60,6 @@ typedef struct sh2gfw_GSREGS_HEAD {
     u_char transparency[16]; // offset 0x20, size 0x10
 } sh2gfw_GSREGS_HEAD;
 
-typedef struct sh2gfw_GIFTAG_HEAD {
-    // total size: 0x10
-    u_short gsregs_amount; // offset 0x0, size 0x2
-    u_char trans_flg;      // offset 0x2, size 0x1
-    u_char eop_flg;        // offset 0x3, size 0x1
-    u_int toNextGIFHEAD;   // offset 0x4, size 0x4
-    u_short id;            // offset 0x8, size 0x2
-    u_char tcc;            // offset 0xA, size 0x1
-    u_char tfx;            // offset 0xB, size 0x1
-    u_char abe;            // offset 0xC, size 0x1
-    u_char pad1;           // offset 0xD, size 0x1
-    u_char pad2;           // offset 0xE, size 0x1
-    u_char pad3;           // offset 0xF, size 0x1
-} sh2gfw_GIFTAG_HEAD;
-
 typedef struct sh2gfw_TEX_HEAD {
     // total size: 0x30
     u_int texture_no;        // offset 0x0, size 0x4
@@ -277,6 +262,26 @@ typedef struct DynamicLight {
     sceVu0FVECTOR BeforeDir; // offset 0x30, size 0x10
 } DynamicLight;
 
+typedef struct MicroFrame_data {
+    // total size: 0x10
+    u_int mscaladdr;     // offset 0x0, size 0x4
+    u_short tslengmax;   // offset 0x4, size 0x2
+    u_short kickoffset;  // offset 0x6, size 0x2
+    u_short kickoffset2; // offset 0x8, size 0x2
+    u_short base;        // offset 0xA, size 0x2
+    u_short offset;      // offset 0xC, size 0x2
+    u_char key;          // offset 0xE, size 0x1
+    u_char key2;         // offset 0xF, size 0x1
+} MicroFrame_data;
+
+typedef struct sh2gfw_VU1_AllMicroMAN {
+    // total size: 0x210
+    void* NowMicroCode;          // offset 0x0, size 0x4
+    int BeforeVu;                // offset 0x4, size 0x4
+    int NowMode;                 // offset 0x8, size 0x4
+    int NowVu;                   // offset 0xC, size 0x4
+    MicroFrame_data MF_data[32]; // offset 0x10, size 0x200
+} sh2gfw_VU1_AllMicroMAN;
 
 typedef struct CheckDrawChara_Work {
     // total size: 0x30
@@ -294,6 +299,79 @@ typedef struct sh2gfw_Chara_SyncCid {
     int counter; // offset 0x4, size 0x4
     int SyncCid[2]; // offset 0x8, size 0x8
 } sh2gfw_Chara_SyncCid;
+
+typedef struct {
+    // total size: 0x130
+    sceVu0FMATRIX light_vect;   // offset 0x0, size 0x40
+    sceVu0FMATRIX light_col;    // offset 0x40, size 0x40
+    sceVu0FVECTOR light_amb;    // offset 0x80, size 0x10
+    sceVu0FVECTOR light_pam[2]; // offset 0x90, size 0x20
+    Q_WORDDATA LightPos1;       // offset 0xB0, size 0x10
+    Q_WORDDATA VertexAmbient;   // offset 0xC0, size 0x10
+    Q_WORDDATA BaseVertexColor; // offset 0xD0, size 0x10
+    Q_WORDDATA BaseAmbient;     // offset 0xE0, size 0x10
+    Q_WORDDATA ALPHA_clear;     // offset 0xF0, size 0x10
+    sceVu0FVECTOR LightRealPos; // offset 0x100, size 0x10
+    sceVu0FVECTOR LightRealDir; // offset 0x110, size 0x10
+    u_int light_type_buf;       // offset 0x120, size 0x4
+    u_int light_type_now;       // offset 0x124, size 0x4
+    u_int pad1;                 // offset 0x128, size 0x4
+    u_int pad2;                 // offset 0x12C, size 0x4
+} LightEnv;
+
+typedef struct sh2gfw_VU_PARMS {
+    // total size: 0x310
+    sceVu0FMATRIX world_screen;  // offset 0x0, size 0x40
+    sceVu0FMATRIX world_clip;    // offset 0x40, size 0x40
+    sceVu0FMATRIX clip_screen;   // offset 0x80, size 0x40
+    Q_WORDDATA fog_d;            // offset 0xC0, size 0x10
+    Q_WORDDATA rgbamax;          // offset 0xD0, size 0x10
+    Q_WORDDATA phong_rgbamax;    // offset 0xE0, size 0x10
+    Q_WORDDATA rgbamin;          // offset 0xF0, size 0x10
+    sceVu0FMATRIX local_screen;  // offset 0x100, size 0x40
+    sceVu0FMATRIX local_clip;    // offset 0x140, size 0x40
+    sceVu0FMATRIX light_vector0; // offset 0x180, size 0x40
+    sceVu0FMATRIX light_color0;  // offset 0x1C0, size 0x40
+    sceVu0FVECTOR ambient_col;   // offset 0x200, size 0x10
+    Q_WORDDATA light_pam[2];     // offset 0x210, size 0x20
+    sceVu0FMATRIX light_pos;     // offset 0x230, size 0x40
+    Q_WORDDATA GifTag_mskRGB;    // offset 0x270, size 0x10
+    Q_WORDDATA Frame_mskRGB;     // offset 0x280, size 0x10
+    Q_WORDDATA GifTag_mskNORMAL; // offset 0x290, size 0x10
+    Q_WORDDATA Frame_mskNORMAL;  // offset 0x2A0, size 0x10
+    Q_WORDDATA GifTag_mskALPHA;  // offset 0x2B0, size 0x10
+    Q_WORDDATA Frame_mskALPHA;   // offset 0x2C0, size 0x10
+    Q_WORDDATA GifTag_mskZ;      // offset 0x2D0, size 0x10
+    Q_WORDDATA mskZ;             // offset 0x2E0, size 0x10
+    Q_WORDDATA GifTag_unmskZ;    // offset 0x2F0, size 0x10
+    Q_WORDDATA unmskZ;           // offset 0x300, size 0x10
+} sh2gfw_VU_PARMS;
+
+typedef struct sh2gfw_GIFTAG_HEAD {
+    // total size: 0x10
+    u_short gsregs_amount; // offset 0x0, size 0x2
+    u_char trans_flg;      // offset 0x2, size 0x1
+    u_char eop_flg;        // offset 0x3, size 0x1
+    u_int toNextGIFHEAD;   // offset 0x4, size 0x4
+    u_short id;            // offset 0x8, size 0x2
+    u_char tcc;            // offset 0xA, size 0x1
+    u_char tfx;            // offset 0xB, size 0x1
+    u_char abe;            // offset 0xC, size 0x1
+    u_char pad1;           // offset 0xD, size 0x1
+    u_char pad2;           // offset 0xE, size 0x1
+    u_char pad3;           // offset 0xF, size 0x1
+} sh2gfw_GIFTAG_HEAD;
+
+typedef struct sh2gfw_VU_HEAD {
+    // total size: 0x20
+    u_short vuparm[10]; // offset 0x0, size 0x14
+    u_char vukind;      // offset 0x14, size 0x1
+    u_char vuamount;    // offset 0x15, size 0x1
+    u_char eop_flg;     // offset 0x16, size 0x1
+    u_char padc;        // offset 0x17, size 0x1
+    u_int vupartsize;   // offset 0x18, size 0x4
+    u_int toNextVUPART; // offset 0x1C, size 0x4
+} sh2gfw_VU_HEAD;
 
 // @note: may belong elsewhere
 extern sh2gfw_Area_Data_Man Area_Data_Man;
