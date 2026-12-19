@@ -31,7 +31,10 @@ do {                                              \
 } while (0)
 #define SET_GIFTAG(qwd, id, ul0, ul1)             \
 do {                                              \
-    SET_GIFTAG_QWD(qwd + (id));                   \
+    (qwd + (id))->ui32[3] = (u_long) ul1 >> 0x20; \
+    (qwd + (id))->ui32[2] = ul1;                  \
+    (qwd + (id))->ui32[1] = (u_long) ul0 >> 0x20; \
+    (qwd + (id))->ui32[0] = ul0;                  \
     (id)++;                                       \
 } while (0)
 #define SET_ADDRESS_DATA(qwd, id, address, data)  \
