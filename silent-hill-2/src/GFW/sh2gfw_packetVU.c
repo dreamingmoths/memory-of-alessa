@@ -11,7 +11,7 @@
 #include "GFW/sh2_GsAllEnv.h"
 #include "GFW/sh2_DrawEnvData.h"
 
-sh2gfw_VU1_AllMicroMAN AllMicro_Man = {
+static sh2gfw_VU1_AllMicroMAN AllMicro_Man = {
     /* .NowMicroCode = */ NULL,
     /* .BeforeVu     = */ 0xFFFF,
     /* .NowMode      = */ 0xFFFF,
