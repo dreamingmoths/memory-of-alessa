@@ -289,8 +289,7 @@ def c_print_kaitai(object: KaitaiStruct, options: KaitaiCFormatterOptions, inden
                     stream_write("{},\n")
                 else:
                     element = value[0]
-                    definition = next(filter(lambda element : element["id"] == attr_str, type_attr_lookup))
-                    print(definition)
+                    definition = next(filter(lambda element : "id" in element and element["id"] == attr, type_attr_lookup))
                     if isinstance(element, float):
                         # float array
                         stream_write(f"{{{", ".join(map(alessaformat.formatter, value)).replace("\0", "")}}},\n")
