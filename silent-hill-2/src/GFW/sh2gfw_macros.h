@@ -22,12 +22,16 @@ do {                                              \
     (qwd)->ul64[0] = i0;                          \
     (qwd)->ul64[1] = i1;                          \
 } while (0)
+#define SET_GIFTAG_QWD(qwd, ul0, ul1)             \
+do {                                              \
+    (qwd)->ui32[3] = (u_long) ul1 >> 0x20;        \
+    (qwd)->ui32[2] = ul1;                         \
+    (qwd)->ui32[1] = (u_long) ul0 >> 0x20;        \
+    (qwd)->ui32[0] = ul0;                         \
+} while (0)
 #define SET_GIFTAG(qwd, id, ul0, ul1)             \
 do {                                              \
-    (qwd + (id))->ui32[3] = (u_long) ul1 >> 0x20; \
-    (qwd + (id))->ui32[2] = ul1;                  \
-    (qwd + (id))->ui32[1] = (u_long) ul0 >> 0x20; \
-    (qwd + (id))->ui32[0] = ul0;                  \
+    SET_GIFTAG_QWD(qwd + (id));                   \
     (id)++;                                       \
 } while (0)
 #define SET_ADDRESS_DATA(qwd, id, address, data)  \

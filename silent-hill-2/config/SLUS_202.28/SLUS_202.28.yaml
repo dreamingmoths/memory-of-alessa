@@ -118,7 +118,7 @@ segments:
       - { start: 0x0007eb80,    type: c,          name: GFW/sh2gfw_Texpacket                             }
       - { start: 0x0007ff40,    type: asm,        name: GFW/sh2gfw_Vertexpacket                          }
       - { start: 0x00080830,    type: asm,        name: GFW/sh2gfw_alltexman                             }
-      - { start: 0x00080840,    type: asm,        name: GFW/sh2gfw_packetVU                              }
+      - { start: 0x00080840,    type: c,          name: GFW/sh2gfw_packetVU                              }
       - { start: 0x00080df0,    type: asm,        name: GFW/sh2gfw_parse_and_packet                      }
       - { start: 0x00082650,    type: asm,        name: GFW/sh2gfw_read_process                          }
       - { start: 0x00082f60,    type: c,          name: GFW/sh2gfw_viewclip                              }
@@ -636,7 +636,7 @@ segments:
       - { start: 0x001abe10,    type: data,       name: GFW/sh2gfw_LightSet                              }
       - { start: 0x001abe40,    type: data,       name: GFW/sh2gfw_Texpacket                             }
       - { start: 0x001abe50,    type: data,       name: GFW/sh2gfw_globaldef                             }
-      - { start: 0x001ae290,    type: data,       name: GFW/sh2gfw_packetVU                              }
+      - { start: 0x001ae290,    type: .data,      name: GFW/sh2gfw_packetVU                              }
       - { start: 0x001ae720,    type: data,       name: GFW/sh2gfw_parse_and_packet                      }
       - { start: 0x001ae780,    type: data,       name: GFW/sh2gfw_viewclip                              }
       - { start: 0x001ae7c0,    type: .data,      name: Lens/kari_lf_draw                                }
@@ -915,7 +915,7 @@ segments:
       - { start: 0x0028f7c0,    type: .rodata,    name: GFW/sh2gfw_2d_filters                            }
       - { start: 0x0028f820,    type: .rodata,    name: GFW/sh2gfw_Init_ModelDrawData                    }
       - { start: 0x0028fc70,    type: rodata,     name: GFW/sh2gfw_Texpacket_rodata                      }
-      - { start: 0x0028fcc0,    type: rodata,     name: GFW/sh2gfw_packetVU                              }
+      - { start: 0x0028fcc0,    type: .rodata,    name: GFW/sh2gfw_packetVU                              }
       - { start: 0x0028fcf0,    type: rodata,     name: GFW/sh2gfw_parse_and_packet                      }
       - { start: 0x0028ff00,    type: rodata,     name: GFW/sh2gfw_read_process                          }
       - { start: 0x0028ffd0,    type: .rodata,    name: Heap/sh2_ch_malloc                               }
