@@ -2813,6 +2813,28 @@ types:
         repeat: expr
         repeat-expr: 20
 
+  sh_stay_object_setting_data:
+    seq:
+      - id: chara_id
+        type: s4
+
+      - id: bg_name_id
+        type: s4
+
+      - id: index
+        type: s4
+
+      - size: 4
+
+      - id: scale
+        type: vector4
+
+      - id: rot
+        type: vector4
+
+      - id: trans
+        type: vector4
+
   cl_chara_list:
     seq:
       - id: col
@@ -8964,6 +8986,45 @@ types:
         repeat: expr
         repeat-expr: 1456
 
+  jump_menu_user_data:
+    seq:
+      - id: x
+        type: s4
+
+      - id: z
+        type: s4
+
+      - id: flg
+        type: s4
+
+      - id: trg
+        type: s4
+
+      - id: glb_crd
+        type: s4
+
+  jump_menu_list:
+    seq:
+      - id: string
+        type: s1
+        repeat: expr
+        repeat-expr: 128
+
+      - id: pos_x
+        type: f4
+
+      - id: pos_y
+        type: f4
+
+      - id: pos_z
+        type: f4
+
+      - id: rot
+        type: f4
+
+      - id: stg
+        type: s4
+
   sce_cd_clock:
     seq:
       - id: stat
@@ -11343,6 +11404,184 @@ types:
       - id: adr_msg_time
         type: pointer('pss_message_time')
 
+  sh_game_key_data:
+    instances:
+      bit:
+        pos: 0
+        type: u8
+
+      f:
+        pos: 0
+        type: sh_game_key_data_anon_14
+
+    seq:
+      - size: 8
+
+  sh_game_key_data_anon_14:
+    seq:
+      - id: type
+        type: b1
+
+      - id: drink
+        type: b1
+
+      - id: radio
+        type: b1
+
+      - id: light
+        type: b1
+
+      - id: item
+        type: b1
+
+      - id: map
+        type: b1
+
+      - id: decide
+        type: b1
+
+      - id: cancel
+        type: b1
+
+      - id: skip
+        type: b1
+
+      - id: pause
+        type: b1
+
+      - id: action
+        type: b2
+
+      - id: dash
+        type: b2
+
+      - id: lslide
+        type: b2
+
+      - id: rslide
+        type: b2
+
+      - id: ready
+        type: b2
+
+      - id: view
+        type: b2
+
+      - id: frame_m1
+        type: b2
+
+      - id: ax
+        type: b4
+
+      - id: ay
+        type: b4
+
+      - id: bx
+        type: b2
+
+      - id: by
+        type: b2
+
+      - id: cx
+        type: b4
+
+      - id: cy
+        type: b4
+
+      - id: reserve
+        type: b2
+
+      - id: trg
+        type: b1
+
+      - id: rpt
+        type: b1
+
+      - id: len
+        type: b16
+
+  sh_sys_key_adjust_data:
+    seq:
+      - id: an_6
+        type: u1
+        repeat: expr
+        repeat-expr: 16
+
+      - id: an_4
+        type: u1
+        repeat: expr
+        repeat-expr: 16
+
+      - id: an_8
+        type: u1
+        repeat: expr
+        repeat-expr: 16
+
+      - id: an_2
+        type: u1
+        repeat: expr
+        repeat-expr: 16
+
+      - id: an_a
+        type: u1
+        repeat: expr
+        repeat-expr: 16
+
+      - id: an_o
+        type: u1
+        repeat: expr
+        repeat-expr: 16
+
+      - id: an_x
+        type: u1
+        repeat: expr
+        repeat-expr: 16
+
+      - id: an_d
+        type: u1
+        repeat: expr
+        repeat-expr: 16
+
+      - id: an_l1
+        type: u1
+        repeat: expr
+        repeat-expr: 16
+
+      - id: an_r1
+        type: u1
+        repeat: expr
+        repeat-expr: 16
+
+      - id: an_l2
+        type: u1
+        repeat: expr
+        repeat-expr: 16
+
+      - id: an_r2
+        type: u1
+        repeat: expr
+        repeat-expr: 16
+
+      - id: an_l3
+        type: u1
+        repeat: expr
+        repeat-expr: 16
+
+      - id: an_r3
+        type: u1
+        repeat: expr
+        repeat-expr: 16
+
+      - id: an_sta
+        type: u1
+        repeat: expr
+        repeat-expr: 16
+
+      - id: an_sel
+        type: u1
+        repeat: expr
+        repeat-expr: 16
+
   sh_gs_loop_env:
     seq:
       - id: gs_draw_fb_ps
@@ -12330,7 +12569,7 @@ types:
         type: pointer('vb_coordinate')
 
       - id: r
-        type: vb_coordinate_anon_14
+        type: vb_coordinate_anon_15
 
       - size: 12
 
@@ -12349,7 +12588,7 @@ types:
         repeat: expr
         repeat-expr: 4
 
-  vb_coordinate_anon_14:
+  vb_coordinate_anon_15:
     seq:
       - id: vx
         type: s2
@@ -12653,10 +12892,10 @@ types:
         type: s4
 
       - id: tmp
-        type: vc_road_data_anon_15
+        type: vc_road_data_anon_16
         size: 16
 
-  vc_road_data_anon_15:
+  vc_road_data_anon_16:
     instances:
       data:
         pos: 0

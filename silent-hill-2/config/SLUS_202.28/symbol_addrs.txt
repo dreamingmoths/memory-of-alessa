@@ -21972,6 +21972,7 @@ __errno                                                          = 0x001dd570; /
 flag                                                             = 0x01f01be0; // size:4 align:16 can_reference:False visibility:local
 D_01F01BF0                                                       = 0x01f01bf0; // size:16 align:16 can_reference:False
 errno                                                            = 0x01f01df0; // size:4 align:16 can_reference:False
+_maxval                                                          = 0x001ff850; // type:label
 D_1F01E00                                                        = 0x01f01e00; // align:128 ignore:true can_reference:False can_be_referenced:False
 D_8                                                              = 0x00000008; // ignore:true can_reference:False can_be_referenced:False
 D_10                                                             = 0x00000010; // align:16 ignore:true can_reference:False can_be_referenced:False

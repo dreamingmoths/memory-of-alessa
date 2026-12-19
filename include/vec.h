@@ -139,7 +139,7 @@ static inline void vec_add(void* x, void* y, void* out) {
         : "+r"(x), "+r"(y), "+r"(out));
 }
 
-static inline void shAddVectorXyz(void* x, void* y, void* out) {
+static inline void shAddVectorXyz(sceVu0FVECTOR x, sceVu0FVECTOR y, sceVu0FVECTOR out) {
     asm("\
         lqc2 vf4, 0(%0)\n\
         lqc2 vf5, 0(%1)\n\
@@ -382,6 +382,25 @@ static inline float sh3VectorDotProductXyz(void* v, void* w) {
     return d;
 }
 
+static inline float shVectorDistSq(sceVu0FVECTOR v, sceVu0FVECTOR w) {
+    float d;
+    asm volatile(
+        "lwc1 %2, 0(%0)\n\
+         lwc1 f8, 0(%1)\n\
+         lwc1 f9, 4(%0)\n\
+         sub.s %2, %2, f8;\
+         lwc1 f10, 4(%1)\n\
+         mula.s %2, %2;\
+         lwc1 %2, 8(%0)\n\
+         lwc1 f8, 8(%1)\n\
+         sub.s f9, f9, f10\n\
+         sub.s %2, %2, f8\n\
+         madda.s f9, f9\n\
+         madd.s %2, %2, %2"
+        : "+r"(v), "+r"(w), "=&f"(d)::"f8", "f9", "f10");
+    return d;
+}
+
 static inline float shVectorDist(sceVu0FVECTOR v, sceVu0FVECTOR w) {
     float d;
     asm volatile(
@@ -464,6 +483,21 @@ static inline void vu0_transform_vector_alt(sceVu0FVECTOR dst, sceVu0FVECTOR src
         vmaddw.xyzw  vf4, vf6, vf4w\n\
         sqc2         vf4, 0x0(%0)"
         : "+r"(dst) : "r"(src), "r"(mat));
+}
+
+static inline void shTranslateMatrix(sceVu0FMATRIX m0,  sceVu0FMATRIX m1,  sceVu0FVECTOR tv) {
+    asm volatile("               \
+        lqc2     vf5, 0x0(%2);   \
+        lqc2     vf4, 0x30(%1);  \
+        lq       $15, 0x0(%1);   \
+        lq       $14, 0x10(%1);  \
+        sq       $15, 0x0(%1);   \
+        vadd.xyz vf4, vf4, vf5;  \
+        sq       $14, 0x10(%0);  \
+        lq       $15, 0x20(%0);  \
+        sq       $15, 0x20(%0);  \
+        sqc2     vf4, 0x30(%0);  \
+    ": : "r" (m0), "r" (m1), "r" (tv): "$15", "$14", "$9", "memory");
 }
 
 static inline void shMatrixCopy(void* dst, void* src) {

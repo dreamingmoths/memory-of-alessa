@@ -2,6 +2,7 @@ from pathlib import Path
 
 from kaitai.data.data_includes import STG_APART_STAIR_EV_POS
 from kaitai.sh2 import Sh2
+from kaitai.sh3 import Sh3
 from kaitai.data.data_types import DataTable, SimpleData, StructData, StgName, ProjectDataConfig, Pointer
 
 from constants import ALESSATOOL
@@ -202,9 +203,30 @@ SH2_DATA: DataTable = [
     StructData(name="AllMicro_Man",                         type=Sh2.Sh2gfwVu1AllMicroMan,             count=1                        ),
     SimpleData(name="GifVu2MicExecAddr",                    type="<256h",                              pattern=[2, 8, 16]             ),
     SimpleData(name="Vuchange_LightTable",                  type="<64h",                               pattern=[32, 2]                ),
+    StructData(name="adjust_prs",                           type=Sh2.ShSysKeyAdjustData,               count=1                        ),
+    StructData(name="gkey_assign",                          type=Sh2.ShGameKeyAssign,                  count=1                        ),
+    SimpleData(name="st_idx_conv",                          type="<6i"                                                                ),
+    StructData(name="sndExData",                            type=Sh2.NearSoundData,                    count=9,                       ),
+    SimpleData(name="snd_local_on_num",                     type="<9i"                                                                ),
+    SimpleData(name="door_pos",                             type="<4f",                                pattern=[4]                    ),
+    SimpleData(name="room_corner",                          type="<24f",                               pattern=[6, 4]                 ),
+    StructData(name="nik_pos_data",                         type=Sh2.ShStayObjectSettingData,          count=11                       ),
+    SimpleData(name="@972_0x00347FF0",                      type="<4f",                                pattern=[4]                    ),
+    StructData(name="edb_anim",                             type=Sh2.AnimeInfo,                        count=22                       ),
+    StructData(name="d_edb_anim",                           type=Sh2.AnimeInfo,                        count=2                        ),
+    SimpleData(name="@972_0x0034C2F0",                      type="<4f",                                pattern=[4]                    ),
+    StructData(name="bos_anim",                             type=Sh2.AnimeInfo,                        count=10                       ),
+    StructData(name="d_bos_anim",                           type=Sh2.AnimeInfo,                        count=21                       ),
+    SimpleData(name="dbos_anime_adr_list",                  type="<21i",                               pattern=[21]                   ),
+    SimpleData(name="item_size",                            type="<80f",                               pattern=[80]                   ),
+    SimpleData(name="tex_457",                              type="<240h",                              pattern=[80, 3]                ),
+    SimpleData(name="item_list_459",                        type="<80i",                               pattern=[80]                   ),
+    SimpleData(name="cmb_check_1042",                       type="<44i",                               pattern=[11, 4]                ),
 ]
 
-SH3_DATA: DataTable = []
+SH3_DATA: DataTable = [
+    SimpleData(name="D_0035FDD0",                           type="<21h",                               pattern=[21]                   ),
+]
 
 PROJECT_DATA_CONFIG = {
     "silent-hill-2": ProjectDataConfig(
@@ -214,11 +236,10 @@ PROJECT_DATA_CONFIG = {
         chara_list_path=Path("silent-hill-2/src/Chacter/chara_list.h")
     ),
 
-    # not yet configured
     "silent-hill-3": ProjectDataConfig(
         table=SH3_DATA,
-        namespace=None,
-        library_path=None,
+        namespace=Sh3,
+        library_path=Path(ALESSATOOL) / "kaitai/sh3.ksy",
         chara_list_path=Path("silent-hill-3/src/Chacter/chara_list.h")
     ),
 }

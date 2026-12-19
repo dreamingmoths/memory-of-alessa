@@ -72,6 +72,7 @@ NOTE: currently two lines in `sh2.py` need fixups after this last step as they u
 #include "Chacter/sh2_character_manage.h"
 #include "Chacter/sh_character_battle.h"
 #include "Chacter/sh_character_status.h"
+#include "Chacter/bg_obj_stay.h"
 
 #include "Chacter_Draw/sh2gfw_model_light.h"
 #include "Collision/cl_main.h"
@@ -122,9 +123,11 @@ NOTE: currently two lines in `sh2.py` need fixups after this last step as they u
 #include "gamemain.h"
 #include "gs.h"
 #include "logo.h"
+#include "jump_menu.h"
 
 #include "movie/movie_main.h"
 #include "movie/pss_common.h"
+#include "Multi_thr/pad/keydata.h"
 #include "now_loading.h"
 #include "pause.h"
 

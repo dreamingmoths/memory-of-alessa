@@ -59,7 +59,7 @@ void Model3DrawPre(void);
 
 void sh2_Model_MakeMatrixParams(void);
 
-void Model3Draw_n(void* scp_d_, void* model_, void* work_, float (*mwm)[4]);
+void Model3Draw_n(void* scp_d_, void* model_, void* work_, sceVu0FMATRIX mwm, Matrix4* /* @note not in dwarf */, int /* @note not in dwarf */);
 
 int Model3WorkSize(void* model_);
 

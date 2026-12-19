@@ -33,7 +33,7 @@ INCLUDE_ASM("asm/nonmatchings/Event/stage/stg_tgs_trial", EvProgTrialStartSet);
 
 #line 321
 /* static */ int EvProgGetNeedle(void) {
-    return EvSubItemGetAndAnim(SH2_ITEM_NEEDLE, 25);
+    return EvSubItemGetAndAnim(Sh2Item_Needle, 25);
 }
 
 #line 329
@@ -200,7 +200,7 @@ INCLUDE_ASM("asm/nonmatchings/Event/stage/stg_tgs_trial", EvProgTrialStartSet);
             EvSubPictureFilter();
             EvProgBoxWithKeyLayer();
             EvSubPictureEnd();            
-            if (EvSubItemUse0(0x20, 0x17, 0, 0, 0, 0)) {
+            if (EvSubItemUse0(Sh2Item_PurpleBull, 0x17, 0, 0, 0, 0)) {
                 
                 SET_GAME_FLAG(GAME_FLAG_193);
                 if (GET_GAME_FLAG(GAME_FLAG_197)) EV_PROG_STEP(12);
@@ -312,7 +312,7 @@ INCLUDE_ASM("asm/nonmatchings/Event/stage/stg_tgs_trial", EvProgTrialStartSet);
             EvSubPictureDisplayOnly();
             EvSubPictureFilter();
             EvSubPictureEnd();
-            if (EvSubItemGet(0x32, 0x18)) {
+            if (EvSubItemGet(Sh2Item_Hair, 0x18)) {
             
                 EV_PROG_STEP(4);
                 SET_GAME_FLAG(GAME_FLAG_171);

@@ -578,16 +578,16 @@ void config_main(void) {
     }
 
     if (ScreenEffectFadeCheck()) {
-        if ((shPadRepeat(0, PAD_KEY_DPAD_DOWN)) || ((shPadPress(0, PAD_KEY_7) > 192) && ((t.ana_y == 0) || ((t.ana_y > 15) && ((t.ana_y % 3) == 0)))))
+        if ((shPadRepeat(0, PAD_KEY_DPAD_DOWN)) || ((shPadPress(0, PAD_KEY_ANALOG_LEFT_Y) > 192) && ((t.ana_y == 0) || ((t.ana_y > 15) && ((t.ana_y % 3) == 0)))))
             key_cur++;
 
-        if ((shPadRepeat(0, PAD_KEY_DPAD_UP)) || ((shPadPress(0, PAD_KEY_7) < 64) && ((t.ana_y == 0) || ((t.ana_y > 15) && ((t.ana_y % 3) == 0)))))
+        if ((shPadRepeat(0, PAD_KEY_DPAD_UP)) || ((shPadPress(0, PAD_KEY_ANALOG_LEFT_Y) < 64) && ((t.ana_y == 0) || ((t.ana_y > 15) && ((t.ana_y % 3) == 0)))))
             key_cur--;
 
-        if ((shPadRepeat(0, PAD_KEY_DPAD_RIGHT)) || ((shPadPress(0, PAD_KEY_6) > 192) && ((t.ana_x == 0) || ((t.ana_x > 15) && ((t.ana_x % 3) == 0)))))
+        if ((shPadRepeat(0, PAD_KEY_DPAD_RIGHT)) || ((shPadPress(0, PAD_KEY_ANALOG_LEFT_X) > 192) && ((t.ana_x == 0) || ((t.ana_x > 15) && ((t.ana_x % 3) == 0)))))
             key_cur2++;
 
-        if ((shPadRepeat(0, PAD_KEY_DPAD_LEFT)) || ((shPadPress(0, PAD_KEY_6) < 64) && ((t.ana_x == 0) || ((t.ana_x > 15) && ((t.ana_x % 3) == 0)))))
+        if ((shPadRepeat(0, PAD_KEY_DPAD_LEFT)) || ((shPadPress(0, PAD_KEY_ANALOG_LEFT_X) < 64) && ((t.ana_x == 0) || ((t.ana_x > 15) && ((t.ana_x % 3) == 0)))))
             key_cur2--;
 
         if (key_cur > 13) key_cur = 0;
@@ -609,8 +609,8 @@ void position_main(void) {
     
         
         #line 909
-        if ((shPadRepeat(0, PAD_KEY_DPAD_DOWN)) || ((shPadPress(0, PAD_KEY_7) > 192) && ((t.ana_y == 0) || ((t.ana_y > 15) && ((t.ana_y % 3) == 0))))) playing.screen_position_y += 3;
-        if ((shPadRepeat(0, PAD_KEY_DPAD_UP)) || ((shPadPress(0, PAD_KEY_7) < 64) && ((t.ana_y == 0) || ((t.ana_y > 15) && ((t.ana_y % 3) == 0))))) playing.screen_position_y -= 3;
+        if ((shPadRepeat(0, PAD_KEY_DPAD_DOWN)) || ((shPadPress(0, PAD_KEY_ANALOG_LEFT_Y) > 192) && ((t.ana_y == 0) || ((t.ana_y > 15) && ((t.ana_y % 3) == 0))))) playing.screen_position_y += 3;
+        if ((shPadRepeat(0, PAD_KEY_DPAD_UP)) || ((shPadPress(0, PAD_KEY_ANALOG_LEFT_Y) < 64) && ((t.ana_y == 0) || ((t.ana_y > 15) && ((t.ana_y % 3) == 0))))) playing.screen_position_y -= 3;
         if (playing.screen_position_x < -22) playing.screen_position_x = -22;
         if (playing.screen_position_x > 22) playing.screen_position_x = 22;
         if (playing.screen_position_y < -24) playing.screen_position_y = -24;
@@ -968,21 +968,21 @@ void look_board(void) {
 void look_cur(void) {
     int i;
     if (t.fade == 0) {
-        if ((shPadRepeat(0, PAD_KEY_DPAD_DOWN) != 0) || ((shPadPress(0, PAD_KEY_7) > 192) && ((t.ana_y == 0) || ((t.ana_y > 15) && ((t.ana_y % 3) == 0))))) t.cursol++;
-        if ((shPadRepeat(0, PAD_KEY_DPAD_UP) != 0) || ((shPadPress(0, PAD_KEY_7) < 64) && ((t.ana_y == 0) || ((t.ana_y > 15) && ((t.ana_y % 3) == 0))))) t.cursol--;
+        if ((shPadRepeat(0, PAD_KEY_DPAD_DOWN) != 0) || ((shPadPress(0, PAD_KEY_ANALOG_LEFT_Y) > 192) && ((t.ana_y == 0) || ((t.ana_y > 15) && ((t.ana_y % 3) == 0))))) t.cursol++;
+        if ((shPadRepeat(0, PAD_KEY_DPAD_UP) != 0) || ((shPadPress(0, PAD_KEY_ANALOG_LEFT_Y) < 64) && ((t.ana_y == 0) || ((t.ana_y > 15) && ((t.ana_y % 3) == 0))))) t.cursol--;
     }
     if (t.extra_mode == 0) {
         if (t.cursol < 0)  t.cursol = 10;
         if (t.cursol > 10) t.cursol = 0;
         if (t.fade == 0) 
-            if ((shPadRepeat(0, PAD_KEY_DPAD_DOWN) != 0) || (shPadRepeat(0, PAD_KEY_DPAD_UP) != 0) || ((shPadPress(0, PAD_KEY_7) > 192) && ((t.ana_y == 0) || ((t.ana_y > 15) && ((t.ana_y % 3) == 0)))) || ((shPadPress(0, PAD_KEY_7) < 64) && ((t.ana_y == 0) || ((t.ana_y > 15) && ((t.ana_y % 3) == 0))))) 
+            if ((shPadRepeat(0, PAD_KEY_DPAD_DOWN) != 0) || (shPadRepeat(0, PAD_KEY_DPAD_UP) != 0) || ((shPadPress(0, PAD_KEY_ANALOG_LEFT_Y) > 192) && ((t.ana_y == 0) || ((t.ana_y > 15) && ((t.ana_y % 3) == 0)))) || ((shPadPress(0, PAD_KEY_ANALOG_LEFT_Y) < 64) && ((t.ana_y == 0) || ((t.ana_y > 15) && ((t.ana_y % 3) == 0)))))
                 SeCall(SH_SOUND_CHANGE_SELECTION_10000, 1.0f, 0);
     } else {
 
         if (t.cursol < 0) t.cursol = 6;
         if (t.cursol > 6) t.cursol = 0;
         if (t.fade == 0) 
-            if ((shPadRepeat(0, PAD_KEY_DPAD_DOWN) != 0) || (shPadRepeat(0, PAD_KEY_DPAD_UP) != 0) || ((shPadPress(0, PAD_KEY_7) > 192) && ((t.ana_y == 0) || ((t.ana_y > 15) && ((t.ana_y % 3) == 0)))) || ((shPadPress(0, PAD_KEY_7) < 64) && ((t.ana_y == 0) || ((t.ana_y > 15) && ((t.ana_y % 3) == 0)))))
+            if ((shPadRepeat(0, PAD_KEY_DPAD_DOWN) != 0) || (shPadRepeat(0, PAD_KEY_DPAD_UP) != 0) || ((shPadPress(0, PAD_KEY_ANALOG_LEFT_Y) > 192) && ((t.ana_y == 0) || ((t.ana_y > 15) && ((t.ana_y % 3) == 0)))) || ((shPadPress(0, PAD_KEY_ANALOG_LEFT_Y) < 64) && ((t.ana_y == 0) || ((t.ana_y > 15) && ((t.ana_y % 3) == 0)))))
                 SeCall(SH_SOUND_CHANGE_SELECTION_10000, 1.0f, 0);
     }
     t.cursol_pos = option_near(2.0f, 1.0f, t.cursol_pos, 27 * t.cursol - 140);
@@ -1016,7 +1016,7 @@ void allow_u(int x, int y) {
     int rgb;
     if (((int) t.timer % 40) < 20) rgb = ((int) t.timer % 40) * 3;
     else rgb = 120 - (((int) t.timer % 40) * 3);
-    if (shPadPress(0, PAD_KEY_DPAD_UP) || shPadPress(0, PAD_KEY_7) < 64) {
+    if (shPadPress(0, PAD_KEY_DPAD_UP) || shPadPress(0, PAD_KEY_ANALOG_LEFT_Y) < 64) {
         spkOpenDGiftag(SCE_GIF_SET_TAG(0, 1, 0, 0, SCE_GIF_PACKED, 1), SCE_GIF_PACKED_AD, -65533, 0);
         spkAddressData(SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1), SCE_GS_TEST_1);
         spkCloseOpenDGiftag(SCE_GIF_SET_TAG(0, 1, 0, 0, SCE_GIF_REGLIST, 5), GIF_REGLIST(SCE_GS_PRIM, SCE_GS_RGBAQ, SCE_GS_XYZF2, SCE_GS_XYZF2, SCE_GS_XYZF2));
@@ -1044,7 +1044,7 @@ void allow_d(int x, int y) {
     int rgb;
     if (((int) t.timer % 40) < 20) rgb = ((int) t.timer % 40) * 3;
     else rgb = 120 - (((int) t.timer % 40) * 3);
-    if (shPadPress(0, PAD_KEY_DPAD_DOWN) || shPadPress(0, PAD_KEY_7) > 192) {
+    if (shPadPress(0, PAD_KEY_DPAD_DOWN) || shPadPress(0, PAD_KEY_ANALOG_LEFT_Y) > 192) {
         spkOpenDGiftag(SCE_GIF_SET_TAG(0, 1, 0, 0, SCE_GIF_PACKED, 1), SCE_GIF_PACKED_AD, -65533, 0);
         spkAddressData(SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1), SCE_GS_TEST_1);
         spkCloseOpenDGiftag(SCE_GIF_SET_TAG(0, 1, 0, 0, SCE_GIF_REGLIST, 5), GIF_REGLIST(SCE_GS_PRIM, SCE_GS_RGBAQ, SCE_GS_XYZF2, SCE_GS_XYZF2, SCE_GS_XYZF2));
@@ -1072,7 +1072,7 @@ void allow_l(int x, int y) {
     int rgb;
     if (((int) t.timer % 40) < 20) rgb = ((int) t.timer % 40) * 3;
     else rgb = 120 - (((int) t.timer % 40) * 3);
-    if (shPadPress(0, PAD_KEY_DPAD_LEFT) || shPadPress(0, PAD_KEY_6) < 64) {
+    if (shPadPress(0, PAD_KEY_DPAD_LEFT) || shPadPress(0, PAD_KEY_ANALOG_LEFT_X) < 64) {
         spkOpenDGiftag(SCE_GIF_SET_TAG(0, 1, 0, 0, SCE_GIF_PACKED, 1), SCE_GIF_PACKED_AD, -65533, 0);
         spkAddressData(SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1), SCE_GS_TEST_1);
         spkCloseOpenDGiftag(SCE_GIF_SET_TAG(0, 1, 0, 0, SCE_GIF_REGLIST, 5), GIF_REGLIST(SCE_GS_PRIM, SCE_GS_RGBAQ, SCE_GS_XYZF2, SCE_GS_XYZF2, SCE_GS_XYZF2));
@@ -1100,7 +1100,7 @@ void allow_r(int x, int y) {
     int rgb;
     if (((int) t.timer % 40) < 20) rgb = ((int) t.timer % 40) * 3;
     else rgb = 120 - (((int) t.timer % 40) * 3);
-    if (shPadPress(0, PAD_KEY_DPAD_RIGHT) || shPadPress(0, PAD_KEY_6) > 192) {
+    if (shPadPress(0, PAD_KEY_DPAD_RIGHT) || shPadPress(0, PAD_KEY_ANALOG_LEFT_X) > 192) {
         spkOpenDGiftag(SCE_GIF_SET_TAG(0, 1, 0, 0, SCE_GIF_PACKED, 1), SCE_GIF_PACKED_AD, -65533, 0);
         spkAddressData(SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1), SCE_GS_TEST_1);
         spkCloseOpenDGiftag(SCE_GIF_SET_TAG(0, 1, 0, 0, SCE_GIF_REGLIST, 5), GIF_REGLIST(SCE_GS_PRIM, SCE_GS_RGBAQ, SCE_GS_XYZF2, SCE_GS_XYZF2, SCE_GS_XYZF2));

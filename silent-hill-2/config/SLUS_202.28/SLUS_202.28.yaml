@@ -32,7 +32,7 @@ segments:
       - { start: 0x00003580,    type: c,          name: Chacter/bg_obj_stay                              }
       - { start: 0x00003670,    type: c,          name: Chacter/item_screen_obj                          }
       - { start: 0x00003d10,    type: c,          name: Chacter/m3_angela                                }
-      - { start: 0x00004290,    type: asm,        name: Chacter/m3_anime_subfunc                         }
+      - { start: 0x00004290,    type: c,          name: Chacter/m3_anime_subfunc                         }
       - { start: 0x00004620,    type: c,          name: Chacter/m3_bgobj                                 }
       - { start: 0x00004bd0,    type: c,          name: Chacter/m3_djames                                }
       - { start: 0x00005250,    type: c,          name: Chacter/m3_dmaria                                }
@@ -67,7 +67,7 @@ segments:
       - { start: 0x0002c4e0,    type: c,          name: Chacter_Draw/model3_vu1_n                        }
       - { start: 0x0002e4c0,    type: c,          name: Chacter_Draw/model_common                        }
       - { start: 0x0002e540,    type: c,          name: Chacter_Draw/model_n                             }
-      - { start: 0x0002e580,    type: asm,        name: Chacter_Draw/sh2gfw_CharacterOT                  }
+      - { start: 0x0002e580,    type: c,          name: Chacter_Draw/sh2gfw_CharacterOT                  }
       - { start: 0x0002e8d0,    type: c,          name: Chacter_Draw/sh2gfw_Draw_Character               }
       - { start: 0x0002f7a0,    type: asm,        name: Chacter_Draw/sh2gfw_md_spclmapping               }
       - { start: 0x0002fad0,    type: c,          name: Chacter_Draw/sh2gfw_model_light                  }
@@ -77,7 +77,7 @@ segments:
       - { start: 0x000327b0,    type: c,          name: Collision/cl_main                                }
       - { start: 0x0003ae80,    type: c,          name: Collision/kari_atari_allinit                     }
       - { start: 0x0003aed0,    type: c,          name: DBG/sh2gfw_SyncDBG                               }
-      - { start: 0x0003aff0,    type: asm,        name: Effect/ef_broken_glass                           }
+      - { start: 0x0003aff0,    type: c,          name: Effect/ef_broken_glass                           }
       - { start: 0x0003c590,    type: c,          name: Effect/ef_common                                 }
       - { start: 0x0003e5f0,    type: c,          name: Effect/ef_malloc                                 }
       - { start: 0x0003e700,    type: c,          name: Effect/ef_packet                                 }
@@ -91,7 +91,7 @@ segments:
       - { start: 0x00053b10,    type: asmtu,      name: Enemy/en_mkn                                     }
       - { start: 0x00057eb0,    type: c,          name: Enemy/en_nse                                     }
       - { start: 0x0005a760,    type: c,          name: Enemy/en_pap                                     }
-      - { start: 0x0005db10,    type: c,          name: Enemy/en_red                                     }
+      - { start: 0x0005db10,    type: asmtu,      name: Enemy/en_red                                     }
       - { start: 0x00060ab0,    type: asmtu,      name: Enemy/en_scu                                     }
       - { start: 0x00065700,    type: asmtu,      name: Enemy/en_tyu                                     }
       - { start: auto,          type: c,          name: Exec_Env/exec_env                                }
@@ -176,7 +176,7 @@ segments:
       - { start: 0x000be810,    type: c,          name: Multi_thr/filesys/sh_chk_syscnf                  }
       - { start: 0x000bea60,    type: c,          name: Multi_thr/intc/syncv                             }
       - { start: 0x000bed80,    type: c,          name: Multi_thr/intc/th_vbe                            }
-      - { start: 0x000bef20,    type: asm,        name: Multi_thr/pad/keydata                            }
+      - { start: 0x000bef20,    type: c,          name: Multi_thr/pad/keydata                            }
       - { start: 0x000bfc40,    type: c,          name: Multi_thr/pad/th_pad                             }
       - { start: 0x000bff00,    type: c,          name: Multi_thr/sys/init_mt_sys                        }
       - { start: 0x000c0820,    type: c,          name: Multi_thr/boot/bootopt                           }
@@ -196,7 +196,7 @@ segments:
       - { start: 0x000db910,    type: c,          name: FilesList/fileslist_bg                           }
       - { start: 0x000db9a0,    type: asmtu,      name: Enemy/en_fly                                     }
       - { start: 0x000dbdc0,    type: c,          name: lib/wprtfsrc                                     }
-      - { start: 0x000dc570,    type: asm,        name: Multi_thr/kernel/wrap_printf                     }
+      - { start: 0x000dc570,    type: c,          name: Multi_thr/kernel/wrap_printf                     }
       - { start: 0x000dc5b0,    type: c,          name: MWCC/gcc_wrapper                                 }
       - { start: 0x000dc6a8,    type: asmtu,      name: sdk/lib_001DBFA8,      ld_align_segment_start: 8 }
       - { start: 0x000dc6c8,    type: asmtu,      name: sdk/lib_001DBFC8                                 }
@@ -403,11 +403,11 @@ segments:
       - { start: 0x00108590,    type: asmtu,      name: sdk/lib_00207E90                                 }
       - { start: 0x001088d8,    type: asmtu,      name: sdk/lib_002081D8                                 }
       - { start: 0x00108af8,    type: asmtu,      name: sdk/lib_002083F8                                 }
-      - { start: 0x00109840,    type: asm,        name: MWCC/mwUtils_PS2, ld_align_segment_start: 0x10   }
-      - { start: 0x00109850,    type: asm,        name: Item/item_tgs_tmp                                }
+      - { start: 0x00109840,    type: c,          name: MWCC/mwUtils_PS2, ld_align_segment_start: 0x10   }
+      - { start: 0x00109850,    type: c,          name: Item/item_tgs_tmp                                }
       - { start: 0x00109cc0,    type: c,          name: Multi_thr/intc/th_vbs                            }
       - { start: 0x00109e90,    type: c,          name: DBG/shDBG_fontHandle                             }
-      - { start: 0x0010a2b0,    type: asm,        name: Chacter/m3_edb                                   }
+      - { start: 0x0010a2b0,    type: c,          name: Chacter/m3_edb                                   }
       - { start: 0x0010a960,    type: c,          name: sh2_init                                         }
       - { start: 0x0010af50,    type: c,          name: gamemain                                         }
       - { start: 0x0010c460,    type: c,          name: connect                                          }
@@ -422,9 +422,9 @@ segments:
       - { start: 0x00120870,    type: c,          name: SH2_common/sh2dt                                 }
       - { start: 0x00120990,    type: c,          name: Chacter/m3_maria                                 }
       - { start: 0x00120e00,    type: c,          name: Chacter/m3_tyu                                   }
-      - { start: 0x00121210,    type: asm,        name: Chacter/m3_bos                                   }
+      - { start: 0x00121210,    type: c,          name: Chacter/m3_bos                                   }
       - { start: 0x00121750,    type: c,          name: Chacter/m3_oni                                   }
-      - { start: 0x00121c30,    type: asm,        name: sound/snd_select                                 }
+      - { start: 0x00121c30,    type: c,          name: sound/snd_select                                 }
       - { start: 0x00122340,    type: c,          name: Chacter/m3_nik                                   }
       - { start: 0x00122560,    type: c,          name: Multi_thr/loadinit/loadinit                      }
       - { start: 0x00122690,    type: c,          name: DBG/dbswitch                                     }
@@ -598,7 +598,7 @@ segments:
       - { start: 0x001a9aa0,    type: .data,      name: Chacter/m3_red                                   }
       - { start: 0x001a9ad0,    type: .data,      name: Chacter/m3_sc                                    }
       - { start: 0x001a9ae0,    type: .data,      name: Chacter/m3_scu                                   }
-      - { start: 0x001a9b10,    type: data,       name: Chacter/m3_wep                                   }
+      - { start: 0x001a9b10,    type: .data,      name: Chacter/m3_wep                                   }
       - { start: 0x001a9ba0,    type: .data,      name: Chacter_Draw/vifot/sh_kt_vif1ot2                 }
       - { start: 0x001a9bb0,    type: data,       name: Chacter_Draw/_3d_n                               }
       - { start: 0x001a9c30,    type: .data,      name: Chacter_Draw/clani                               }
@@ -607,11 +607,11 @@ segments:
       - { start: 0x001a9d20,    type: .data,      name: Chacter_Draw/model3_sub_n                        }
       - { start: 0x001a9e08,    type: data,       name: Chacter_Draw/model3_vu0_n                        }
       - { start: 0x001a9e50,    type: data,       name: Chacter_Draw/model3_vu1_n                        }
-      - { start: 0x001a9ef0,    type: data,       name: Chacter_Draw/sh2gfw_Draw_Character               }
+      - { start: 0x001a9ef0,    type: .data,      name: Chacter_Draw/sh2gfw_Draw_Character               }
       - { start: 0x001a9ef8,    type: data,       name: Chacter_Draw/sh2gfw_model_light                  }
       - { start: 0x001a9f80,    type: .data,      name: Collision/cl_main                                }
-      - { start: 0x001aa0b8,    type: data,       name: Effect/ef_broken_glass                           }
-      - { start: 0x001aa0c0,    type: data,       name: Effect/ef_common_0x1aa0c0                        }
+      - { start: 0x001aa0b8,    type: .data,      name: Effect/ef_broken_glass                           }
+      - { start: 0x001aa0c0,    type: data,       name: Effect/ef_common                                 }
       - { start: 0x001aa160,    type: .data,      name: Enemy/en_bos                                     }
       - { start: 0x001aa230,    type: .data,      name: Enemy/en_common                                  }
       - { start: 0x001aa3e0,    type: .data,      name: Enemy/en_edb                                     }
@@ -620,7 +620,7 @@ segments:
       - { start: 0x001aab00,    type: .data,      name: Enemy/en_mkn                                     }
       - { start: 0x001aad10,    type: .data,      name: Enemy/en_nse                                     }
       - { start: 0x001aaeb0,    type: .data,      name: Enemy/en_pap                                     }
-      - { start: 0x001ab0a0,    type: data,       name: Enemy/en_red                                     }
+      - { start: 0x001ab0a0,    type: .data,      name: Enemy/en_red                                     }
       - { start: 0x001ab2a0,    type: .data,      name: Enemy/en_scu                                     }
       - { start: 0x001ab998,    type: .data,      name: Enemy/en_tyu                                     }
       - { start: 0x001abac0,    type: .data,      name: Exec_Env/exec_env                                }
@@ -671,7 +671,7 @@ segments:
       - { start: 0x0023baf8,    type: .data,      name: Multi_thr/filesys/sh_chk_syscnf                  }
       - { start: 0x0023bb08,    type: data,       name: Multi_thr/intc/syncv                             }
       - { start: 0x0023bb28,    type: .data,      name: Multi_thr/intc/th_vbe                            }
-      - { start: 0x0023bb40,    type: data,       name: Multi_thr/pad/keydata                            }
+      - { start: 0x0023bb40,    type: .data,      name: Multi_thr/pad/keydata                            }
       - { start: 0x0023bc88,    type: .data,      name: Multi_thr/pad/th_pad                             }
       - { start: 0x0023bca0,    type: .data,      name: Multi_thr/sys/init_mt_sys                        }
       - { start: 0x0023bda0,    type: data,       name: Multi_thr/boot/bootopt                           }
@@ -721,10 +721,10 @@ segments:
       - { start: 0x00246DB8,    type: .data,      name: sdk/lib_00207E90                                 }
       - { start: 0x00246DD0,    type: .data,      name: sdk/lib_002081D8                                 }
       - { start: 0x00246E00,    type: .data,      name: sdk/lib_002083F8                                 }
-      - { start: 0x00246E30,    type: data,       name: Item/item_tgs_tmp                                }
+      - { start: 0x00246E30,    type: .data,      name: Item/item_tgs_tmp                                }
       - { start: 0x00247290,    type: .data,      name: Multi_thr/intc/th_vbs                            }
       - { start: 0x002472A0,    type: data,       name: DBG/dbg_font8                                    }
-      - { start: 0x002486E0,    type: data,       name: Chacter/m3_edb                                   }
+      - { start: 0x002486E0,    type: .data,      name: Chacter/m3_edb                                   }
       - { start: 0x00248700,    type: .data,      name: Chacter/m3_nse                                   }
       - { start: 0x00248710,    type: data,       name: data_0x248710                                    }
       - { start: 0x0024c8a0,    type: .data,      name: jump_menu                                        }
@@ -733,9 +733,9 @@ segments:
       - { start: 0x0024c900,    type: .data,      name: Chacter/m3_play_common                           }
       - { start: 0x0024c960,    type: data,       name: Chacter/m3_maria                                 }
       - { start: 0x0024c980,    type: .data,      name: Chacter/m3_tyu                                   }
-      - { start: 0x0024c990,    type: data,       name: Chacter/m3_bos                                   }
+      - { start: 0x0024c990,    type: .data,      name: Chacter/m3_bos                                   }
       - { start: 0x0024ca00,    type: .data,      name: Chacter/m3_oni                                   }
-      - { start: 0x0024ca40,    type: data,       name: sound/snd_select                                 }
+      - { start: 0x0024ca40,    type: .data,      name: sound/snd_select                                 }
       - { start: 0x0024cb70,    type: .data,      name: Chacter/m3_nik                                   }
       - { start: 0x0024cba8,    type: .data,      name: DBG/dbswitch                                     }
       - { start: 0x0024cbc0,    type: .data,      name: Chacter/m3_maria_sub                             }
@@ -886,10 +886,10 @@ segments:
       - { start: 0x0028dee0,    type: .rodata,    name: Chacter_Draw/light_n                             }
       - { start: 0x0028dfd0,    type: rodata,     name: Chacter_Draw/model3_vu0_n_0x28dfd0               }
       - { start: 0x0028e0b0,    type: .rodata,    name: Chacter_Draw/model3_vu1_n                        }
-      - { start: 0x0028e2c0,    type: rodata,     name: Chacter_Draw/sh2gfw_CharacterOT                  }
+      - { start: 0x0028e2c0,    type: .rodata,    name: Chacter_Draw/sh2gfw_CharacterOT                  }
       - { start: 0x0028e2e0,    type: .rodata,    name: Chacter_Draw/sh2gfw_model_light                  }
       - { start: 0x0028e380,    type: .rodata,    name: Collision/cl_main                                }
-      - { start: 0x0028e510,    type: rodata,     name: Effect/ef_broken_glass                           }
+      - { start: 0x0028e510,    type: .rodata,    name: Effect/ef_broken_glass                           }
       - { start: 0x0028e570,    type: .rodata,    name: Effect/ef_common                                 }
       - { start: 0x0028e710,    type: .rodata,    name: Effect/ef_malloc                                 }
       - { start: 0x0028e768,    type: .rodata,    name: Effect/ef_stage                                  }
@@ -924,7 +924,7 @@ segments:
       - { start: 0x00290160,    type: .rodata,    name: Multi_thr/dma/sh_dma1                            }
       - { start: 0x00290270,    type: .rodata,    name: Multi_thr/dma/sh_dma2                            }
       - { start: 0x00290370,    type: .rodata,    name: Multi_thr/dma/texslot                            }
-      - { start: 0x002903a0,    type: rodata,     name: Multi_thr/util/cmd_serv_rodata                   }
+      - { start: 0x002903a0,    type: .rodata,    name: Multi_thr/util/cmd_serv                          }
       - { start: 0x00290488,    type: .rodata,    name: Multi_thr/util/utilstr                           }
       - { start: 0x00290490,    type: .rodata,     name: shPad/lib_sh_pad                                }
       - { start: 0x002904a0,    type: .rodata,    name: sh2shd/sh2shd_char_jms                           }
@@ -1027,7 +1027,7 @@ segments:
       - { start: 0x00296130,    type: .rodata,    name: sdk/lib_00207E90                                 }
       - { start: 0x00296140,    type: .rodata,    name: sdk/lib_002081D8                                 }
       - { start: 0x002961b0,    type: .rodata,    name: DBG/shDBG_fontHandle                             }
-      - { start: 0x00296230,    type: rodata,     name: Chacter/m3_edb                                   }
+      - { start: 0x00296230,    type: .rodata,    name: Chacter/m3_edb                                   }
       - { start: 0x00296360,    type: .rodata,    name: sh2_init                                         }
       - { start: 0x002963c0,    type: .rodata,    name: gamemain                                         }
       - { start: 0x002969d0,    type: .rodata,    name: connect                                          }
@@ -1041,9 +1041,9 @@ segments:
       - { start: 0x00297020,    type: .rodata,    name: Chacter/m3_play_common                           }
       - { start: 0x002971b0,    type: rodata,     name: Chacter/m3_maria_rodata                          }
       - { start: 0x002973f0,    type: rodata,     name: Chacter/m3_tyu_rodata                            }
-      - { start: 0x00297420,    type: rodata,     name: Chacter/m3_bos                                   }
+      - { start: 0x00297420,    type: .rodata,    name: Chacter/m3_bos                                   }
       - { start: 0x002975a0,    type: .rodata,    name: Chacter/m3_oni                                   }
-      - { start: 0x002976e0,    type: rodata,     name: sound/snd_select                                 }
+      - { start: 0x002976e0,    type: .rodata,    name: sound/snd_select                                 }
       - { start: 0x00297720,    type: .rodata,    name: Chacter/m3_nik                                   }
       - { start: 0x00297760,    type: .rodata,    name: DBG/dbswitch                                     }
       - { start: 0x00297790,    type: rodata,     name: Chacter/m3_maria_sub_rodata                      }
@@ -1158,14 +1158,14 @@ segments:
       - { vram:  0x00419fa8,    type: bss,        name: bss_0x0419fa8                                    }
       - { vram:  0x0041ac68,    type: .bss,       name: Chacter_Draw/model3_vu1_n                        }
       - { vram:  0x0041bf10,    type: .bss,       name: Chacter_Draw/model_common                        }
-      - { vram:  0x00438588,    type: bss,        name: Chacter_Draw/sh2gfw_CharacterOT                  }
-      - { vram:  0x004896c0,    type: bss,        name: Chacter_Draw/sh2gfw_Draw_Character               }
+      - { vram:  0x00438588,    type: .bss,       name: Chacter_Draw/sh2gfw_CharacterOT                  }
+      - { vram:  0x004896c0,    type: .bss,       name: Chacter_Draw/sh2gfw_Draw_Character               }
       - { vram:  0x00489740,    type: bss,        name: Chacter_Draw/sh2gfw_model_light                  }
       - { vram:  0x00489ba0,    type: .bss,       name: Collision/cl_main                                }
       - { vram:  0x004917c8,    type: .bss,       name: Collision/kari_atari_allinit                     }
       - { vram:  0x00491820,    type: bss,        name: bss_0x0491820                                    }
       - { vram:  0x00491820,    type: .bss,       name: DBG/sh2gfw_SyncDBG                               }
-      - { vram:  0x004918c0,    type: bss,        name: Effect/ef_broken_glass                           }
+      - { vram:  0x004918c0,    type: .bss,       name: Effect/ef_broken_glass                           }
       - { vram:  0x0049fa20,    type: bss,        name: Effect/ef_common                                 }
       - { vram:  0x00550678,    type: bss,        name: Effect/ef_malloc                                 }
       - { vram:  0x00550680,    type: bss,        name: Effect/ef_packet                                 }
@@ -1257,6 +1257,7 @@ segments:
       - { vram:  0x01174E00,    type: .bss,       name: sdk/lib_00205730                                 } # GCC data
       - { vram:  0x011751C0,    type: .bss,       name: sdk/lib_00207E90                                 } # GCC data
       - { vram:  0x01175380,    type: .bss,       name: sdk/lib_002081D8                                 } # GCC data
+      - { vram:  0x011764C0,    type: .bss,       name: Item/item_tgs_tmp                                }
       - { vram:  0x011765a8,    type: .bss,       name: Multi_thr/intc/th_vbs                            }
       - { vram:  0x011765c0,    type: bss,        name: DBG/shDBG_fontHandle                             }
       - { vram:  0x011b6710,    type: bss,        name: sh2_init                                         }

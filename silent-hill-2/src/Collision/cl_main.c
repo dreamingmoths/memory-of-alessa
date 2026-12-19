@@ -1210,7 +1210,7 @@ static void clCheckHitSwordVectorWall(CL_VHIT_RESULT* res /* r21 */, float* sp /
 
     for (; *ptr != -1; ptr = ptr + 1) {
         
-        if (pl[*ptr].material == MATERIAL_TYPE_12) continue;
+        if (pl[*ptr].material == Sh2Material_12) continue;
 
         
         if (pl[*ptr].shape == 0)
@@ -1279,7 +1279,7 @@ static void clCheckHitSwordVectorDynamicWall(CL_VHIT_RESULT* res /* r22 */, floa
     for (i = 0; i < clDynamicWallList[ac].use; i++) {
         for (j = 0; clDynamicWallList[ac].dw[i][j].kind != 0; j++) {
         
-            if (clDynamicWallList[ac].dw[i][j].material == MATERIAL_TYPE_12) continue;
+            if (clDynamicWallList[ac].dw[i][j].material == Sh2Material_12) continue;
     
             
             if (clDynamicWallList[ac].dw[i][j].shape == 0)
@@ -1355,7 +1355,7 @@ static void clCheckHitSwordVectorDynamicFloor(CL_VHIT_RESULT* res /* r22 */, flo
     for (i = 0; i < clDynamicFloorList[ac].use; i++) {
         for (j = 0; clDynamicFloorList[ac].dw[i][j].kind != 0; j++) {
         
-            if (clDynamicFloorList[ac].dw[i][j].material == MATERIAL_TYPE_12) continue;
+            if (clDynamicFloorList[ac].dw[i][j].material == Sh2Material_12) continue;
     
             
             if (clDynamicFloorList[ac].dw[i][j].shape == 0)
@@ -2283,7 +2283,7 @@ static void clCheckHitEyeVectorWall(CL_VHIT_RESULT* res /* r21 */, float* sp /* 
 
     for (; *ptr != -1; ptr = ptr + 1) {
         
-        if (pl[*ptr].material == MATERIAL_TYPE_9 || pl[*ptr].material == MATERIAL_TYPE_11 || pl[*ptr].material == MATERIAL_TYPE_12) continue;
+        if (pl[*ptr].material == Sh2Material_9 || pl[*ptr].material == Sh2Material_11 || pl[*ptr].material == Sh2Material_12) continue;
 
         
         if (pl[*ptr].shape == 0)
@@ -2345,7 +2345,7 @@ static void clCheckHitEyeVectorDynamicWall(CL_VHIT_RESULT* res /* r22 */, float*
     for (i = 0; i < clDynamicWallList[ac].use; i++) {
         for (j = 0; clDynamicWallList[ac].dw[i][j].kind != 0; j++) {
         
-            if (clDynamicWallList[ac].dw[i][j].material == MATERIAL_TYPE_9 || clDynamicWallList[ac].dw[i][j].material == MATERIAL_TYPE_11 || clDynamicWallList[ac].dw[i][j].material == MATERIAL_TYPE_12) continue;
+            if (clDynamicWallList[ac].dw[i][j].material == Sh2Material_9 || clDynamicWallList[ac].dw[i][j].material == Sh2Material_11 || clDynamicWallList[ac].dw[i][j].material == Sh2Material_12) continue;
     
             
             if (clDynamicWallList[ac].dw[i][j].shape == 0)
@@ -2385,7 +2385,7 @@ static void clCheckHitEyeVectorDynamicFloor(CL_VHIT_RESULT* res /* r22 */, float
     for (i = 0; i < clDynamicFloorList[ac].use; i++) {
         for (j = 0; clDynamicFloorList[ac].dw[i][j].kind != 0; j++) {
         
-            if (clDynamicFloorList[ac].dw[i][j].material == MATERIAL_TYPE_9 || clDynamicFloorList[ac].dw[i][j].material == MATERIAL_TYPE_11 || clDynamicFloorList[ac].dw[i][j].material == MATERIAL_TYPE_12) continue;
+            if (clDynamicFloorList[ac].dw[i][j].material == Sh2Material_9 || clDynamicFloorList[ac].dw[i][j].material == Sh2Material_11 || clDynamicFloorList[ac].dw[i][j].material == Sh2Material_12) continue;
     
             
             if (clDynamicFloorList[ac].dw[i][j].shape == 0)

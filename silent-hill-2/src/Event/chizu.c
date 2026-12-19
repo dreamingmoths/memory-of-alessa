@@ -530,13 +530,13 @@ static void ChizuControl(void) {
             if (chizu_disp_step == 3) chizu_disp_step = 1;
             else chizu_disp_step = 3;
     } else {
-        lsx = shPadPress(0, PAD_KEY_6);
+        lsx = shPadPress(0, PAD_KEY_ANALOG_LEFT_X);
         if (lsx >= 0x9B) 
             anx = (lsx - 0x9B) / 100.0f;
         else if (lsx < 0x65) 
             anx = (lsx - 0x64) / 100.0f;
         else anx = 0.0f;        
-        lsy = shPadPress(0, PAD_KEY_7);
+        lsy = shPadPress(0, PAD_KEY_ANALOG_LEFT_Y);
         if (lsy >= 0x9B)
             any = (lsy - 0x9B) / 100.0f;
         else if (lsy < 0x65) 

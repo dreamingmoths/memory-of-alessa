@@ -204,6 +204,11 @@
 #define RLXX_MAR_NOTEX_CHARA_KIND                                                     0x12e
 
 /**
+ * Number of character models.
+ */
+#define HUMAN_CHARACTER_MAX                                                           0x12e
+
+/**
  * Checks whether this character kind is a James model.
  */
 #define IS_PLAYER_KIND(_kind) ((_kind) >= 0x100 && (_kind) <= 0x103)
@@ -624,6 +629,7 @@
 #define RWEAPON_PIPE_CHARA_KIND                                                       0x826
 #define RWEAPON_CSAW_CHARA_KIND                                                       0x827
 #define RWEAPON_NATA_CHARA_KIND                                                       0x828
+#define RWEAPON_ID_END                                                                0x828
 #define RWEAPON_COLT_CHARA_KIND                                                       0x829
 #define RWEAPON_COLT_NOTEX_CHARA_KIND                                                 0x829
 #define RWEAPON_CHINANIFE_CHARA_KIND                                                  0x82a

@@ -9,7 +9,7 @@ from re import MULTILINE, finditer, sub
 
 from kaitaistruct import KaitaiStream, KaitaiStruct
 from kaitai.data.config import PROJECT_DATA_CONFIG
-from kaitai.data.data_types import Pointer, ProjectDataConfig, SimpleData, String, StructData
+from kaitai.data.data_types import Pointer, ProjectDataConfig, SimpleData, StgName, String, StructData
 from kaitai.data.lib.alessaformat import alessaformat
 
 from constants import CONFIG, INDENT_SIZE, PROJECT_CONFIG
@@ -135,6 +135,8 @@ def read_string(file: BytesIO, offset: int) -> str:
     '''
     Read a string at the specific offset.
     '''
+    if offset <= 0:
+        return ""
     file.seek(offset)
     c = file.read(1)
     string = ""
@@ -146,6 +148,9 @@ def read_string(file: BytesIO, offset: int) -> str:
         string += dec
         c = file.read(1)
     return string
+
+def quote_string(value: str):
+    return f'"{value}"'
 
 def pretty_print_kaitai(object: KaitaiStruct, indent=""):
     '''
@@ -223,7 +228,8 @@ def c_print_kaitai(object: KaitaiStruct, options: KaitaiCFormatterOptions, inden
 
     # union
     if "instances" in type_structure:
-        first_union_member = next(iter(type_structure["instances"]))
+        type_attr_lookup = type_structure["instances"]
+        first_union_member = next(iter(type_attr_lookup))
         own_properties = [first_union_member]
         if not AlessastructDataOptions.TEST_ENVIRONMENT:
             print("🟠 warning: there is no way to choose union options yet")
@@ -231,7 +237,8 @@ def c_print_kaitai(object: KaitaiStruct, options: KaitaiCFormatterOptions, inden
 
     # struct
     elif "seq" in type_structure:
-        own_properties = map(lambda t : t["id"], filter(lambda t : "id" in t, type_structure["seq"]))
+        type_attr_lookup = type_structure["seq"]
+        own_properties = map(lambda t : t["id"], filter(lambda t : "id" in t, type_attr_lookup))
     stream.write(f"{indent[INDENT_SIZE:]}{{\n") # indent braces less
 
     key_value_pairs = []
@@ -263,8 +270,10 @@ def c_print_kaitai(object: KaitaiStruct, options: KaitaiCFormatterOptions, inden
             if isinstance(value, int):
                 # number
                 kind_key = f"{value:X}"
-                if attr_str == "kind" and data.kinds and kind_key in preprocessor_defines:
+                if attr_str in ("kind", "charaId") and data.kinds and kind_key in preprocessor_defines:
                     stream_write(f"{preprocessor_defines[kind_key]},\n")
+                elif attr_str == "stg":
+                    stream_write(f"{StgName(value).name},\n")
                 elif data.hex:
                     stream_write(f"{to_upper_hex(value)},\n")
                 else:
@@ -280,10 +289,12 @@ def c_print_kaitai(object: KaitaiStruct, options: KaitaiCFormatterOptions, inden
                     stream_write("{},\n")
                 else:
                     element = value[0]
+                    definition = next(filter(lambda element : element["id"] == attr_str, type_attr_lookup))
+                    print(definition)
                     if isinstance(element, float):
                         # float array
                         stream_write(f"{{{", ".join(map(alessaformat.formatter, value)).replace("\0", "")}}},\n")
-                    elif isinstance(element, int):
+                    elif isinstance(element, int) and definition["type"] not in ("s1"):
                         # int array
                         stream_write(f"{{{", ".join(map(str, value)).replace("\0", "")}}},\n")
                     elif isinstance(element, KaitaiStruct):
@@ -297,7 +308,9 @@ def c_print_kaitai(object: KaitaiStruct, options: KaitaiCFormatterOptions, inden
                         stream.write(f"{indent}}},\n")
                     else:
                         # string array
-                        stream_write(f"\"{"".join(map(chr, value)).replace("\0", "")}\",\n")
+                        if definition["type"] == "s1": map_function = lambda v : (v + 0x100) & 0xFF
+                        else: map_function = lambda v : v
+                        stream_write(f"\"{"".join(bytearray(map(map_function, value)).decode("shift-jis")).replace("\0", "")}\",\n")
 
             elif isinstance(value, float):
                 # float
@@ -343,7 +356,7 @@ def default_to_str(value, hex=False):
         return alessaformat.pretty_print_float(value)
     if isinstance(value, bytes):
         assert len(value) == 1
-        return str(int(value[0]))
+        value = int(value[0])
     if hex and isinstance(value, int):
         return f"0x{value:08X}"
     return str(value)
@@ -414,10 +427,25 @@ def migrate_simple_data(request: SimpleDataMigrationRequest):
 
         is_string = data.type == String
         is_pointer = data.type == Pointer
-        if is_pointer:
+
+        if is_string:
+            assert len(data.pattern) == 1
+            string_array_length = data.pattern[0]
+            if string_array_length == 1:
+                stream.write(quote_string(read_string(file, from_vram(sym.addr))))
+                return
+            is_string_array = True
+        else:
+            is_string_array = False
+
+        if is_pointer or is_string_array:
             total = reduce(lambda a, b : a * b, pattern or [1])
-            fmt = f"<{total}L"
+            fmt = f"<{total}L" # @todo: add pointer size constant
+
+        if is_pointer:
             to_str = data.to_str or make_pointer_to_str(atlas, file, from_vram)
+        elif is_string_array:
+            to_str = data.to_str or (lambda value : quote_string(read_string(file, from_vram(value))))
         else:
             fmt = data.type
             to_str = data.to_str or (lambda value : default_to_str(value, hex=data.hex))
@@ -425,9 +453,6 @@ def migrate_simple_data(request: SimpleDataMigrationRequest):
         stream.write(f"/* {data.name} */ ")
 
         sym = data.address >= 0 and atlas.syms_by_addr[data.address] or atlas.syms_by_name[data.name]
-        if is_string:
-            stream.write('"' + read_string(file, from_vram(sym.addr)) + '"')
-            return
 
         file.seek(from_vram(sym.addr))
 

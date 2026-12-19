@@ -35,8 +35,8 @@ void CheckModeJumpDataSet(void) {
     if (jump_after_data_set == 0) {
         jump_after_data_set = 1;
         
-        ItemGet(SH2_ITEM_17);
-        ItemGet(SH2_ITEM_18);
+        ItemGet(Sh2Item_PhotoOfMary);
+        ItemGet(Sh2Item_LetterFromMary);
         
         item.light_switch = 1;
         
@@ -53,21 +53,21 @@ void CheckModeJumpDataSet(void) {
             
             
             
-            ItemGet(SH2_ITEM_04);
-            for (i = 0; i < 9; i++) ItemGet(SH2_ITEM_05);            
-            ItemGet(SH2_ITEM_06);
-            for (i = 0; i < 9; i++) ItemGet(SH2_ITEM_07);            
-            ItemGet(SH2_ITEM_08);
-            for (i = 0; i < 9; i++) ItemGet(SH2_ITEM_09);
-            ItemGet(SH2_ITEM_10);
-            ItemGet(WOODEN_PLANK);
-            ItemGet(SH2_ITEM_12);
-            ItemGet(SH2_ITEM_13);
-            ItemGet(CHAINSAW);
-            for (i = 0; i < 16; i++) ItemGet(HEALTH_DRINK);           
-            for (i = 0; i < 16; i++) ItemGet(FIRST_AID_KIT);            
-            ItemGet(SH2_ITEM_15);
-            ItemGet(SH2_ITEM_RADIO);
+            ItemGet(Sh2Item_Handgun);
+            for (i = 0; i < 9; i++) ItemGet(Sh2Item_HandgunBullet);            
+            ItemGet(Sh2Item_Shotgun);
+            for (i = 0; i < 9; i++) ItemGet(Sh2Item_ShotgunBullet);            
+            ItemGet(Sh2Item_Rifle);
+            for (i = 0; i < 9; i++) ItemGet(Sh2Item_RifleBullet);
+            ItemGet(Sh2Item_HyperSpray);
+            ItemGet(Sh2Item_WoodenPlank);
+            ItemGet(Sh2Item_SteelPipe);
+            ItemGet(Sh2Item_GreatKnife);
+            ItemGet(Sh2Item_Chainsaw);
+            for (i = 0; i < 16; i++) ItemGet(Sh2Item_HealthDrink);           
+            for (i = 0; i < 16; i++) ItemGet(Sh2Item_FirstAidKit);            
+            ItemGet(Sh2Item_JamesLight);
+            ItemGet(Sh2Item_Radio);
             
             SET_GAME_FLAG(GAME_FLAG_32);
             SET_GAME_FLAG(GAME_FLAG_24);
@@ -90,61 +90,61 @@ void CheckModeJumpDataSet(void) {
                 SET_GAME_FLAG(GAME_FLAG_166);
                 break;
             case 7:
-                ItemGet(WOODEN_PLANK);
-                ItemGet(SH2_ITEM_RADIO);
-                for (i = 0; i < 16; i++) ItemGet(HEALTH_DRINK);                
+                ItemGet(Sh2Item_WoodenPlank);
+                ItemGet(Sh2Item_Radio);
+                for (i = 0; i < 16; i++) ItemGet(Sh2Item_HealthDrink);                
                 item.equip = 11;
                 break;
             case 8:
                 SET_GAME_FLAG(GAME_FLAG_15);
-                ItemGet(WOODEN_PLANK);
-                ItemGet(SH2_ITEM_04);
-                for (i = 0; i < 9; i++) ItemGet(SH2_ITEM_05);                
-                ItemGet(SH2_ITEM_12);
-                ItemGet(SH2_ITEM_RADIO);
-                ItemGet(SH2_ITEM_15);
-                for (i = 0; i < 16; i++) ItemGet(HEALTH_DRINK);
+                ItemGet(Sh2Item_WoodenPlank);
+                ItemGet(Sh2Item_Handgun);
+                for (i = 0; i < 9; i++) ItemGet(Sh2Item_HandgunBullet);                
+                ItemGet(Sh2Item_SteelPipe);
+                ItemGet(Sh2Item_Radio);
+                ItemGet(Sh2Item_JamesLight);
+                for (i = 0; i < 16; i++) ItemGet(Sh2Item_HealthDrink);
                 item.equip = 4;
                 break;
             case 98:
                 SET_GAME_FLAG(GAME_FLAG_10);
                 break;
             case 9:
-                ItemGet(WOODEN_PLANK);
-                ItemGet(SH2_ITEM_04);
-                for (i = 0; i < 9; i++) ItemGet(SH2_ITEM_05);    
-                ItemGet(SH2_ITEM_06);
-                for (i = 0; i < 9; i++) ItemGet(SH2_ITEM_07);                
-                ItemGet(SH2_ITEM_12);
-                ItemGet(SH2_ITEM_RADIO);
-                ItemGet(SH2_ITEM_15);
-                for (i = 0; i < 16; i++) ItemGet(HEALTH_DRINK);                
+                ItemGet(Sh2Item_WoodenPlank);
+                ItemGet(Sh2Item_Handgun);
+                for (i = 0; i < 9; i++) ItemGet(Sh2Item_HandgunBullet);    
+                ItemGet(Sh2Item_Shotgun);
+                for (i = 0; i < 9; i++) ItemGet(Sh2Item_ShotgunBullet);                
+                ItemGet(Sh2Item_SteelPipe);
+                ItemGet(Sh2Item_Radio);
+                ItemGet(Sh2Item_JamesLight);
+                for (i = 0; i < 16; i++) ItemGet(Sh2Item_HealthDrink);                
                 item.equip = 4;
-                ItemGet(SH2_ITEM_52);
+                ItemGet(Sh2Item_Battery);
                 break;
             case 10:
-                ItemGet(SH2_ITEM_04);
-                for (i = 0; i < 9; i++) ItemGet(SH2_ITEM_05);    
-                ItemGet(SH2_ITEM_06);
-                for (i = 0; i < 9; i++) ItemGet(SH2_ITEM_07);                
-                ItemGet(SH2_ITEM_08);
-                for(i = 0; i < 9; i++) ItemGet(SH2_ITEM_09);                    
-                ItemGet(SH2_ITEM_10);
-                ItemGet(WOODEN_PLANK);
-                ItemGet(SH2_ITEM_12);
-                ItemGet(SH2_ITEM_13);
-                for (i = 0; i < 16; i++) ItemGet(HEALTH_DRINK);    
-                ItemGet(SH2_ITEM_15);
-                ItemGet(SH2_ITEM_RADIO);
+                ItemGet(Sh2Item_Handgun);
+                for (i = 0; i < 9; i++) ItemGet(Sh2Item_HandgunBullet);    
+                ItemGet(Sh2Item_Shotgun);
+                for (i = 0; i < 9; i++) ItemGet(Sh2Item_ShotgunBullet);                
+                ItemGet(Sh2Item_Rifle);
+                for(i = 0; i < 9; i++) ItemGet(Sh2Item_RifleBullet);                    
+                ItemGet(Sh2Item_HyperSpray);
+                ItemGet(Sh2Item_WoodenPlank);
+                ItemGet(Sh2Item_SteelPipe);
+                ItemGet(Sh2Item_GreatKnife);
+                for (i = 0; i < 16; i++) ItemGet(Sh2Item_HealthDrink);    
+                ItemGet(Sh2Item_JamesLight);
+                ItemGet(Sh2Item_Radio);
                 item.equip = 4;
                 break;
             case 11:
-                ItemGet(SH2_ITEM_04);    
-                for (i = 0; i < 3; i++) ItemGet(SH2_ITEM_05);    
-                ItemGet(WOODEN_PLANK);    
-                for (i = 0; i < 5; i++) ItemGet(HEALTH_DRINK);    
-                for (i = 0; i <= 0; i++) ItemGet(FIRST_AID_KIT);                
-                ItemGet(SH2_ITEM_RADIO);    
+                ItemGet(Sh2Item_Handgun);    
+                for (i = 0; i < 3; i++) ItemGet(Sh2Item_HandgunBullet);    
+                ItemGet(Sh2Item_WoodenPlank);    
+                for (i = 0; i < 5; i++) ItemGet(Sh2Item_HealthDrink);    
+                for (i = 0; i <= 0; i++) ItemGet(Sh2Item_FirstAidKit);                
+                ItemGet(Sh2Item_Radio);    
                 item.equip = 4;
                 SET_GAME_FLAG(GAME_FLAG_25);
                 SET_GAME_FLAG(GAME_FLAG_66);
@@ -158,16 +158,16 @@ void CheckModeJumpDataSet(void) {
                 break;
             
             case 12:
-                ItemGet(SH2_ITEM_04);
-                for (i = 0; i < 3; i++) ItemGet(SH2_ITEM_05);                
-                ItemGet(SH2_ITEM_06);
-                for(i = 0; i <= 0; i++) ItemGet(SH2_ITEM_07);                
-                ItemGet(WOODEN_PLANK);
-                ItemGet(SH2_ITEM_12);
-                for (i = 0; i < 8; i++) ItemGet(HEALTH_DRINK);                
-                for (i = 0; i < 2; i++) ItemGet(FIRST_AID_KIT);                
-                ItemGet(SH2_ITEM_15);
-                ItemGet(SH2_ITEM_RADIO);
+                ItemGet(Sh2Item_Handgun);
+                for (i = 0; i < 3; i++) ItemGet(Sh2Item_HandgunBullet);                
+                ItemGet(Sh2Item_Shotgun);
+                for(i = 0; i <= 0; i++) ItemGet(Sh2Item_ShotgunBullet);                
+                ItemGet(Sh2Item_WoodenPlank);
+                ItemGet(Sh2Item_SteelPipe);
+                for (i = 0; i < 8; i++) ItemGet(Sh2Item_HealthDrink);                
+                for (i = 0; i < 2; i++) ItemGet(Sh2Item_FirstAidKit);                
+                ItemGet(Sh2Item_JamesLight);
+                ItemGet(Sh2Item_Radio);
                 item.equip = 4;
                 SET_GAME_FLAG(GAME_FLAG_28);
                 SET_GAME_FLAG(GAME_FLAG_35);
@@ -188,7 +188,7 @@ void CheckModeJumpDataSet(void) {
                 SET_GAME_FLAG(GAME_FLAG_95);
                 break;
             case 47:
-                ItemGet(SH2_ITEM_25);
+                ItemGet(Sh2Item_ClockKey);
                 SET_GAME_FLAG(GAME_FLAG_69);
                 break;
             case 48:
@@ -196,10 +196,10 @@ void CheckModeJumpDataSet(void) {
                 SET_GAME_FLAG(GAME_FLAG_7);
                 break;
             case 54:
-                ItemGet(SH2_ITEM_46);
+                ItemGet(Sh2Item_BloodyAppleCannedJuice);
                 break;
             case 55:
-                ItemGet(SH2_ITEM_27);
+                ItemGet(Sh2Item_CourtyardKey);
                 break;
             case 52:
                 SET_GAME_FLAG(GAME_FLAG_67);
@@ -224,25 +224,25 @@ void CheckModeJumpDataSet(void) {
                 SET_GAME_FLAG(GAME_FLAG_15);
                 break;
             case 78:
-                ItemGet(SH2_ITEM_34);
+                ItemGet(Sh2Item_HospitalElevatorKey);
                 break;
             case 82:
-                ItemGet(SH2_ITEM_32);
-                ItemGet(SH2_ITEM_33);
+                ItemGet(Sh2Item_PurpleBull);
+                ItemGet(Sh2Item_LapisEyeKey);
                 break;
             case 88:
-                ItemGet(SH2_ITEM_35);
+                ItemGet(Sh2Item_BasementStoreroomKey);
                 break;
             case 89:
                 SET_GAME_FLAG(GAME_FLAG_15);
-                ItemGet(SH2_ITEM_53);
-                ItemGet(SH2_ITEM_54);
+                ItemGet(Sh2Item_CopperRing);
+                ItemGet(Sh2Item_LeadRing);
                 break;
             case 95:
                 SET_GAME_FLAG(GAME_FLAG_15);
                 break;
             case 60:
-                ItemGet(SH2_ITEM_28);
+                ItemGet(Sh2Item_LyneHouseKey);
                 break;
             case 57:
                 SET_GAME_FLAG(GAME_FLAG_85);
@@ -251,12 +251,12 @@ void CheckModeJumpDataSet(void) {
                 SET_GAME_FLAG(GAME_FLAG_109);
                 break;
             case 59:
-                ItemGet(COIN_OF_SNAKE);
-                ItemGet(SH2_ITEM_48);
-                ItemGet(SH2_ITEM_49);
+                ItemGet(Sh2Item_CoinOfSnake);
+                ItemGet(Sh2Item_CoinOfElder);
+                ItemGet(Sh2Item_CoinOfPrisoner);
                 break;
             case 61:
-                ItemGet(SH2_ITEM_29);
+                ItemGet(Sh2Item_NorthsideStairwayKey);
                 break;
             case 62:
                 SET_GAME_FLAG(GAME_FLAG_146);
@@ -272,12 +272,12 @@ void CheckModeJumpDataSet(void) {
                 SET_GAME_FLAG(GAME_FLAG_15);
                 break;
             case 83:
-                ItemGet(SH2_ITEM_50);
-                ItemGet(SH2_ITEM_NEEDLE);
+                ItemGet(Sh2Item_Hair);
+                ItemGet(Sh2Item_Needle);
                 break;
             case 79:
                 playing.riddle_level = SH2_RIDDLE_LEVEL_EASY;
-                ItemGet(SH2_ITEM_34);
+                ItemGet(Sh2Item_HospitalElevatorKey);
                 break;
             case 80:
             case 91:
@@ -295,7 +295,7 @@ void CheckModeJumpDataSet(void) {
             case 97:
                 SET_GAME_FLAG(GAME_FLAG_251);
                 SET_GAME_FLAG(GAME_FLAG_150);
-                ItemGet(SH2_ITEM_55);
+                ItemGet(Sh2Item_Wrench);
                 break;
             case 99:
                 SET_GAME_FLAG(GAME_FLAG_10);
@@ -305,80 +305,80 @@ void CheckModeJumpDataSet(void) {
                 break;
             
             case 102:
-                ItemGet(SH2_ITEM_52);
+                ItemGet(Sh2Item_Battery);
                 break;
             case 103:
-                ItemGet(SH2_ITEM_38);
+                ItemGet(Sh2Item_SpiralWritingKey);
                 break;
             case 104:
                 SET_GAME_FLAG(GAME_FLAG_274);
                 break;
             case 107:
-                ItemGet(SH2_ITEM_56);
-                ItemGet(SH2_ITEM_57);
-                ItemGet(SH2_ITEM_58);
+                ItemGet(Sh2Item_TabletOfOppressor);
+                ItemGet(Sh2Item_TabletOfGluttonousPig);
+                ItemGet(Sh2Item_TabletOfSeductress);
                 break;
             case 108:
-                ItemGet(SH2_ITEM_60);
-                ItemGet(SH2_ITEM_61);
-                ItemGet(SH2_ITEM_59);
+                ItemGet(Sh2Item_Lighter);
+                ItemGet(Sh2Item_WaxDoll);
+                ItemGet(Sh2Item_Horseshoe);
                 
                 break;
             case 114:
-                ItemGet(SH2_ITEM_62);
+                ItemGet(Sh2Item_Pliers);
                 break;
             case 121:
-                ItemGet(SH2_ITEM_39);
+                ItemGet(Sh2Item_FalseKey);
                 break;
             case 129:
-                ItemGet(SH2_ITEM_66);
-                ItemGet(SH2_ITEM_64);
-                ItemGet(SH2_ITEM_65);
+                ItemGet(Sh2Item_SnowWhiteMusicBox);
+                ItemGet(Sh2Item_LittleMermaidMusicBox);
+                ItemGet(Sh2Item_CinderellaMusicBox);
                 break;
             case 132:
-                ItemGet(SH2_ITEM_17);
-                ItemGet(SH2_ITEM_18);
-                ItemGet(SH2_ITEM_19);
-                ItemGet(SH2_ITEM_21);
-                ItemGet(SH2_ITEM_22);
-                ItemGet(SH2_ITEM_30);
-                ItemGet(SH2_ITEM_40);
-                ItemGet(SH2_ITEM_63);
-                ItemGet(SH2_ITEM_64);
-                ItemGet(SH2_ITEM_65);
-                ItemGet(SH2_ITEM_71);
-                ItemGet(SH2_ITEM_73);
-                ItemGet(SH2_ITEM_74);
+                ItemGet(Sh2Item_PhotoOfMary);
+                ItemGet(Sh2Item_LetterFromMary);
+                ItemGet(Sh2Item_19);
+                ItemGet(Sh2Item_AngelasKnife);
+                ItemGet(Sh2Item_DogKey);
+                ItemGet(Sh2Item_ExaminationRoomKey);
+                ItemGet(Sh2Item_Room312Key);
+                ItemGet(Sh2Item_PaintThinner);
+                ItemGet(Sh2Item_LittleMermaidMusicBox);
+                ItemGet(Sh2Item_CinderellaMusicBox);
+                ItemGet(Sh2Item_BookOfLostMemories);
+                ItemGet(Sh2Item_WhiteChrism);
+                ItemGet(Sh2Item_ObsidianGoblet);
                 SET_GAME_FLAG(GAME_FLAG_415);
                 break;
             case 130:
-                ItemGet(SH2_ITEM_44);
+                ItemGet(Sh2Item_FishKey);
                 break;
             case 131:
-                ItemGet(SH2_ITEM_63);
+                ItemGet(Sh2Item_PaintThinner);
                 break;
             case 136:
-                ItemGet(SH2_ITEM_45);
+                ItemGet(Sh2Item_Hotel3fKey);
                 break;
             case 137:
-                ItemGet(SH2_ITEM_20);
+                ItemGet(Sh2Item_VideoTape);
                 break;
             case 134:
-                ItemGet(SH2_ITEM_67);
-                ItemGet(SH2_ITEM_43);
+                ItemGet(Sh2Item_CanOpener);
+                ItemGet(Sh2Item_VenusTearsBarKey);
                 break;
             case 146:
                 SET_GAME_FLAG(GAME_FLAG_483);
                 SET_GAME_FLAG(GAME_FLAG_484);
-                ItemGet(SH2_ITEM_70);
-                ItemGet(SH2_ITEM_69);
+                ItemGet(Sh2Item_ScarletEgg);
+                ItemGet(Sh2Item_RustEgg);
                 break;
             case 147:
                 SET_GAME_FLAG(GAME_FLAG_10);
                 UNSET_ITEM_FLAG(15);
                 break;
             case 139:
-                ItemGet(SH2_ITEM_22);
+                ItemGet(Sh2Item_DogKey);
                 SET_GAME_FLAG(GAME_FLAG_11);
             case 140:
             case 142:

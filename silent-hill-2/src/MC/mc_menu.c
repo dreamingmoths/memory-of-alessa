@@ -430,8 +430,8 @@ INCLUDE_ASM("asm/nonmatchings/MC/mc_menu", mcAfterLoadMenu);
 static int mcCheckTimer(void) {
     if (((mcw->menu_timer -= shGetDF()) <= 0) ||
         (shPadPress(0, key_config.enter | key_config.cancel | 0xF00) != 0) ||
-        (shPadPress(0, PAD_KEY_7) < 0x20) ||
-        (0xA0 < shPadPress(0, PAD_KEY_7))) {
+        (shPadPress(0, PAD_KEY_ANALOG_LEFT_Y) < 0x20) ||
+        (0xA0 < shPadPress(0, PAD_KEY_ANALOG_LEFT_Y))) {
         return 1;
     }
     return 0;

@@ -1,4 +1,5 @@
-#include "common.h"
+#include "sh2_common.h"
+#include "Effect/ef_cartridge.h"
 
 INCLUDE_ASM("asm/nonmatchings/Effect/ef_cartridge", EFCTSetDischargeCartridge);
 

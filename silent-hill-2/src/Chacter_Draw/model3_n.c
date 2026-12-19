@@ -201,7 +201,7 @@ static void SortEnvPrim(void) {
 extern int d1_cid_; // @todo this is fake lol
 
 #line 473
-void Model3Draw_n(void* scp_d_, void* model_, void* work_, sceVu0FMATRIX mwm) {
+void Model3Draw_n(void* scp_d_, void* model_, void* work_, sceVu0FMATRIX mwm, Matrix4* /* @note not in dwarf */, int /* @note not in dwarf */) {
     int pef; int d1_cid = d1_cid_; // r2
     Model* model = (Model*) model_; // r2
     ModelWork* mwork = (ModelWork*) work_; // r16

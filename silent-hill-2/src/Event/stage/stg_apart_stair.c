@@ -3,6 +3,7 @@
 #include "SH2_common/sh2sys.h"
 #include "SH2_common/mem_share.h"
 #include "SH2_common/playing_info.h"
+#include "SH2_common/sh2dt.h"
 
 #include "vec.h"
 
@@ -567,7 +568,7 @@ CL_HITPOLY_PLANE stg_apart_stair_clActWallList_ap88[2] = {
         /* .shape = */ 1,
         /* .pad = */ 0,
         /* .weight = */ 4,
-        /* .material = */ MATERIAL_TYPE_12,
+        /* .material = */ Sh2Material_12,
         /* .flg = */ 0,
         /* .p = */ {99850.0f, -2605.1999f, -99415.0f, 1.0f, 
                     99850.0f, -1322.0f,    -99415.0f, 1.0f, 
@@ -579,7 +580,7 @@ CL_HITPOLY_PLANE stg_apart_stair_clActWallList_ap88[2] = {
         /* .shape = */ 0,
         /* .pad = */ 0,
         /* .weight = */ 0,
-        /* .material = */ MATERIAL_TYPE_0,
+        /* .material = */ Sh2Material_HardFloor,
         /* .flg = */ 0,
         /* .p = */ {0.0f, 0.0f, 0.0f, 1.0f,
                     0.0f, 0.0f, 0.0f, 1.0f,
@@ -716,7 +717,7 @@ static void stg_apart_stair_AP_Hosei_Light(void) {
 
 #line 122
 static int stg_apart_stair_EvProgUseYardKey(void) {
-    EvSubItemUse0(SH2_ITEM_26,     4,
+    EvSubItemUse0(Sh2Item_EmergencyStairwellKey,     4,
                   SH2_SOUND_19025, 0,
                   (sceVu0FVECTOR){-98800.0f, -500.0f, -16800.0f, 0.0f}, 1);
 }
@@ -735,7 +736,7 @@ static int stg_apart_stair_EvProgGetApartWestMap(void) {
 
 #line 149
 static int stg_apart_stair_EvProgGetCannedJuice(void) {
-    EvSubItemGetAndAnim(46, // kind
+    EvSubItemGetAndAnim(Sh2Item_BloodyAppleCannedJuice, // kind
                         1); // message
 }
 

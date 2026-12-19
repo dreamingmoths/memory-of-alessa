@@ -22,6 +22,7 @@
 #include "movie/movie_main.h"
 
 #include "SH2_common/sh_vu0.h"
+#include "SH2_common/sh2dt.h"
 
 #include "sound/sh_sound.h"
 #include "sound/sh_sd_call.h"
@@ -469,13 +470,13 @@ void EvSubPictureCursor(int color) {
     float anx; float any; 
     u_char lsx; u_char lsy; 
     
-    lsx = shPadPress(0, PAD_KEY_6); // @note: maybe add defines for these values? 
+    lsx = shPadPress(0, PAD_KEY_ANALOG_LEFT_X);
     if (lsx >= 0x9B) 
         anx = (lsx - 0x9B) / 100.0f;
     else if (lsx <= 0x64)
         anx = (lsx - 0x64) / 100.0f;
     else anx = 0.0f;
-    lsy = shPadPress(0, PAD_KEY_7);
+    lsy = shPadPress(0, PAD_KEY_ANALOG_LEFT_Y);
     if (lsy >= 0x9B) 
         any = (lsy - 0x9B) / 100.0f;
     else if (lsy <= 0x64) 

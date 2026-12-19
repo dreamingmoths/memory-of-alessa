@@ -4,6 +4,7 @@
 #include "Chacter/m3_play.h"
 #include "SH2_common/playing_info.h"
 #include "SH2_common/pad.h"
+#include "SH2_common/sh2dt.h"
 #include "SH2_common/sh_vu0.h"
 
 extern float angle;

@@ -33,6 +33,26 @@
 #define scePadReqStateFailed	(1)
 #define scePadReqStateBusy	    (2)
 
+// MACROS FOR BUTTON BITFIELD
+
+#define scePadButtonSelect      (1 << 0)
+#define scePadButtonL3          (1 << 1)
+#define scePadButtonR3          (1 << 2)
+#define scePadButtonStart       (1 << 3)
+#define scePadButtonDpadUp      (1 << 4)
+#define scePadButtonDpadRight   (1 << 5)
+#define scePadButtonDpadDown    (1 << 6)
+#define scePadButtonDpadLeft    (1 << 7)
+#define scePadButtonL2          (1 << 8)
+#define scePadButtonR2          (1 << 9)
+#define scePadButtonL1          (1 << 10)
+#define scePadButtonR1          (1 << 11)
+#define scePadButtonTriangle    (1 << 12)
+#define scePadButtonCircle      (1 << 13)
+#define scePadButtonCross       (1 << 14)
+#define scePadButtonSquare      (1 << 15)
+
+
 int scePadPortOpen(int port, int slot, void* data);
 int scePadGetState(int port, int slot);
 int scePadInfoMode(int port, int slot, int term, int offs);

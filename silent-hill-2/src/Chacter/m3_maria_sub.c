@@ -193,55 +193,55 @@ static void MariaCheckSoundLower(void) {
         }
 
         switch (material) {
-            case MATERIAL_TYPE_12:
+            case Sh2Material_12:
                 se = SH2_SOUND_19031;
                 break;
 
-            case MATERIAL_TYPE_0:
+            case Sh2Material_HardFloor:
                 se = SH2_SOUND_19031;
                 break;
 
-            case MATERIAL_TYPE_1:
+            case Sh2Material_Dirt:
                 se = SH2_SOUND_19035;
                 break;
 
-            case MATERIAL_TYPE_2:
+            case Sh2Material_Grass:
                 se = SH2_SOUND_19032;
                 break;
 
-            case MATERIAL_TYPE_3:
+            case Sh2Material_Wood:
                 se = SH2_SOUND_19035;
                 break;
 
-            case MATERIAL_TYPE_4:
+            case Sh2Material_4:
                 se = SH2_SOUND_19035;
                 break;
 
-            case MATERIAL_TYPE_5:
+            case Sh2Material_5:
                 se = SH2_SOUND_19038;
                 break;
 
-            case MATERIAL_TYPE_6:
+            case Sh2Material_6:
                 se = SH2_SOUND_19037;
                 break;
 
-            case MATERIAL_TYPE_7:
+            case Sh2Material_7:
                 se = SH2_SOUND_19036;
                 break;
 
-            case MATERIAL_TYPE_8:
+            case Sh2Material_SoftFloor:
                 se = SH2_SOUND_19033;
                 break;
 
-            case MATERIAL_TYPE_9:
+            case Sh2Material_9:
                 se = SH2_SOUND_19038;
                 break;
 
-            case MATERIAL_TYPE_10:
+            case Sh2Material_BrokenGlass:
                 se = SH2_SOUND_19034;
                 break;
 
-            case MATERIAL_TYPE_11:
+            case Sh2Material_11:
                 se = SH2_SOUND_19038;
                 break;
         }

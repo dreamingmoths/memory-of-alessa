@@ -184,48 +184,48 @@ void CharaDataLoadRoom(int room) {
     }
     
     for (ep = stage->en_list; ep != NULL && ep->kind != 0; ep++) {
-        if (CharaAdminEnemyEntryCheck(ep, room)) {
-            for (i = 0; enemy_list[i].kind != 0; i++) 
-                if (ep->kind == enemy_list[i].kind) break;                            
-            if (enemy_list[i].kind) {            
-                for (j = 0; j < entry_number; j++) 
-                    if (ep->kind == entry_list[j].kind) break;                    
-                if ((entry_number <= 0) ||
-                    (j == entry_number)) {                    
-                    entry_list[entry_number].category = 4;
-                    entry_list[entry_number].kind = enemy_list[i].kind;
-                    entry_list[entry_number].model.file = enemy_list[i].model;
-                    entry_list[entry_number].animation.file = enemy_list[i].animation;
-                    entry_list[entry_number].shadow.file = enemy_list[i].shadow;
-                    entry_number++;
-                }}}}    
+        if (!CharaAdminEnemyEntryCheck(ep, room)) continue;
+        for (i = 0; enemy_list[i].kind != 0; i++) 
+            if (ep->kind == enemy_list[i].kind) break;                            
+        if (!enemy_list[i].kind) continue;         
+        for (j = 0; j < entry_number; j++) 
+            if (ep->kind == entry_list[j].kind) break;                    
+        if ((entry_number > 0) &&
+            (j != entry_number)) continue;                 
+        entry_list[entry_number].category = 4;
+        entry_list[entry_number].kind = enemy_list[i].kind;
+        entry_list[entry_number].model.file = enemy_list[i].model;
+        entry_list[entry_number].animation.file = enemy_list[i].animation;
+        entry_list[entry_number].shadow.file = enemy_list[i].shadow;
+        entry_number++;
+    }
     
-    for (mp = stage->mdl_list; mp != NULL && mp->kind != 0; mp++) {
+     for (mp = stage->mdl_list; mp != NULL && mp->kind != 0; mp++) {
         if (mp->kind >> 8 == 3) {
                         
             BgCharaRelocateSet(stage->glb_crd, mp->pos[0], mp->pos[2], mp->kind);
             
-            
+            continue;
         }
-        else if (!mp->flag_off || (!GET_GAME_FLAG(mp->flag_off))) {
+        if (mp->flag_off && GET_GAME_FLAG(mp->flag_off)) continue;
             
         
-            if (room == RoomName(0, mp->pos[0], mp->pos[2])) {
-                
-                for (i = 0; item_list[i].kind != 0; i++) 
-                    if (mp->kind == item_list[i].kind) break;    
-                ASSERT_ON_LINE(item_list[i].kind, 795);
-                for (j = 0; j < entry_number; j++) 
-                    if (mp->kind == entry_list[j].kind) break;            
-                if ((entry_number <= 0) ||
-                    (j == entry_number)) {
-                    entry_list[entry_number].category = 4;
-                    entry_list[entry_number].kind = item_list[i].kind;
-                    entry_list[entry_number].model.file = item_list[i].model;
-                    entry_list[entry_number].animation.file = item_list[i].animation;
-                    entry_list[entry_number].shadow.file = item_list[i].shadow;
-                    entry_number++;
-        }}}}
+        if (room != RoomName(0, mp->pos[0], mp->pos[2])) continue;
+            
+        for (i = 0; item_list[i].kind != 0; i++) 
+            if (mp->kind == item_list[i].kind) break;    
+        ASSERT_ON_LINE(item_list[i].kind, 795);
+        for (j = 0; j < entry_number; j++) 
+            if (mp->kind == entry_list[j].kind) break;            
+        if ((entry_number > 0) &&
+            (j != entry_number)) continue;
+        entry_list[entry_number].category = 4;
+        entry_list[entry_number].kind = item_list[i].kind;
+        entry_list[entry_number].model.file = item_list[i].model;
+        entry_list[entry_number].animation.file = item_list[i].animation;
+        entry_list[entry_number].shadow.file = item_list[i].shadow;
+        entry_number++;
+    }
         
     
     if ((room == 1) || (room == 0x24)) { // @todo:add room ids

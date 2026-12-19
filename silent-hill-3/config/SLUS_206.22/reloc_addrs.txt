@@ -1,1 +1,3 @@
 //* there used to be more things here. see `alessatool/patch` *//
+
+rom:0x25D594 reloc:MIPS_32 symbol:stage_amusement_00

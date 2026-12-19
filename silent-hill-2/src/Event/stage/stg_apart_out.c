@@ -40,7 +40,7 @@ extern /* static */ DramaDemo_PlayInfo stg_apart_out_door_c; // @ 0x01F02D00
 extern /* static */ CharaData_DemoList stg_apart_out_chara_data_01F02D30[2]; // @ 0x01F02D30
 
 /* static */ int stg_apart_out_EvProgGetCoinOfSnake(void) {
-    return EvSubItemGetAndAnim(COIN_OF_SNAKE, 5);
+    return EvSubItemGetAndAnim(Sh2Item_CoinOfSnake, 5);
 }
 
 INCLUDE_ASM("asm/nonmatchings/Event/stage/stg_apart_out", stg_apart_out_EvProgGetCoinOfOldman);

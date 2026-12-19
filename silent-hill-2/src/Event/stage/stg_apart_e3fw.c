@@ -613,7 +613,7 @@ static int stg_apart_e3fw_EvProgLauraKickKey(void) {
 }
 
 static int stg_apart_e3fw_EvProgGetHandgun(void) {
-    int ret = EvSubItemGetAndAnim(4, 0); // r16
+    int ret = EvSubItemGetAndAnim(Sh2Item_Handgun, 0); // r16
 
     if (ret && GET_GAME_FLAG(GAME_FLAG_67)) {
         stg_apart_e3fw_EvProgSubScreamOn();

@@ -704,11 +704,11 @@ int stg_apart_e3fe_EvProgFirstMeetTrihead(void) {
 }
 
 static int stg_apart_e3fe_EvProgGetYardKey(void) {
-    return EvSubItemGetAndAnim(26, 1);
+    return EvSubItemGetAndAnim(Sh2Item_EmergencyStairwellKey, 1);
 }
 
 static int stg_apart_e3fe_EvProgGetEmergencyKey(void) {
-    return EvSubItemGetAndAnim(27, 2);
+    return EvSubItemGetAndAnim(Sh2Item_CourtyardKey, 2);
 }
 
 static void stg_apart_e3fe_EvStageInit(void) {

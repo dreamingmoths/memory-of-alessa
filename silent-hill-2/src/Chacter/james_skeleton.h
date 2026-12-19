@@ -1,0 +1,48 @@
+#ifndef SH2_JAMES_SKELETON_H
+#define SH2_JAMES_SKELETON_H
+
+typedef enum {
+    JamesSkeleton_UpperRoot         = 0,
+    JamesSkeleton_LowerRoot         = 1,
+    JamesSkeleton_Torso             = 2,
+    JamesSkeleton_Chest             = 3,
+    JamesSkeleton_LeftHip           = 4,
+    JamesSkeleton_RightHip          = 5,
+    JamesSkeleton_UpperLeftKnee     = 6,
+    JamesSkeleton_UpperRightKnee    = 7,
+    JamesSkeleton_Neck              = 8,
+    JamesSkeleton_LeftCollar        = 9,
+    JamesSkeleton_RightCollar       = 10,
+    JamesSkeleton_UpperLeftJacket   = 11,
+    JamesSkeleton_UpperRightJacket  = 12,
+    JamesSkeleton_LowerLeftKnee     = 13,
+    JamesSkeleton_LowerRightKnee    = 14,
+    JamesSkeleton_Head              = 15,
+    JamesSkeleton_CenterLeftJacket  = 16,
+    JamesSkeleton_CenterRightJacket = 17,
+    JamesSkeleton_LeftShoulderTop   = 18,
+    JamesSkeleton_RightShoulderTop  = 19,
+    JamesSkeleton_LeftEye           = 20,
+    JamesSkeleton_Jaw               = 21,
+    JamesSkeleton_RightEye          = 22,
+    JamesSkeleton_LeftBottomJacket  = 23,
+    JamesSkeleton_RightBottomJacket = 24,
+    JamesSkeleton_LeftAnkle         = 25,
+    JamesSkeleton_RightAnkle        = 26,
+    JamesSkeleton_LeftShoulder      = 27,
+    JamesSkeleton_RightShoulder     = 28,
+    JamesSkeleton_LeftFoot          = 29,
+    JamesSkeleton_RightFoot         = 30,
+    JamesSkeleton_UpperLeftElbow    = 31,
+    JamesSkeleton_UpperRightElbow   = 32,
+    JamesSkeleton_LowerLeftElbow    = 33,
+    JamesSkeleton_LowerRightElbow   = 34,
+    JamesSkeleton_RightWrist        = 35,
+    JamesSkeleton_LeftWrist         = 36,
+    JamesSkeleton_LeftCuff          = 37,
+    JamesSkeleton_RightCuff         = 38,
+    JamesSkeleton_RightSleeve       = 39,
+    JamesSkeleton_LeftHand          = 40
+} JamesSkeleton;
+
+#endif // SH2_JAMES_SKELETON_H
