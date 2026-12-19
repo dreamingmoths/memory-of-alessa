@@ -926,7 +926,7 @@ segments:
       - { start: 0x00290370,    type: .rodata,    name: Multi_thr/dma/texslot                            }
       - { start: 0x002903a0,    type: .rodata,    name: Multi_thr/util/cmd_serv                          }
       - { start: 0x00290488,    type: .rodata,    name: Multi_thr/util/utilstr                           }
-      - { start: 0x00290490,    type: .rodata,     name: shPad/lib_sh_pad                                }
+      - { start: 0x00290490,    type: .rodata,    name: shPad/lib_sh_pad                                 }
       - { start: 0x002904a0,    type: .rodata,    name: sh2shd/sh2shd_char_jms                           }
       - { start: 0x00290760,    type: .rodata,    name: shGs/sh2gfw_GsInit                               }
       - { start: 0x002907d0,    type: .rodata,    name: sound/sd0712/ee/sd_call                          }
@@ -1259,7 +1259,7 @@ segments:
       - { vram:  0x01175380,    type: .bss,       name: sdk/lib_002081D8                                 } # GCC data
       - { vram:  0x011764C0,    type: .bss,       name: Item/item_tgs_tmp                                }
       - { vram:  0x011765a8,    type: .bss,       name: Multi_thr/intc/th_vbs                            }
-      - { vram:  0x011765c0,    type: bss,        name: DBG/shDBG_fontHandle                             }
+      - { vram:  0x011765c0,    type: .bss,       name: DBG/shDBG_fontHandle                             }
       - { vram:  0x011b6710,    type: bss,        name: sh2_init                                         }
       - { vram:  0x011b6720,    type: bss,        name: connect                                          }
       - { vram:  0x011b6730,    type: .bss,       name: logo                                             }
