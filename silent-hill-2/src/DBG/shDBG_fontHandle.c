@@ -116,7 +116,7 @@ void _shDBG_print_string(s_char* st, int ix, int iy) {
     qwd++;
     while (*st) {
         num++;
-        code = (u_char)*st++ - 0x20;
+        code = (u_char) *st++ - 0x20;
         
         qwd->ul64[0] =  SCE_GIF_SET_TAG(1, SCE_GS_TRUE, SCE_GS_TRUE, SCE_GS_SET_PRIM(SCE_GS_PRIM_SPRITE, 0, 1, 0, SCE_GS_FALSE /* alpha blending */, 0, 1, 0, 0), SCE_GIF_PACKED, 4);
         
@@ -128,7 +128,7 @@ void _shDBG_print_string(s_char* st, int ix, int iy) {
 
 
 
-        WRITE_QWORD_U64(qwd, SH_GIF_PACK_XY((ix+0x7000), ((iy << 4)+0x7000)), 0x10);
+        WRITE_QWORD_U64(qwd, SH_GIF_PACK_XY((ix + 0x7000), ((iy << 4) + 0x7000)), 0x10);
 
         WRITE_QWORD_U64(qwd, SH_GIF_PACK_UV(dbg_font_uv[code][2], dbg_font_uv[code][3]), 0);
 
@@ -136,7 +136,7 @@ void _shDBG_print_string(s_char* st, int ix, int iy) {
         
         
         
-        WRITE_QWORD_U64(qwd, SH_GIF_PACK_XY((ix2+0x7000), ((iy << 4u)+0x7080)), 0x10);
+        WRITE_QWORD_U64(qwd, SH_GIF_PACK_XY((ix2+0x7000), ((iy << 4u) + 0x7080)), 0x10);
 
         ix = ix2;
         ix2 += 0x80;
