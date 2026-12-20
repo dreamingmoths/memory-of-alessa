@@ -117,7 +117,7 @@ segments:
       - { start: 0x0007d9a0,    type: c,          name: GFW/sh2gfw_LightSet                              }
       - { start: 0x0007eb80,    type: c,          name: GFW/sh2gfw_Texpacket                             }
       - { start: 0x0007ff40,    type: asm,        name: GFW/sh2gfw_Vertexpacket                          }
-      - { start: 0x00080830,    type: asm,        name: GFW/sh2gfw_alltexman                             }
+      - { start: 0x00080830,    type: c,          name: GFW/sh2gfw_alltexman                             }
       - { start: 0x00080840,    type: c,          name: GFW/sh2gfw_packetVU                              }
       - { start: 0x00080df0,    type: asm,        name: GFW/sh2gfw_parse_and_packet                      }
       - { start: 0x00082650,    type: asm,        name: GFW/sh2gfw_read_process                          }

@@ -1,6 +1,8 @@
 #ifndef SH2GFW_ALLTEXMAN_H
 #define SH2GFW_ALLTEXMAN_H
 
+#include "sh2_common.h"
+
 typedef struct sh2gfw_TexMAN {
     // total size: 0x510
     u_short check;                      // offset 0x0, size 0x2
