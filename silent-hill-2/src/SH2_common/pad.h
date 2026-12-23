@@ -84,6 +84,7 @@ typedef struct Pad_KeyConfig {
 // @todo: clean up
 
 void shPadInit(void);
+int shPadGetPort(void);
 int shPadTrigger(int port /* r17 */, int key /* r16 */);
 int shPadRepeat(int port /* r17 */, int key /* r16 */);
 int shPadPress(int port /* r17 */, int key /* r16 */);
