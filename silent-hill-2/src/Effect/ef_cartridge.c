@@ -14,6 +14,7 @@
 #include "GFW/sh2_DrawEnvData.h"
 #include "GFW/sh2gfw_globaldef.h"
 
+#include "Chacter/chara_list.h"
 #include "Collision/cl_main.h"
 #include "view/vb_main.h"
 #include "Fog/spack.h"
@@ -50,19 +51,19 @@ void EFCTSetDischargeCartridge(int kind) {
     
     shGetJamesWeaponEndPos(pos1, vec);
     switch (kind) {
-        case 1:
+        case WEAPON_ID(WEAPON_HANDGUN_CHARA_KIND):
             shScaleVector(pos0, pos0, 0.6f);
             shScaleVector(pos1, pos1, 0.4f);
             shAddVector(pos0, pos0, pos1);
             shVectorCopy(ptr->data.pos, pos0);
             break;
-        case 2:
+        case WEAPON_ID(WEAPON_SHOTGUN_CHARA_KIND):
             shSubVector(pos1, pos0, pos1);
             shScaleVector(pos1, pos1, -0.33f);
             shAddVector(pos0, pos0, pos1);
             shVectorCopy(ptr->data.pos, pos0);
             break;
-        case 3:
+        case WEAPON_ID(WEAPON_RIFLGUN_CHARA_KIND):
             shSubVector(pos1, pos0, pos1);
             shScaleVector(pos1, pos1, -0.1f);
             shAddVector(pos0, pos0, pos1);
@@ -75,7 +76,7 @@ void EFCTSetDischargeCartridge(int kind) {
     ptr->data.vrot[1] = 0.0f;
     ptr->data.vrot[2] = 7.330383f + shRandF();
     ptr->data.vrot[3] = 1.0f;
-    if (kind != 3) {
+    if (kind != WEAPON_ID(WEAPON_RIFLGUN_CHARA_KIND)) {
         svec[0] = 750.0f + 500.0f * (shRandF() - 0.5f) / 2.0f;
         svec[1] = -1000.0f + 500.0f * (shRandF() - 0.5f) / 2.0f;
         svec[2] = -400.0f + 500.0f * (shRandF() - 0.5f) / 2.0f;
@@ -120,7 +121,7 @@ void EFCTSetDischargeCartridgeEddie(sceVu0FVECTOR pos) {
 
     for (i = 0; i < 6; i++) {
         
-        ptr = shTSKSetTask((TaskFunction*) EFCTCartridgeDischarge, 4U);
+        ptr = shTSKSetTask((TaskFunction*) EFCTCartridgeDischarge, 4);
         if (ptr != NULL) {
         
             ptr->exe.atr = 9;

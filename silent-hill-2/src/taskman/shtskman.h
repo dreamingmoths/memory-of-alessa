@@ -29,7 +29,7 @@ void shTSKInitTaskList(u_char* buffer, u_int size);
 
 shTskTASK* shTSKSetTask(TaskFunction* func, u_char num);
 
-shTskTASK* shTSKSetTaskPrev(shTskTASK* task, void (* func)(void *));
+shTskTASK* shTSKSetTaskPrev(shTskTASK* task, TaskFunction* func);
 
 void shTSKDelTask(shTskTASK* task);
 
