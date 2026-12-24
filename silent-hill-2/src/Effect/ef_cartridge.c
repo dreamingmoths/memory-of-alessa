@@ -40,7 +40,7 @@ void EFCTSetDischargeCartridge(int kind) {
 
     
     
-    ptr = (EF_CARTDISCH_TASK*) shTSKSetTask((void (*)(void*)) EFCTCartridgeDischarge, 4);
+    ptr = (EF_CARTDISCH_TASK*) shTSKSetTask((TaskFunction*) EFCTCartridgeDischarge, 4);
     if (!ptr) return;
 
     ptr->exe.atr = 9;
