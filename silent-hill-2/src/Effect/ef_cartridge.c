@@ -36,7 +36,7 @@ void EFCTSetDischargeCartridge(int kind) {
     sceVu0FVECTOR svec;
     int room;
 
-    if (kind != 1 && kind != 2 && kind != 3) return;
+    if (kind != WEAPON_ID(WEAPON_HANDGUN_CHARA_KIND) && kind != WEAPON_ID(WEAPON_SHOTGUN_CHARA_KIND) && kind != WEAPON_ID(WEAPON_RIFLGUN_CHARA_KIND)) return;
     
 
     
