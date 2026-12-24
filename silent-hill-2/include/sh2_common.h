@@ -13,7 +13,7 @@ typedef enum {
     Sh2Material_Wood        = 3,
     Sh2Material_4           = 4,
     Sh2Material_5           = 5,
-    Sh2Material_6           = 6,
+    Sh2Material_Water       = 6,
     Sh2Material_7           = 7,
     Sh2Material_SoftFloor   = 8,
     Sh2Material_9           = 9,
@@ -32,6 +32,7 @@ typedef enum {
 #define SH2_SOUND_11037                 11037
 #define SH2_SOUND_11038                 11038
 #define SH2_SOUND_11040                 11040
+#define SH2_SOUND_BULLET_DROPPING_11043 11043
 #define SH2_SOUND_11045                 11045
 #define SH2_SOUND_11046                 11046
 #define SH2_SOUND_11056                 11056

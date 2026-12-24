@@ -1282,7 +1282,7 @@ segments:
       - { vram:  0x011b6af0,    type: .bss,       name: Chacter/m3_play_common                           }
       - { vram:  0x011b6b00,    type: bss,        name: bss_0x11b6b00                                    }
       - { vram:  0x011b6e48,    type: .bss,       name: DBG/dbswitch                                     }
-      - { vram:  0x011b6e60,    type: bss,        name: bss_0x11b6e60                                    }
+      - { vram:  0x011b6e60,    type: .bss,       name: Effect/ef_cartridge                              }
       - { vram:  0x011b6f00,    type: .bss,       name: Chacter/m3_maria_sub                             }
       - { vram:  0x011b6f40,    type: bss,        name: bss_0x11b6f40                                    }
       - { vram:  0x011b6f48,    type: .bss,       name: DBG/dbfreeze                                     }

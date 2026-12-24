@@ -31,7 +31,7 @@ int EFCTSetRainDrop(int lev /* r17 */) {
     int i; // r16
     
     for (i = 0; i < lev; i++) {
-        ptr = (EF_EF_RAINDROP_TASK *)shTSKSetTask((void (*)(void *))&EFCTRainDropMain, 4);
+        ptr = (EF_EF_RAINDROP_TASK*) shTSKSetTask((TaskFunction*) EFCTRainDropMain, 4);
         if (ptr != NULL) {
             ptr->exe.atr = 10;
             ptr->exe.mode = 0;

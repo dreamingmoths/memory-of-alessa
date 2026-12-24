@@ -7,10 +7,12 @@
 #include "Effect/ef_broken_glass.h"
 #include "Effect/ef_smoke.h"
 
+#include "GFW/sh2_DrawEnvData.h"
+#include "GFW/sh2gfw_globaldef.h"
+
 #include "Event/item.h"
 #include "Chacter/m3_play_event.h"
 #include "Multi_thr/dma/dma1cmd.h"
-#include "GFW/sh2_DrawEnvData.h"
 
 #pragma force_active on
 
@@ -313,13 +315,7 @@ INCLUDE_ASM("asm/nonmatchings/Effect/ef_common", DrawPrimitive);
 
 INCLUDE_ASM("asm/nonmatchings/Effect/ef_common", EFCTMakePacket);
 
-#define FOGPARAM(_i) Env_ctl.fogparm.fl32[_i]
-#define FOGFAR       FOGPARAM(0)
-#define FOGNEAR      FOGPARAM(1)
-#define FOGMAX       FOGPARAM(2)
-#define FOGMIN       FOGPARAM(3)
-
-static inline float calc_fog_coeff(float* q) {
+static inline float shCalcFogCoeff(float* q) {
     float a = FOGFAR * FOGNEAR * (FOGMIN - FOGMAX) / (FOGFAR - FOGNEAR);
     float b = (FOGFAR * FOGMAX - FOGNEAR * FOGMIN) / (FOGFAR - FOGNEAR);
     return *q * a + b;
@@ -339,7 +335,7 @@ void SetVertexPkData(sceVif1Packet* pck, EFCTVertexData* pVertex, u_int nVertexN
             
             
             
-            f = calc_fog_coeff(&pVertex[i].stq[2]);
+            f = shCalcFogCoeff(&pVertex[i].stq[2]);
             sceVif1PkAddGsData(pck, SCE_GS_SET_XYZF(pVertex[i].ScreenPos[0], pVertex[i].ScreenPos[1], pVertex[i].ScreenPos[2], shClamp(f, 0, 255)));
         }
     }
