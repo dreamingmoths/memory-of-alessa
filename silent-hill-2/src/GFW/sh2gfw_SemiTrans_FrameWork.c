@@ -392,7 +392,7 @@ static int Vu0ModeBuffer; // size: 0x4, address: 0x11B6840
 
 #line 774
 static int Change_Vu0CalcMode(void) {
-    static Q_WORDDATA Vu0_pkbuf[4]; // @ 0x011B6800
+    static Q_WORDDATA Vu0_pkbuf[4] __attribute__((aligned(64))); // @ 0x011B6800
     Q_WORDDATA* qwd = Vu0TrMan.Qaddr;
     Q_WORDDATA* pK;
     int mode;
