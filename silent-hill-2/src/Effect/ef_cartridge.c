@@ -141,9 +141,9 @@ void EFCTSetDischargeCartridgeEddie(sceVu0FVECTOR pos) {
             ptr->data.vrot[2] = 7.330383f + shRandF();
             ptr->data.vrot[3] = 1.0f;
             
-            svec[0] = (500.0f * (shRandF() - 0.5f)) / 3.0f;
+            svec[0] = 500.0f * (shRandF() - 0.5f) / 3.0f;
             svec[1] = 0.0f;
-            svec[2] = (500.0f * (shRandF() - 0.5f)) / 3.0f;
+            svec[2] = 500.0f * (shRandF() - 0.5f) / 3.0f;
             svec[3] = 1.0f;
             shUnitMatrix(m0);
             vwRotMatrixYXZ(rot0, m0);
