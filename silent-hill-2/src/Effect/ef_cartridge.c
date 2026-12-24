@@ -76,9 +76,9 @@ void EFCTSetDischargeCartridge(int kind) {
     ptr->data.vrot[2] = 7.330383f + shRandF();
     ptr->data.vrot[3] = 1.0f;
     if (kind != 3) {
-        svec[0] = 750.0f + ((500.0f * (shRandF() - 0.5f)) / 2.0f);
-        svec[1] = -1000.0f + ((500.0f * (shRandF() - 0.5f)) / 2.0f);
-        svec[2] = -400.0f + ((500.0f * (shRandF() - 0.5f)) / 2.0f);
+        svec[0] = 750.0f + (500.0f * (shRandF() - 0.5f)) / 2.0f;
+        svec[1] = -1000.0f + (500.0f * (shRandF() - 0.5f)) / 2.0f;
+        svec[2] = -400.0f + (500.0f * (shRandF() - 0.5f)) / 2.0f;
     } else {
         svec[0] = (500.0f * (shRandF() - 0.5f)) / 3.0f;
         svec[1] = 0.0f;
@@ -127,7 +127,7 @@ void EFCTSetDischargeCartridgeEddie(sceVu0FVECTOR pos) {
             ptr->exe.mode = 0;
             
             shVectorCopy(ptr->data.pos, pos);
-            ptr->data.pos[1] += (500.0f * (shRandF() - 0.5f)) / 5.0f;
+            ptr->data.pos[1] += 500.0f * (shRandF() - 0.5f) / 5.0f;
             
             
             
@@ -227,7 +227,7 @@ static void efCartridgeDischargeDisp(EF_CARTDISCH_TASK* ptr) {
             }
         }
         
-        clCheckHitEyesOnlyWall(&res, &oldpos[0], ptr->data.pos);
+        clCheckHitEyesOnlyWall(&res, oldpos, ptr->data.pos);
         if (res.kind == 1) {
             sceVu0FVECTOR nml;
         
@@ -446,7 +446,7 @@ static inline float shCalcFogCoeff(float* q) {
 #line 603
 static void efCartridgeDischargeDrawPolyF4(EF_CD_F4* p) {
     float q = 1.0f;
-    float z = 0;
+    float z = 0; // @note unused
     sceVu0IVECTOR sp[4];
     int i;
     u_char fog;
