@@ -16,10 +16,10 @@
 #include "GFW/sh2gfw_alltexman.h"
 #include "GFW/sh2gfw_Texpacket.h"
 #include "GFW/sh2gfw_SemiTrans_FrameWork.h"
-
+#include "GFW/sh2gfw_macros.h"
 static SemiTrans_SprWork* St_SprW = (SemiTrans_SprWork*) (SCRATCHPAD_START + 0x2000); // size: 0x4, address: 0x348010
 
-/* should be moved to sh2gfw_globaldef or sh2gfw_structs */
+/* @todo should be moved to sh2gfw_globaldef or sh2gfw_structs */
 extern int SH2GFW_MF_vu0_Day_load_head __attribute__((section(".vutext")));  // size: 0x4, address: 0x2A2F70
 extern int SH2GFW_MF_vu0_Night_load_head __attribute__((section(".vutext")));  // size: 0x4, address: 0x2A38E0
 extern sh2gfw_VU_PARMS VU1_PARMS;  // size: 0x310, address: 0xE49280
@@ -91,23 +91,6 @@ void sh2gfw_Init_NoSortPkbuf(void) {
 
 }
 
-static inline sh2SetQword(Q_WORDDATA* qwd, u_int first, u_int second, u_int third, u_int fourth, u_int fifth, u_int sixth) {
-    qwd->ui32[0] = first;
-    qwd->ui32[1] = REF_ADDR(second);
-    qwd->ui32[2] = third;
-    qwd->ui32[3] = fourth;
-    qwd->ui32[2] = fifth;
-    qwd->ui32[3] = sixth;
-}
-
-
-static inline sh2SetQword2(Q_WORDDATA* qwd, u_int first, u_int second, u_int third, u_int fourth) {
-    qwd->ui32[0] = first;
-    qwd->ui32[1] = REF_ADDR(second);
-    qwd->ui32[2] = third;
-    qwd->ui32[3] = fourth;
-}
-
 #line 283
 static void Init_Vu04SemiTrans(int unused /* not found in DWARF */) {
     static Q_WORDDATA LoadVu0[8]; // @ 0x011B68D0
@@ -129,11 +112,10 @@ static void Init_Vu04SemiTrans(int unused /* not found in DWARF */) {
     
     
     qwd++;
-    sh2SetQword(qwd, DMAref | 16, (u_int) &VU1_PARMS, 0, 0, SCE_VIF1_SET_STCYCL(1, 1, 0), SCE_VIF1_SET_UNPACK(16, 16, 12, 0));
-    
+    shRefStcyclUnpack(qwd, REF_ADDR(&VU1_PARMS), 16, 16, 1, 1);
     
     qwd++;
-    sh2SetQword(qwd, DMAref | 10, (u_int) &VU1_PARMS.GifTag_mskRGB, 0, 0, SCE_VIF1_SET_STCYCL(1, 1, 0), SCE_VIF1_SET_UNPACK(56, 10, 12, 0));
+    shRefStcyclUnpack(qwd, REF_ADDR(&VU1_PARMS.GifTag_mskRGB), 56, 10, 1, 1);
     qwd++;
     qwd->ul128 = 0;
     qwd->ui32[0] = DMAend;
@@ -159,18 +141,18 @@ static void SetDrawParmsToVu0(sh2gfw_BLOCK_MAN* pB_man) {
     
 
     
-    sh2SetQword(qwd, DMAref | 12, (u_int) &pB_man->Local_World, 0, 0, SCE_VIF1_SET_STCYCL(1, 1, 0), SCE_VIF1_SET_UNPACK(0, 12, 12, 0));
+    shRefStcyclUnpack(qwd, REF_ADDR(&pB_man->Local_World), 0, 12, 1, 1);
 
     
     
     
     
     qwd++;
-    sh2SetQword(qwd, DMAref | 18, (u_int) &pB_man->blk_LightData, 0, 0, SCE_VIF1_SET_STCYCL(1, 1, 0), SCE_VIF1_SET_UNPACK(40, 18, 12, 0));
+    shRefStcyclUnpack(qwd, REF_ADDR(&pB_man->blk_LightData), 40, 18, 1, 1);
     
     
     qwd++;
-    sh2SetQword2(qwd, DMAcnt, 0, SCE_VIF1_SET_MSCAL(4, 0) ,0);
+    shMscal(qwd, 4);
     qwd++;
     qwd->ul128 = 0;
     qwd->ui32[0] = DMAend;
