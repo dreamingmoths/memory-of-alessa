@@ -222,6 +222,8 @@ SH2_DATA: DataTable = [
     SimpleData(name="tex_457",                              type="<240h",                              pattern=[80, 3]                ),
     SimpleData(name="item_list_459",                        type="<80i",                               pattern=[80]                   ),
     SimpleData(name="cmb_check_1042",                       type="<44i",                               pattern=[11, 4]                ),
+    StructData(name="fog_defset_data",                      type=Sh2.FogEnvData,                       count=1                        ),
+    StructData(name="fog_demoenv_grave",                    type=Sh2.FogEnvData,                       count=1                        ),
 ]
 
 SH3_DATA: DataTable = [

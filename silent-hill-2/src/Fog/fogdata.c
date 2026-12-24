@@ -1,4 +1,5 @@
 #include "sh2_common.h"
+#include "SH2_common/sh2sys.h"
 
 #include "Event/event.h"
 #include "Event/stg_name.h"
@@ -7,6 +8,9 @@
 #include "Fog/fogdata.h"
 
 #include "data/fs_structs.h"
+
+#include "Multi_thr/filesys/fcread.h"
+
 extern fsFileIndex data_bg_ca_caGB_fcl[1];
 extern fsFileIndex data_bg_cb_cbGB_fcl[1];
 extern fsFileIndex data_bg_cc_ccGB_fcl[1];
@@ -19,6 +23,38 @@ extern fsFileIndex data_bg_rr_rrGB_fcl[1];
 
 extern u_short fog_colis_data[6144]; // size: 0x3000, address: 0x581580
 static FOG_ENV_DATA fog_defset_data; // size: 0x18, address: 0x2AB530
+
+static FOG_ENV_DATA fog_defset_data = {
+    /* .partNum     = */ 500,
+    /* .maxPos      = */ 2000,
+    /* .partSize    = */ 300,
+    /* .escapeRange = */ 100,
+    /* .floorY      = */ 0,
+    /* .limitY      = */ 0,
+    /* .limitHeight = */ 0,
+    /* .waterY      = */ 10000,
+    /* .windDef     = */ 0,
+    /* .flag        = */ 0,
+    /* .double      = */ 1,
+    /* .alpha       = */ 16,
+    /* .gridRate    = */ 2.0f,
+};
+
+static FOG_ENV_DATA fog_demoenv_grave = {
+    /* .partNum     = */ 200,
+    /* .maxPos      = */ 2000,
+    /* .partSize    = */ 300,
+    /* .escapeRange = */ 100,
+    /* .floorY      = */ 2500,
+    /* .limitY      = */ 0,
+    /* .limitHeight = */ 0,
+    /* .waterY      = */ 10000,
+    /* .windDef     = */ 15,
+    /* .flag        = */ 8,
+    /* .double      = */ 2,
+    /* .alpha       = */ 32,
+    /* .gridRate    = */ 2.0f,
+};
 
 #line 88
 void fogSetCollision(void) {
@@ -231,4 +267,46 @@ INCLUDE_ASM("asm/nonmatchings/Fog/fogdata", fogSetCollisionMain);
 
 INCLUDE_ASM("asm/nonmatchings/Fog/fogdata", fogSetCollisionMain2);
 
-INCLUDE_ASM("asm/nonmatchings/Fog/fogdata", fogSetAreaEnvironment);
+#line 584
+void fogSetAreaEnvironment(void) {
+    int i, max; // r4, r5
+    short wx, wz; // r6, r7
+    FOG_AREA_DATA* pa; // r8
+    if (GET_BIT(Sh2sys.main_status, 6)) {
+        switch (fwork.Global) {
+            case Glb_crd_forest:
+                if (fwork.WorldPosV[0] > -20000.0f &&
+                    fwork.WorldPosV[2] > -20000.0f) {
+                    fogSetEnvironment(&fog_demoenv_grave);
+                    return;
+                }
+                break;
+            case 105:
+                fogSetEnvironment(fwork.EnvTop);
+                fwork.WorldPosV[0] = fwork.LocalPosV[0] = 140000.0f;
+                fwork.WorldPosV[1] = fwork.LocalPosV[1] = 0.0f;
+                fwork.WorldPosV[2] = fwork.LocalPosV[2] = -101500.0f;
+                return;
+        }
+    }
+    if (fwork.ColisHead) {
+        pa = fwork.AreaTop;
+        if (fwork.Global == 101) {
+            wx = shFloatToInt((100000.0f + fwork.WorldPosV[0]) / 50.0f);
+            wz = shFloatToInt((fwork.WorldPosV[2] - 100000.0f) / 50.0f);
+        } else {
+            wx = shFloatToInt(fwork.WorldPosV[0] / 50.0f);
+            wz = shFloatToInt(fwork.WorldPosV[2] / 50.0f);
+        }
+        max = fwork.ColisHead->area;
+        for (i = 0; i < max; i++, pa++) {
+            if (wx >= pa->x0 && wx <= pa->x1 && wz >= pa->z0 && wz <= pa->z1) {
+                fogSetEnvironment(&fwork.EnvTop[pa->env]);
+                return;
+            }
+        }
+        fogSetEnvironment(fwork.EnvTop);
+        return;
+    }
+    fogSetEnvironment(&fog_defset_data);
+}
