@@ -17,6 +17,8 @@
 #include "GFW/sh2gfw_Texpacket.h"
 #include "GFW/sh2gfw_SemiTrans_FrameWork.h"
 
+static SemiTrans_SprWork* St_SprW = (SemiTrans_SprWork*) (SCRATCHPAD_START + 0x2000); // size: 0x4, address: 0x348010
+
 /* should be moved to sh2gfw_globaldef or sh2gfw_structs */
 extern int SH2GFW_MF_vu0_Day_load_head __attribute__((section(".vutext")));  // size: 0x4, address: 0x2A2F70
 extern int SH2GFW_MF_vu0_Night_load_head __attribute__((section(".vutext")));  // size: 0x4, address: 0x2A38E0
@@ -29,8 +31,6 @@ static int vu0tospr_page; // size: 0x4, address: 0x11B67D0
 static int pktmp_page; // size: 0x4, address: 0x11B67D8
 static int Vu0ModeBuffer; // size: 0x4, address: 0x11B6840
 static sh2gfw_Vif1Pkbuf NoSortPkbuf;  // size: 0x10, address: 0x11B6950
-static int Spr_WorkTop; // size: 0x4, address: 0x11B6960
-static sh2gfw_Vu0_TransMan Vu0TrMan; // size: 0x1C, address: 0x11B6970
 
 static void Init_Vu0TrMan(void* pk);
 static void Vu0Kick(void* tag);
