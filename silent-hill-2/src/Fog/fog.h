@@ -92,4 +92,6 @@ void fogSetSpeedLevel(float SpeedLevel);
 
 u_long* fogTex0Adr(void);
 
+extern FOG_WORK fwork; // size: 0x15E90, address: 0x56B6D0
+
 #endif // FOG_H

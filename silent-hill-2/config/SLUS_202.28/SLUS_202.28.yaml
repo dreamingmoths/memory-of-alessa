@@ -98,7 +98,7 @@ segments:
       - { start: auto,          type: c,          name: Exec_Env/local_env                               }
       - { start: 0x00068ed0,    type: c,          name: Fog/fog                                          }
       - { start: 0x0006cfa0,    type: asm,        name: Fog/fogdata                                      }
-      - { start: 0x0006ee60,    type: asm,        name: Fog/sh2gfw_fogtest_main                          }
+      - { start: 0x0006ee60,    type: c,          name: Fog/sh2gfw_fogtest_main                          }
       - { start: 0x0006f070,    type: c,          name: SH2_common/sh_vu0                                }
       - { start: 0x0006fc40,    type: c,          name: Fog/spack                                        }
       - { start: 0x00071920,    type: c,          name: Font/dic                                         }
