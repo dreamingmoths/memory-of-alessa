@@ -76,14 +76,14 @@ void EFCTSetDischargeCartridge(int kind) {
     ptr->data.vrot[2] = 7.330383f + shRandF();
     ptr->data.vrot[3] = 1.0f;
     if (kind != 3) {
-        svec[0] = 750.0f + (500.0f * (shRandF() - 0.5f)) / 2.0f;
-        svec[1] = -1000.0f + (500.0f * (shRandF() - 0.5f)) / 2.0f;
-        svec[2] = -400.0f + (500.0f * (shRandF() - 0.5f)) / 2.0f;
+        svec[0] = 750.0f + 500.0f * (shRandF() - 0.5f) / 2.0f;
+        svec[1] = -1000.0f + 500.0f * (shRandF() - 0.5f) / 2.0f;
+        svec[2] = -400.0f + 500.0f * (shRandF() - 0.5f) / 2.0f;
     } else {
-        svec[0] = (500.0f * (shRandF() - 0.5f)) / 3.0f;
+        svec[0] = 500.0f * (shRandF() - 0.5f) / 3.0f;
         svec[1] = 0.0f;
-        svec[2] = (500.0f * (shRandF() - 0.5f)) / 3.0f;
-        ptr->data.pos[1] += (500.0f * (shRandF() - 0.5f)) / 5.0f;
+        svec[2] = 500.0f * (shRandF() - 0.5f) / 3.0f;
+        ptr->data.pos[1] += 500.0f * (shRandF() - 0.5f) / 5.0f;
     }
     svec[3] = 1.0f;
 
@@ -120,7 +120,7 @@ void EFCTSetDischargeCartridgeEddie(sceVu0FVECTOR pos) {
 
     for (i = 0; i < 6; i++) {
         
-        ptr = shTSKSetTask((void (*)(void*)) EFCTCartridgeDischarge, 4U);
+        ptr = shTSKSetTask((TaskFunction*) EFCTCartridgeDischarge, 4U);
         if (ptr != NULL) {
         
             ptr->exe.atr = 9;
