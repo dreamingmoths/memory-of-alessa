@@ -66,8 +66,8 @@ static void Vu0Kick(void* tag) {
     BLOCK_WHILE(*D0_CHCR & VIF0_STAT_VSS_M);
     
     *D0_TADR = (int) MAIN_RAM_POINTER(tag);
-    *D0_QWC = 0;
-    *D0_CHCR = 0x145;
+    *D0_QWC = D_QWC_QWC_O;
+    *D0_CHCR = (1 << D_CHCR_STR_O) | (1 << D_CHCR_TTE_O) | (1 << D_CHCR_MOD_O) | (1 << D_CHCR_DIR_O);
 
 
 
@@ -129,14 +129,14 @@ static void Init_Vu04SemiTrans(int unused /* not found in DWARF */) {
     
     
     qwd++;
-    sh2SetQword(qwd, 0x30000010, (u_int) &VU1_PARMS, 0, 0, 0x01000101, 0x6C100010);
+    sh2SetQword(qwd, DMAref | 16, (u_int) &VU1_PARMS, 0, 0, SCE_VIF1_SET_STCYCL(1, 1, 0), SCE_VIF1_SET_UNPACK(16, 16, 12, 0));
     
     
     qwd++;
-    sh2SetQword(qwd, 0x3000000A, (u_int) &VU1_PARMS.GifTag_mskRGB, 0, 0, 0x01000101, 0x6C0A0038);
+    sh2SetQword(qwd, DMAref | 10, (u_int) &VU1_PARMS.GifTag_mskRGB, 0, 0, SCE_VIF1_SET_STCYCL(1, 1, 0), SCE_VIF1_SET_UNPACK(56, 10, 12, 0));
     qwd++;
     qwd->ul128 = 0;
-    qwd->ui32[0] = 0x70000000;
+    qwd->ui32[0] = DMAend;
     qwd++;
     SyncDCache(LoadVu0, qwd);
     Vu0Kick(LoadVu0);
@@ -159,23 +159,23 @@ static void SetDrawParmsToVu0(sh2gfw_BLOCK_MAN* pB_man) {
     
 
     
-    sh2SetQword(qwd, 0x3000000C, (u_int) &pB_man->Local_World, 0, 0, 0x01000101, 0x6C0C0000);
+    sh2SetQword(qwd, DMAref | 12, (u_int) &pB_man->Local_World, 0, 0, SCE_VIF1_SET_STCYCL(1, 1, 0), SCE_VIF1_SET_UNPACK(0, 12, 12, 0));
 
     
     
     
     
     qwd++;
-    sh2SetQword(qwd, 0x30000012, (u_int) &pB_man->blk_LightData, 0, 0, 0x01000101, 0x6C120028);
+    sh2SetQword(qwd, DMAref | 18, (u_int) &pB_man->blk_LightData, 0, 0, SCE_VIF1_SET_STCYCL(1, 1, 0), SCE_VIF1_SET_UNPACK(40, 18, 12, 0));
     
     
     qwd++;
-    sh2SetQword2(qwd, 0x10000000, 0, 0x14000004 ,0);
+    sh2SetQword2(qwd, DMAcnt, 0, SCE_VIF1_SET_MSCAL(4, 0) ,0);
     qwd++;
     qwd->ul128 = 0;
-    qwd->ui32[0] = 0x70000000;
+    qwd->ui32[0] = DMAend;
     
-    qwd->ui32[2] = 0x01000202;
+    qwd->ui32[2] = SCE_VIF0_SET_STCYCL(2, 2, 0);
     qwd++;
     SyncDCache(LoadMatrixVU0, qwd);
     
@@ -197,17 +197,17 @@ static int Kick_Vu0TransCalcPacket(void) {
     
     
     
-    *D0_QWC = 0;
+    *D0_QWC = D_QWC_QWC_O;
     *(Q_WORDDATA**) D0_TADR = qwd;
+    qwd++;
+    Vu0TrMan.Qaddr = qwd + 1;
     
-    Vu0TrMan.Qaddr = qwd + 2;
-    
-    Vu0TrMan.tsleng[vu0tospr_page] = qwd[1].ui32[1];
+    Vu0TrMan.tsleng[vu0tospr_page] = qwd->ui32[1];
 
     
     
     BLOCK_WHILE(*D9_CHCR & VIF0_STAT_VSS_M);
-    *D0_CHCR = 0x145;
+    *D0_CHCR = (1 << D_CHCR_STR_O) | (1 << D_CHCR_TTE_O) | (1 << D_CHCR_MOD_O) | (1 << D_CHCR_DIR_O);
     
     
     
@@ -217,7 +217,7 @@ static int Kick_Vu0TransCalcPacket(void) {
     
     
     
-    return qwd->uc8[19] & 1;
+    return qwd->uc8[3] & 1;
 
 
 }
@@ -321,7 +321,7 @@ static void TrimSet_Packet_SprtoMemBuff(void) {
             
             *D8_MADR = (int) MAIN_RAM_POINTER(spkSetFakeData128(9));
             
-            *D8_CHCR = 0x100;
+            *D8_CHCR = D_CHCR_STR_M;
             
             
             spkCloseGiftag();
@@ -359,9 +359,9 @@ static u_long128 sh2_PMAXW(u_long128 rs, u_long128 rt) {
 
 #line 729
 static void Transfer_Vu0toSpr(void) {
-    int work_sadr = vu0tospr_page << 0xC;
+    int work_sadr = vu0tospr_page << 12;
 
-    Spr_WorkTop = work_sadr + 0x70000000;
+    Spr_WorkTop = work_sadr + DMAend;
 
     
     
@@ -378,7 +378,7 @@ static void Transfer_Vu0toSpr(void) {
     *D9_MADR = 0x11004920;
     *D9_QWC = 0x6E;
     
-    *D9_CHCR = 0x101;
+    *D9_CHCR = D_CHCR_STR_M | D_CHCR_DIR_M;
 
 
 
@@ -411,10 +411,10 @@ static int Change_Vu0CalcMode(void) {
     
     
     
-    pK = (Q_WORDDATA*)((int) Vu0_pkbuf | 0x20000000);
-    pK->ui32[0] = 0x70000000;
+    pK = (Q_WORDDATA*)((int) Vu0_pkbuf | DMAnext);
+    pK->ui32[0] = DMAend;
     pK->ui32[1] = 0;
-    pK->ui32[2] = 0x01000202;
+    pK->ui32[2] = SCE_VIF0_SET_STCYCL(2, 2, 0);
     
     
     switch (qwd->uc8[2]) {
@@ -423,17 +423,17 @@ static int Change_Vu0CalcMode(void) {
             
             
             
-            pK->ui32[3] = 0x14000006;
+            pK->ui32[3] = SCE_VIF1_SET_MSCAL(6, 0);
             Vu0ModeBuffer = 8;
             break;
         case 9:
-            pK->ui32[3] = 0x14000008;
+            pK->ui32[3] = SCE_VIF1_SET_MSCAL(8, 0);
             Vu0ModeBuffer = 9;
             break;
         default:
         case 0:
             
-            pK->ui32[3] = 0x14000002;
+            pK->ui32[3] = SCE_VIF1_SET_MSCAL(2, 0);
             Vu0ModeBuffer = 0;
             break;
     }
@@ -515,7 +515,7 @@ static int Check_ViewClip(sh2gfw_BLOCK_MAN* pB_man, int gid, int divflg) {
 static int Next_Info(void) {
     Q_WORDDATA* qif = Vu0TrMan.Qinfo;
     qif = (Q_WORDDATA*) qif->ui32[2];
-    if (qif->ui32[0] == -1) qif += 1;
+    if (qif->ui32[0] == -1) qif++;
     Vu0TrMan.Qinfo = qif;
     
     
