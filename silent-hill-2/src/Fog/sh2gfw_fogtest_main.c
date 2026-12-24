@@ -1,17 +1,25 @@
 #include "sh2_common.h"
+
 #include "vec.h"
+#include "candles.h"
+
 #include "sce/libvu0.h"
+
 #include "view/vc_main.h"
 #include "view/vb_main.h"
+#include "view/vw_main.h"
 #include "view/camera_dat.h"
+
 #include "Chacter/m3_play.h"
+#include "Event/stg_name.h"
+
 #include "Effect2/hh_effect_object_texture.h"
+
 #include "Fog/fog.h"
 #include "Fog/sh2gfw_fogtest_main.h"
 
-extern FOG_WORK fwork; // size: 0x15E90, address: 0x56B6D0
+CANDLE(sh2gfw_fogtest_calcmain, CANDLE_TYPE_GPR, /x/x/x/x/x/x+);
 
-#ifdef NON_MATCHING
 #line 54
 void sh2gfw_fogtest_calcmain(void) {
     sceVu0FVECTOR ppos;
@@ -19,7 +27,7 @@ void sh2gfw_fogtest_calcmain(void) {
     sceVu0FVECTOR v1;
     sceVu0FMATRIX m0;
 
-    shVectorCopy(ppos, &GetPlayerInfoForCameraCtrl()->pos);
+    shVectorCopy(ppos, (float*) &GetPlayerInfoForCameraCtrl()->pos);
 
     
     
@@ -28,7 +36,7 @@ void sh2gfw_fogtest_calcmain(void) {
     vwGetViewPosition(v0);
     fogSetCameraPosV(v0);
     
-    if ((fwork.Global <= 5) || (fwork.Global == 109)) {
+    if (fwork.Global <= Glb_crd_ovservation || fwork.Global == 109) {
         vcGetNowWatchPos(v0);
         v0[1] = ppos[1];
         fogSetWorldPosV(v0);
@@ -49,7 +57,7 @@ void sh2gfw_fogtest_calcmain(void) {
     shVectorCopy(v1, ppos);
     v0[1] -= 750.0f;
     v1[1] -= 820.0f;
-    if (fogGetObj(1) == NULL) {
+    if (!fogGetObj(1)) {
         fogSetObj2(1, v0, 110.0f);
         fogSetObj(2, v1, 60.0f);
     } else {
@@ -65,9 +73,6 @@ void sh2gfw_fogtest_calcmain(void) {
     fogMakePacket();
 
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/Fog/sh2gfw_fogtest_main", sh2gfw_fogtest_calcmain);
-#endif
 
 #line 158
 void sh2gfw_init_fogTexture(void) {
