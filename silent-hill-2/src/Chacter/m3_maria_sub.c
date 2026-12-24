@@ -221,7 +221,7 @@ static void MariaCheckSoundLower(void) {
                 se = SH2_SOUND_19038;
                 break;
 
-            case Sh2Material_6:
+            case Sh2Material_Water:
                 se = SH2_SOUND_19037;
                 break;
 

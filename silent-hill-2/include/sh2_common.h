@@ -13,7 +13,7 @@ typedef enum {
     Sh2Material_Wood        = 3,
     Sh2Material_4           = 4,
     Sh2Material_5           = 5,
-    Sh2Material_6           = 6,
+    Sh2Material_Water       = 6,
     Sh2Material_7           = 7,
     Sh2Material_SoftFloor   = 8,
     Sh2Material_9           = 9,
