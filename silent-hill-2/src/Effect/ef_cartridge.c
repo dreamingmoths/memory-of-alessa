@@ -107,7 +107,7 @@ void EFCTSetDischargeCartridge(int kind) {
         return;
     }
     ptr->data.reflect = 3;
-    ptr->data.refsurf[2]= -99995.0f;
+    ptr->data.refsurf[2] = -99995.0f;
 }
 
 #line 214
