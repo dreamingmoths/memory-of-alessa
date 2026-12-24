@@ -26,10 +26,10 @@ extern sh2gfw_VU_PARMS VU1_PARMS;  // size: 0x310, address: 0xE49280
 extern sh2gfw_TRANS_MAN sh2_TR_MAN; // size: 0x250, address: 0xE498F0
 extern sh2gfw_BLOCK_MAN b_man[6]; // size: 0x4B60, address: 0xE49B40
 
-static SemiTrans_SprWork* St_SprW; // size: 0x4, address: 0x348010
-static int vu0tospr_page; // size: 0x4, address: 0x11B67D0
-static int pktmp_page; // size: 0x4, address: 0x11B67D8
-static int Vu0ModeBuffer; // size: 0x4, address: 0x11B6840
+static int vu0tospr_page = 0; // size: 0x4, address: 0x11B67D0
+static int pktmp_page = 0; // size: 0x4, address: 0x11B67D8
+static sh2gfw_Vu0_TransMan Vu0TrMan; // size: 0x1C, address: 0x11B6970
+static int Spr_WorkTop; // size: 0x4, address: 0x11B6960
 static sh2gfw_Vif1Pkbuf NoSortPkbuf;  // size: 0x10, address: 0x11B6950
 
 static void Init_Vu0TrMan(void* pk);
@@ -285,7 +285,7 @@ static void TrimSet_Packet_SprtoMemBuff(void) {
     
     for (i = 2; i < tsleng; i++, top0 += 3) {
         
-        if (!(top0->ui32[11] & 0x8000)) {
+        if (!(top0->ui32[11] & (1 << 15))) {
             
             
             
@@ -388,6 +388,8 @@ static void Transfer_Vu0toSpr(void) {
 
 }
 
+static int Vu0ModeBuffer; // size: 0x4, address: 0x11B6840
+
 #line 774
 static int Change_Vu0CalcMode(void) {
     static Q_WORDDATA Vu0_pkbuf[4]; // @ 0x011B6800
@@ -411,7 +413,7 @@ static int Change_Vu0CalcMode(void) {
     
     
     
-    pK = (Q_WORDDATA*)((int) Vu0_pkbuf | DMAnext);
+    pK = (Q_WORDDATA*) ((int) Vu0_pkbuf | DMAnext);
     pK->ui32[0] = DMAend;
     pK->ui32[1] = 0;
     pK->ui32[2] = SCE_VIF0_SET_STCYCL(2, 2, 0);
