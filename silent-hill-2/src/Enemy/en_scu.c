@@ -4,8 +4,10 @@
 #include "Chacter/m3_scu.h"
 #include "Chacter/sh2_battle_list.h"
 
-#include "Event/event.c"
-#include "Event/stg_name.c"
+#include "Event/event.h"
+#include "Event/stg_name.h"
+
+#include "Font/fj_man.h"
 
 #include "SH2_common/sh_vu0.h"
 
@@ -1411,8 +1413,21 @@ static void enSCUSoundCrawlInit(EnLOCAL_DATA* dp) {
     dp->scu.count = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/Enemy/en_scu", enSCUSoundCrawl);
-
-INCLUDE_RODATA("asm/nonmatchings/Enemy/en_scu", @2006);
-
-INCLUDE_RODATA("asm/nonmatchings/Enemy/en_scu", @2007);
+static void enSCUSoundCrawl(EnLOCAL_DATA* dp) {
+    if ((dp->scu.count -= shGetDF()) <= 0) {
+        dp->scu.count = enCalcTimer(20);
+        
+        if (dp->flag & (1 << 12)) {
+            s_char r = shFloatToInt(8.0f * shRandF()); // r3
+            if (r >= 6) {
+                enSoundCall3D(0, 1.0f, &dp->scp->pos);
+            } else {
+                enSoundCall(r + 12009, 1.0f, &dp->scp->pos);
+            }
+        } else {
+            
+            enSoundCall(shFloatToInt(6.0f * shRandF()) + 12009, 1.0f, &dp->scp->pos);
+        }
+        
+    }
+}
