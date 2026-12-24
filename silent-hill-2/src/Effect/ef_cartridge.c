@@ -210,7 +210,7 @@ static void efCartridgeDischargeDisp(EF_CARTDISCH_TASK* ptr) {
                     case Sh2Material_7:
                   
                     case Sh2Material_BrokenGlass:
-                        SeCallPos(11043, 1.0f, res.hobj.wall.cp, 0);
+                        SeCallPos(SH2_SOUND_BULLET_DROPPING_11043, 1.0f, res.hobj.wall.cp, 0);
                         break;
 
                     case Sh2Material_Water:
@@ -242,7 +242,7 @@ static void efCartridgeDischargeDisp(EF_CARTDISCH_TASK* ptr) {
                     ptr->data.mvec[1] *= -0.3f;
                     ptr->data.mvec[0] *= 0.3f;
                     ptr->data.mvec[2] *= 0.3f;
-                    SeCallPos(11043, 1.0f, res.hobj.wall.cp, 0);
+                    SeCallPos(SH2_SOUND_BULLET_DROPPING_11043, 1.0f, res.hobj.wall.cp, 0);
                 } else {
                     
                     
@@ -291,7 +291,7 @@ static void efCartridgeDischargeDisp(EF_CARTDISCH_TASK* ptr) {
                 ptr->data.mvec[0] = vec[0];
                 ptr->data.mvec[2] = vec[2];
                 
-                SeCallPos(11043, 1.0f, res.hobj.wall.cp, 0);
+                SeCallPos(SH2_SOUND_BULLET_DROPPING_11043, 1.0f, res.hobj.wall.cp, 0);
             }
         }
     }
