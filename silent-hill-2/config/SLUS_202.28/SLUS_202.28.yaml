@@ -414,7 +414,7 @@ segments:
       - { start: 0x0010c950,    type: c,          name: logo                                             }
       - { start: 0x0010e1c0,    type: c,          name: Chacter/m3_nse                                   }
       - { start: 0x0010e600,    type: c,          name: Effect/screen_effect                             }
-      - { start: 0x0010e950,    type: asm,        name: GFW/sh2gfw_SemiTrans_FrameWork                   }
+      - { start: 0x0010e950,    type: c,          name: GFW/sh2gfw_SemiTrans_FrameWork                   }
       - { start: 0x0010f800,    type: c,          name: jump_menu                                        }
       - { start: 0x00110cf0,    type: c,          name: DBG/dbflow                                       }
       - { start: 0x00110fc0,    type: c,          name: Item/otn_option                                  }
@@ -726,7 +726,17 @@ segments:
       - { start: 0x002472A0,    type: data,       name: DBG/dbg_font8                                    }
       - { start: 0x002486E0,    type: .data,      name: Chacter/m3_edb                                   }
       - { start: 0x00248700,    type: .data,      name: Chacter/m3_nse                                   }
-      - { start: 0x00248710,    type: data,       name: data_0x248710                                    }
+      - { start: 0x00248710,    type: .data,      name: GFW/sh2gfw_SemiTrans_FrameWork                   }
+      - { start: 0x00248720,    type: data,       name: FilesList/fileslist_bg_ca                        }
+      - { start: 0x00248B90,    type: data,       name: FilesList/fileslist_bg_cb                        }
+      - { start: 0x00249710,    type: data,       name: FilesList/fileslist_bg_cc                        }
+      - { start: 0x0024A290,    type: data,       name: FilesList/fileslist_bg_cd                        }
+      - { start: 0x0024A5A0,    type: data,       name: FilesList/fileslist_bg_er                        }
+      - { start: 0x0024A8B0,    type: data,       name: FilesList/fileslist_bg_qp                        }
+      - { start: 0x0024AA50,    type: data,       name: FilesList/fileslist_bg_rr                        }
+      - { start: 0x0024B870,    type: data,       name: FilesList/fileslist_bg_ru                        }
+      - { start: 0x0024C3F0,    type: data,       name: FilesList/fileslist_bg_th                        }
+      - { start: 0x0024C590,    type: data,       name: FilesList/fileslist_bg_bw                        }
       - { start: 0x0024c8a0,    type: .data,      name: jump_menu                                        }
       - { start: 0x0024c8d0,    type: .data,      name: DBG/dbflow                                       }
       - { start: 0x0024c8d8,    type: data,       name: data_0x24c8d8                                    }
@@ -1034,7 +1044,7 @@ segments:
       - { start: 0x002969f0,    type: .rodata,    name: logo                                             }
       - { start: 0x00296cb0,    type: .rodata,    name: Chacter/m3_nse                                   }
       - { start: 0x00296e00,    type: .rodata,    name: Effect/screen_effect                             }
-      - { start: 0x00296e80,    type: rodata,     name: GFW/sh2gfw_SemiTrans_FrameWork                   }
+      - { start: 0x00296e80,    type: .rodata,    name: GFW/sh2gfw_SemiTrans_FrameWork                   }
       - { start: 0x00296ef0,    type: .rodata,    name: DBG/dbflow                                       }
       - { start: 0x00296f50,    type: rodata,     name: Item/otn_option_rodata                           }
       - { start: 0x00296f70,    type: .rodata,    name: Item/otn_option                                  }
@@ -1264,7 +1274,7 @@ segments:
       - { vram:  0x011b6720,    type: bss,        name: connect                                          }
       - { vram:  0x011b6730,    type: .bss,       name: logo                                             }
       - { vram:  0x011b67c0,    type: bss,        name: Effect/screen_effect                             }
-      - { vram:  0x011b67c0,    type: bss,        name: GFW/sh2gfw_SemiTrans_FrameWork                   }
+      - { vram:  0x011B67D0,    type: .bss,       name: GFW/sh2gfw_SemiTrans_FrameWork                   }
       - { vram:  0x011b6990,    type: .bss,       name: jump_menu                                        }
       - { vram:  0x011b69a0,    type: .bss,       name: DBG/dbflow                                       }
       - { vram:  0x011b69e8,    type: bss,        name: bss_0x11b69e8                                    }

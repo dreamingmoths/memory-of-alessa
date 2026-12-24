@@ -6,6 +6,57 @@
 #define SHADOW_LIGHT_MAX 32
 #define FAKE_LIGHT_MAX   2
 
+typedef struct sh2gfw_Vif1Pkbuf {
+    void* pkTop; // offset 0x0, size 0x4
+    Q_WORDDATA* pTail; // offset 0x4, size 0x4
+    int initflg; // offset 0x8, size 0x4
+    int count; // offset 0xC, size 0x4
+} sh2gfw_Vif1Pkbuf;
+
+typedef struct SH2_SemiTrans_Triangle {
+    Q_WORDDATA giftag; // offset 0x0, size 0x10
+    Q_WORDDATA tex0; // offset 0x10, size 0x10
+    Q_WORDDATA alpha; // offset 0x20, size 0x10
+    Q_WORDDATA color_0; // offset 0x30, size 0x10
+    Q_WORDDATA st_0; // offset 0x40, size 0x10
+    Q_WORDDATA xyzf2_0; // offset 0x50, size 0x10
+    Q_WORDDATA color_1; // offset 0x60, size 0x10
+    Q_WORDDATA st_1; // offset 0x70, size 0x10
+    Q_WORDDATA xyzf2_1; // offset 0x80, size 0x10
+    Q_WORDDATA color_2; // offset 0x90, size 0x10
+    Q_WORDDATA st_2; // offset 0xA0, size 0x10
+    Q_WORDDATA xyzf2_2; // offset 0xB0, size 0x10
+} SH2_SemiTrans_Triangle;
+
+typedef struct SH2_NoSort_Header {
+    Q_WORDDATA dmacnt_all; // offset 0x0, size 0x10
+    Q_WORDDATA giftag_reg; // offset 0x10, size 0x10
+    Q_WORDDATA tex0; // offset 0x20, size 0x10
+    Q_WORDDATA alpha; // offset 0x30, size 0x10
+    Q_WORDDATA test; // offset 0x40, size 0x10
+    Q_WORDDATA zbuf; // offset 0x50, size 0x10
+    Q_WORDDATA giftag_prim; // offset 0x60, size 0x10
+} SH2_NoSort_Header;
+
+typedef struct SemiTrans_SprWork {
+    Q_WORDDATA info; // offset 0x0, size 0x10
+    int vNum; // offset 0x10, size 0x4
+    int pad0; // offset 0x14, size 0x4
+    int pad1; // offset 0x18, size 0x4
+    int pad2; // offset 0x1C, size 0x4
+    SH2_SemiTrans_Triangle sstg[2]; // offset 0x20, size 0x180
+    SH2_NoSort_Header nsh[2]; // offset 0x1A0, size 0xE0
+} SemiTrans_SprWork;
+
+typedef struct sh2gfw_Vu0_TransMan {
+    int Qkick; // offset 0x0, size 0x4
+    int Qtail; // offset 0x4, size 0x4
+    void* Qaddr; // offset 0x8, size 0x4
+    void* Qbase; // offset 0xC, size 0x4
+    void* Qinfo; // offset 0x10, size 0x4
+    int tsleng[2]; // offset 0x14, size 0x8
+} sh2gfw_Vu0_TransMan;
+
 typedef struct sh2gfw_AREA_HEAD {
     // total size: 0x10
     u_int area_id;           // offset 0x0, size 0x4

@@ -6,7 +6,7 @@
 #include "DBG/shDBG_fontHandle.h"
 
 #ifdef DEBUG
-#define shDBG_print_string(...) _shDBG_print_string(...)
+#define shDBG_print_string(...) _shDBG_print_string(__VA_ARGS__)
 #else
 #define shDBG_print_string(...)
 #endif
