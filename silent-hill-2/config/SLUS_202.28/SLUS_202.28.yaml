@@ -97,7 +97,7 @@ segments:
       - { start: auto,          type: c,          name: Exec_Env/exec_env                                }
       - { start: auto,          type: c,          name: Exec_Env/local_env                               }
       - { start: 0x00068ed0,    type: c,          name: Fog/fog                                          }
-      - { start: 0x0006cfa0,    type: asm,        name: Fog/fogdata                                      }
+      - { start: 0x0006cfa0,    type: c,          name: Fog/fogdata                                      }
       - { start: 0x0006ee60,    type: asm,        name: Fog/sh2gfw_fogtest_main                          }
       - { start: 0x0006f070,    type: c,          name: SH2_common/sh_vu0                                }
       - { start: 0x0006fc40,    type: c,          name: Fog/spack                                        }
@@ -626,7 +626,7 @@ segments:
       - { start: 0x001abac0,    type: .data,      name: Exec_Env/exec_env                                }
       - { start: 0x001abae0,    type: .data,      name: Exec_Env/local_env                               }
       - { start: 0x001abb00,    type: data,       name: Fog/fog                                          }
-      - { start: 0x001abc30,    type: data,       name: Fog/fogdata                                      }
+      - { start: 0x001abc30,    type: .data,      name: Fog/fogdata                                      }
       - { start: 0x001abc68,    type: data,       name: SH2_common/sh_vu0                                }
       - { start: 0x001abc70,    type: data,       name: Font/dic                                         }
       - { start: 0x001abcc0,    type: .data,      name: GFW/gfw_test/kari_probe_draw                     }
@@ -1185,7 +1185,7 @@ segments:
       - { vram:  0x00552650,    type: .bss,       name: Exec_Env/exec_env                                }
       - { vram:  0x005526a8,    type: .bss,       name: Exec_Env/local_env                               }
       - { vram:  0x005526c0,    type: bss,        name: Fog/fog                                          }
-      - { vram:  0x00581580,    type: bss,        name: Fog/fogdata                                      }
+      - { vram:  0x00581580,    type: .bss,       name: Fog/fogdata                                      }
       - { vram:  0x00584580,    type: bss,        name: SH2_common/sh_vu0                                }
       - { vram:  0x005845c0,    type: bss,        name: Fog/spack                                        }
       - { vram:  0x00614980,    type: bss,        name: Font/dic                                         }
