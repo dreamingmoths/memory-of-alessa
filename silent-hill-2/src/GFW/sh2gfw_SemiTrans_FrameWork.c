@@ -649,7 +649,7 @@ int sh2gfw_Draw_SemiTransBG(void) {
     
         
         printf("Global_Semitrans Used!\n");
-        ASSERT_ON_LINE(0, 1203);
+        ASSERT_ON_LINE(0, 1176);
     }
     
     
