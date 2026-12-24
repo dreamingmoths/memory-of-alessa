@@ -38,7 +38,7 @@ void sh2gfw_fogtest_calcmain(void) {
     
     sceVu0CopyMatrix(m0, cam0.world_screen);
     fogSetWorldScreenM(m0);
-    sceVu0CopyMatrix(m0, &VbWvsMatrix);
+    sceVu0CopyMatrix(m0, VbWvsMatrix.wvm);
     fogSetWorldViewM(m0);
     
     fogSetProjection(VbScreenInfo.scr_z);
