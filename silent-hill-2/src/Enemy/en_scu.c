@@ -1225,9 +1225,39 @@ static int enSCUCheckUpper(EnLOCAL_DATA* dp) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/Enemy/en_scu", enSCUAnimeSet);
+static void enSCUAnimeSet(EnLOCAL_DATA* dp, int anim) {
+    if (anim == dp->anim) {
+        if (anim == 26) return;
+        enAnimeRestart(dp);
+        dp->anim_s = 4096;
+        dp->anim_loop = 0;
+        if (anim == 2) {
+            enSCUSetMoveCount(dp);
+        }        
+        return;
+    } 
+   
+    FJ_ASSERT_ON_LINE(anim >= 0 && anim < sizeof(EnSCUAnime) / sizeof(EnANIME_DATA), 1580);
+    if (anim == 28) {
+        dp->flag |= (1 << 15);
+    }
+    enAnimeSet(dp, anim, EnSCUAnime[anim].Anime);
+    if (anim == 28) {
+        dp->flag &= ~(1 << 15);
+    }
+    if (anim == 2) {
+        enSCUSetMoveCount(dp);
+    }    
+}
 
-INCLUDE_ASM("asm/nonmatchings/Enemy/en_scu", enSCUAnimeReset);
+static void enSCUAnimeReset(EnLOCAL_DATA* dp, int anim) {    
+    
+    FJ_ASSERT_ON_LINE(anim >= 0 && anim < sizeof(EnSCUAnime) / sizeof(EnANIME_DATA), 1597);
+    enAnimeSet(dp, anim, EnSCUAnime[anim].Anime);
+    if (anim == 2) {
+        enSCUSetMoveCount(dp);
+    }
+}
 
 static void enSCUAnimeExec(EnLOCAL_DATA* dp) {
     int of = dp->anim_n; sceVu0FVECTOR pos; sceVu0FVECTOR vec;
