@@ -7,6 +7,7 @@
 #include "sh2shd/sh2shd_shadow_model.h"
 #include "sh2shd/sh2shd_char_jms.h"
 #include "sh2shd/sh2shd_shadow_env.h"
+#include "sh2shd/sh2shd_shadow_vu1_packet.h"
 #include "Event/demoview.h"
 #include "Event/stg_name.h"
 #include "Chacter/m3_sc.h"
@@ -978,9 +979,3 @@ INCLUDE_RODATA("asm/nonmatchings/sh2shd/sh2shd_shadow_model", @2078);
 INCLUDE_RODATA("asm/nonmatchings/sh2shd/sh2shd_shadow_model", @2079);
 
 INCLUDE_RODATA("asm/nonmatchings/sh2shd/sh2shd_shadow_model", @2080);
-
-INCLUDE_RODATA("asm/nonmatchings/sh2shd/sh2shd_shadow_model", @883);
-
-INCLUDE_RODATA("asm/nonmatchings/sh2shd/sh2shd_shadow_model", @884);
-
-INCLUDE_RODATA("asm/nonmatchings/sh2shd/sh2shd_shadow_model", @926);
