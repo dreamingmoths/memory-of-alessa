@@ -336,7 +336,7 @@ static void efCartridgeDrawCart(EF_CARTDISCH_DATA* cart) {
     shMulMatrix(efCartDrawData.wcm, efCartDrawData.wcm, VbWvsMatrix.wvm);
     
     
-    spkOpenDGiftag(SCE_GIF_SET_TAG(0, SCE_GS_TRUE, SCE_GS_FALSE, 0, SCE_GIF_PACKED, 1), SCE_GIF_PACKED_AD, -MAX_INT - 1, 0U);
+    spkOpenDGiftag(SCE_GIF_SET_TAG(0, SCE_GS_TRUE, SCE_GS_FALSE, 0, SCE_GIF_PACKED, 1), SCE_GIF_PACKED_AD, -MAX_INT - 1, 0);
     spkAddressData(SCE_GS_SET_ALPHA(SCE_GS_ALPHA_CS, SCE_GS_ALPHA_CD, SCE_GS_ALPHA_AS, SCE_GS_ALPHA_CD, 128), SCE_GS_ALPHA_1);
     spkAddressData(SCE_GS_SET_TEST(SCE_GS_TRUE, SCE_GS_ALPHA_ALWAYS, 0, 0, 0, 0, SCE_GS_TRUE, SCE_GS_DEPTH_GREATER), SCE_GS_TEST_1);
 
