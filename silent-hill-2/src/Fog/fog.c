@@ -1,4 +1,5 @@
 #include "sh2_common.h"
+#include "Event/stg_name.h"
 #include "shared/Fog/fog.h"
 #include "Fog/fog.h"
 #include "SH2_common/sh_vu0.h"
@@ -83,7 +84,7 @@ void fogSetEnvironment(FOG_ENV_DATA* edata) {
     old = fwork.WindDef;
     fwork.WindDef = edata->WindDef;
     if (fwork.WindDef != old) {
-        if (fwork.Global == 5) {
+        if (fwork.Global == Glb_crd_ovservation) {
             fogInitWind();
         } else {
             fogChangeWind(fwork.WindDef);

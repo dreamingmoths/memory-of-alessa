@@ -66,42 +66,42 @@ void fogSetCollision(void) {
     if ((glb == Glb_crd_town_west)        && 
         (fwork.WorldPosV[0] > -40000.0f)  && 
         ((fwork.WorldPosV[2] >= 80000.0f) || 
-         ((fwork.WorldPosV[2] > 65500.0f) && (fwork.Global == 100)))) {
-        glb = 100;
+         ((fwork.WorldPosV[2] > 65500.0f) && (fwork.Global == Sh2FogGlobal_TownWest_100)))) {
+        glb = Sh2FogGlobal_TownWest_100;
     } else if (glb == Glb_crd_town_west && 
                (((fwork.WorldPosV[0] <= -55000.0f) && 
                  (fwork.WorldPosV[2] > 55000.0f))  || 
-                ((fwork.Global == 101)             && 
+                ((fwork.Global == Sh2FogGlobal_TownWest_101)             && 
                  (fwork.WorldPosV[2] > 40000.0f)   && (fwork.WorldPosV[0] <= -50000.0f)) || 
                 ((fwork.WorldPosV[0] < -40000.0f)  && (fwork.WorldPosV[2] > 50000.0f)))) {
-        glb = 101;
+        glb = Sh2FogGlobal_TownWest_101;
     } else if (glb == Glb_crd_delusion) {
         switch (RoomNameJms()) {
             case 142:
-                glb = 103;
+                glb = Sh2FogGlobal_EddieBossHallway;
                 if (fwork.LoadStep == 2) fwork.LoadStep = 0;
                 break;
             case 143:
-                glb = 104;
+                glb = Sh2FogGlobal_EddieBossFirstRoom;
                 if (fwork.LoadStep == 2) fwork.LoadStep = 0;
                 break;
             case 144:
-                glb = 105;
+                glb = Sh2FogGlobal_EddieBossMeatRoom;
                 if (fwork.LoadStep == 2) fwork.LoadStep = 0;
                 break;
         }
     } else if (glb == Glb_crd_hotel_face) {
         switch (RoomNameJms()) {
             case 152:
-                glb = 106;
+                glb = Sh2FogGlobal_LakeShoreRestaurant;
                 if (fwork.LoadStep == 2) fwork.LoadStep = 0;
                 break;
             case 155:
-                glb = 107;
+                glb = Sh2FogGlobal_ReadingRoom;
                 if (fwork.LoadStep == 2) fwork.LoadStep = 0;
                 break;
             case 162:
-                glb = 108;
+                glb = Sh2FogGlobal_Room312;
                 if (fwork.LoadStep == 2) fwork.LoadStep = 0;
                 break;
         }
@@ -109,19 +109,19 @@ void fogSetCollision(void) {
     } else if (glb == Glb_crd_apart) {
         switch (RoomNameJms()) {
             case 40:
-                glb = 102;
+                glb = Sh2FogGlobal_LyneHouseBalcony;
                 if (fwork.LoadStep == 2) fwork.LoadStep = 0;
         }
 
     } else if (glb == Glb_crd_hotel_back) {
         switch (RoomNameJms()) {
             case 176:
-                glb = 107;
+                glb = Sh2FogGlobal_ReadingRoom;
                 if (fwork.LoadStep == 2) fwork.LoadStep = 0;
                 break;
             case 187:
                 if (fwork.WorldPosV[1] < -15000.0f) {
-                    glb = 109;
+                    glb = Sh2FogGlobal_FinalBossArea;
                     if (fwork.LoadStep == 2) fwork.LoadStep = 0;
                 }
                 break;
@@ -130,7 +130,7 @@ void fogSetCollision(void) {
     } else if (glb == Glb_crd_last_stage) {
         switch (RoomNameJms()) {
             case 189:
-                glb = 110;
+                glb = Sh2FogGlobal_DogEnding;
                 if (fwork.LoadStep == 2) fwork.LoadStep = 0;
         }
     }
@@ -146,7 +146,7 @@ void fogSetCollision(void) {
         }
         return;
     }
-    if ((glb != fwork.Global) && (fwork.LoadStep == 0)) {
+    if (glb != fwork.Global && fwork.LoadStep == 0) {
         fwork.ColisHead = NULL;
         fwork.AreaTop   = NULL;
         fwork.AreaMax   = 0;
@@ -175,32 +175,32 @@ void fogSetCollision(void) {
                 fwork.Global = glb;
                 fwork.fid    = FcRead(data_bg_ob_obGB_fcl, fog_colis_data);
                 break;
-            case 100:
+            case Sh2FogGlobal_TownWest_100:
                 fwork.Global = glb;
                 fwork.fid    = FcRead(data_bg_cc_park_fcl, fog_colis_data);
                 break;
-            case 101:
+            case Sh2FogGlobal_TownWest_101:
                 fwork.Global = glb;
                 fwork.fid    = FcRead(data_bg_cc_ccnw_fcl, fog_colis_data);
                 break;
-            case 103:
-            case 104:
-            case 105:
+            case Sh2FogGlobal_EddieBossHallway:
+            case Sh2FogGlobal_EddieBossFirstRoom:
+            case Sh2FogGlobal_EddieBossMeatRoom:
                 fwork.Global = glb;
                 fwork.Flag |= (1 << 8);
                 fwork.fid = FcRead(data_bg_ps_psGB_fcl, fog_colis_data);
                 break;
-            case 106:
-            case 107:
-            case 108:
-            case 102:
-            case 109:
-            case 110:
+            case Sh2FogGlobal_LakeShoreRestaurant:
+            case Sh2FogGlobal_ReadingRoom:
+            case Sh2FogGlobal_Room312:
+            case Sh2FogGlobal_LyneHouseBalcony:
+            case Sh2FogGlobal_FinalBossArea:
+            case Sh2FogGlobal_DogEnding:
                 fwork.Global = glb;
                 fwork.fid    = FcRead(data_bg_rr_rrGB_fcl, fog_colis_data);
                 break;
             default:
-                fwork.Global = -1;
+                fwork.Global = Sh2FogGlobal_None;
                 shQzero(fog_colis_data, sizeof(FOG_COLIS_HEAD));
                 fwork.ColisHead = (FOG_COLIS_HEAD*) fog_colis_data;
                 fogSetPartNum(0);
@@ -217,42 +217,42 @@ void fogSetCollision(void) {
             fwork.LocalPosV[1] = 1000.0f;
             fwork.LocalPosV[2] = 7000.0f;
             break;
-        case 102:
+        case Sh2FogGlobal_LyneHouseBalcony:
             fwork.WorldPosV[0] = fwork.LocalPosV[0] = 16000.0f;
             fwork.WorldPosV[1] = fwork.LocalPosV[1] = 0.0f;
             fwork.WorldPosV[2] = fwork.LocalPosV[2] = -99000.0f;
             break;
-        case 104:
+        case Sh2FogGlobal_EddieBossFirstRoom:
             fwork.WorldPosV[0] = fwork.LocalPosV[0] = 100000.0f;
             fwork.WorldPosV[1] = fwork.LocalPosV[1] = 0.0f;
             fwork.WorldPosV[2] = fwork.LocalPosV[2] = -100000.0f;
             break;
-        case 106:
+        case Sh2FogGlobal_LakeShoreRestaurant:
             fwork.WorldPosV[0] = fwork.LocalPosV[0] = -60000.0f;
             fwork.WorldPosV[1] = fwork.LocalPosV[1] = 0.0f;
             fwork.WorldPosV[2] = fwork.LocalPosV[2] = 56500.0f;
             break;
-        case 107:
+        case Sh2FogGlobal_ReadingRoom:
             fwork.WorldPosV[0] = fwork.LocalPosV[0] = 20000.0f;
             fwork.WorldPosV[1] = fwork.LocalPosV[1] = 0.0f;
             fwork.WorldPosV[2] = fwork.LocalPosV[2] = -63300.0f;
             break;
-        case 108:
+        case Sh2FogGlobal_Room312:
             fwork.WorldPosV[0] = fwork.LocalPosV[0] = 60000.0f;
             fwork.WorldPosV[1] = fwork.LocalPosV[1] = 0.0f;
             fwork.WorldPosV[2] = fwork.LocalPosV[2] = 16000.0f;
             break;
-        case 110:
+        case Sh2FogGlobal_DogEnding:
             fwork.WorldPosV[0] = fwork.LocalPosV[0] = 10000.0f;
             fwork.WorldPosV[1] = fwork.LocalPosV[1] = 0.0f;
             fwork.WorldPosV[2] = fwork.LocalPosV[2] = 9600.0f;
             break;
-        case 101:
+        case Sh2FogGlobal_TownWest_101:
             if (shVectorDistXz(fwork.MapPosV, fwork.WorldPosV) > 500.0f) {
                 fogSetCollisionMain2();
             }
             return;
-        case -1:
+        case Sh2FogGlobal_None:
             fogSetPartNum(0);
             return;
     }
@@ -281,7 +281,7 @@ void fogSetAreaEnvironment(void) {
                     return;
                 }
                 break;
-            case 105:
+            case Sh2FogGlobal_EddieBossMeatRoom:
                 fogSetEnvironment(fwork.EnvTop);
                 fwork.WorldPosV[0] = fwork.LocalPosV[0] = 140000.0f;
                 fwork.WorldPosV[1] = fwork.LocalPosV[1] = 0.0f;
@@ -291,7 +291,7 @@ void fogSetAreaEnvironment(void) {
     }
     if (fwork.ColisHead) {
         pa = fwork.AreaTop;
-        if (fwork.Global == 101) {
+        if (fwork.Global == Sh2FogGlobal_TownWest_101) {
             wx = shFloatToInt((100000.0f + fwork.WorldPosV[0]) / 50.0f);
             wz = shFloatToInt((fwork.WorldPosV[2] - 100000.0f) / 50.0f);
         } else {
