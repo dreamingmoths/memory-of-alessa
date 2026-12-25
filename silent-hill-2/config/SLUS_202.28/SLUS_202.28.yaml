@@ -832,7 +832,7 @@ segments:
       - { start: 0x0027bba8,    type: data,       name: movie/pss_cscvu1                                 }
       - { start: 0x0027bbc0,    type: data,       name: movie/pss_disp                                   }
       - { start: 0x0027bbf0,    type: data,       name: movie/pss_main                                   }
-      - { start: 0x0027bbf8,    type: data,       name: movie/pss_strfile                                }
+      - { start: 0x0027bbf8,    type: .data,      name: movie/pss_strfile                                }
       - { start: 0x0027bc08,    type: .data,      name: movie/pss_videodec                               }
       - { start: 0x0027bc10,    type: data,       name: data_0x27bc10                                    }
       - { start: 0x0027bfd8,    type: .data,      name: sound/sh_sd_call                                 }
@@ -1116,7 +1116,7 @@ segments:
       - { start: 0x0029c450,    type: .rodata,    name: movie/pss_main                                   }
       - { start: 0x0029c5b0,    type: .rodata,    name: movie/pss_read                                   }
       - { start: 0x0029c5d0,    type: rodata,     name: movie/pss_readbuf_rodata                         }
-      - { start: 0x0029c610,    type: rodata,     name: movie/pss_strfile_rodata                         }
+      - { start: 0x0029c610,    type: .rodata,    name: movie/pss_strfile                                }
       - { start: 0x0029c640,    type: .rodata,    name: movie/pss_vibuf                                  }
       - { start: 0x0029c660,    type: .rodata,    name: movie/pss_videodec                               }
       - { start: 0x0029c760,    type: .rodata,    name: LoadBg/loadbg_event                              }
