@@ -259,7 +259,292 @@ void fontSetAlpha(u_char alp /* r2 */) {
 
 INCLUDE_ASM("asm/nonmatchings/Font/font", fontBarBlink);
 
-INCLUDE_ASM("asm/nonmatchings/Font/font", fontFlush);
+#define SPACK_ALIGN() (((u_int) spack.pk_last + 0x3F) & ~0x3F)
+
+#line 1570
+u_long128* fontFlush(void) {
+    u_long* pCur /* r2 */; int i /* r17 */, x /* r3 */, y /* r4 */, z /* r29+0xA0 */, n /* r18 */, gn /* r29+0xB0 */, gn2 /* r29+0xC0 */, sn; /* r2 */ 
+    u_short u, v; /* r2 */ /* r2 */ 
+    u_int alp, /* r22 */ a1; /* r18 */ 
+    u_long* ptag, *pgtag /* r29+0xD0 */ , *pgtag2 /* r29+0xE0 */;
+    FONT_STREAM_DATA* fstream /* r19 */, *bbox[16] /* r29+0x110 */, *hline[16] /* r29+0x150 */;
+    WFONT_STREAM_DATA STR; /* r29+0x190 */ 
+    int base /* r20 */, bbnum /* r30 */, hlnum /* r23 */;
+    u_long128* ptop /* r2 */, /* r21 */ *ppos;
+    u_int* pui; /* r2 */ 
+
+    bbnum = 0;
+    hlnum = 0;
+
+
+
+    
+    if (font.tex0 == 0       || 
+        font.flag & (1 << 3) || 
+        (font.st_num == 0 && font.w_st_num == 0)) {
+        pCur = (u_long*) (SPACK_ALIGN());
+        
+        *pCur++ = DMAend;
+        *pCur++ = 0;
+        spack.pk_last = pCur;
+        return MAIN_RAM_POINTER(pCur - 2);
+    }
+    ppos = (u_long128*) (pui = (u_int*) (SPACK_ALIGN()));
+    alp = font.alpha_base;
+    base = 0;
+    pCur = (u_long*) SCRATCHPAD_START;
+    fstream = font.stream;
+    z = font.base_z;
+    
+    spkDmaWaittoSPR(0);
+    spkDmaWaitfromSPR(0);
+    
+    SyncDCache(ptop = MAIN_RAM_POINTER(ppos), spack.packet + 0x8000);
+    
+    InvalidDCache(ptop, spack.packet + 0x8000);
+    
+    
+    
+    *pCur++ = 0;
+    
+    *pCur++ = 0;
+
+    
+    if (font.wait_type == 4) {
+        font.pCur = pCur;
+        if (font.sel_max == -1) {
+            fontPutYesNoSelectBar();
+        } else {
+            fontPutSelectBar();
+        }
+        pCur = font.pCur;
+    }
+    
+    
+    *pCur++ = SCE_GIF_SET_TAG(9, SCE_GS_FALSE, SCE_GS_TRUE, SCE_GS_SET_PRIM(SCE_GS_PRIM_TRISTRIP, SCE_GS_TRUE /* gouraud */, SCE_GS_TRUE /* texture mapping */, 0, SCE_GS_TRUE /* alpha blending */, 0, SCE_GS_TRUE /* uv */, 0, 0), SCE_GIF_PACKED, 1);
+    
+    *pCur++ = SCE_GIF_PACKED_AD;
+    *pCur++ = 0;
+    *pCur++ = SCE_GS_TEXFLUSH;
+    *pCur++ = font.tex0;
+    *pCur++ = SCE_GS_TEX0_1;
+    *pCur++ = SCE_GS_SET_CLAMP(/* wms */ 1, /* wmt */ 1, 0, 0, 0, 0);
+    *pCur++ = SCE_GS_CLAMP_1;
+    *pCur++ = SCE_GS_SET_ALPHA(0, /* b */ 1, 0, /* d */ 1, 0);
+    *pCur++ = SCE_GS_ALPHA_1;
+    *pCur++ = SCE_GS_SET_PABE(SCE_GS_FALSE);
+    *pCur++ = SCE_GS_PABE;
+    *pCur++ = SCE_GS_SET_TEST_1(SCE_GS_FALSE, SCE_GS_ALPHA_NEVER, 0, SCE_GS_AFAIL_KEEP, SCE_GS_FALSE, 0, SCE_GS_TRUE, SCE_GS_ZALWAYS);
+    *pCur++ = SCE_GS_TEST_1;
+    *pCur++ = 0;
+    *pCur++ = SCE_GS_TEX1_1;
+    *pCur++ = SCE_GS_SET_ZBUF(917504 / 2048, SCE_GS_PSMZ16S, SCE_GS_TRUE);
+    *pCur++ = SCE_GS_ZBUF_1;
+    *pCur++ = SCE_GS_SET_COLCLAMP(SCE_GS_TRUE);
+    *pCur++ = SCE_GS_COLCLAMP;
+    
+    
+    
+    pgtag = (u_long*) ((u_char*) pui + (((u_int) pCur) & 0x1FFF));
+    *pCur++ = SCE_GIF_SET_TAG(0, SCE_GS_TRUE, SCE_GS_FALSE, 0, SCE_GIF_REGLIST, 10);
+    *pCur++ = GIF_REGLIST(SCE_GS_RGBAQ, SCE_GS_UV, SCE_GS_XYZ3, SCE_GS_UV, SCE_GS_XYZ3, SCE_GS_RGBAQ, SCE_GS_UV, SCE_GS_XYZ2, SCE_GS_UV, SCE_GS_XYZ2);
+    for (i = font.st_num; i > 0; i--) {
+        if ((u_int) (base + SCRATCHPAD_START + 0x1F00) < (u_int) pCur) {
+            n = (u_int) ((u_int) pCur & 0x1FFF) / 16;
+            spkDmafromSPR(n, base, ppos);
+            ppos += n;
+            base ^= 0x2000;
+            pCur = (void*) ((base & 0x3FFF) + SCRATCHPAD_START);
+        }
+        v = fstream->v;
+        font.pCur = pCur;
+        if (v == 0xFFF7) {
+            bbox[bbnum++] = fstream;
+        } else if (v == 0xFE00) {
+            hline[hlnum++] = fstream;
+        } else {
+            a1    = fstream->rgb_u >> 24;
+            a1    = ((u_int) ((a1) * alp) >> 7) << 24;
+            STR.w = STR.vw = fstream->w;
+            STR.h = STR.vh = fstream->h;
+            STR.u = fstream->u;
+            STR.v = v;
+            sn = ((u_int) fstream->rgb_d >> 24) & 0xFF;
+            if (sn < 4) {
+                
+                STR.x     = fstream->x + 16;
+                STR.y     = fstream->y + 16;
+                STR.rgb_u =  STR.rgb_d =  font.rgb_s[sn] | a1;
+                fontPut(&STR, -1);
+            }
+            
+            STR.x     = fstream->x;
+            STR.y     = fstream->y;
+            STR.rgb_u = (fstream->rgb_u & 0xFFFFFF) | a1;
+            STR.rgb_d = (fstream->rgb_d & 0xFFFFFF) | a1;
+            fontPut(&STR, 0);
+        }
+        
+        pCur = font.pCur;
+        fstream++;
+    }
+    n = (u_int) ((u_int) pCur & 0x1FFF) / 16;
+    if (n > 0) {
+        spkDmafromSPR(n, base, ppos);
+        ppos += n;
+        base ^= 0x2000;
+        pCur = (u_long*) ((base & 0x3FFF) + SCRATCHPAD_START);
+    }
+    gn = (((u_int) ((u_int) ppos - (u_int) pgtag) - 16) / 8) / 10;
+    if (gn == 0) {
+        ppos--;
+    }
+    
+    
+    gn2 = 0;
+    if (font.w_st_num) {
+        WFONT_STREAM_DATA* wstream = font.w_stream;
+    
+        *pCur++ = SCE_GIF_SET_TAG(1, SCE_GS_FALSE, SCE_GS_TRUE, SCE_GS_SET_PRIM(SCE_GS_PRIM_TRISTRIP, SCE_GS_TRUE, SCE_GS_TRUE, 0, SCE_GS_TRUE, 0, SCE_GS_TRUE, 0, 0), SCE_GIF_PACKED, 1);
+        
+        *pCur++ = SCE_GIF_PACKED_AD;
+        *pCur++ = SCE_GS_SET_TEX1(1, 0, 1, 1, 0, 0, -1);
+        *pCur++ = SCE_GS_TEX1_1;
+        
+        
+        pgtag2 = (u_long*) ((u_char*) ppos + (((u_int) pCur) & 0x1FFF));
+        *pCur++ = SCE_GIF_SET_TAG(0, SCE_GS_TRUE, SCE_GS_FALSE, 0, SCE_GIF_REGLIST, 10);
+        *pCur++ = GIF_REGLIST(SCE_GS_RGBAQ, SCE_GS_UV, SCE_GS_XYZ3, SCE_GS_UV, SCE_GS_XYZ3, SCE_GS_RGBAQ, SCE_GS_UV, SCE_GS_XYZ2, SCE_GS_UV, SCE_GS_XYZ2);
+        for (i = font.w_st_num; i > 0; i--) {
+            if ((u_int) (base + SCRATCHPAD_START + 0x1F00) < (u_int) pCur) {
+                n = (u_int) ((u_int) pCur & 0x1FFF) / 16;
+                spkDmafromSPR(n, base, ppos);
+                ppos += n;
+                base ^= 0x2000;
+                pCur = (u_long*)((u_int) (base & 0x3FFF) + SCRATCHPAD_START);
+            }
+            font.pCur = pCur;
+            a1     = wstream->rgb_u >> 24;
+            a1     = ((u_int) (((u_int) a1) * alp) >> 7) << 24;
+            STR.w  = wstream->w;
+            STR.h  = wstream->h;
+            STR.u  = wstream->u;
+            STR.v  = wstream->v;
+            STR.vw = wstream->vw;
+            STR.vh = wstream->vh;
+            sn = ((u_int) wstream->rgb_d >> 24) & 0xFF;
+            if (sn < 4) {
+                
+                STR.x = wstream->x + 16;
+                STR.y = wstream->y + 16;
+                STR.rgb_u = STR.rgb_d = font.rgb_s[sn] | a1;
+                fontPut(&STR, -1);
+            }
+            
+            STR.x     = wstream->x;
+            STR.y     = wstream->y;
+            STR.rgb_u = (wstream->rgb_u & 0xFFFFFF) | a1;
+            STR.rgb_d = (wstream->rgb_d & 0xFFFFFF) | a1;
+            fontPut(&STR, 0);
+            pCur = font.pCur;
+            wstream++;
+        }
+        n = (u_int) ((u_int) pCur & 0x1FFF) / 16;
+        if (n > 0) {
+            spkDmafromSPR(n, base, ppos);
+            ppos += n;
+            base ^= 0x2000;
+            pCur = (u_long*) ((base & 0x3FFF) + SCRATCHPAD_START);
+        }
+        gn2 = ((((u_int) ppos - (u_int) pgtag2) - 16) / 8) / 10;
+        if (gn2 == 0) {
+            ppos--;
+        }
+    }
+
+
+    
+    if (bbnum) {
+        ptag = pCur;
+        *pCur++ = SCE_GIF_SET_TAG(0, SCE_GS_TRUE, SCE_GS_FALSE, 0, SCE_GIF_REGLIST, 12);
+        *pCur++ =  GIF_REGLIST(SCE_GS_PRIM, SCE_GS_RGBAQ, SCE_GS_XYZ3, SCE_GS_XYZ3, SCE_GS_RGBAQ, SCE_GS_XYZ2, SCE_GS_XYZ2, SCE_GS_PRIM, SCE_GS_RGBAQ, SCE_GS_XYZ3, SCE_GS_XYZ2, SCE_GS_XYZ2);
+        for (i = 0; i < bbnum; i++) {
+            fstream = bbox[i];
+            a1      = fstream->rgb_u >> 24;
+            a1      = (alp * (a1 * 160) >> 14) << 24;
+            x       = fstream->x + 16 + font.base_x;
+            y       = fstream->y + 48 + font.base_y;
+            u       = fstream->u - 0x20 + font.base_x;
+            v       = (y + fstream->h) - 64;
+            *pCur++ = SCE_GS_SET_PRIM(SCE_GS_PRIM_TRISTRIP, /* gouraud */ SCE_GS_TRUE, 0, 0, /* alpha blending */ SCE_GS_TRUE, 0, 0, 0, 0);
+            *pCur++ = (fstream->rgb_u & 0xFFFFFF) | a1;
+            *pCur++ = SCE_GS_SET_XYZ3(x, y, z);
+            *pCur++ = SCE_GS_SET_XYZ3(u, y, z);
+            *pCur++ = (fstream->rgb_d & 0xFFFFFF) | (a1);
+            *pCur++ = SCE_GS_SET_XYZ2(x, v, z);
+            *pCur++ = SCE_GS_SET_XYZ2(u, v, z);
+            *pCur++ = SCE_GS_SET_PRIM(SCE_GS_PRIM_LINESTRIP, 0, 0, 0, SCE_GS_TRUE /* alpha blend */, 0, 0, 0, 0);
+            sn = ((u_int) fstream->rgb_d >> 24) & 0xFF;
+            if (sn < 4) {
+                *pCur++ = (font.rgb_s[sn]) | (a1);
+            } else {
+                *pCur++ = 0;
+            }
+            *pCur++ = SCE_GS_SET_XYZ3(x + 16, v, z);
+            *pCur++ = SCE_GS_SET_XYZ2(u, v, z);
+            *pCur++ = SCE_GS_SET_XYZ3(u, y + 16, z);
+        }
+        ptag[0] |= (((((u_int) pCur - (u_int) ptag) - 16) / 8) / 12);
+        if ((u_int) pCur & 0xF) *pCur++ = 0;
+    }
+    
+    
+    
+    if (hlnum) {
+        ptag = pCur;
+        *pCur++ = SCE_GIF_SET_TAG(0, SCE_GS_TRUE, SCE_GS_FALSE, 0, SCE_GIF_REGLIST, 7);
+        *pCur++ = GIF_REGLIST(SCE_GS_PRIM, SCE_GS_RGBAQ, SCE_GS_XYZ3, SCE_GS_XYZ2, SCE_GS_RGBAQ, SCE_GS_XYZ3, SCE_GS_XYZ2);
+        for (i = 0; i < hlnum; i++) {
+            fstream = hline[i];
+            a1 = fstream->rgb_u >> 24;
+            a1 = (u_int) (((u_int) a1) * alp * 10) / 1024;
+            if (a1 > 255) a1 = 255;
+            
+            x = fstream->x + font.base_x;
+            y = fstream->y + font.base_y;
+            u = (fstream->u + font.base_x);
+            *pCur++ = SCE_GS_SET_PRIM(SCE_GS_PRIM_SPRITE, 0, 0, 0, SCE_GS_TRUE /* alpha blending */, 0, 0, 0, 0);
+            if (fstream->rgb_d < 4) {
+                *pCur++ = (font.rgb_s[fstream->rgb_d]) | (a1 << 24);
+            } else {
+                *pCur++ = 0;
+            }
+            *pCur++ = SCE_GS_SET_XYZ3(x + 16, y + 32, z);
+            *pCur++ = SCE_GS_SET_XYZ2(u + 16, y + 48, z);
+            *pCur++ = (fstream->rgb_u & 0xFFFFFF) | (a1 << 24);
+            *pCur++ = SCE_GS_SET_XYZ3(x, y, z);
+            *pCur++ = SCE_GS_SET_XYZ2(u, y + 32, z);
+        }
+        ptag[0] |= (((((u_int) pCur - (u_int) ptag) - 16) / 8) / 7);
+        if ((u_int) pCur & 0xF) *pCur++ = 0;
+
+    }
+    n = (u_int) ((u_int) pCur & 0x1FFF) / 16;
+    if ((int) n > 0) {
+        spkDmafromSPR(n, base, ppos);
+        ppos += n;
+    }
+    
+    n =  ((int) ppos - (int) pui) / 16;
+    spkDmaWaitfromSPR(0);
+    *pui = ((n - 1) | DMAend);
+    pui += 3;
+    *pui = (n - 1) | DMAcall;
+    if (gn) *pgtag |= gn;
+    if (gn2) *pgtag2 |= gn2;
+    spack.pk_last = (u_long*) ppos;
+    return ptop;
+}
 
 INCLUDE_ASM("asm/nonmatchings/Font/font", fontFlushNoSPR);
 
@@ -594,294 +879,6 @@ void fontCrushOff(void) {
 }
 
 INCLUDE_ASM("asm/nonmatchings/Font/font", mfontClear);
-
-#define SPACK_ALIGN() (((u_int) spack.pk_last + 0x3F) & ~0x3F)
-
-#line 1570
-u_long128* fontFlush(void) {
-    u_long* pCur /* r2 */; int i /* r17 */, x /* r3 */, y /* r4 */, z /* r29+0xA0 */, n /* r18 */, gn /* r29+0xB0 */, gn2 /* r29+0xC0 */, sn; /* r2 */ 
-    u_short u, v; /* r2 */ /* r2 */ 
-    u_int alp, /* r22 */ a1; /* r18 */ 
-    u_long* ptag, *pgtag /* r29+0xD0 */ , *pgtag2 /* r29+0xE0 */;
-    FONT_STREAM_DATA* fstream /* r19 */, *bbox[16] /* r29+0x110 */, *hline[16] /* r29+0x150 */;
-    WFONT_STREAM_DATA STR; /* r29+0x190 */ 
-    int base /* r20 */, bbnum /* r30 */, hlnum /* r23 */;
-    u_long128* ptop /* r2 */, /* r21 */ *ppos;
-    u_int* pui; /* r2 */ 
-
-    bbnum = 0;
-    hlnum = 0;
-
-
-
-    
-    if (font.tex0 == 0       || 
-        font.flag & (1 << 3) || 
-        (font.st_num == 0 && font.w_st_num == 0)) {
-        pCur = (u_long*) (SPACK_ALIGN());
-        
-        *pCur++ = DMAend;
-        *pCur++ = 0;
-        spack.pk_last = pCur;
-        return MAIN_RAM_POINTER(pCur - 2);
-    }
-    ppos = (u_long128*) (pui = (u_int*) (SPACK_ALIGN()));
-    alp = font.alpha_base;
-    base = 0;
-    pCur = (u_long*) SCRATCHPAD_START;
-    fstream = font.stream;
-    z = font.base_z;
-    
-    spkDmaWaittoSPR(0);
-    spkDmaWaitfromSPR(0);
-    
-    SyncDCache(ptop = MAIN_RAM_POINTER(ppos), spack.packet + 0x8000);
-    
-    InvalidDCache(ptop, spack.packet + 0x8000);
-    
-    
-    
-    *pCur++ = 0;
-    
-    *pCur++ = 0;
-
-    
-    if (font.wait_type == 4) {
-        font.pCur = pCur;
-        if (font.sel_max == -1) {
-            fontPutYesNoSelectBar();
-        } else {
-            fontPutSelectBar();
-        }
-        pCur = font.pCur;
-    }
-    
-    
-    *pCur++ = SCE_GIF_SET_TAG(9, SCE_GS_FALSE, SCE_GS_TRUE, SCE_GS_SET_PRIM(SCE_GS_PRIM_TRISTRIP, SCE_GS_TRUE /* gouraud */, SCE_GS_TRUE /* texture mapping */, 0, SCE_GS_TRUE /* alpha blending */, 0, SCE_GS_TRUE /* uv */, 0, 0), SCE_GIF_PACKED, 1);
-    
-    *pCur++ = SCE_GIF_PACKED_AD;
-    *pCur++ = 0;
-    *pCur++ = SCE_GS_TEXFLUSH;
-    *pCur++ = font.tex0;
-    *pCur++ = SCE_GS_TEX0_1;
-    *pCur++ = SCE_GS_SET_CLAMP(/* wms */ 1, /* wmt */ 1, 0, 0, 0, 0);
-    *pCur++ = SCE_GS_CLAMP_1;
-    *pCur++ = SCE_GS_SET_ALPHA(0, /* b */ 1, 0, /* d */ 1, 0);
-    *pCur++ = SCE_GS_ALPHA_1;
-    *pCur++ = SCE_GS_SET_PABE(SCE_GS_FALSE);
-    *pCur++ = SCE_GS_PABE;
-    *pCur++ = SCE_GS_SET_TEST_1(SCE_GS_FALSE, SCE_GS_ALPHA_NEVER, 0, SCE_GS_AFAIL_KEEP, SCE_GS_FALSE, 0, SCE_GS_TRUE, SCE_GS_ZALWAYS);
-    *pCur++ = SCE_GS_TEST_1;
-    *pCur++ = 0;
-    *pCur++ = SCE_GS_TEX1_1;
-    *pCur++ = SCE_GS_SET_ZBUF(917504 / 2048, SCE_GS_PSMZ16S, SCE_GS_TRUE);
-    *pCur++ = SCE_GS_ZBUF_1;
-    *pCur++ = SCE_GS_SET_COLCLAMP(SCE_GS_TRUE);
-    *pCur++ = SCE_GS_COLCLAMP;
-    
-    
-    
-    pgtag = (u_long*) ((u_char*) pui + (((u_int) pCur) & 0x1FFF));
-    *pCur++ = SCE_GIF_SET_TAG(0, SCE_GS_TRUE, SCE_GS_FALSE, 0, SCE_GIF_REGLIST, 10);
-    *pCur++ = GIF_REGLIST(SCE_GS_RGBAQ, SCE_GS_UV, SCE_GS_XYZ3, SCE_GS_UV, SCE_GS_XYZ3, SCE_GS_RGBAQ, SCE_GS_UV, SCE_GS_XYZ2, SCE_GS_UV, SCE_GS_XYZ2);
-    for (i = font.st_num; i > 0; i--) {
-        if ((u_int) (base + SCRATCHPAD_START + 0x1F00) < (u_int) pCur) {
-            n = (u_int) ((u_int) pCur & 0x1FFF) / 16;
-            spkDmafromSPR(n, base, ppos);
-            ppos += n;
-            base ^= 0x2000;
-            pCur = (void*) ((base & 0x3FFF) + SCRATCHPAD_START);
-        }
-        v = fstream->v;
-        font.pCur = pCur;
-        if (v == 0xFFF7) {
-            bbox[bbnum++] = fstream;
-        } else if (v == 0xFE00) {
-            hline[hlnum++] = fstream;
-        } else {
-            a1    = fstream->rgb_u >> 24;
-            a1    = ((u_int) ((a1) * alp) >> 7) << 24;
-            STR.w = STR.vw = fstream->w;
-            STR.h = STR.vh = fstream->h;
-            STR.u = fstream->u;
-            STR.v = v;
-            sn = ((u_int) fstream->rgb_d >> 24) & 0xFF;
-            if (sn < 4) {
-                
-                STR.x     = fstream->x + 16;
-                STR.y     = fstream->y + 16;
-                STR.rgb_u =  STR.rgb_d =  font.rgb_s[sn] | a1;
-                fontPut(&STR, -1);
-            }
-            
-            STR.x     = fstream->x;
-            STR.y     = fstream->y;
-            STR.rgb_u = (fstream->rgb_u & 0xFFFFFF) | a1;
-            STR.rgb_d = (fstream->rgb_d & 0xFFFFFF) | a1;
-            fontPut(&STR, 0);
-        }
-        
-        pCur = font.pCur;
-        fstream++;
-    }
-    n = (u_int) ((u_int) pCur & 0x1FFF) / 16;
-    if (n > 0) {
-        spkDmafromSPR(n, base, ppos);
-        ppos += n;
-        base ^= 0x2000;
-        pCur = (u_long*) ((base & 0x3FFF) + SCRATCHPAD_START);
-    }
-    gn = (((u_int) ((u_int) ppos - (u_int) pgtag) - 16) / 8) / 10;
-    if (gn == 0) {
-        ppos--;
-    }
-    
-    
-    gn2 = 0;
-    if (font.w_st_num) {
-        WFONT_STREAM_DATA* wstream = font.w_stream;
-    
-        *pCur++ = SCE_GIF_SET_TAG(1, SCE_GS_FALSE, SCE_GS_TRUE, SCE_GS_SET_PRIM(SCE_GS_PRIM_TRISTRIP, SCE_GS_TRUE, SCE_GS_TRUE, 0, SCE_GS_TRUE, 0, SCE_GS_TRUE, 0, 0), SCE_GIF_PACKED, 1);
-        
-        *pCur++ = SCE_GIF_PACKED_AD;
-        *pCur++ = SCE_GS_SET_TEX1(1, 0, 1, 1, 0, 0, -1);
-        *pCur++ = SCE_GS_TEX1_1;
-        
-        
-        pgtag2 = (u_long*) ((u_char*) ppos + (((u_int) pCur) & 0x1FFF));
-        *pCur++ = SCE_GIF_SET_TAG(0, SCE_GS_TRUE, SCE_GS_FALSE, 0, SCE_GIF_REGLIST, 10);
-        *pCur++ = GIF_REGLIST(SCE_GS_RGBAQ, SCE_GS_UV, SCE_GS_XYZ3, SCE_GS_UV, SCE_GS_XYZ3, SCE_GS_RGBAQ, SCE_GS_UV, SCE_GS_XYZ2, SCE_GS_UV, SCE_GS_XYZ2);
-        for (i = font.w_st_num; i > 0; i--) {
-            if ((u_int) (base + SCRATCHPAD_START + 0x1F00) < (u_int) pCur) {
-                n = (u_int) ((u_int) pCur & 0x1FFF) / 16;
-                spkDmafromSPR(n, base, ppos);
-                ppos += n;
-                base ^= 0x2000;
-                pCur = (u_long*)((u_int) (base & 0x3FFF) + SCRATCHPAD_START);
-            }
-            font.pCur = pCur;
-            a1     = wstream->rgb_u >> 24;
-            a1     = ((u_int) (((u_int) a1) * alp) >> 7) << 24;
-            STR.w  = wstream->w;
-            STR.h  = wstream->h;
-            STR.u  = wstream->u;
-            STR.v  = wstream->v;
-            STR.vw = wstream->vw;
-            STR.vh = wstream->vh;
-            sn = ((u_int) wstream->rgb_d >> 24) & 0xFF;
-            if (sn < 4) {
-                
-                STR.x = wstream->x + 16;
-                STR.y = wstream->y + 16;
-                STR.rgb_u = STR.rgb_d = font.rgb_s[sn] | a1;
-                fontPut(&STR, -1);
-            }
-            
-            STR.x     = wstream->x;
-            STR.y     = wstream->y;
-            STR.rgb_u = (wstream->rgb_u & 0xFFFFFF) | a1;
-            STR.rgb_d = (wstream->rgb_d & 0xFFFFFF) | a1;
-            fontPut(&STR, 0);
-            pCur = font.pCur;
-            wstream++;
-        }
-        n = (u_int) ((u_int) pCur & 0x1FFF) / 16;
-        if (n > 0) {
-            spkDmafromSPR(n, base, ppos);
-            ppos += n;
-            base ^= 0x2000;
-            pCur = (u_long*) ((base & 0x3FFF) + SCRATCHPAD_START);
-        }
-        gn2 = ((((u_int) ppos - (u_int) pgtag2) - 16) / 8) / 10;
-        if (gn2 == 0) {
-            ppos--;
-        }
-    }
-
-
-    
-    if (bbnum) {
-        ptag = pCur;
-        *pCur++ = SCE_GIF_SET_TAG(0, SCE_GS_TRUE, SCE_GS_FALSE, 0, SCE_GIF_REGLIST, 12);
-        *pCur++ =  GIF_REGLIST(SCE_GS_PRIM, SCE_GS_RGBAQ, SCE_GS_XYZ3, SCE_GS_XYZ3, SCE_GS_RGBAQ, SCE_GS_XYZ2, SCE_GS_XYZ2, SCE_GS_PRIM, SCE_GS_RGBAQ, SCE_GS_XYZ3, SCE_GS_XYZ2, SCE_GS_XYZ2);
-        for (i = 0; i < bbnum; i++) {
-            fstream = bbox[i];
-            a1      = fstream->rgb_u >> 24;
-            a1      = (alp * (a1 * 160) >> 14) << 24;
-            x       = fstream->x + 16 + font.base_x;
-            y       = fstream->y + 48 + font.base_y;
-            u       = fstream->u - 0x20 + font.base_x;
-            v       = (y + fstream->h) - 64;
-            *pCur++ = SCE_GS_SET_PRIM(SCE_GS_PRIM_TRISTRIP, /* gouraud */ SCE_GS_TRUE, 0, 0, /* alpha blending */ SCE_GS_TRUE, 0, 0, 0, 0);
-            *pCur++ = (fstream->rgb_u & 0xFFFFFF) | a1;
-            *pCur++ = SCE_GS_SET_XYZ3(x, y, z);
-            *pCur++ = SCE_GS_SET_XYZ3(u, y, z);
-            *pCur++ = (fstream->rgb_d & 0xFFFFFF) | (a1);
-            *pCur++ = SCE_GS_SET_XYZ2(x, v, z);
-            *pCur++ = SCE_GS_SET_XYZ2(u, v, z);
-            *pCur++ = SCE_GS_SET_PRIM(SCE_GS_PRIM_LINESTRIP, 0, 0, 0, SCE_GS_TRUE /* alpha blend */, 0, 0, 0, 0);
-            sn = ((u_int) fstream->rgb_d >> 24) & 0xFF;
-            if (sn < 4) {
-                *pCur++ = (font.rgb_s[sn]) | (a1);
-            } else {
-                *pCur++ = 0;
-            }
-            *pCur++ = SCE_GS_SET_XYZ3(x + 16, v, z);
-            *pCur++ = SCE_GS_SET_XYZ2(u, v, z);
-            *pCur++ = SCE_GS_SET_XYZ3(u, y + 16, z);
-        }
-        ptag[0] |= (((((u_int) pCur - (u_int) ptag) - 16) / 8) / 12);
-        if ((u_int) pCur & 0xF) *pCur++ = 0;
-    }
-    
-    
-    
-    if (hlnum) {
-        ptag = pCur;
-        *pCur++ = SCE_GIF_SET_TAG(0, SCE_GS_TRUE, SCE_GS_FALSE, 0, SCE_GIF_REGLIST, 7);
-        *pCur++ = GIF_REGLIST(SCE_GS_PRIM, SCE_GS_RGBAQ, SCE_GS_XYZ3, SCE_GS_XYZ2, SCE_GS_RGBAQ, SCE_GS_XYZ3, SCE_GS_XYZ2);
-        for (i = 0; i < hlnum; i++) {
-            fstream = hline[i];
-            a1 = fstream->rgb_u >> 24;
-            a1 = (u_int) (((u_int) a1) * alp * 10) / 1024;
-            if (a1 > 255) a1 = 255;
-            
-            x = fstream->x + font.base_x;
-            y = fstream->y + font.base_y;
-            u = (fstream->u + font.base_x);
-            *pCur++ = SCE_GS_SET_PRIM(SCE_GS_PRIM_SPRITE, 0, 0, 0, SCE_GS_TRUE /* alpha blending */, 0, 0, 0, 0);
-            if (fstream->rgb_d < 4) {
-                *pCur++ = (font.rgb_s[fstream->rgb_d]) | (a1 << 24);
-            } else {
-                *pCur++ = 0;
-            }
-            *pCur++ = SCE_GS_SET_XYZ3(x + 16, y + 32, z);
-            *pCur++ = SCE_GS_SET_XYZ2(u + 16, y + 48, z);
-            *pCur++ = (fstream->rgb_u & 0xFFFFFF) | (a1 << 24);
-            *pCur++ = SCE_GS_SET_XYZ3(x, y, z);
-            *pCur++ = SCE_GS_SET_XYZ2(u, y + 32, z);
-        }
-        ptag[0] |= (((((u_int) pCur - (u_int) ptag) - 16) / 8) / 7);
-        if ((u_int) pCur & 0xF) *pCur++ = 0;
-
-    }
-    n = (u_int) ((u_int) pCur & 0x1FFF) / 16;
-    if ((int) n > 0) {
-        spkDmafromSPR(n, base, ppos);
-        ppos += n;
-    }
-    
-    n =  ((int) ppos - (int) pui) / 16;
-    spkDmaWaitfromSPR(0);
-    *pui = ((n - 1) | DMAend);
-    pui += 3;
-    *pui = (n - 1) | DMAcall;
-    if (gn) *pgtag |= gn;
-    if (gn2) *pgtag2 |= gn2;
-    spack.pk_last = (u_long*) ppos;
-    return ptop;
-}
-
 
 #line 3166
 u_long128* mfontFlush(void) {
