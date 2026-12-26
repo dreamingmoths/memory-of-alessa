@@ -156,7 +156,7 @@ segments:
       - { start: 0x000a0280,    type: c,          name: sh2gfw_drawloop_main                             }
       - { start: 0x000a1020,    type: c,          name: sh2shd/sh2shd_outdoor                            }
       - { start: 0x000a2350,    type: c,          name: sh2shd/sh2shd_shadow_model                       }
-      - { start: 0x000a66c0,    type: asm,        name: sh2shd/sh2shd_shadow_vu1_packet                  }
+      - { start: 0x000a66c0,    type: c,          name: sh2shd/sh2shd_shadow_vu1_packet                  }
       - { start: 0x000a6d00,    type: c,          name: sh2shd/sh2shd_stencil_shadow_main                }
       - { start: 0x000a6ed0,    type: asm,        name: sh2shd/sh2shd_structs                            }
       - { start: 0x000a6ef0,    type: c,          name: view/vc_calc                                     }
@@ -945,6 +945,7 @@ segments:
       - { start: 0x002910a0,    type: .rodata,    name: main                                             }
       - { start: 0x00291180,    type: .rodata,    name: sh2shd/sh2shd_outdoor                            }
       - { start: 0x00291290,    type: .rodata,    name: sh2shd/sh2shd_shadow_model                       }
+      - { start: 0x00291520,    type: .rodata,    name: sh2shd/sh2shd_shadow_vu1_packet                  }
       - { start: 0x002915c0,    type: .rodata,    name: Event/event                                      }
       - { start: 0x002917d0,    type: .rodata,    name: Event/event_sub                                  }
       - { start: 0x00291810,    type: .rodata,    name: Event/item                                       }
