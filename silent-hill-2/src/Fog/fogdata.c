@@ -11,17 +11,8 @@
 
 #include "Multi_thr/filesys/fcread.h"
 
-extern fsFileIndex data_bg_ca_caGB_fcl[1];
-extern fsFileIndex data_bg_cb_cbGB_fcl[1];
-extern fsFileIndex data_bg_cc_ccGB_fcl[1];
-extern fsFileIndex data_bg_cc_ccnw_fcl[1];
-extern fsFileIndex data_bg_cc_park_fcl[1];
-extern fsFileIndex data_bg_cd_cdGB_fcl[1];
-extern fsFileIndex data_bg_ob_obGB_fcl[1];
-extern fsFileIndex data_bg_ps_psGB_fcl[1];
-extern fsFileIndex data_bg_rr_rrGB_fcl[1];
+u_short fog_colis_data[6144]; // size: 0x3000, address: 0x581580
 
-extern u_short fog_colis_data[6144]; // size: 0x3000, address: 0x581580
 static FOG_ENV_DATA fog_defset_data; // size: 0x18, address: 0x2AB530
 
 static FOG_ENV_DATA fog_defset_data = {
@@ -55,6 +46,17 @@ static FOG_ENV_DATA fog_demoenv_grave = {
     /* .alpha       = */ 32,
     /* .gridRate    = */ 2.0f,
 };
+
+/* @todo: delete once `data/` is migrated */
+extern fsFileIndex data_bg_ca_caGB_fcl[1];
+extern fsFileIndex data_bg_cb_cbGB_fcl[1];
+extern fsFileIndex data_bg_cc_ccGB_fcl[1];
+extern fsFileIndex data_bg_cc_ccnw_fcl[1];
+extern fsFileIndex data_bg_cc_park_fcl[1];
+extern fsFileIndex data_bg_cd_cdGB_fcl[1];
+extern fsFileIndex data_bg_ob_obGB_fcl[1];
+extern fsFileIndex data_bg_ps_psGB_fcl[1];
+extern fsFileIndex data_bg_rr_rrGB_fcl[1];
 
 #line 88
 void fogSetCollision(void) {
