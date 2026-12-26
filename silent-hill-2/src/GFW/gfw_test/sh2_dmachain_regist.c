@@ -56,8 +56,8 @@ void sh2gfw_VUMATIRICES_registchain(sh2gfw_VU_PARMS* VU1_PARMS, Q_WORDDATA** ppc
     Q_WORDDATA* qwd = *ppcurr;
     
     
-    shRefStcyclUnpack(qwd, REF_ADDR(VU1_PARMS), 16, 16, 1, 1); qwd++;
-    *ppcurr = qwd;
+    shRefStcyclUnpack(qwd, REF_ADDR(VU1_PARMS), 16, 16, 1, 1);
+    *ppcurr = qwd + 1;
 }
 
 #line 154
@@ -70,8 +70,8 @@ void sh2gfw_VUGSREGS_registchain(sh2gfw_VU_PARMS* VU1_PARMS, Q_WORDDATA** ppcurr
     
     
     shRefStcyclUnpack(qwd, REF_ADDR(&VU1_PARMS->GifTag_mskNORMAL), 58, 8, 1, 1);
-    qwd++;
-    *ppcurr = qwd;
+
+    *ppcurr = qwd + 1;
 }
 
 #line 193
@@ -100,7 +100,7 @@ void sh2gfw_regist_BLOCKLIGHTS(sh2gfw_BLOCK_MAN* pB_man, Q_WORDDATA** ppqwd) {
     
     
     shRefStcyclUnpack(qwd, REF_ADDR(&pB_man->blk_LightData), 40, 18, 1, 1);
-    qwd++;
+
     
-    *ppqwd = qwd;
+    *ppqwd = qwd + 1;
 }
