@@ -4,6 +4,21 @@
 #include "sh2_common.h"
 #include "shared/Fog/fog.h"
 
+typedef enum {
+    Sh2FogGlobal_None                = -1,
+    Sh2FogGlobal_TownWest_100        = 100,
+    Sh2FogGlobal_TownWest_101        = 101,
+    Sh2FogGlobal_LyneHouseBalcony    = 102,
+    Sh2FogGlobal_EddieBossHallway    = 103,
+    Sh2FogGlobal_EddieBossFirstRoom  = 104,
+    Sh2FogGlobal_EddieBossMeatRoom   = 105,
+    Sh2FogGlobal_LakeShoreRestaurant = 106,
+    Sh2FogGlobal_ReadingRoom         = 107,
+    Sh2FogGlobal_Room312             = 108,
+    Sh2FogGlobal_FinalBossArea       = 109,
+    Sh2FogGlobal_DogEnding           = 110,
+} SilentHill2FogGlobal;
+
 void fogInit(void);
 
 void fog_set_defpacket(void);
@@ -93,5 +108,7 @@ void fogSetSpeedLevel(float SpeedLevel);
 u_long* fogTex0Adr(void);
 
 extern FOG_WORK fwork; // size: 0x15E90, address: 0x56B6D0
+extern FOG_PACK_WORK pwork; // size: 0x19010, address: 0x5526C0
+extern FOG_WORK2 fwork2; // size: 0x58, address: 0x1202E70
 
 #endif // FOG_H
