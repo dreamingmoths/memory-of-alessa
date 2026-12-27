@@ -259,7 +259,11 @@ void fontSetAlpha(u_char alp /* r2 */) {
 
 INCLUDE_ASM("asm/nonmatchings/Font/font", fontBarBlink);
 
-#define SPACK_ALIGN() (((u_int) spack.pk_last + 0x3F) & ~0x3F)
+/**
+ * @note rests on `a` being shifted ahead of time, so not warranting of a
+ * general macro in `include`.
+ */
+#define FONT_COLOR_ALPHA(rgb, a) (((rgb) & 0xFFFFFF) | (a))
 
 #line 1570
 u_long128* fontFlush(void) {
@@ -282,14 +286,14 @@ u_long128* fontFlush(void) {
     if (font.tex0 == 0       || 
         font.flag & (1 << 3) || 
         (font.st_num == 0 && font.w_st_num == 0)) {
-        pCur = (u_long*) (SPACK_ALIGN());
+        pCur = SPACK_LAST_ALIGN();
         
         *pCur++ = DMAend;
         *pCur++ = 0;
         spack.pk_last = pCur;
         return MAIN_RAM_POINTER(pCur - 2);
     }
-    ppos = (u_long128*) (pui = (u_int*) (SPACK_ALIGN()));
+    ppos = (u_long128*) (pui = (u_int*) SPACK_LAST_ALIGN());
     alp = font.alpha_base;
     base = 0;
     pCur = (u_long*) SCRATCHPAD_START;
@@ -328,15 +332,15 @@ u_long128* fontFlush(void) {
     *pCur++ = SCE_GS_TEXFLUSH;
     *pCur++ = font.tex0;
     *pCur++ = SCE_GS_TEX0_1;
-    *pCur++ = SCE_GS_SET_CLAMP(/* wms */ 1, /* wmt */ 1, 0, 0, 0, 0);
+    *pCur++ = SCE_GS_SET_CLAMP(/* wms */ SCE_GS_CLAMP, /* wmt */ SCE_GS_CLAMP, 0, 0, 0, 0);
     *pCur++ = SCE_GS_CLAMP_1;
-    *pCur++ = SCE_GS_SET_ALPHA(0, /* b */ 1, 0, /* d */ 1, 0);
+    *pCur++ = SCE_GS_SET_ALPHA(SCE_GS_ALPHA_CS, /* b */ SCE_GS_ALPHA_CD, SCE_GS_ALPHA_AS, /* d */ SCE_GS_ALPHA_CD, 0);
     *pCur++ = SCE_GS_ALPHA_1;
     *pCur++ = SCE_GS_SET_PABE(SCE_GS_FALSE);
     *pCur++ = SCE_GS_PABE;
     *pCur++ = SCE_GS_SET_TEST_1(SCE_GS_FALSE, SCE_GS_ALPHA_NEVER, 0, SCE_GS_AFAIL_KEEP, SCE_GS_FALSE, 0, SCE_GS_TRUE, SCE_GS_ZALWAYS);
     *pCur++ = SCE_GS_TEST_1;
-    *pCur++ = 0;
+    *pCur++ = SCE_GS_SET_TEX1(0, 0, SCE_GS_NEAREST, SCE_GS_NEAREST, 0, 0, 0);
     *pCur++ = SCE_GS_TEX1_1;
     *pCur++ = SCE_GS_SET_ZBUF(917504 / 2048, SCE_GS_PSMZ16S, SCE_GS_TRUE);
     *pCur++ = SCE_GS_ZBUF_1;
@@ -345,16 +349,16 @@ u_long128* fontFlush(void) {
     
     
     
-    pgtag = (u_long*) ((u_char*) pui + (((u_int) pCur) & 0x1FFF));
+    pgtag = (u_long*) ((u_char*) pui + FONT_PAGE_ADDRESS(pCur));
     *pCur++ = SCE_GIF_SET_TAG(0, SCE_GS_TRUE, SCE_GS_FALSE, 0, SCE_GIF_REGLIST, 10);
     *pCur++ = GIF_REGLIST(SCE_GS_RGBAQ, SCE_GS_UV, SCE_GS_XYZ3, SCE_GS_UV, SCE_GS_XYZ3, SCE_GS_RGBAQ, SCE_GS_UV, SCE_GS_XYZ2, SCE_GS_UV, SCE_GS_XYZ2);
     for (i = font.st_num; i > 0; i--) {
         if ((u_int) (base + SCRATCHPAD_START + 0x1F00) < (u_int) pCur) {
-            n = (u_int) ((u_int) pCur & 0x1FFF) / 16;
+            n = FONT_PAGE_ADDRESS(pCur) / 16;
             spkDmafromSPR(n, base, ppos);
             ppos += n;
-            base ^= 0x2000;
-            pCur = (void*) ((base & 0x3FFF) + SCRATCHPAD_START);
+            base ^= FONT_PAGE_SIZE;
+            pCur = FONT_CIRCULAR_BUFFER_START(base);
         }
         v = fstream->v;
         font.pCur = pCur;
@@ -364,7 +368,7 @@ u_long128* fontFlush(void) {
             hline[hlnum++] = fstream;
         } else {
             a1    = fstream->rgb_u >> 24;
-            a1    = ((u_int) ((a1) * alp) >> 7) << 24;
+            a1    = ((u_int) (a1 * alp) >> 7) << 24;
             STR.w = STR.vw = fstream->w;
             STR.h = STR.vh = fstream->h;
             STR.u = fstream->u;
@@ -380,20 +384,20 @@ u_long128* fontFlush(void) {
             
             STR.x     = fstream->x;
             STR.y     = fstream->y;
-            STR.rgb_u = (fstream->rgb_u & 0xFFFFFF) | a1;
-            STR.rgb_d = (fstream->rgb_d & 0xFFFFFF) | a1;
+            STR.rgb_u = FONT_COLOR_ALPHA(fstream->rgb_u, a1);
+            STR.rgb_d = FONT_COLOR_ALPHA(fstream->rgb_d, a1);
             fontPut(&STR, 0);
         }
         
         pCur = font.pCur;
         fstream++;
     }
-    n = (u_int) ((u_int) pCur & 0x1FFF) / 16;
+    n = FONT_PAGE_ADDRESS(pCur) / 16;
     if (n > 0) {
         spkDmafromSPR(n, base, ppos);
         ppos += n;
-        base ^= 0x2000;
-        pCur = (u_long*) ((base & 0x3FFF) + SCRATCHPAD_START);
+        base ^= FONT_PAGE_SIZE;
+        pCur = FONT_CIRCULAR_BUFFER_START(base);
     }
     gn = (((u_int) ((u_int) ppos - (u_int) pgtag) - 16) / 8) / 10;
     if (gn == 0) {
@@ -408,20 +412,20 @@ u_long128* fontFlush(void) {
         *pCur++ = SCE_GIF_SET_TAG(1, SCE_GS_FALSE, SCE_GS_TRUE, SCE_GS_SET_PRIM(SCE_GS_PRIM_TRISTRIP, SCE_GS_TRUE, SCE_GS_TRUE, 0, SCE_GS_TRUE, 0, SCE_GS_TRUE, 0, 0), SCE_GIF_PACKED, 1);
         
         *pCur++ = SCE_GIF_PACKED_AD;
-        *pCur++ = SCE_GS_SET_TEX1(1, 0, 1, 1, 0, 0, -1);
+        *pCur++ = SCE_GS_SET_TEX1(1, 0, SCE_GS_LINEAR, SCE_GS_LINEAR, 0, 0, -1);
         *pCur++ = SCE_GS_TEX1_1;
         
         
-        pgtag2 = (u_long*) ((u_char*) ppos + (((u_int) pCur) & 0x1FFF));
+        pgtag2 = (u_long*) ((u_char*) ppos + FONT_PAGE_ADDRESS(pCur));
         *pCur++ = SCE_GIF_SET_TAG(0, SCE_GS_TRUE, SCE_GS_FALSE, 0, SCE_GIF_REGLIST, 10);
         *pCur++ = GIF_REGLIST(SCE_GS_RGBAQ, SCE_GS_UV, SCE_GS_XYZ3, SCE_GS_UV, SCE_GS_XYZ3, SCE_GS_RGBAQ, SCE_GS_UV, SCE_GS_XYZ2, SCE_GS_UV, SCE_GS_XYZ2);
         for (i = font.w_st_num; i > 0; i--) {
             if ((u_int) (base + SCRATCHPAD_START + 0x1F00) < (u_int) pCur) {
-                n = (u_int) ((u_int) pCur & 0x1FFF) / 16;
+                n = FONT_PAGE_ADDRESS(pCur) / 16;
                 spkDmafromSPR(n, base, ppos);
                 ppos += n;
-                base ^= 0x2000;
-                pCur = (u_long*)((u_int) (base & 0x3FFF) + SCRATCHPAD_START);
+                base ^= FONT_PAGE_SIZE;
+                pCur = FONT_CIRCULAR_BUFFER_START(base);
             }
             font.pCur = pCur;
             a1     = wstream->rgb_u >> 24;
@@ -443,18 +447,18 @@ u_long128* fontFlush(void) {
             
             STR.x     = wstream->x;
             STR.y     = wstream->y;
-            STR.rgb_u = (wstream->rgb_u & 0xFFFFFF) | a1;
-            STR.rgb_d = (wstream->rgb_d & 0xFFFFFF) | a1;
+            STR.rgb_u = FONT_COLOR_ALPHA(wstream->rgb_u, a1);
+            STR.rgb_d = FONT_COLOR_ALPHA(wstream->rgb_d, a1);
             fontPut(&STR, 0);
             pCur = font.pCur;
             wstream++;
         }
-        n = (u_int) ((u_int) pCur & 0x1FFF) / 16;
+        n = FONT_PAGE_ADDRESS(pCur) / 16;
         if (n > 0) {
             spkDmafromSPR(n, base, ppos);
             ppos += n;
-            base ^= 0x2000;
-            pCur = (u_long*) ((base & 0x3FFF) + SCRATCHPAD_START);
+            base ^= FONT_PAGE_SIZE;
+            pCur = FONT_CIRCULAR_BUFFER_START(base);
         }
         gn2 = ((((u_int) ppos - (u_int) pgtag2) - 16) / 8) / 10;
         if (gn2 == 0) {
@@ -474,19 +478,19 @@ u_long128* fontFlush(void) {
             a1      = (alp * (a1 * 160) >> 14) << 24;
             x       = fstream->x + 16 + font.base_x;
             y       = fstream->y + 48 + font.base_y;
-            u       = fstream->u - 0x20 + font.base_x;
+            u       = fstream->u - 32 + font.base_x;
             v       = (y + fstream->h) - 64;
             *pCur++ = SCE_GS_SET_PRIM(SCE_GS_PRIM_TRISTRIP, /* gouraud */ SCE_GS_TRUE, 0, 0, /* alpha blending */ SCE_GS_TRUE, 0, 0, 0, 0);
-            *pCur++ = (fstream->rgb_u & 0xFFFFFF) | a1;
+            *pCur++ = FONT_COLOR_ALPHA(fstream->rgb_u, a1);
             *pCur++ = SCE_GS_SET_XYZ3(x, y, z);
             *pCur++ = SCE_GS_SET_XYZ3(u, y, z);
-            *pCur++ = (fstream->rgb_d & 0xFFFFFF) | (a1);
+            *pCur++ = FONT_COLOR_ALPHA(fstream->rgb_d, a1);
             *pCur++ = SCE_GS_SET_XYZ2(x, v, z);
             *pCur++ = SCE_GS_SET_XYZ2(u, v, z);
             *pCur++ = SCE_GS_SET_PRIM(SCE_GS_PRIM_LINESTRIP, 0, 0, 0, SCE_GS_TRUE /* alpha blend */, 0, 0, 0, 0);
             sn = ((u_int) fstream->rgb_d >> 24) & 0xFF;
             if (sn < 4) {
-                *pCur++ = (font.rgb_s[sn]) | (a1);
+                *pCur++ = (font.rgb_s[sn]) | a1;
             } else {
                 *pCur++ = 0;
             }
@@ -529,7 +533,7 @@ u_long128* fontFlush(void) {
         if ((u_int) pCur & 0xF) *pCur++ = 0;
 
     }
-    n = (u_int) ((u_int) pCur & 0x1FFF) / 16;
+    n = FONT_PAGE_ADDRESS(pCur) / 16;
     if ((int) n > 0) {
         spkDmafromSPR(n, base, ppos);
         ppos += n;
@@ -566,20 +570,20 @@ u_long128* fontFlushNoSPR(void) {
     if (font.tex0 == 0       || 
         font.flag & (1 << 3) || 
         (font.st_num == 0 && font.w_st_num == 0)) {
-        pCur = (u_long*) (SPACK_ALIGN());
+        pCur = SPACK_LAST_ALIGN();
         
         *pCur++ = DMAend;
         *pCur++ = 0;
         spack.pk_last = pCur;
         return MAIN_RAM_POINTER(pCur - 2);
     }
-    pCur = (u_long*) (ppos = (u_long128*) (pui = (u_int*) (SPACK_ALIGN()))); // lmao
+    pCur = (u_long*) (ppos = (u_long128*) (pui = (u_int*) SPACK_LAST_ALIGN())); // lmao
     alp = font.alpha_base;
 
     fstream = font.stream;
     z = font.base_z;
     
-    SyncDCache( MAIN_RAM_POINTER(ppos), spack.packet + 0x8000);
+    SyncDCache(MAIN_RAM_POINTER(ppos), spack.packet + 0x8000);
 
 
 
@@ -600,15 +604,15 @@ u_long128* fontFlushNoSPR(void) {
     *pCur++ = SCE_GS_TEXFLUSH;
     *pCur++ = font.tex0;
     *pCur++ = SCE_GS_TEX0_1;
-    *pCur++ = SCE_GS_SET_CLAMP(/* wms */ 1, /* wmt */ 1, 0, 0, 0, 0);
+    *pCur++ = SCE_GS_SET_CLAMP(/* wms */ SCE_GS_CLAMP, /* wmt */ SCE_GS_CLAMP, 0, 0, 0, 0);
     *pCur++ = SCE_GS_CLAMP_1;
-    *pCur++ = SCE_GS_SET_ALPHA(0, /* b */ 1, 0, /* d */ 1, 0);
+    *pCur++ = SCE_GS_SET_ALPHA(SCE_GS_ALPHA_CS, /* b */ SCE_GS_ALPHA_CD, SCE_GS_ALPHA_AS, /* d */ SCE_GS_ALPHA_CD, 0);
     *pCur++ = SCE_GS_ALPHA_1;
     *pCur++ = SCE_GS_SET_PABE(SCE_GS_FALSE);
     *pCur++ = SCE_GS_PABE;
     *pCur++ = SCE_GS_SET_TEST_1(SCE_GS_FALSE, SCE_GS_ALPHA_NEVER, 0, SCE_GS_AFAIL_KEEP, SCE_GS_FALSE, 0, SCE_GS_TRUE, SCE_GS_ZALWAYS);
     *pCur++ = SCE_GS_TEST_1;
-    *pCur++ = 0;
+    *pCur++ = SCE_GS_SET_TEX1(0, 0, SCE_GS_NEAREST, SCE_GS_NEAREST, 0, 0, 0);
     *pCur++ = SCE_GS_TEX1_1;
     *pCur++ = SCE_GS_SET_ZBUF(917504 / 2048, SCE_GS_PSMZ16S, SCE_GS_TRUE);
     *pCur++ = SCE_GS_ZBUF_1;
@@ -629,7 +633,7 @@ u_long128* fontFlushNoSPR(void) {
             hline[hlnum++] = fstream;
         } else {
             a1    = fstream->rgb_u >> 24;
-            a1    = ((u_int) ((a1) * alp) >> 7) << 24;
+            a1    = ((u_int) (a1 * alp) >> 7) << 24;
             STR.w = STR.vw = fstream->w;
             STR.h = STR.vh = fstream->h;
             STR.u = fstream->u;
@@ -649,8 +653,8 @@ u_long128* fontFlushNoSPR(void) {
             
             STR.x     = fstream->x;
             STR.y     = fstream->y;
-            STR.rgb_u = (fstream->rgb_u & 0xFFFFFF) | a1;
-            STR.rgb_d = (fstream->rgb_d & 0xFFFFFF) | a1;
+            STR.rgb_u = FONT_COLOR_ALPHA(fstream->rgb_u, a1);
+            STR.rgb_d = FONT_COLOR_ALPHA(fstream->rgb_d, a1);
             
             
             
@@ -676,7 +680,7 @@ u_long128* fontFlushNoSPR(void) {
         *pCur++ = SCE_GIF_SET_TAG(1, SCE_GS_FALSE, SCE_GS_TRUE, SCE_GS_SET_PRIM(SCE_GS_PRIM_TRISTRIP, SCE_GS_TRUE, SCE_GS_TRUE, 0, SCE_GS_TRUE, 0, SCE_GS_TRUE, 0, 0), SCE_GIF_PACKED, 1);
         
         *pCur++ = SCE_GIF_PACKED_AD;
-        *pCur++ = SCE_GS_SET_TEX1(1, 0, 1, 1, 0, 0, -1);
+        *pCur++ = SCE_GS_SET_TEX1(1, 0, SCE_GS_LINEAR, SCE_GS_LINEAR, 0, 0, -1);
         *pCur++ = SCE_GS_TEX1_1;
         
         
@@ -686,7 +690,7 @@ u_long128* fontFlushNoSPR(void) {
         font.pCur = pCur;
         for (i = font.w_st_num; i > 0; i--) {
             a1     = wstream->rgb_u >> 24;
-            a1     = ((u_int) (((u_int) a1) * alp) >> 7) << 24;
+            a1     = ((u_int) (a1 * alp) >> 7) << 24;
             STR.w  = wstream->w;
             STR.h  = wstream->h;
             STR.u  = wstream->u;
@@ -708,8 +712,8 @@ u_long128* fontFlushNoSPR(void) {
             
             STR.x     = wstream->x;
             STR.y     = wstream->y;
-            STR.rgb_u = (wstream->rgb_u & 0xFFFFFF) | a1;
-            STR.rgb_d = (wstream->rgb_d & 0xFFFFFF) | a1;
+            STR.rgb_u = FONT_COLOR_ALPHA(wstream->rgb_u, a1);
+            STR.rgb_d = FONT_COLOR_ALPHA(wstream->rgb_d, a1);
             
             
             
@@ -743,23 +747,23 @@ u_long128* fontFlushNoSPR(void) {
             
             y       = fstream->y + 48 + font.base_y;
             
-            u       = fstream->u - 0x20 + font.base_x;
+            u       = fstream->u - 32 + font.base_x;
             
             
             
             v       = (y + fstream->h) - 64;
             
             *pCur++ = SCE_GS_SET_PRIM(SCE_GS_PRIM_TRISTRIP, /* gouraud */ SCE_GS_TRUE, 0, 0, /* alpha blending */ SCE_GS_TRUE, 0, 0, 0, 0);
-            *pCur++ = (fstream->rgb_u & 0xFFFFFF) | a1;
+            *pCur++ = FONT_COLOR_ALPHA(fstream->rgb_u, a1);
             *pCur++ = SCE_GS_SET_XYZ3(x, y, z);
             *pCur++ = SCE_GS_SET_XYZ3(u, y, z);
-            *pCur++ = (fstream->rgb_d & 0xFFFFFF) | (a1);
+            *pCur++ = FONT_COLOR_ALPHA(fstream->rgb_d, a1);
             *pCur++ = SCE_GS_SET_XYZ2(x, v, z);
             *pCur++ = SCE_GS_SET_XYZ2(u, v, z);
             *pCur++ = SCE_GS_SET_PRIM(SCE_GS_PRIM_LINESTRIP, 0, 0, 0, SCE_GS_TRUE /* alpha blend */, 0, 0, 0, 0);
             sn = ((u_int) fstream->rgb_d >> 24) & 0xFF;
             if (sn < 4) {
-                *pCur++ = (font.rgb_s[sn]) | (a1);
+                *pCur++ = (font.rgb_s[sn]) | a1;
             } else {
                 *pCur++ = 0;
             }
@@ -817,6 +821,8 @@ u_long128* fontFlushNoSPR(void) {
     spack.pk_last = (u_long*) pCur;
     return MAIN_RAM_POINTER(ppos);
 }
+
+#undef FONT_COLOR_ALPHA
 
 INCLUDE_ASM("asm/nonmatchings/Font/font", fontPut);
 
@@ -1163,14 +1169,14 @@ u_long128* mfontFlush(void) {
 
     
     if ((font.flag & (1 << 11)) || (font.m_st_num == 0)) {
-        pCur = (u_long*) SPACK_ALIGN();
+        pCur = SPACK_LAST_ALIGN();
         pui  = (u_int*) MAIN_RAM_POINTER(pCur);
         *pCur++ = DMAend;
         *pCur++ = 0;
         spack.pk_last = pCur;
         return pui;
     }
-    ptop = ppos = (u_long128*) (pui = (u_int*) (SPACK_ALIGN()));
+    ptop = ppos = (u_long128*) (pui = (u_int*) SPACK_LAST_ALIGN());
     base = 0;
     pCur = (u_long*) SCRATCHPAD_START;
     fstream = font.m_stream;
@@ -1201,13 +1207,13 @@ u_long128* mfontFlush(void) {
     *pCur++ = SCE_GS_TEXFLUSH;
     *pCur++ = font.tex0;
     *pCur++ = SCE_GS_TEX0_1;
-    *pCur++ = SCE_GS_SET_CLAMP(/* wms */ 1, /* wmt */ 1, 0, 0, 0, 0);
+    *pCur++ = SCE_GS_SET_CLAMP(/* wms */ SCE_GS_CLAMP, /* wmt */ SCE_GS_CLAMP, 0, 0, 0, 0);
     *pCur++ = SCE_GS_CLAMP_1;
-    *pCur++ = SCE_GS_SET_ALPHA(0, /* b */ 1, 0, /* d */ 1, 0);
+    *pCur++ = SCE_GS_SET_ALPHA(SCE_GS_ALPHA_CS, /* b */ SCE_GS_ALPHA_CD, SCE_GS_ALPHA_AS, /* d */ SCE_GS_ALPHA_CD, 0);
     *pCur++ = SCE_GS_ALPHA_1;
     *pCur++ = SCE_GS_SET_TEST_1(SCE_GS_FALSE, SCE_GS_ALPHA_NEVER, 0, SCE_GS_AFAIL_KEEP, SCE_GS_FALSE, 0, SCE_GS_TRUE, SCE_GS_ZALWAYS);
     *pCur++ = SCE_GS_TEST_1;
-    *pCur++ = 0;
+    *pCur++ = SCE_GS_SET_TEX1(0, 0, SCE_GS_NEAREST, SCE_GS_NEAREST, 0, 0, 0);
     *pCur++ = SCE_GS_TEX1_1;
     *pCur++ = SCE_GS_SET_ZBUF(917504 / 2048, SCE_GS_PSMZ16S, SCE_GS_TRUE);
     *pCur++ = SCE_GS_ZBUF_1;
@@ -1224,11 +1230,11 @@ u_long128* mfontFlush(void) {
     *pCur++ = GIF_REGLIST(SCE_GS_UV, SCE_GS_XYZ3, SCE_GS_UV, SCE_GS_XYZ2);
     
     for (i = font.m_st_num; i > 0; i--) {
-        if ((u_int) pCur == (base + SCRATCHPAD_START + 0x2000)) {
+        if ((u_int) pCur == (base + SCRATCHPAD_START + FONT_PAGE_SIZE)) {
             spkDmafromSPR(512, base, (void* ) ppos);
             ppos += 0x200;
-            base ^= 0x2000;
-            pCur = (void*) ((base & 0x3FFF) + SCRATCHPAD_START);
+            base ^= FONT_PAGE_SIZE;
+            pCur = FONT_CIRCULAR_BUFFER_START(base);
         }
         x = bx + fstream->x;
         y = by + fstream->y;
@@ -1260,5 +1266,3 @@ u_long128* mfontFlush(void) {
     spack.pk_last = (u_long*) ppos;
     return MAIN_RAM_POINTER(pui);
 }
-
-#undef SPACK_ALIGN
