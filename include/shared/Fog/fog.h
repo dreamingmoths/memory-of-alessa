@@ -231,6 +231,15 @@ typedef struct FOG_WORK2 {
     float Expand;              // offset 0x54, size 0x4
 } FOG_WORK2;
 
+typedef struct FOG_AREA_DATA {
+    // total size: 0xA
+    short x0; // offset 0x0, size 0x2
+    short z0; // offset 0x2, size 0x2
+    short x1; // offset 0x4, size 0x2
+    short z1; // offset 0x6, size 0x2
+    u_short env; // offset 0x8, size 0x2
+} FOG_AREA_DATA;
+
 // ???
 typedef struct ScratchpadFog {
     u_char unk0[0x3FE0];

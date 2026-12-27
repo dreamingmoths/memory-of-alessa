@@ -36,7 +36,7 @@ void sh2gfw_fogtest_calcmain(void) {
     vwGetViewPosition(v0);
     fogSetCameraPosV(v0);
     
-    if (fwork.Global <= Glb_crd_ovservation || fwork.Global == 109) {
+    if (fwork.Global <= Glb_crd_ovservation || fwork.Global == Sh2FogGlobal_FinalBossArea) {
         vcGetNowWatchPos(v0);
         v0[1] = ppos[1];
         fogSetWorldPosV(v0);
