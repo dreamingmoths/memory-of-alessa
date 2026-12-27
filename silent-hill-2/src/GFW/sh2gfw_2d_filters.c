@@ -3,6 +3,7 @@
 
 #include "math.h"
 #include "gs.h"
+#include "candles.h"
 
 #include "sce/eeregs.h"
 #include "sce/libgraph.h"
@@ -377,8 +378,137 @@ INCLUDE_ASM("asm/nonmatchings/GFW/sh2gfw_2d_filters", sh2gfw_Swap_Soft);
 int sh2gfw_2d_filters_data_1125[3] = {2, 0, 1};
 INCLUDE_ASM("asm/nonmatchings/GFW/sh2gfw_2d_filters", sh2gfw_Swap_GlowSoft);
 
-INCLUDE_ASM("asm/nonmatchings/GFW/sh2gfw_2d_filters", sh2gfw_FadeOut_Retain);
+CANDLE(sh2gfw_FadeOut_Retain, CANDLE_TYPE_GPR, *);
 
+#line 1948
+void sh2gfw_FadeOut_Retain(Q_WORDDATA** ppqwd, int BorW) {
+    int id = 0; // r19
+    int tx, ty; // r20, r2
+    int faderatio; // r21
+    Q_WORDDATA* qwd; // r16
+    FilterParams* pfp = (FilterParams*) sh2gfw_Get_FilterCommandParams(); // r17
+    int colr, colg, colb; // r2
+    int pr, pg, pb; // r2
+    pr = pg = pb = 0;
+    tx = ty = 0;
+    qwd = *ppqwd;
+
+
+
+
+
+
+
+
+    
+    if (pfp->TargetSec > 0) {
+        if (pfp->FO_timer % 2) {
+             faderatio = floor(1280.0f / (30.0f * pfp->TargetSec));
+        } else {
+             faderatio = ceil(1280.0f / (30.0f * pfp->TargetSec));
+        }
+    } else {
+        faderatio = 128;
+    }
+
+    
+    SET_DMATAG(qwd, id, DMAcnt | 7, 0, 0, SCE_VIF1_SET_DIRECT(7, 0));
+
+    SET_GIFTAG(qwd, id, SCE_GIF_SET_TAG(6, SCE_GS_TRUE, 0, 0, SCE_GIF_PACKED, 1), SCE_GIF_PACKED_AD);
+    SET_ADDRESS_DATA(qwd, id, SCE_GS_TEXFLUSH, 0);
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    SET_ADDRESS_DATA(qwd, id, SCE_GS_TEST_1, SCE_GS_SET_TEST(SCE_GS_FALSE, SCE_GS_ALPHA_ALWAYS, 0, 0, 0, 1, SCE_GS_TRUE, SCE_GS_DEPTH_ALWAYS));
+    
+    
+    
+    
+    
+    SET_ADDRESS_DATA(qwd, id, SCE_GS_ZBUF_1, SCE_GS_SET_ZBUF(0xE0000 / 2048, SCE_GS_PSMZ16S, SCE_GS_TRUE));
+    
+    
+    
+    
+    
+    
+    
+    
+    qwd[id].ul64[0] = SCE_GS_SET_TEX1(0, 0, 0, 0, 0, 0, 0); qwd[id++].ul64[1] = SCE_GS_TEX1_1;
+    
+    
+    
+    
+    
+    
+    
+    SET_ADDRESS_DATA(qwd, id, SCE_GS_TEX0_1, SCE_GS_SET_TEX0(sh2gfw_GetNowDispFBP(&shGs_AllEnv) << 5, 8, SCE_GS_PSMCT32, /* 512 */ 9, /* 512 */ 9, 1, SCE_GS_MODULATE, 0, SCE_GS_PSMCT32, 0, 0, 0));
+    
+    
+    if (BorW == 1) {
+        
+        
+        SET_ADDRESS_DATA(qwd, id, SCE_GS_ALPHA_1, SCE_GS_SET_ALPHA(2, 0, 2, 1, faderatio));
+        colg = colr = 128;
+        pr = pg = pb = 255;
+    } else if (BorW == 0) {
+        
+        
+        SET_ADDRESS_DATA(qwd, id, SCE_GS_ALPHA_1, SCE_GS_SET_ALPHA(0, 2, 2, 1, faderatio));
+        colg = colr = 128;
+        pr = pg = pb = 255;
+    } else {
+        faderatio *= 8;
+        if (faderatio >= 50) faderatio = 50;
+        colg = faderatio + 128; colr = 128 - faderatio;
+        
+        pr = 255; pg = pb = 0;
+
+        
+        colb = (faderatio / 8) / 8; // @weird unused leftover required for match
+        
+        
+        SET_ADDRESS_DATA(qwd, id, SCE_GS_ALPHA_1, SCE_GS_SET_ALPHA(0, 2, 2, 1, 1));
+    }
+
+
+    SET_DMATAG(qwd, id, DMAcnt | 7, 0, SCE_VIF1_SET_NOP(0), SCE_VIF1_SET_DIRECT(7, 0));
+    qwd[id].ul64[0] = SCE_GIF_SET_TAG(1, SCE_GS_TRUE, SCE_GS_TRUE, SCE_GS_SET_PRIM(SCE_GS_PRIM_SPRITE, 0, SCE_GS_TRUE /* texture mapping */, 0, 0, 0, SCE_GS_TRUE /* use uv */, 0, 0), SCE_GIF_PACKED, 6);
+    qwd[id++].ul64[1] = GIF_REGLIST(SCE_GS_UV, SCE_GS_RGBAQ, SCE_GS_XYZ2, SCE_GS_UV, SCE_GS_RGBAQ, SCE_GS_XYZ2);
+    qwd[id].ul64[0] = SH_GIF_PACK_UV(0, 0); qwd[id++].ul64[1] = 0;
+    SET_QWORD_U32(qwd, id, colg, colr, colr, 128);
+    // X = 0 and Y = 0 coords assuming the window coords are now 512x512
+    SH_GIF_SET_XYZ(qwd, id, tx + Q4(1792.0f), ty + Q4(1792.0f), 1, SCE_GS_FALSE);
+    qwd[id].ul64[0] = SH_GIF_PACK_UV(Q4(512.0f), Q4(512.0f)); qwd[id++].ul64[1] = 0; 
+    SET_QWORD_U32(qwd, id, colg, colr, colr, 128);
+    // X = 512 and Y = 512 coords assuming the window coords are now 512x512
+    SH_GIF_SET_XYZ(qwd, id, tx + Q4(2304.0f), ty + Q4(2304.0f), 1, SCE_GS_FALSE);
+
+    
+    SET_DMATAG(qwd, id, DMAcnt | 7, 0, SCE_VIF1_SET_NOP(0), SCE_VIF1_SET_DIRECT(7, 0));
+    qwd[id].ul64[0] = SCE_GIF_SET_TAG(1, SCE_GS_TRUE, SCE_GS_TRUE, SCE_GS_SET_PRIM(SCE_GS_PRIM_SPRITE, 0, 0, 0, SCE_GS_TRUE /* alpha blending */, 0, 0, 0, 0), SCE_GIF_PACKED, 6);
+    qwd[id++].ul64[1] = GIF_REGLIST(SCE_GS_RGBAQ, SCE_GS_XYZ2, SCE_GS_RGBAQ, SCE_GS_XYZ2, SCE_GIF_PACKED_AD, SCE_GIF_PACKED_AD);
+    SET_QWORD_U32(qwd, id, pr, pg, pb, 128);
+    SH_GIF_SET_XYZ(qwd, id, tx + Q4(1792.0f), ty + Q4(1792.0f), 1, SCE_GS_FALSE);
+    SET_QWORD_U32(qwd, id, pr, pg, pb, 128);
+    SH_GIF_SET_XYZ(qwd, id, tx + Q4(2304.0f), ty + Q4(2304.0f), 1, SCE_GS_FALSE);
+    qwd[id++] = shGs_AllEnv.DefaultEnv[2];
+    qwd[id].ul64[0] = SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0); qwd[id++].ul64[1] = SCE_GS_TEX1_1;
+
+    SET_DMA_RET(qwd + id); id++;
+
+    *ppqwd = qwd + id;
+    pfp->FO_timer++;
+}
 void sh2gfw_Filter_Retain(Q_WORDDATA** ppqwd) {
     int id = 0;
     int tx;
@@ -600,7 +730,52 @@ int Check_Filter_Soft(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/GFW/sh2gfw_2d_filters", DemoFadeDraw2);
+#line 3069
+void DemoFadeDraw2(void) {
+    UNMIGRATED(/* static */ Q_WORDDATA KARI_OBI[16]); // @ 0x00615F20
+    int id = 0; // r2
+
+
+    
+    SET_DMATAG(KARI_OBI, id, DMAcnt | 10, 0, SCE_VIF1_SET_NOP(0), SCE_VIF1_SET_DIRECT(10, 0));
+    SET_GIFTAG(KARI_OBI, id, SCE_GIF_SET_TAG(1, SCE_GS_TRUE, 0, 0, SCE_GIF_PACKED, 1), SCE_GIF_PACKED_AD);
+    
+    
+    
+    
+    
+    
+    
+    
+
+    SET_ADDRESS_DATA(KARI_OBI, id, SCE_GS_TEST_1, SCE_GS_SET_TEST(SCE_GS_TRUE, SCE_GS_ALPHA_GREATER, 1, SCE_GS_AFAIL_KEEP, 0, SCE_GS_FALSE, SCE_GS_TRUE, SCE_GS_DEPTH_ALWAYS));
+    KARI_OBI[id].ul64[0] = SCE_GIF_SET_TAG(1, 1, 1, SCE_GS_SET_PRIM(SCE_GS_PRIM_SPRITE, 0, 0, 0, 0, 0, 0, 0, 0), SCE_GIF_PACKED, 3);
+    
+    KARI_OBI[id++].ul64[1] = GIF_REGLIST(SCE_GS_RGBAQ, SCE_GS_XYZ2, SCE_GS_XYZ2);
+
+    KARI_OBI[id].ui32[0] = 0;
+    KARI_OBI[id].ui32[1] = 0;
+    KARI_OBI[id].ui32[2] = 0;
+    KARI_OBI[id++].ui32[3] = 2;
+    SH_GIF_SET_XYZ(KARI_OBI, id, Q4(1792.0f), Q4(1792.0f), 1, SCE_GS_FALSE);
+    SH_GIF_SET_XYZ(KARI_OBI, id, Q4(2304.0f), Q4(1856.0f), 1, SCE_GS_FALSE);
+
+    KARI_OBI[id].ul64[0] = SCE_GIF_SET_TAG(1, 1, 1, SCE_GS_SET_PRIM(SCE_GS_PRIM_SPRITE, 0, 0, 0, 0, 0, 0, 0, 0), SCE_GIF_PACKED, 3);
+    
+    KARI_OBI[id++].ul64[1] = GIF_REGLIST(SCE_GS_RGBAQ, SCE_GS_XYZ2, SCE_GS_XYZ2);
+    KARI_OBI[id].ui32[0] = 0;
+    KARI_OBI[id].ui32[1] = 0;
+    KARI_OBI[id].ui32[2] = 0;
+    KARI_OBI[id++].ui32[3] = 2;
+    SH_GIF_SET_XYZ(KARI_OBI, id, Q4(1792.0f), Q4(2304.0f), 1, SCE_GS_FALSE);
+    SH_GIF_SET_XYZ(KARI_OBI, id, Q4(2304.0f), Q4(2240.0f), 1, SCE_GS_FALSE);
+    KARI_OBI[id].ui32[0] = DMAend;
+    KARI_OBI[id].ui32[1] = 0;
+    KARI_OBI[id].ui32[2] = 0;
+    KARI_OBI[id].ui32[3] = 0;
+    
+    d1cSend(KARI_OBI);
+}
 
 void Make_Filter_Packet(void* pb) {
     Q_WORDDATA* qwd = pb;
