@@ -1231,8 +1231,8 @@ u_long128* mfontFlush(void) {
     
     for (i = font.m_st_num; i > 0; i--) {
         if ((u_int) pCur == (base + SCRATCHPAD_START + FONT_PAGE_SIZE)) {
-            spkDmafromSPR(512, base, (void* ) ppos);
-            ppos += 0x200;
+            spkDmafromSPR(512, base, (void*) ppos);
+            ppos += FONT_PAGE_SIZE;
             base ^= FONT_PAGE_SIZE;
             pCur = FONT_CIRCULAR_BUFFER_START(base);
         }
