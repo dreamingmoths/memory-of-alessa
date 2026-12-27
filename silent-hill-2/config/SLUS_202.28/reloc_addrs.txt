@@ -56275,8 +56275,8 @@ rom:0x1209CC reloc:MIPS_HI16           addend:+0x30E   symbol:sh2mar
 rom:0x1209D0 reloc:MIPS_LO16           addend:+0x30E   symbol:sh2mar
 rom:0x120A3C reloc:MIPS_26                             symbol:HumanMARInit
 rom:0x120A4C reloc:MIPS_26                             symbol:SCAnimeTypeSwitch
-rom:0x120A54 reloc:MIPS_HI16           addend:+0xC     symbol:pmaria_anim_0x00396AB0
-rom:0x120A58 reloc:MIPS_LO16           addend:+0xC     symbol:pmaria_anim_0x00396AB0
+rom:0x120A54 reloc:MIPS_HI16           addend:+0xC     symbol:pmaria_anim
+rom:0x120A58 reloc:MIPS_LO16           addend:+0xC     symbol:pmaria_anim
 rom:0x120A60 reloc:MIPS_26                             symbol:shCharacterGetAnimeAdrForPlay
 rom:0x120A7C reloc:MIPS_26                             symbol:shCharacterAnimeSet
 rom:0x120AA0 reloc:MIPS_26                             symbol:MariaCheckSetParameterPhase2
@@ -76340,8 +76340,8 @@ rom:0x15310C reloc:MIPS_LO16           addend:+0x8     symbol:vcWork
 rom:0x153114 reloc:MIPS_HI16           addend:+0x8     symbol:vcWork
 rom:0x153118 reloc:MIPS_LO16           addend:+0x8     symbol:vcWork
 rom:0x153300 reloc:MIPS_26                             symbol:shAtan2
-rom:0x153320 reloc:MIPS_HI16                           symbol:far_tgt_watch_cir_r_0x00399F40
-rom:0x153324 reloc:MIPS_LO16                           symbol:far_tgt_watch_cir_r_0x00399F40
+rom:0x153320 reloc:MIPS_HI16                           symbol:far_tgt_watch_cir_r
+rom:0x153324 reloc:MIPS_LO16                           symbol:far_tgt_watch_cir_r
 rom:0x153334 reloc:MIPS_26                             symbol:shSinF
 rom:0x153344 reloc:MIPS_26                             symbol:shSinF
 rom:0x153358 reloc:MIPS_26                             symbol:shCosF

@@ -74,6 +74,7 @@ extern /* static */ int anime_change_check_upper; // @ 0x002A8DD0
 extern /* static */ int anime_change_check_lower; // @ 0x002A8DD8
 
 #include "Chacter/m3_play_anim_info.inc"
+#include "Chacter/pjames_demo_anim_info.inc"
 
 const static u_int pjames_act_with_wep_flag[9] = {
     0xFF, 0x55, 0x05, 0x00, 

@@ -233,8 +233,8 @@ SH2_DATA: DataTable = [
     StructData(name="pjames_pi_anim", type=Sh2.AnimeInfo, count=33),
     StructData(name="pjames_na_anim", type=Sh2.AnimeInfo, count=17),
     StructData(name="pjames_cs_anim", type=Sh2.AnimeInfo, count=24),
-    StructData(name="pjames_demo_anim", type=Sh2.AnimeInfo, count=30),
     StructData(name="pmaria_anim", type=Sh2.AnimeInfo, count=40),
+    StructData(name="d_mar_anim", type=Sh2.AnimeInfo, count=7),
     StructData(name="maria_apeear_point_list", type=Sh2.MariaAppearPoint, count=91),
     SimpleData(name="pmaria_sub_status_flag",                       type="<9I",                               pattern=[9]                ),
 ]

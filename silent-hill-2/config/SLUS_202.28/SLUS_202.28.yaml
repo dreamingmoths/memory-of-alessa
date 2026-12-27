@@ -904,7 +904,6 @@ segments:
       - { start: 0x0028e768,    type: .rodata,    name: Effect/ef_stage                                  }
       - { start: 0x0028e860,    type: .rodata,    name: Enemy/en_bos                                     }
       - { start: 0x0028e8b0,    type: .rodata,    name: Enemy/en_common                                  }
-      - { start: 0x0028e8d0,    type: rodata,     name: rodata_0x28e8d0                                  }
       - { start: 0x0028e9D0,    type: .rodata,    name: Enemy/en_draw                                    }
       - { start: 0x0028ea10,    type: .rodata,    name: Enemy/en_edb                                     }
       - { start: 0x0028ec10,    type: .rodata,    name: Enemy/en_ike                                     }
@@ -1046,10 +1045,9 @@ segments:
       - { start: 0x00296e00,    type: .rodata,    name: Effect/screen_effect                             }
       - { start: 0x00296e80,    type: .rodata,    name: GFW/sh2gfw_SemiTrans_FrameWork                   }
       - { start: 0x00296ef0,    type: .rodata,    name: DBG/dbflow                                       }
-      - { start: 0x00296f50,    type: rodata,     name: Item/otn_option_rodata                           }
-      - { start: 0x00296f70,    type: .rodata,    name: Item/otn_option                                  }
+      - { start: 0x00296f50,    type: .rodata,    name: Item/otn_option                                  }
       - { start: 0x00297020,    type: .rodata,    name: Chacter/m3_play_common                           }
-      - { start: 0x002971b0,    type: rodata,     name: Chacter/m3_maria_rodata                          }
+      - { start: 0x002971b0,    type: .rodata,    name: Chacter/m3_maria                                 }
       - { start: 0x002973f0,    type: rodata,     name: Chacter/m3_tyu_rodata                            }
       - { start: 0x00297420,    type: .rodata,    name: Chacter/m3_bos                                   }
       - { start: 0x002975a0,    type: .rodata,    name: Chacter/m3_oni                                   }
@@ -1081,7 +1079,7 @@ segments:
       - { start: 0x0029a310,    type: .rodata,    name: LoadBg/loadbg_camdata                            }
       - { start: 0x0029a360,    type: .rodata,    name: LoadBg/loadbg_common                             }
       - { start: 0x0029a3a0,    type: .rodata,    name: DBG/dbsw_map                                     }
-      - { start: 0x0029a640,    type: rodata,     name: view/vc_newest_rodata                            }
+      - { start: 0x0029a640,    type: .rodata,    name: view/vc_newest                                   }
       - { start: 0x0029a650,    type: .rodata,    name: Multi_thr/scf/sh2_scf                            }
       - { start: 0x0029a6c0,    type: .rodata,    name: DBG/dbalocate                                    }
       - { start: 0x0029a700,    type: .rodata,    name: Chacter/bg_chara                                 }
@@ -1106,8 +1104,7 @@ segments:
       - { start: 0x0029b3a0,    type: .rodata,    name: LoadBg/loadbg_map                                }
       - { start: 0x0029b720,    type: .rodata,    name: LoadBg/loadbg_mem                                }
       - { start: 0x0029bf50,    type: .rodata,    name: sh2shd/sh2shd_shadow_env                         }
-      - { start: 0x0029bfd0,    type: rodata,     name: rodata_0x29bfd0                                  }
-      - { start: 0x0029c140,    type: .rodata,    name: Chacter/m3_play_event                            }
+      - { start: 0x0029bfd0,    type: .rodata,    name: Chacter/m3_play_event                            }
       - { start: 0x0029c170,    type: .rodata,    name: Chacter/m3_play_efect                            }
       - { start: 0x0029c350,    type: .rodata,    name: movie/movie_main                                 }
       - { start: 0x0029c3c0,    type: .rodata,    name: movie/pss_audiodec                               }

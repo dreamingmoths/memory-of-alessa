@@ -66,7 +66,7 @@ static int dt;
 static float dtf;
 
 /* unmigrated data */
-#include "Chacter/m3_maria_sub_anim_info.inc"
+#include "Chacter/m3_maria_play_anim_info.inc"
 #include "Chacter/m3_maria_sub_appear_list.inc"
 
 const static u_int pmaria_sub_status_flag[9] = {
