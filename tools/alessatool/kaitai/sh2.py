@@ -552,6 +552,38 @@ class Sh2(KaitaiStruct):
 
 
 
+    class CheckDrawCharaWork(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.CheckDrawCharaWork, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.camera_pos = []
+            for i in range(4):
+                self.camera_pos.append(self._io.read_f4le())
+
+            self.camera_dir = []
+            for i in range(4):
+                self.camera_dir.append(self._io.read_f4le())
+
+            self.farz = self._io.read_f4le()
+            self.scz = self._io.read_f4le()
+            self.hsx = self._io.read_f4le()
+            self.clip_cs = self._io.read_f4le()
+
+
+        def _fetch_instances(self):
+            pass
+            for i in range(len(self.camera_pos)):
+                pass
+
+            for i in range(len(self.camera_dir)):
+                pass
+
+
+
     class ChizuConnectInfo(KaitaiStruct):
         def __init__(self, _io, _parent=None, _root=None):
             super(Sh2.ChizuConnectInfo, self).__init__(_io)
@@ -2050,6 +2082,78 @@ class Sh2(KaitaiStruct):
             pass
 
 
+    class DropShadowMicroFrame(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.DropShadowMicroFrame, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.drop_shadow = []
+            for i in range(16):
+                self.drop_shadow.append(self._io.read_f4le())
+
+            self.world_clip = []
+            for i in range(16):
+                self.world_clip.append(self._io.read_f4le())
+
+            self.clip_screen = []
+            for i in range(16):
+                self.clip_screen.append(self._io.read_f4le())
+
+            self._raw_color = self._io.read_bytes(16)
+            _io__raw_color = KaitaiStream(BytesIO(self._raw_color))
+            self.color = Sh2.QWorddata(_io__raw_color, self, self._root)
+            self._raw_giftag_color = self._io.read_bytes(16)
+            _io__raw_giftag_color = KaitaiStream(BytesIO(self._raw_giftag_color))
+            self.giftag_color = Sh2.QWorddata(_io__raw_giftag_color, self, self._root)
+            self._raw_giftag_dummy = self._io.read_bytes(16)
+            _io__raw_giftag_dummy = KaitaiStream(BytesIO(self._raw_giftag_dummy))
+            self.giftag_dummy = Sh2.QWorddata(_io__raw_giftag_dummy, self, self._root)
+            self._raw_giftag_default = self._io.read_bytes(16)
+            _io__raw_giftag_default = KaitaiStream(BytesIO(self._raw_giftag_default))
+            self.giftag_default = Sh2.QWorddata(_io__raw_giftag_default, self, self._root)
+            self._raw_fog_param = self._io.read_bytes(16)
+            _io__raw_fog_param = KaitaiStream(BytesIO(self._raw_fog_param))
+            self.fog_param = Sh2.QWorddata(_io__raw_fog_param, self, self._root)
+            self._raw_alpha0 = self._io.read_bytes(16)
+            _io__raw_alpha0 = KaitaiStream(BytesIO(self._raw_alpha0))
+            self.alpha0 = Sh2.QWorddata(_io__raw_alpha0, self, self._root)
+            self._raw_alpha_range = self._io.read_bytes(16)
+            _io__raw_alpha_range = KaitaiStream(BytesIO(self._raw_alpha_range))
+            self.alpha_range = Sh2.QWorddata(_io__raw_alpha_range, self, self._root)
+            self._raw_alpha_switch = self._io.read_bytes(16)
+            _io__raw_alpha_switch = KaitaiStream(BytesIO(self._raw_alpha_switch))
+            self.alpha_switch = Sh2.QWorddata(_io__raw_alpha_switch, self, self._root)
+            self.p_kick_addr = Sh2.Pointer(u"data", self._io, self, self._root)
+            self.p_raw_data = Sh2.Pointer(u"data", self._io, self, self._root)
+            self._unnamed13 = self._io.read_bytes(8)
+
+
+        def _fetch_instances(self):
+            pass
+            for i in range(len(self.drop_shadow)):
+                pass
+
+            for i in range(len(self.world_clip)):
+                pass
+
+            for i in range(len(self.clip_screen)):
+                pass
+
+            self.color._fetch_instances()
+            self.giftag_color._fetch_instances()
+            self.giftag_dummy._fetch_instances()
+            self.giftag_default._fetch_instances()
+            self.fog_param._fetch_instances()
+            self.alpha0._fetch_instances()
+            self.alpha_range._fetch_instances()
+            self.alpha_switch._fetch_instances()
+            self.p_kick_addr._fetch_instances()
+            self.p_raw_data._fetch_instances()
+
+
     class DynamicLight(KaitaiStruct):
         def __init__(self, _io, _parent=None, _root=None):
             super(Sh2.DynamicLight, self).__init__(_io)
@@ -3464,6 +3568,25 @@ class Sh2(KaitaiStruct):
                 self.filter_data[i]._fetch_instances()
 
             self.copy_filter_color._fetch_instances()
+
+
+    class FogAreaData(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.FogAreaData, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.x0 = self._io.read_s2le()
+            self.z0 = self._io.read_s2le()
+            self.x1 = self._io.read_s2le()
+            self.z1 = self._io.read_s2le()
+            self.env = self._io.read_u2le()
+
+
+        def _fetch_instances(self):
+            pass
 
 
     class FogAsmData1(KaitaiStruct):
@@ -5015,6 +5138,86 @@ class Sh2(KaitaiStruct):
 
 
 
+    class LightEnv(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.LightEnv, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.light_vect = []
+            for i in range(16):
+                self.light_vect.append(self._io.read_f4le())
+
+            self.light_col = []
+            for i in range(16):
+                self.light_col.append(self._io.read_f4le())
+
+            self.light_amb = []
+            for i in range(4):
+                self.light_amb.append(self._io.read_f4le())
+
+            self.light_pam = []
+            for i in range(8):
+                self.light_pam.append(self._io.read_f4le())
+
+            self._raw_light_pos1 = self._io.read_bytes(16)
+            _io__raw_light_pos1 = KaitaiStream(BytesIO(self._raw_light_pos1))
+            self.light_pos1 = Sh2.QWorddata(_io__raw_light_pos1, self, self._root)
+            self._raw_vertex_ambient = self._io.read_bytes(16)
+            _io__raw_vertex_ambient = KaitaiStream(BytesIO(self._raw_vertex_ambient))
+            self.vertex_ambient = Sh2.QWorddata(_io__raw_vertex_ambient, self, self._root)
+            self._raw_base_vertex_color = self._io.read_bytes(16)
+            _io__raw_base_vertex_color = KaitaiStream(BytesIO(self._raw_base_vertex_color))
+            self.base_vertex_color = Sh2.QWorddata(_io__raw_base_vertex_color, self, self._root)
+            self._raw_base_ambient = self._io.read_bytes(16)
+            _io__raw_base_ambient = KaitaiStream(BytesIO(self._raw_base_ambient))
+            self.base_ambient = Sh2.QWorddata(_io__raw_base_ambient, self, self._root)
+            self._raw_alpha_clear = self._io.read_bytes(16)
+            _io__raw_alpha_clear = KaitaiStream(BytesIO(self._raw_alpha_clear))
+            self.alpha_clear = Sh2.QWorddata(_io__raw_alpha_clear, self, self._root)
+            self.light_real_pos = []
+            for i in range(4):
+                self.light_real_pos.append(self._io.read_f4le())
+
+            self.light_real_dir = []
+            for i in range(4):
+                self.light_real_dir.append(self._io.read_f4le())
+
+            self.light_type_buf = self._io.read_u4le()
+            self.light_type_now = self._io.read_u4le()
+            self.pad1 = self._io.read_u4le()
+            self.pad2 = self._io.read_u4le()
+
+
+        def _fetch_instances(self):
+            pass
+            for i in range(len(self.light_vect)):
+                pass
+
+            for i in range(len(self.light_col)):
+                pass
+
+            for i in range(len(self.light_amb)):
+                pass
+
+            for i in range(len(self.light_pam)):
+                pass
+
+            self.light_pos1._fetch_instances()
+            self.vertex_ambient._fetch_instances()
+            self.base_vertex_color._fetch_instances()
+            self.base_ambient._fetch_instances()
+            self.alpha_clear._fetch_instances()
+            for i in range(len(self.light_real_pos)):
+                pass
+
+            for i in range(len(self.light_real_dir)):
+                pass
+
+
+
     class LoadBgCommonInfoT(KaitaiStruct):
         def __init__(self, _io, _parent=None, _root=None):
             super(Sh2.LoadBgCommonInfoT, self).__init__(_io)
@@ -5059,6 +5262,49 @@ class Sh2(KaitaiStruct):
             for i in range(len(self.around_id)):
                 pass
 
+
+
+    class MariaAppearPoint(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.MariaAppearPoint, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.room_name_prev = self._io.read_s2le()
+            self.room_name_now = self._io.read_s2le()
+            self.active_type = self._io.read_s4le()
+            self._unnamed3 = self._io.read_bytes(8)
+            self.pos = []
+            for i in range(4):
+                self.pos.append(self._io.read_f4le())
+
+
+
+        def _fetch_instances(self):
+            pass
+            for i in range(len(self.pos)):
+                pass
+
+
+
+    class MariaSoundInfo(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.MariaSoundInfo, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.vol = self._io.read_f4le()
+            self.frame = self._io.read_s1()
+            self.domain = self._io.read_s1()
+            self._unnamed3 = self._io.read_bytes(2)
+
+
+        def _fetch_instances(self):
+            pass
 
 
     class Matrix4(KaitaiStruct):
@@ -9306,6 +9552,148 @@ class Sh2(KaitaiStruct):
             pass
 
 
+    class SemiTransSprWork(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.SemiTransSprWork, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self._raw_info = self._io.read_bytes(16)
+            _io__raw_info = KaitaiStream(BytesIO(self._raw_info))
+            self.info = Sh2.QWorddata(_io__raw_info, self, self._root)
+            self.v_num = self._io.read_s4le()
+            self.pad0 = self._io.read_s4le()
+            self.pad1 = self._io.read_s4le()
+            self.pad2 = self._io.read_s4le()
+            self.sstg = []
+            for i in range(2):
+                self.sstg.append(Sh2.Sh2SemiTransTriangle(self._io, self, self._root))
+
+            self.nsh = []
+            for i in range(2):
+                self.nsh.append(Sh2.Sh2NoSortHeader(self._io, self, self._root))
+
+
+
+        def _fetch_instances(self):
+            pass
+            self.info._fetch_instances()
+            for i in range(len(self.sstg)):
+                pass
+                self.sstg[i]._fetch_instances()
+
+            for i in range(len(self.nsh)):
+                pass
+                self.nsh[i]._fetch_instances()
+
+
+
+    class Sh2NoSortHeader(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.Sh2NoSortHeader, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self._raw_dmacnt_all = self._io.read_bytes(16)
+            _io__raw_dmacnt_all = KaitaiStream(BytesIO(self._raw_dmacnt_all))
+            self.dmacnt_all = Sh2.QWorddata(_io__raw_dmacnt_all, self, self._root)
+            self._raw_giftag_reg = self._io.read_bytes(16)
+            _io__raw_giftag_reg = KaitaiStream(BytesIO(self._raw_giftag_reg))
+            self.giftag_reg = Sh2.QWorddata(_io__raw_giftag_reg, self, self._root)
+            self._raw_tex0 = self._io.read_bytes(16)
+            _io__raw_tex0 = KaitaiStream(BytesIO(self._raw_tex0))
+            self.tex0 = Sh2.QWorddata(_io__raw_tex0, self, self._root)
+            self._raw_alpha = self._io.read_bytes(16)
+            _io__raw_alpha = KaitaiStream(BytesIO(self._raw_alpha))
+            self.alpha = Sh2.QWorddata(_io__raw_alpha, self, self._root)
+            self._raw_test = self._io.read_bytes(16)
+            _io__raw_test = KaitaiStream(BytesIO(self._raw_test))
+            self.test = Sh2.QWorddata(_io__raw_test, self, self._root)
+            self._raw_zbuf = self._io.read_bytes(16)
+            _io__raw_zbuf = KaitaiStream(BytesIO(self._raw_zbuf))
+            self.zbuf = Sh2.QWorddata(_io__raw_zbuf, self, self._root)
+            self._raw_giftag_prim = self._io.read_bytes(16)
+            _io__raw_giftag_prim = KaitaiStream(BytesIO(self._raw_giftag_prim))
+            self.giftag_prim = Sh2.QWorddata(_io__raw_giftag_prim, self, self._root)
+
+
+        def _fetch_instances(self):
+            pass
+            self.dmacnt_all._fetch_instances()
+            self.giftag_reg._fetch_instances()
+            self.tex0._fetch_instances()
+            self.alpha._fetch_instances()
+            self.test._fetch_instances()
+            self.zbuf._fetch_instances()
+            self.giftag_prim._fetch_instances()
+
+
+    class Sh2SemiTransTriangle(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.Sh2SemiTransTriangle, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self._raw_giftag = self._io.read_bytes(16)
+            _io__raw_giftag = KaitaiStream(BytesIO(self._raw_giftag))
+            self.giftag = Sh2.QWorddata(_io__raw_giftag, self, self._root)
+            self._raw_tex0 = self._io.read_bytes(16)
+            _io__raw_tex0 = KaitaiStream(BytesIO(self._raw_tex0))
+            self.tex0 = Sh2.QWorddata(_io__raw_tex0, self, self._root)
+            self._raw_alpha = self._io.read_bytes(16)
+            _io__raw_alpha = KaitaiStream(BytesIO(self._raw_alpha))
+            self.alpha = Sh2.QWorddata(_io__raw_alpha, self, self._root)
+            self._raw_color_0 = self._io.read_bytes(16)
+            _io__raw_color_0 = KaitaiStream(BytesIO(self._raw_color_0))
+            self.color_0 = Sh2.QWorddata(_io__raw_color_0, self, self._root)
+            self._raw_st_0 = self._io.read_bytes(16)
+            _io__raw_st_0 = KaitaiStream(BytesIO(self._raw_st_0))
+            self.st_0 = Sh2.QWorddata(_io__raw_st_0, self, self._root)
+            self._raw_xyzf2_0 = self._io.read_bytes(16)
+            _io__raw_xyzf2_0 = KaitaiStream(BytesIO(self._raw_xyzf2_0))
+            self.xyzf2_0 = Sh2.QWorddata(_io__raw_xyzf2_0, self, self._root)
+            self._raw_color_1 = self._io.read_bytes(16)
+            _io__raw_color_1 = KaitaiStream(BytesIO(self._raw_color_1))
+            self.color_1 = Sh2.QWorddata(_io__raw_color_1, self, self._root)
+            self._raw_st_1 = self._io.read_bytes(16)
+            _io__raw_st_1 = KaitaiStream(BytesIO(self._raw_st_1))
+            self.st_1 = Sh2.QWorddata(_io__raw_st_1, self, self._root)
+            self._raw_xyzf2_1 = self._io.read_bytes(16)
+            _io__raw_xyzf2_1 = KaitaiStream(BytesIO(self._raw_xyzf2_1))
+            self.xyzf2_1 = Sh2.QWorddata(_io__raw_xyzf2_1, self, self._root)
+            self._raw_color_2 = self._io.read_bytes(16)
+            _io__raw_color_2 = KaitaiStream(BytesIO(self._raw_color_2))
+            self.color_2 = Sh2.QWorddata(_io__raw_color_2, self, self._root)
+            self._raw_st_2 = self._io.read_bytes(16)
+            _io__raw_st_2 = KaitaiStream(BytesIO(self._raw_st_2))
+            self.st_2 = Sh2.QWorddata(_io__raw_st_2, self, self._root)
+            self._raw_xyzf2_2 = self._io.read_bytes(16)
+            _io__raw_xyzf2_2 = KaitaiStream(BytesIO(self._raw_xyzf2_2))
+            self.xyzf2_2 = Sh2.QWorddata(_io__raw_xyzf2_2, self, self._root)
+
+
+        def _fetch_instances(self):
+            pass
+            self.giftag._fetch_instances()
+            self.tex0._fetch_instances()
+            self.alpha._fetch_instances()
+            self.color_0._fetch_instances()
+            self.st_0._fetch_instances()
+            self.xyzf2_0._fetch_instances()
+            self.color_1._fetch_instances()
+            self.st_1._fetch_instances()
+            self.xyzf2_1._fetch_instances()
+            self.color_2._fetch_instances()
+            self.st_2._fetch_instances()
+            self.xyzf2_2._fetch_instances()
+
+
     class Sh2Sys(KaitaiStruct):
         def __init__(self, _io, _parent=None, _root=None):
             super(Sh2.Sh2Sys, self).__init__(_io)
@@ -9553,6 +9941,29 @@ class Sh2(KaitaiStruct):
                 pass
 
             for i in range(len(self.transamount)):
+                pass
+
+
+
+    class Sh2gfwCharaSyncCid(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.Sh2gfwCharaSyncCid, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.page_id = self._io.read_s4le()
+            self.counter = self._io.read_s4le()
+            self.sync_cid = []
+            for i in range(2):
+                self.sync_cid.append(self._io.read_s4le())
+
+
+
+        def _fetch_instances(self):
+            pass
+            for i in range(len(self.sync_cid)):
                 pass
 
 
@@ -10275,6 +10686,55 @@ class Sh2(KaitaiStruct):
 
 
 
+    class Sh2gfwVif1Pkbuf(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.Sh2gfwVif1Pkbuf, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.pk_top = Sh2.Pointer(u"data", self._io, self, self._root)
+            self.p_tail = Sh2.Pointer(u"q_worddata", self._io, self, self._root)
+            self.initflg = self._io.read_s4le()
+            self.count = self._io.read_s4le()
+
+
+        def _fetch_instances(self):
+            pass
+            self.pk_top._fetch_instances()
+            self.p_tail._fetch_instances()
+
+
+    class Sh2gfwVu0TransMan(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.Sh2gfwVu0TransMan, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.qkick = self._io.read_s4le()
+            self.qtail = self._io.read_s4le()
+            self.qaddr = Sh2.Pointer(u"data", self._io, self, self._root)
+            self.qbase = Sh2.Pointer(u"data", self._io, self, self._root)
+            self.qinfo = Sh2.Pointer(u"data", self._io, self, self._root)
+            self.tsleng = []
+            for i in range(2):
+                self.tsleng.append(self._io.read_s4le())
+
+
+
+        def _fetch_instances(self):
+            pass
+            self.qaddr._fetch_instances()
+            self.qbase._fetch_instances()
+            self.qinfo._fetch_instances()
+            for i in range(len(self.tsleng)):
+                pass
+
+
+
     class Sh2gfwVu1AllMicroMan(KaitaiStruct):
         def __init__(self, _io, _parent=None, _root=None):
             super(Sh2.Sh2gfwVu1AllMicroMan, self).__init__(_io)
@@ -10300,6 +10760,174 @@ class Sh2(KaitaiStruct):
                 pass
                 self.mf_data[i]._fetch_instances()
 
+
+
+    class Sh2gfwVuHead(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.Sh2gfwVuHead, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.vuparm = []
+            for i in range(10):
+                self.vuparm.append(self._io.read_u2le())
+
+            self.vukind = self._io.read_u1()
+            self.vuamount = self._io.read_u1()
+            self.eop_flg = self._io.read_u1()
+            self.padc = self._io.read_u1()
+            self.vupartsize = self._io.read_u4le()
+            self.to_next_vupart = self._io.read_u4le()
+
+
+        def _fetch_instances(self):
+            pass
+            for i in range(len(self.vuparm)):
+                pass
+
+
+
+    class Sh2gfwVuParms(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.Sh2gfwVuParms, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.world_screen = []
+            for i in range(16):
+                self.world_screen.append(self._io.read_f4le())
+
+            self.world_clip = []
+            for i in range(16):
+                self.world_clip.append(self._io.read_f4le())
+
+            self.clip_screen = []
+            for i in range(16):
+                self.clip_screen.append(self._io.read_f4le())
+
+            self._raw_fog_d = self._io.read_bytes(16)
+            _io__raw_fog_d = KaitaiStream(BytesIO(self._raw_fog_d))
+            self.fog_d = Sh2.QWorddata(_io__raw_fog_d, self, self._root)
+            self._raw_rgbamax = self._io.read_bytes(16)
+            _io__raw_rgbamax = KaitaiStream(BytesIO(self._raw_rgbamax))
+            self.rgbamax = Sh2.QWorddata(_io__raw_rgbamax, self, self._root)
+            self._raw_phong_rgbamax = self._io.read_bytes(16)
+            _io__raw_phong_rgbamax = KaitaiStream(BytesIO(self._raw_phong_rgbamax))
+            self.phong_rgbamax = Sh2.QWorddata(_io__raw_phong_rgbamax, self, self._root)
+            self._raw_rgbamin = self._io.read_bytes(16)
+            _io__raw_rgbamin = KaitaiStream(BytesIO(self._raw_rgbamin))
+            self.rgbamin = Sh2.QWorddata(_io__raw_rgbamin, self, self._root)
+            self.local_screen = []
+            for i in range(16):
+                self.local_screen.append(self._io.read_f4le())
+
+            self.local_clip = []
+            for i in range(16):
+                self.local_clip.append(self._io.read_f4le())
+
+            self.light_vector0 = []
+            for i in range(16):
+                self.light_vector0.append(self._io.read_f4le())
+
+            self.light_color0 = []
+            for i in range(16):
+                self.light_color0.append(self._io.read_f4le())
+
+            self.ambient_col = []
+            for i in range(4):
+                self.ambient_col.append(self._io.read_f4le())
+
+            self.light_pam = []
+            for i in range(2):
+                self.light_pam.append(Sh2.QWorddata(self._io, self, self._root))
+
+            self.light_pos = []
+            for i in range(16):
+                self.light_pos.append(self._io.read_f4le())
+
+            self._raw_gif_tag_msk_rgb = self._io.read_bytes(16)
+            _io__raw_gif_tag_msk_rgb = KaitaiStream(BytesIO(self._raw_gif_tag_msk_rgb))
+            self.gif_tag_msk_rgb = Sh2.QWorddata(_io__raw_gif_tag_msk_rgb, self, self._root)
+            self._raw_frame_msk_rgb = self._io.read_bytes(16)
+            _io__raw_frame_msk_rgb = KaitaiStream(BytesIO(self._raw_frame_msk_rgb))
+            self.frame_msk_rgb = Sh2.QWorddata(_io__raw_frame_msk_rgb, self, self._root)
+            self._raw_gif_tag_msk_normal = self._io.read_bytes(16)
+            _io__raw_gif_tag_msk_normal = KaitaiStream(BytesIO(self._raw_gif_tag_msk_normal))
+            self.gif_tag_msk_normal = Sh2.QWorddata(_io__raw_gif_tag_msk_normal, self, self._root)
+            self._raw_frame_msk_normal = self._io.read_bytes(16)
+            _io__raw_frame_msk_normal = KaitaiStream(BytesIO(self._raw_frame_msk_normal))
+            self.frame_msk_normal = Sh2.QWorddata(_io__raw_frame_msk_normal, self, self._root)
+            self._raw_gif_tag_msk_alpha = self._io.read_bytes(16)
+            _io__raw_gif_tag_msk_alpha = KaitaiStream(BytesIO(self._raw_gif_tag_msk_alpha))
+            self.gif_tag_msk_alpha = Sh2.QWorddata(_io__raw_gif_tag_msk_alpha, self, self._root)
+            self._raw_frame_msk_alpha = self._io.read_bytes(16)
+            _io__raw_frame_msk_alpha = KaitaiStream(BytesIO(self._raw_frame_msk_alpha))
+            self.frame_msk_alpha = Sh2.QWorddata(_io__raw_frame_msk_alpha, self, self._root)
+            self._raw_gif_tag_msk_z = self._io.read_bytes(16)
+            _io__raw_gif_tag_msk_z = KaitaiStream(BytesIO(self._raw_gif_tag_msk_z))
+            self.gif_tag_msk_z = Sh2.QWorddata(_io__raw_gif_tag_msk_z, self, self._root)
+            self._raw_msk_z = self._io.read_bytes(16)
+            _io__raw_msk_z = KaitaiStream(BytesIO(self._raw_msk_z))
+            self.msk_z = Sh2.QWorddata(_io__raw_msk_z, self, self._root)
+            self._raw_gif_tag_unmsk_z = self._io.read_bytes(16)
+            _io__raw_gif_tag_unmsk_z = KaitaiStream(BytesIO(self._raw_gif_tag_unmsk_z))
+            self.gif_tag_unmsk_z = Sh2.QWorddata(_io__raw_gif_tag_unmsk_z, self, self._root)
+            self._raw_unmsk_z = self._io.read_bytes(16)
+            _io__raw_unmsk_z = KaitaiStream(BytesIO(self._raw_unmsk_z))
+            self.unmsk_z = Sh2.QWorddata(_io__raw_unmsk_z, self, self._root)
+
+
+        def _fetch_instances(self):
+            pass
+            for i in range(len(self.world_screen)):
+                pass
+
+            for i in range(len(self.world_clip)):
+                pass
+
+            for i in range(len(self.clip_screen)):
+                pass
+
+            self.fog_d._fetch_instances()
+            self.rgbamax._fetch_instances()
+            self.phong_rgbamax._fetch_instances()
+            self.rgbamin._fetch_instances()
+            for i in range(len(self.local_screen)):
+                pass
+
+            for i in range(len(self.local_clip)):
+                pass
+
+            for i in range(len(self.light_vector0)):
+                pass
+
+            for i in range(len(self.light_color0)):
+                pass
+
+            for i in range(len(self.ambient_col)):
+                pass
+
+            for i in range(len(self.light_pam)):
+                pass
+                self.light_pam[i]._fetch_instances()
+
+            for i in range(len(self.light_pos)):
+                pass
+
+            self.gif_tag_msk_rgb._fetch_instances()
+            self.frame_msk_rgb._fetch_instances()
+            self.gif_tag_msk_normal._fetch_instances()
+            self.frame_msk_normal._fetch_instances()
+            self.gif_tag_msk_alpha._fetch_instances()
+            self.frame_msk_alpha._fetch_instances()
+            self.gif_tag_msk_z._fetch_instances()
+            self.msk_z._fetch_instances()
+            self.gif_tag_unmsk_z._fetch_instances()
+            self.unmsk_z._fetch_instances()
 
 
     class ShAnime3d(KaitaiStruct):

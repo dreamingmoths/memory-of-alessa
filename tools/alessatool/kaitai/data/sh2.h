@@ -49,6 +49,7 @@ NOTE: currently two lines in `sh2.py` need fixups after this last step as they u
 #include "Chacter/character.h"
 #include "Chacter/item_screen_obj.h"
 #include "Chacter/m3_angela.h"
+#include "Chacter/m3_maria_sub.h"
 #include "Chacter/m3_bgobj.h"
 #include "Chacter/m3_boat.h"
 #include "Chacter/m3_bos.h"

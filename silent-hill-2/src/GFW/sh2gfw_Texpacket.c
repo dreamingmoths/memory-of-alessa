@@ -169,3 +169,7 @@ INCLUDE_ASM("asm/nonmatchings/GFW/sh2gfw_Texpacket", SetTexture2table);
 INCLUDE_ASM("asm/nonmatchings/GFW/sh2gfw_Texpacket", sh2gfw_SetSlot2Tex);
 
 INCLUDE_ASM("asm/nonmatchings/GFW/sh2gfw_Texpacket", GetTexList_MinMark);
+
+INCLUDE_RODATA("asm/nonmatchings/GFW/sh2gfw_Texpacket", @90_0x0038F570);
+
+INCLUDE_RODATA("asm/nonmatchings/GFW/sh2gfw_Texpacket", @91_0x0038F5A0);
