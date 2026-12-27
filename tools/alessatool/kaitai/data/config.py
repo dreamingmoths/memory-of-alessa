@@ -224,6 +224,16 @@ SH2_DATA: DataTable = [
     SimpleData(name="cmb_check_1042",                       type="<44i",                               pattern=[11, 4]                ),
     StructData(name="fog_defset_data",                      type=Sh2.FogEnvData,                       count=1                        ),
     StructData(name="fog_demoenv_grave",                    type=Sh2.FogEnvData,                       count=1                        ),
+    StructData(name="pjames_anim", type=Sh2.AnimeInfo, count=34),
+    StructData(name="pjames_hg_anim", type=Sh2.AnimeInfo, count=11),
+    StructData(name="pjames_sg_anim", type=Sh2.AnimeInfo, count=17),
+    StructData(name="pjames_rg_anim", type=Sh2.AnimeInfo, count=5),
+    StructData(name="pjames_sp_anim", type=Sh2.AnimeInfo, count=17),
+    StructData(name="pjames_ka_anim", type=Sh2.AnimeInfo, count=33),
+    StructData(name="pjames_pi_anim", type=Sh2.AnimeInfo, count=33),
+    StructData(name="pjames_na_anim", type=Sh2.AnimeInfo, count=17),
+    StructData(name="pjames_cs_anim", type=Sh2.AnimeInfo, count=24),
+    StructData(name="pjames_demo_anim", type=Sh2.AnimeInfo, count=30),
 ]
 
 SH3_DATA: DataTable = [

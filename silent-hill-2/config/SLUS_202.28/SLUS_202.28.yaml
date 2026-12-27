@@ -882,8 +882,7 @@ segments:
       - { start: 0x0028b350,    type: rodata,     name: Chacter/m3_laura_rodata                          }
       - { start: 0x0028b570,    type: .rodata,    name: Chacter/m3_mkn                                   }
       - { start: 0x0028b780,    type: .rodata,    name: Chacter/m3_pap                                   }
-      - { start: 0x0028b940,    type: rodata,     name: Chacter/m3_play_anim_info                        }
-      - { start: 0x0028c3d0,    type: .rodata,    name: Chacter/m3_play                                  }
+      - { start: 0x0028b940,    type: .rodata,    name: Chacter/m3_play                                  }
       - { start: 0x0028c9d0,    type: .rodata,    name: Chacter/m3_play_2d                               }
       - { start: 0x0028cab0,    type: .rodata,    name: Chacter/m3_play_3d                               }
       - { start: 0x0028ccf0,    type: rodata,     name: Chacter/m3_red_rodata                            }

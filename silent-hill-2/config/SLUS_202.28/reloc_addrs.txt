@@ -2756,12 +2756,12 @@ rom:0x00F4AC reloc:MIPS_LO16                           symbol:sh2jms
 rom:0x00F4B8 reloc:MIPS_26                             symbol:shCharacterAnimeSpeedAddY_
 rom:0x00F534 reloc:MIPS_26                             symbol:PlayerCheckInit
 rom:0x00F560 reloc:MIPS_26                             symbol:PlayerGetStageAnime
-rom:0x00F570 reloc:MIPS_HI16           addend:+0xC     symbol:pjames_demo_anim_0x0038BB60
-rom:0x00F574 reloc:MIPS_LO16           addend:+0xC     symbol:pjames_demo_anim_0x0038BB60
+rom:0x00F570 reloc:MIPS_HI16           addend:+0xC     symbol:pjames_demo_anim
+rom:0x00F574 reloc:MIPS_LO16           addend:+0xC     symbol:pjames_demo_anim
 rom:0x00F58C reloc:MIPS_HI16           addend:+0xC     symbol:pjames_anim
 rom:0x00F590 reloc:MIPS_LO16           addend:+0xC     symbol:pjames_anim
-rom:0x00F59C reloc:MIPS_HI16           addend:+0xC     symbol:pjames_demo_anim_0x0038BB60
-rom:0x00F5A0 reloc:MIPS_LO16           addend:+0xC     symbol:pjames_demo_anim_0x0038BB60
+rom:0x00F59C reloc:MIPS_HI16           addend:+0xC     symbol:pjames_demo_anim
+rom:0x00F5A0 reloc:MIPS_LO16           addend:+0xC     symbol:pjames_demo_anim
 rom:0x00F5AC reloc:MIPS_26                             symbol:james_anim_set_all
 rom:0x00F5D8 reloc:MIPS_26                             symbol:shCharacterSetPosAfterDemo
 rom:0x00F5E8 reloc:MIPS_HI16           addend:+0x24    symbol:sh2jms
