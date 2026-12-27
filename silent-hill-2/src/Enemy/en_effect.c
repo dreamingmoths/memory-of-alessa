@@ -72,7 +72,7 @@ void enEfctInit(void) {
     spkAddressData(0, SCE_GS_TEX0_1);
     spkAddressData(0, SCE_GS_CLAMP_1);
     spkAddressData(SCE_GS_SET_ALPHA(0, 1, 0, 1, 0), SCE_GS_ALPHA_1);
-    spkAddressData(SCE_GS_SET_TEX1(1, 0, 1, 1, 0, 0, -1), SCE_GS_TEX1_1);
+    spkAddressData(SCE_GS_SET_TEX1(1, 0, SCE_GS_LINEAR, SCE_GS_LINEAR, 0, 0, -1), SCE_GS_TEX1_1);
     spkAddressData(SCE_GS_SET_ZBUF(917504 / 2048, SCE_GS_PSMZ16S, SCE_GS_TRUE), SCE_GS_ZBUF_1);
     spkCloseGiftagS();
     spkEndPacketS();
@@ -83,7 +83,7 @@ void enEfctInit(void) {
     spkAddressData(0, SCE_GS_TEX0_1);
     spkAddressData(0, SCE_GS_CLAMP_1);
     spkAddressData(SCE_GS_SET_ALPHA(0, 1, 0, 1, 0), SCE_GS_ALPHA_1);
-    spkAddressData(SCE_GS_SET_TEX1(1, 0, 1, 1, 0, 0, -1), SCE_GS_TEX1_1);
+    spkAddressData(SCE_GS_SET_TEX1(1, 0, SCE_GS_LINEAR, SCE_GS_LINEAR, 0, 0, -1), SCE_GS_TEX1_1);
     spkAddressData(SCE_GS_SET_ZBUF(917504 / 2048, SCE_GS_PSMZ16S, SCE_GS_TRUE), SCE_GS_ZBUF_1);
     spkCloseGiftagS();
     spkEndPacketS();
@@ -94,7 +94,7 @@ void enEfctInit(void) {
     spkAddressData(0, SCE_GS_TEX0_1);
     spkAddressData(0, SCE_GS_CLAMP_1);
     spkAddressData(SCE_GS_SET_ALPHA(0, 1, 0, 1, 0), SCE_GS_ALPHA_1);
-    spkAddressData(SCE_GS_SET_TEX1(1, 0, 1, 1, 0, 0, -1), SCE_GS_TEX1_1);
+    spkAddressData(SCE_GS_SET_TEX1(1, 0, SCE_GS_LINEAR, SCE_GS_LINEAR, 0, 0, -1), SCE_GS_TEX1_1);
     spkAddressData(SCE_GS_SET_ZBUF(917504 / 2048, SCE_GS_PSMZ16S, SCE_GS_TRUE), SCE_GS_ZBUF_1);
     spkCloseGiftagS();
     spkEndPacketS();
@@ -105,7 +105,7 @@ void enEfctInit(void) {
     spkAddressData(0, SCE_GS_TEX0_1);
     spkAddressData(0, SCE_GS_CLAMP_1);
     spkAddressData(SCE_GS_SET_ALPHA(0, 1, 0, 1, 0), SCE_GS_ALPHA_1);
-    spkAddressData(SCE_GS_SET_TEX1(1, 0, 1, 1, 0, 0, -1), SCE_GS_TEX1_1);
+    spkAddressData(SCE_GS_SET_TEX1(1, 0, SCE_GS_LINEAR, SCE_GS_LINEAR, 0, 0, -1), SCE_GS_TEX1_1);
     spkAddressData(SCE_GS_SET_ZBUF(917504 / 2048, SCE_GS_PSMZ16S, SCE_GS_TRUE), SCE_GS_ZBUF_1);
     spkCloseGiftagS();
     spkEndPacketS();

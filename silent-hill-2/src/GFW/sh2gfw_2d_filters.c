@@ -69,7 +69,7 @@ void sh2gfw_Copy_FrameToWork(Q_WORDDATA** ppqwd) {
     SET_ADDRESS_DATA(qwd, id, SCE_GS_ZBUF_1, SCE_GS_SET_ZBUF(448, SCE_GS_PSMZ16S, SCE_GS_TRUE));
     qwd[id].ui32[0] = SCE_GS_SET_FRAME(416, 1, SCE_GS_PSMCT32, 0); qwd[id].ui32[1] = 0; qwd[id++].ul64[1] = SCE_GS_FRAME_1;
     SET_ADDRESS_DATA(qwd, id, SCE_GS_TEX0_1, SCE_GS_SET_TEX0(sh2gfw_GetNowDispFBP(&shGs_AllEnv) << 5, 8, SCE_GS_PSMCT32, 9, 9, SCE_GS_TRUE /* rgba */, Env_ctl.CopyFilterColor.ui32[1], 0, 0, 0, 0, 0));
-    qwd[id].ul64[0] = SCE_GS_SET_TEX1(0, 0, 0, 0, 0, 0, 0); qwd[id++].ul64[1] = SCE_GS_TEX1_1;
+    qwd[id].ul64[0] = SCE_GS_SET_TEX1(0, 0, SCE_GS_NEAREST, SCE_GS_NEAREST, 0, 0, 0); qwd[id++].ul64[1] = SCE_GS_TEX1_1;
     SET_ADDRESS_DATA(qwd, id, SCE_GS_XYOFFSET_1, SH_GIF_PACK_XY(Q4(2016.0f), Q4(2016.0f)));
     
     SET_DMATAG(qwd, id, DMAcnt | 9, 0, SCE_VIF1_SET_NOP(0), SCE_VIF1_SET_DIRECT(9, 0));
@@ -181,7 +181,7 @@ void sh2gfw_Filter_Blur(Q_WORDDATA** ppqwd, u_int bl_ratio) {
     SET_ADDRESS_DATA(qwd, id, SCE_GS_TEST_1, SCE_GS_SET_TEST(SCE_GS_FALSE, SCE_GS_ALPHA_ALWAYS, 0, 0, 0, 1, SCE_GS_TRUE, SCE_GS_DEPTH_ALWAYS));
     SET_ADDRESS_DATA(qwd, id, SCE_GS_ZBUF_1, SCE_GS_SET_ZBUF(448, SCE_GS_PSMZ16S, SCE_GS_TRUE));
     qwd[id].ul64[1] = SCE_GS_TEX0_1; qwd[id++].ul64[0] = SCE_GS_SET_TEX0(sh2gfw_GetNowDispFBP(&shGs_AllEnv) << 5, 8, SCE_GS_PSMCT32, 9, 9, 0, 0, 0, 0, 0, 0, 0);
-    qwd[id].ul64[0] = SCE_GS_SET_TEX1(0, 0, 0, 0, 0, 0, 0); qwd[id++].ul64[1] = SCE_GS_TEX1_1;
+    qwd[id].ul64[0] = SCE_GS_SET_TEX1(0, 0, SCE_GS_NEAREST, SCE_GS_NEAREST, 0, 0, 0); qwd[id++].ul64[1] = SCE_GS_TEX1_1;
     SET_ADDRESS_DATA(qwd, id, SCE_GS_CLAMP_1, SCE_GS_SET_CLAMP(SCE_GS_CLAMP, SCE_GS_CLAMP, 0, 0, 0, 0));
     SET_ADDRESS_DATA(qwd, id, SCE_GS_ALPHA_1, SCE_GS_SET_ALPHA(SCE_GS_ALPHA_CS, SCE_GS_ALPHA_CD, SCE_GS_ALPHA_AS, SCE_GS_ALPHA_CD, 0));
     copy_drawenv_frame_mskalpha(qwd + id++, idd[shGs_AllEnv.loop3]);
@@ -212,7 +212,7 @@ void sh2gfw_Filter_Dark_Blur(Q_WORDDATA** ppqwd, u_int bl_ratio, u_int aref) {
     SET_ADDRESS_DATA(qwd, id, SCE_GS_TEST_1, SCE_GS_SET_TEST(SCE_GS_TRUE /* alpha test on! */, SCE_GS_ALPHA_LEQUAL, aref, 0, 0, SCE_GS_TRUE, SCE_GS_TRUE, SCE_GS_DEPTH_ALWAYS));
     SET_ADDRESS_DATA(qwd, id, SCE_GS_ZBUF_1, SCE_GS_SET_ZBUF(448, SCE_GS_PSMZ16S, SCE_GS_TRUE));
     SET_ADDRESS_DATA(qwd, id, SCE_GS_TEX0_1, SCE_GS_SET_TEX0(sh2gfw_GetNowDispFBP(&shGs_AllEnv) << 5, 8, SCE_GS_PSMCT32, 9, 9, SCE_GS_TRUE /* rgba */, 0, 0, 0, 0, 0, 0));
-    qwd[id].ul64[0] = SCE_GS_SET_TEX1(0, 0, 0, 0, 0, 0, 0); qwd[id++].ul64[1] = SCE_GS_TEX1_1;
+    qwd[id].ul64[0] = SCE_GS_SET_TEX1(0, 0, SCE_GS_NEAREST, SCE_GS_NEAREST, 0, 0, 0); qwd[id++].ul64[1] = SCE_GS_TEX1_1;
     SET_ADDRESS_DATA(qwd, id, SCE_GS_CLAMP_1, SCE_GS_SET_CLAMP(SCE_GS_CLAMP, SCE_GS_CLAMP, 0, 0, 0, 0));
     SET_ADDRESS_DATA(qwd, id, SCE_GS_ALPHA_1, SCE_GS_SET_ALPHA(0, 1, 2, 1, bl_ratio)); // 01 10 01 00
     copy_drawenv_frame_mskalpha(qwd + id++, idd[shGs_AllEnv.loop3]);
@@ -252,9 +252,9 @@ void sh2gfw_Filter_Glow_Blur(Q_WORDDATA** ppqwd, u_int aref, u_int bl_ratio, u_i
     SET_ADDRESS_DATA(qwd, id, SCE_GS_ZBUF_1, SCE_GS_SET_ZBUF(448, SCE_GS_PSMZ16S, SCE_GS_TRUE));
     SET_ADDRESS_DATA(qwd, id, SCE_GS_TEX0_1, SCE_GS_SET_TEX0(sh2gfw_GetNowDispFBP(&shGs_AllEnv) << 5, 8, SCE_GS_PSMCT32, 9, 9, SCE_GS_TRUE /* rgba */, 0, 0, 0, 0, 0, 0));
     if (pam) {
-        qwd[id].ul64[0] = SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0); qwd[id++].ul64[1] = SCE_GS_TEX1_1;
+        qwd[id].ul64[0] = SCE_GS_SET_TEX1(0, 0, SCE_GS_LINEAR, SCE_GS_LINEAR, 0, 0, 0); qwd[id++].ul64[1] = SCE_GS_TEX1_1;
     } else {
-        qwd[id].ul64[0] = SCE_GS_SET_TEX1(0, 0, 0, 0, 0, 0, 0); qwd[id++].ul64[1] = SCE_GS_TEX1_1;
+        qwd[id].ul64[0] = SCE_GS_SET_TEX1(0, 0, SCE_GS_NEAREST, SCE_GS_NEAREST, 0, 0, 0); qwd[id++].ul64[1] = SCE_GS_TEX1_1;
     }
     SET_ADDRESS_DATA(qwd, id, SCE_GS_CLAMP_1, SCE_GS_SET_CLAMP(SCE_GS_CLAMP, SCE_GS_CLAMP, 0, 0, 0, 0));
     SET_ADDRESS_DATA(qwd, id, SCE_GS_ALPHA_1, SCE_GS_SET_ALPHA(0, 1, 2, 1, bl_ratio)); // 01 10 01 00
@@ -443,7 +443,7 @@ void sh2gfw_FadeOut_Retain(Q_WORDDATA** ppqwd, int BorW) {
     
     
     
-    qwd[id].ul64[0] = SCE_GS_SET_TEX1(0, 0, 0, 0, 0, 0, 0); qwd[id++].ul64[1] = SCE_GS_TEX1_1;
+    qwd[id].ul64[0] = SCE_GS_SET_TEX1(0, 0, SCE_GS_NEAREST, SCE_GS_NEAREST, 0, 0, 0); qwd[id++].ul64[1] = SCE_GS_TEX1_1;
     
     
     
@@ -502,7 +502,7 @@ void sh2gfw_FadeOut_Retain(Q_WORDDATA** ppqwd, int BorW) {
     SET_QWORD_U32(qwd, id, pr, pg, pb, 128);
     SH_GIF_SET_XYZ(qwd, id, tx + Q4(2304.0f), ty + Q4(2304.0f), 1, SCE_GS_FALSE);
     qwd[id++] = shGs_AllEnv.DefaultEnv[2];
-    qwd[id].ul64[0] = SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0); qwd[id++].ul64[1] = SCE_GS_TEX1_1;
+    qwd[id].ul64[0] = SCE_GS_SET_TEX1(0, 0, SCE_GS_LINEAR, SCE_GS_LINEAR, 0, 0, 0); qwd[id++].ul64[1] = SCE_GS_TEX1_1;
 
     SET_DMA_RET(qwd + id); id++;
 
@@ -529,7 +529,7 @@ void sh2gfw_Filter_Retain(Q_WORDDATA** ppqwd) {
     SET_ADDRESS_DATA(qwd, id, SCE_GS_TEXFLUSH, 0);
     SET_ADDRESS_DATA(qwd, id, SCE_GS_TEST_1, SCE_GS_SET_TEST(SCE_GS_FALSE, SCE_GS_ALPHA_ALWAYS, 0, 0, 0, 1, SCE_GS_TRUE, SCE_GS_DEPTH_ALWAYS));
     SET_ADDRESS_DATA(qwd, id, SCE_GS_ZBUF_1, SCE_GS_SET_ZBUF(0xE0000 / 2048, SCE_GS_PSMZ16S, SCE_GS_TRUE));
-    qwd[id].ul64[0] = SCE_GS_SET_TEX1(0, 0, 0, 0, 0, 0, 0); qwd[id++].ul64[1] = SCE_GS_TEX1_1;
+    qwd[id].ul64[0] = SCE_GS_SET_TEX1(0, 0, SCE_GS_NEAREST, SCE_GS_NEAREST, 0, 0, 0); qwd[id++].ul64[1] = SCE_GS_TEX1_1;
     SET_ADDRESS_DATA(qwd, id, SCE_GS_TEX0_1, SCE_GS_SET_TEX0(sh2gfw_GetNowDispFBP(&shGs_AllEnv) << 5, 8, SCE_GS_PSMCT32, /* 512 */ 9, /* 512 */ 9, 1, SCE_GS_MODULATE, 0, SCE_GS_PSMCT32, 0, 0, 0));
     SET_ADDRESS_DATA(qwd, id, SCE_GS_ALPHA_1, SCE_GS_SET_ALPHA(SCE_GS_ALPHA_ZERO, SCE_GS_ALPHA_CS, SCE_GS_ALPHA_FIX, SCE_GS_ALPHA_CD, 128));
 
