@@ -18,462 +18,462 @@ static u_int Object_Draw(HH_Object_Flame_00* pThis, ImpactQueue_Element* pElemen
 
 #define STQ(x) ((x) / 2048.0f)
 
-static sceVu0FMATRIX _square_00_vertex_0x00376A10 = {
-    { STQ(-2048.0f), STQ(-4096.0f), 0.0f, 1.0f },
-    { STQ(-2048.0f), 0.0f, 0.0f, 1.0f },
-    { 1.0f, STQ(-4096.0f), 0.0f, 1.0f },
-    { 1.0f, 0.0f, 0.0f, 1.0f },
-};
-static sceVu0FMATRIX _square_stq_00_0x00376A50 = {
-    { 0.0f, 0.0f, 1.0f, 0.0f },
-    { 0.0f, STQ(508.0f), 1.0f, 0.0f },
-    { STQ(508.0f), 0.0f, 1.0f, 0.0f },
-    { STQ(508.0f), STQ(508.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_01_0x00376A90 = {
-    { 0.0f, STQ(512.0f), 1.0f, 0.0f },
-    { 0.0f, STQ(1020.0f), 1.0f, 0.0f },
-    { STQ(508.0f), STQ(512.0f), 1.0f, 0.0f },
-    { STQ(508.0f), STQ(1020.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_02_0x00376AD0 = {
-    { 0.0f, STQ(1024.0f), 1.0f, 0.0f },
-    { 0.0f, STQ(1532.0f), 1.0f, 0.0f },
-    { STQ(508.0f), STQ(1024.0f), 1.0f, 0.0f },
-    { STQ(508.0f), STQ(1532.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_03_0x00376B10 = {
-    { 0.0f, STQ(1536.0f), 1.0f, 0.0f },
-    { 0.0f, STQ(2044.0f), 1.0f, 0.0f },
-    { STQ(508.0f), STQ(1536.0f), 1.0f, 0.0f },
-    { STQ(508.0f), STQ(2044.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_10_0x00376B50 = {
-    { STQ(512.0f), 0.0f, 1.0f, 0.0f },
-    { STQ(512.0f), STQ(508.0f), 1.0f, 0.0f },
-    { STQ(1020.0f), 0.0f, 1.0f, 0.0f },
-    { STQ(1020.0f), STQ(508.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_11_0x00376B90 = {
-    { STQ(512.0f), STQ(512.0f), 1.0f, 0.0f },
-    { STQ(512.0f), STQ(1020.0f), 1.0f, 0.0f },
-    { STQ(1020.0f), STQ(512.0f), 1.0f, 0.0f },
-    { STQ(1020.0f), STQ(1020.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_12_0x00376BD0 = {
-    { STQ(512.0f), STQ(1024.0f), 1.0f, 0.0f },
-    { STQ(512.0f), STQ(1532.0f), 1.0f, 0.0f },
-    { STQ(1020.0f), STQ(1024.0f), 1.0f, 0.0f },
-    { STQ(1020.0f), STQ(1532.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_13_0x00376C10 = {
-    { STQ(512.0f), STQ(1536.0f), 1.0f, 0.0f },
-    { STQ(512.0f), STQ(2044.0f), 1.0f, 0.0f },
-    { STQ(1020.0f), STQ(1536.0f), 1.0f, 0.0f },
-    { STQ(1020.0f), STQ(2044.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_20_0x00376C50 = {
-    { STQ(1024.0f), 0.0f, 1.0f, 0.0f },
-    { STQ(1024.0f), STQ(508.0f), 1.0f, 0.0f },
-    { STQ(1532.0f), 0.0f, 1.0f, 0.0f },
-    { STQ(1532.0f), STQ(508.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_21_0x00376C90 = {
-    { STQ(1024.0f), STQ(512.0f), 1.0f, 0.0f },
-    { STQ(1024.0f), STQ(1020.0f), 1.0f, 0.0f },
-    { STQ(1532.0f), STQ(512.0f), 1.0f, 0.0f },
-    { STQ(1532.0f), STQ(1020.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_22_0x00376CD0 = {
-    { STQ(1024.0f), STQ(1024.0f), 1.0f, 0.0f },
-    { STQ(1024.0f), STQ(1532.0f), 1.0f, 0.0f },
-    { STQ(1532.0f), STQ(1024.0f), 1.0f, 0.0f },
-    { STQ(1532.0f), STQ(1532.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_23_0x00376D10 = {
-    { STQ(1024.0f), STQ(1536.0f), 1.0f, 0.0f },
-    { STQ(1024.0f), STQ(2044.0f), 1.0f, 0.0f },
-    { STQ(1532.0f), STQ(1536.0f), 1.0f, 0.0f },
-    { STQ(1532.0f), STQ(2044.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_30_0x00376D50 = {
-    { STQ(1536.0f), 0.0f, 1.0f, 0.0f },
-    { STQ(1536.0f), STQ(508.0f), 1.0f, 0.0f },
-    { STQ(2044.0f), 0.0f, 1.0f, 0.0f },
-    { STQ(2044.0f), STQ(508.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_31_0x00376D90 = {
-    { STQ(1536.0f), STQ(512.0f), 1.0f, 0.0f },
-    { STQ(1536.0f), STQ(1020.0f), 1.0f, 0.0f },
-    { STQ(2044.0f), STQ(512.0f), 1.0f, 0.0f },
-    { STQ(2044.0f), STQ(1020.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_32_0x00376DD0 = {
-    { STQ(1536.0f), STQ(1024.0f), 1.0f, 0.0f },
-    { STQ(1536.0f), STQ(1532.0f), 1.0f, 0.0f },
-    { STQ(2044.0f), STQ(1024.0f), 1.0f, 0.0f },
-    { STQ(2044.0f), STQ(1532.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_33_0x00376E10 = {
-    { STQ(1536.0f), STQ(1536.0f), 1.0f, 0.0f },
-    { STQ(1536.0f), STQ(2044.0f), 1.0f, 0.0f },
-    { STQ(2044.0f), STQ(1536.0f), 1.0f, 0.0f },
-    { STQ(2044.0f), STQ(2044.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_rev_00_0x00376E50 = {
-    { 0.0f, STQ(508.0f), 1.0f, 0.0f },
-    { 0.0f, 0.0f, 1.0f, 0.0f },
-    { STQ(508.0f), STQ(508.0f), 1.0f, 0.0f },
-    { STQ(508.0f), 0.0f, 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_rev_01_0x00376E90 = {
-    { 0.0f, STQ(1020.0f), 1.0f, 0.0f },
-    { 0.0f, STQ(512.0f), 1.0f, 0.0f },
-    { STQ(508.0f), STQ(1020.0f), 1.0f, 0.0f },
-    { STQ(508.0f), STQ(512.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_rev_02_0x00376ED0 = {
-    { 0.0f, STQ(1532.0f), 1.0f, 0.0f },
-    { 0.0f, STQ(1024.0f), 1.0f, 0.0f },
-    { STQ(508.0f), STQ(1532.0f), 1.0f, 0.0f },
-    { STQ(508.0f), STQ(1024.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_rev_03_0x00376F10 = {
-    { 0.0f, STQ(2044.0f), 1.0f, 0.0f },
-    { 0.0f, STQ(1536.0f), 1.0f, 0.0f },
-    { STQ(508.0f), STQ(2044.0f), 1.0f, 0.0f },
-    { STQ(508.0f), STQ(1536.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_rev_10_0x00376F50 = {
-    { STQ(512.0f), STQ(508.0f), 1.0f, 0.0f },
-    { STQ(512.0f), 0.0f, 1.0f, 0.0f },
-    { STQ(1020.0f), STQ(508.0f), 1.0f, 0.0f },
-    { STQ(1020.0f), 0.0f, 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_rev_11_0x00376F90 = {
-    { STQ(512.0f), STQ(1020.0f), 1.0f, 0.0f },
-    { STQ(512.0f), STQ(512.0f), 1.0f, 0.0f },
-    { STQ(1020.0f), STQ(1020.0f), 1.0f, 0.0f },
-    { STQ(1020.0f), STQ(512.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_rev_12_0x00376FD0 = {
-    { STQ(512.0f), STQ(1532.0f), 1.0f, 0.0f },
-    { STQ(512.0f), STQ(1024.0f), 1.0f, 0.0f },
-    { STQ(1020.0f), STQ(1532.0f), 1.0f, 0.0f },
-    { STQ(1020.0f), STQ(1024.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_rev_13_0x00377010 = {
-    { STQ(512.0f), STQ(2044.0f), 1.0f, 0.0f },
-    { STQ(512.0f), STQ(1536.0f), 1.0f, 0.0f },
-    { STQ(1020.0f), STQ(2044.0f), 1.0f, 0.0f },
-    { STQ(1020.0f), STQ(1536.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_rev_20_0x00377050 = {
-    { STQ(1024.0f), STQ(508.0f), 1.0f, 0.0f },
-    { STQ(1024.0f), 0.0f, 1.0f, 0.0f },
-    { STQ(1532.0f), STQ(508.0f), 1.0f, 0.0f },
-    { STQ(1532.0f), 0.0f, 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_rev_21_0x00377090 = {
-    { STQ(1024.0f), STQ(1020.0f), 1.0f, 0.0f },
-    { STQ(1024.0f), STQ(512.0f), 1.0f, 0.0f },
-    { STQ(1532.0f), STQ(1020.0f), 1.0f, 0.0f },
-    { STQ(1532.0f), STQ(512.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_rev_22_0x003770D0 = {
-    { STQ(1024.0f), STQ(1532.0f), 1.0f, 0.0f },
-    { STQ(1024.0f), STQ(1024.0f), 1.0f, 0.0f },
-    { STQ(1532.0f), STQ(1532.0f), 1.0f, 0.0f },
-    { STQ(1532.0f), STQ(1024.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_rev_23_0x00377110 = {
-    { STQ(1024.0f), STQ(2044.0f), 1.0f, 0.0f },
-    { STQ(1024.0f), STQ(1536.0f), 1.0f, 0.0f },
-    { STQ(1532.0f), STQ(2044.0f), 1.0f, 0.0f },
-    { STQ(1532.0f), STQ(1536.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_rev_30_0x00377150 = {
-    { STQ(1536.0f), STQ(508.0f), 1.0f, 0.0f },
-    { STQ(1536.0f), 0.0f, 1.0f, 0.0f },
-    { STQ(2044.0f), STQ(508.0f), 1.0f, 0.0f },
-    { STQ(2044.0f), 0.0f, 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_rev_31_0x00377190 = {
-    { STQ(1536.0f), STQ(1020.0f), 1.0f, 0.0f },
-    { STQ(1536.0f), STQ(512.0f), 1.0f, 0.0f },
-    { STQ(2044.0f), STQ(1020.0f), 1.0f, 0.0f },
-    { STQ(2044.0f), STQ(512.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_rev_32_0x003771D0 = {
-    { STQ(1536.0f), STQ(1532.0f), 1.0f, 0.0f },
-    { STQ(1536.0f), STQ(1024.0f), 1.0f, 0.0f },
-    { STQ(2044.0f), STQ(1532.0f), 1.0f, 0.0f },
-    { STQ(2044.0f), STQ(1024.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_rev_33_0x00377210 = {
-    { STQ(1536.0f), STQ(2044.0f), 1.0f, 0.0f },
-    { STQ(1536.0f), STQ(1536.0f), 1.0f, 0.0f },
-    { STQ(2044.0f), STQ(2044.0f), 1.0f, 0.0f },
-    { STQ(2044.0f), STQ(1536.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_lr_l_00_0x00377250 = {
-    { 0.0f, 0.0f, 1.0f, 0.0f },
-    { STQ(508.0f), 0.0f, 1.0f, 0.0f },
-    { 0.0f, STQ(508.0f), 1.0f, 0.0f },
-    { STQ(508.0f), STQ(508.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_lr_l_01_0x00377290 = {
-    { 0.0f, STQ(512.0f), 1.0f, 0.0f },
-    { STQ(508.0f), STQ(512.0f), 1.0f, 0.0f },
-    { 0.0f, STQ(1020.0f), 1.0f, 0.0f },
-    { STQ(508.0f), STQ(1020.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_lr_l_02_0x003772D0 = {
-    { 0.0f, STQ(1024.0f), 1.0f, 0.0f },
-    { STQ(508.0f), STQ(1024.0f), 1.0f, 0.0f },
-    { 0.0f, STQ(1532.0f), 1.0f, 0.0f },
-    { STQ(508.0f), STQ(1532.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_lr_l_03_0x00377310 = {
-    { 0.0f, STQ(1536.0f), 1.0f, 0.0f },
-    { STQ(508.0f), STQ(1536.0f), 1.0f, 0.0f },
-    { 0.0f, STQ(2044.0f), 1.0f, 0.0f },
-    { STQ(508.0f), STQ(2044.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_lr_l_10_0x00377350 = {
-    { STQ(512.0f), 0.0f, 1.0f, 0.0f },
-    { STQ(1020.0f), 0.0f, 1.0f, 0.0f },
-    { STQ(512.0f), STQ(508.0f), 1.0f, 0.0f },
-    { STQ(1020.0f), STQ(508.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_lr_l_11_0x00377390 = {
-    { STQ(512.0f), STQ(512.0f), 1.0f, 0.0f },
-    { STQ(1020.0f), STQ(512.0f), 1.0f, 0.0f },
-    { STQ(512.0f), STQ(1020.0f), 1.0f, 0.0f },
-    { STQ(1020.0f), STQ(1020.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_lr_l_12_0x003773D0 = {
-    { STQ(512.0f), STQ(1024.0f), 1.0f, 0.0f },
-    { STQ(1020.0f), STQ(1024.0f), 1.0f, 0.0f },
-    { STQ(512.0f), STQ(1532.0f), 1.0f, 0.0f },
-    { STQ(1020.0f), STQ(1532.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_lr_l_13_0x00377410 = {
-    { STQ(512.0f), STQ(1536.0f), 1.0f, 0.0f },
-    { STQ(1020.0f), STQ(1536.0f), 1.0f, 0.0f },
-    { STQ(512.0f), STQ(2044.0f), 1.0f, 0.0f },
-    { STQ(1020.0f), STQ(2044.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_lr_l_20_0x00377450 = {
-    { STQ(1024.0f), 0.0f, 1.0f, 0.0f },
-    { STQ(1532.0f), 0.0f, 1.0f, 0.0f },
-    { STQ(1024.0f), STQ(508.0f), 1.0f, 0.0f },
-    { STQ(1532.0f), STQ(508.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_lr_l_21_0x00377490 = {
-    { STQ(1024.0f), STQ(512.0f), 1.0f, 0.0f },
-    { STQ(1532.0f), STQ(512.0f), 1.0f, 0.0f },
-    { STQ(1024.0f), STQ(1020.0f), 1.0f, 0.0f },
-    { STQ(1532.0f), STQ(1020.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_lr_l_22_0x003774D0 = {
-    { STQ(1024.0f), STQ(1024.0f), 1.0f, 0.0f },
-    { STQ(1532.0f), STQ(1024.0f), 1.0f, 0.0f },
-    { STQ(1024.0f), STQ(1532.0f), 1.0f, 0.0f },
-    { STQ(1532.0f), STQ(1532.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_lr_l_23_0x00377510 = {
-    { STQ(1024.0f), STQ(1536.0f), 1.0f, 0.0f },
-    { STQ(1532.0f), STQ(1536.0f), 1.0f, 0.0f },
-    { STQ(1024.0f), STQ(2044.0f), 1.0f, 0.0f },
-    { STQ(1532.0f), STQ(2044.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_lr_l_30_0x00377550 = {
-    { STQ(1536.0f), 0.0f, 1.0f, 0.0f },
-    { STQ(2044.0f), 0.0f, 1.0f, 0.0f },
-    { STQ(1536.0f), STQ(508.0f), 1.0f, 0.0f },
-    { STQ(2044.0f), STQ(508.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_lr_l_31_0x00377590 = {
-    { STQ(1536.0f), STQ(512.0f), 1.0f, 0.0f },
-    { STQ(2044.0f), STQ(512.0f), 1.0f, 0.0f },
-    { STQ(1536.0f), STQ(1020.0f), 1.0f, 0.0f },
-    { STQ(2044.0f), STQ(1020.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_lr_l_32_0x003775D0 = {
-    { STQ(1536.0f), STQ(1024.0f), 1.0f, 0.0f },
-    { STQ(2044.0f), STQ(1024.0f), 1.0f, 0.0f },
-    { STQ(1536.0f), STQ(1532.0f), 1.0f, 0.0f },
-    { STQ(2044.0f), STQ(1532.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_lr_l_33_0x00377610 = {
-    { STQ(1536.0f), STQ(1536.0f), 1.0f, 0.0f },
-    { STQ(2044.0f), STQ(1536.0f), 1.0f, 0.0f },
-    { STQ(1536.0f), STQ(2044.0f), 1.0f, 0.0f },
-    { STQ(2044.0f), STQ(2044.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_lr_r_00_0x00377650 = {
-    { STQ(508.0f), STQ(508.0f), 1.0f, 0.0f },
-    { 0.0f, STQ(508.0f), 1.0f, 0.0f },
-    { STQ(508.0f), 0.0f, 1.0f, 0.0f },
-    { 0.0f, 0.0f, 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_lr_r_01_0x00377690 = {
-    { STQ(508.0f), STQ(1020.0f), 1.0f, 0.0f },
-    { 0.0f, STQ(1020.0f), 1.0f, 0.0f },
-    { STQ(508.0f), STQ(512.0f), 1.0f, 0.0f },
-    { 0.0f, STQ(512.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_lr_r_02_0x003776D0 = {
-    { STQ(508.0f), STQ(1532.0f), 1.0f, 0.0f },
-    { 0.0f, STQ(1532.0f), 1.0f, 0.0f },
-    { STQ(508.0f), STQ(1024.0f), 1.0f, 0.0f },
-    { 0.0f, STQ(1024.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_lr_r_03_0x00377710 = {
-    { STQ(508.0f), STQ(2044.0f), 1.0f, 0.0f },
-    { 0.0f, STQ(2044.0f), 1.0f, 0.0f },
-    { STQ(508.0f), STQ(1536.0f), 1.0f, 0.0f },
-    { 0.0f, STQ(1536.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_lr_r_10_0x00377750 = {
-    { STQ(1020.0f), STQ(508.0f), 1.0f, 0.0f },
-    { STQ(512.0f), STQ(508.0f), 1.0f, 0.0f },
-    { STQ(1020.0f), 0.0f, 1.0f, 0.0f },
-    { STQ(512.0f), 0.0f, 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_lr_r_11_0x00377790 = {
-    { STQ(1020.0f), STQ(1020.0f), 1.0f, 0.0f },
-    { STQ(512.0f), STQ(1020.0f), 1.0f, 0.0f },
-    { STQ(1020.0f), STQ(512.0f), 1.0f, 0.0f },
-    { STQ(512.0f), STQ(512.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_lr_r_12_0x003777D0 = {
-    { STQ(1020.0f), STQ(1532.0f), 1.0f, 0.0f },
-    { STQ(512.0f), STQ(1532.0f), 1.0f, 0.0f },
-    { STQ(1020.0f), STQ(1024.0f), 1.0f, 0.0f },
-    { STQ(512.0f), STQ(1024.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_lr_r_13_0x00377810 = {
-    { STQ(1020.0f), STQ(2044.0f), 1.0f, 0.0f },
-    { STQ(512.0f), STQ(2044.0f), 1.0f, 0.0f },
-    { STQ(1020.0f), STQ(1536.0f), 1.0f, 0.0f },
-    { STQ(512.0f), STQ(1536.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_lr_r_20_0x00377850 = {
-    { STQ(1532.0f), STQ(508.0f), 1.0f, 0.0f },
-    { STQ(1024.0f), STQ(508.0f), 1.0f, 0.0f },
-    { STQ(1532.0f), 0.0f, 1.0f, 0.0f },
-    { STQ(1024.0f), 0.0f, 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_lr_r_21_0x00377890 = {
-    { STQ(1532.0f), STQ(1020.0f), 1.0f, 0.0f },
-    { STQ(1024.0f), STQ(1020.0f), 1.0f, 0.0f },
-    { STQ(1532.0f), STQ(512.0f), 1.0f, 0.0f },
-    { STQ(1024.0f), STQ(512.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_lr_r_22_0x003778D0 = {
-    { STQ(1532.0f), STQ(1532.0f), 1.0f, 0.0f },
-    { STQ(1024.0f), STQ(1532.0f), 1.0f, 0.0f },
-    { STQ(1532.0f), STQ(1024.0f), 1.0f, 0.0f },
-    { STQ(1024.0f), STQ(1024.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_lr_r_23_0x00377910 = {
-    { STQ(1532.0f), STQ(2044.0f), 1.0f, 0.0f },
-    { STQ(1024.0f), STQ(2044.0f), 1.0f, 0.0f },
-    { STQ(1532.0f), STQ(1536.0f), 1.0f, 0.0f },
-    { STQ(1024.0f), STQ(1536.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_lr_r_30_0x00377950 = {
-    { STQ(2044.0f), STQ(508.0f), 1.0f, 0.0f },
-    { STQ(1536.0f), STQ(508.0f), 1.0f, 0.0f },
-    { STQ(2044.0f), 0.0f, 1.0f, 0.0f },
-    { STQ(1536.0f), 0.0f, 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_lr_r_31_0x00377990 = {
-    { STQ(2044.0f), STQ(1020.0f), 1.0f, 0.0f },
-    { STQ(1536.0f), STQ(1020.0f), 1.0f, 0.0f },
-    { STQ(2044.0f), STQ(512.0f), 1.0f, 0.0f },
-    { STQ(1536.0f), STQ(512.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_lr_r_32_0x003779D0 = {
-    { STQ(2044.0f), STQ(1532.0f), 1.0f, 0.0f },
-    { STQ(1536.0f), STQ(1532.0f), 1.0f, 0.0f },
-    { STQ(2044.0f), STQ(1024.0f), 1.0f, 0.0f },
-    { STQ(1536.0f), STQ(1024.0f), 1.0f, 0.0f },
-};
-static sceVu0FMATRIX _square_stq_lr_r_33_0x00377A10 = {
-    { STQ(2044.0f), STQ(2044.0f), 1.0f, 0.0f },
-    { STQ(1536.0f), STQ(2044.0f), 1.0f, 0.0f },
-    { STQ(2044.0f), STQ(1536.0f), 1.0f, 0.0f },
-    { STQ(1536.0f), STQ(1536.0f), 1.0f, 0.0f },
+static sceVu0FMATRIX _square_00_vertex = {
+    {-1.0f, -2.0f, 0.0f, 1.0f},
+    {-1.0f, 0.0f,  0.0f, 1.0f},
+    {1.0f,  -2.0f, 0.0f, 1.0f},
+    {1.0f,  0.0f,  0.0f, 1.0f},
+};
+static sceVu0FMATRIX _square_stq_00 = {
+    {0.0f,        0.0f,        1.0f, 0.0f},
+    {0.0f,        STQ(508.0f), 1.0f, 0.0f},
+    {STQ(508.0f), 0.0f,        1.0f, 0.0f},
+    {STQ(508.0f), STQ(508.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_01 = {
+    {0.0f,        STQ(512.0f),  1.0f, 0.0f},
+    {0.0f,        STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(508.0f), STQ(512.0f),  1.0f, 0.0f},
+    {STQ(508.0f), STQ(1020.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_02 = {
+    {0.0f,        STQ(1024.0f), 1.0f, 0.0f},
+    {0.0f,        STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(508.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(508.0f), STQ(1532.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_03 = {
+    {0.0f,        STQ(1536.0f), 1.0f, 0.0f},
+    {0.0f,        STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(508.0f), STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(508.0f), STQ(2044.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_10 = {
+    {STQ(512.0f),  0.0f,        1.0f, 0.0f},
+    {STQ(512.0f),  STQ(508.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), 0.0f,        1.0f, 0.0f},
+    {STQ(1020.0f), STQ(508.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_11 = {
+    {STQ(512.0f),  STQ(512.0f),  1.0f, 0.0f},
+    {STQ(512.0f),  STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), STQ(512.0f),  1.0f, 0.0f},
+    {STQ(1020.0f), STQ(1020.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_12 = {
+    {STQ(512.0f),  STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(512.0f),  STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), STQ(1532.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_13 = {
+    {STQ(512.0f),  STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(512.0f),  STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), STQ(2044.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_20 = {
+    {STQ(1024.0f), 0.0f,        1.0f, 0.0f},
+    {STQ(1024.0f), STQ(508.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), 0.0f,        1.0f, 0.0f},
+    {STQ(1532.0f), STQ(508.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_21 = {
+    {STQ(1024.0f), STQ(512.0f),  1.0f, 0.0f},
+    {STQ(1024.0f), STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), STQ(512.0f),  1.0f, 0.0f},
+    {STQ(1532.0f), STQ(1020.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_22 = {
+    {STQ(1024.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(1024.0f), STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), STQ(1532.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_23 = {
+    {STQ(1024.0f), STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(1024.0f), STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), STQ(2044.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_30 = {
+    {STQ(1536.0f), 0.0f,        1.0f, 0.0f},
+    {STQ(1536.0f), STQ(508.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), 0.0f,        1.0f, 0.0f},
+    {STQ(2044.0f), STQ(508.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_31 = {
+    {STQ(1536.0f), STQ(512.0f),  1.0f, 0.0f},
+    {STQ(1536.0f), STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), STQ(512.0f),  1.0f, 0.0f},
+    {STQ(2044.0f), STQ(1020.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_32 = {
+    {STQ(1536.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(1536.0f), STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), STQ(1532.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_33 = {
+    {STQ(1536.0f), STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(1536.0f), STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), STQ(2044.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_rev_00 = {
+    {0.0f,        STQ(508.0f), 1.0f, 0.0f},
+    {0.0f,        0.0f,        1.0f, 0.0f},
+    {STQ(508.0f), STQ(508.0f), 1.0f, 0.0f},
+    {STQ(508.0f), 0.0f,        1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_rev_01 = {
+    {0.0f,        STQ(1020.0f), 1.0f, 0.0f},
+    {0.0f,        STQ(512.0f),  1.0f, 0.0f},
+    {STQ(508.0f), STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(508.0f), STQ(512.0f),  1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_rev_02 = {
+    {0.0f,        STQ(1532.0f), 1.0f, 0.0f},
+    {0.0f,        STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(508.0f), STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(508.0f), STQ(1024.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_rev_03 = {
+    {0.0f,        STQ(2044.0f), 1.0f, 0.0f},
+    {0.0f,        STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(508.0f), STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(508.0f), STQ(1536.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_rev_10 = {
+    {STQ(512.0f),  STQ(508.0f), 1.0f, 0.0f},
+    {STQ(512.0f),  0.0f,        1.0f, 0.0f},
+    {STQ(1020.0f), STQ(508.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), 0.0f,        1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_rev_11 = {
+    {STQ(512.0f),  STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(512.0f),  STQ(512.0f),  1.0f, 0.0f},
+    {STQ(1020.0f), STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), STQ(512.0f),  1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_rev_12 = {
+    {STQ(512.0f),  STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(512.0f),  STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), STQ(1024.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_rev_13 = {
+    {STQ(512.0f),  STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(512.0f),  STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), STQ(1536.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_rev_20 = {
+    {STQ(1024.0f), STQ(508.0f), 1.0f, 0.0f},
+    {STQ(1024.0f), 0.0f,        1.0f, 0.0f},
+    {STQ(1532.0f), STQ(508.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), 0.0f,        1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_rev_21 = {
+    {STQ(1024.0f), STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(1024.0f), STQ(512.0f),  1.0f, 0.0f},
+    {STQ(1532.0f), STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), STQ(512.0f),  1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_rev_22 = {
+    {STQ(1024.0f), STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(1024.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), STQ(1024.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_rev_23 = {
+    {STQ(1024.0f), STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(1024.0f), STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), STQ(1536.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_rev_30 = {
+    {STQ(1536.0f), STQ(508.0f), 1.0f, 0.0f},
+    {STQ(1536.0f), 0.0f,        1.0f, 0.0f},
+    {STQ(2044.0f), STQ(508.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), 0.0f,        1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_rev_31 = {
+    {STQ(1536.0f), STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(1536.0f), STQ(512.0f),  1.0f, 0.0f},
+    {STQ(2044.0f), STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), STQ(512.0f),  1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_rev_32 = {
+    {STQ(1536.0f), STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(1536.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), STQ(1024.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_rev_33 = {
+    {STQ(1536.0f), STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(1536.0f), STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), STQ(1536.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_l_00 = {
+    {0.0f,        0.0f,        1.0f, 0.0f},
+    {STQ(508.0f), 0.0f,        1.0f, 0.0f},
+    {0.0f,        STQ(508.0f), 1.0f, 0.0f},
+    {STQ(508.0f), STQ(508.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_l_01 = {
+    {0.0f,        STQ(512.0f),  1.0f, 0.0f},
+    {STQ(508.0f), STQ(512.0f),  1.0f, 0.0f},
+    {0.0f,        STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(508.0f), STQ(1020.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_l_02 = {
+    {0.0f,        STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(508.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {0.0f,        STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(508.0f), STQ(1532.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_l_03 = {
+    {0.0f,        STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(508.0f), STQ(1536.0f), 1.0f, 0.0f},
+    {0.0f,        STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(508.0f), STQ(2044.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_l_10 = {
+    {STQ(512.0f),  0.0f,        1.0f, 0.0f},
+    {STQ(1020.0f), 0.0f,        1.0f, 0.0f},
+    {STQ(512.0f),  STQ(508.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), STQ(508.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_l_11 = {
+    {STQ(512.0f),  STQ(512.0f),  1.0f, 0.0f},
+    {STQ(1020.0f), STQ(512.0f),  1.0f, 0.0f},
+    {STQ(512.0f),  STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), STQ(1020.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_l_12 = {
+    {STQ(512.0f),  STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(512.0f),  STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), STQ(1532.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_l_13 = {
+    {STQ(512.0f),  STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(512.0f),  STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), STQ(2044.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_l_20 = {
+    {STQ(1024.0f), 0.0f,        1.0f, 0.0f},
+    {STQ(1532.0f), 0.0f,        1.0f, 0.0f},
+    {STQ(1024.0f), STQ(508.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), STQ(508.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_l_21 = {
+    {STQ(1024.0f), STQ(512.0f),  1.0f, 0.0f},
+    {STQ(1532.0f), STQ(512.0f),  1.0f, 0.0f},
+    {STQ(1024.0f), STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), STQ(1020.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_l_22 = {
+    {STQ(1024.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(1024.0f), STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), STQ(1532.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_l_23 = {
+    {STQ(1024.0f), STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(1024.0f), STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), STQ(2044.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_l_30 = {
+    {STQ(1536.0f), 0.0f,        1.0f, 0.0f},
+    {STQ(2044.0f), 0.0f,        1.0f, 0.0f},
+    {STQ(1536.0f), STQ(508.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), STQ(508.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_l_31 = {
+    {STQ(1536.0f), STQ(512.0f),  1.0f, 0.0f},
+    {STQ(2044.0f), STQ(512.0f),  1.0f, 0.0f},
+    {STQ(1536.0f), STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), STQ(1020.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_l_32 = {
+    {STQ(1536.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(1536.0f), STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), STQ(1532.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_l_33 = {
+    {STQ(1536.0f), STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(1536.0f), STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), STQ(2044.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_r_00 = {
+    {STQ(508.0f), STQ(508.0f), 1.0f, 0.0f},
+    {0.0f,        STQ(508.0f), 1.0f, 0.0f},
+    {STQ(508.0f), 0.0f,        1.0f, 0.0f},
+    {0.0f,        0.0f,        1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_r_01 = {
+    {STQ(508.0f), STQ(1020.0f), 1.0f, 0.0f},
+    {0.0f,        STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(508.0f), STQ(512.0f),  1.0f, 0.0f},
+    {0.0f,        STQ(512.0f),  1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_r_02 = {
+    {STQ(508.0f), STQ(1532.0f), 1.0f, 0.0f},
+    {0.0f,        STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(508.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {0.0f,        STQ(1024.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_r_03 = {
+    {STQ(508.0f), STQ(2044.0f), 1.0f, 0.0f},
+    {0.0f,        STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(508.0f), STQ(1536.0f), 1.0f, 0.0f},
+    {0.0f,        STQ(1536.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_r_10 = {
+    {STQ(1020.0f), STQ(508.0f), 1.0f, 0.0f},
+    {STQ(512.0f),  STQ(508.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), 0.0f,        1.0f, 0.0f},
+    {STQ(512.0f),  0.0f,        1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_r_11 = {
+    {STQ(1020.0f), STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(512.0f),  STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), STQ(512.0f),  1.0f, 0.0f},
+    {STQ(512.0f),  STQ(512.0f),  1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_r_12 = {
+    {STQ(1020.0f), STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(512.0f),  STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(512.0f),  STQ(1024.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_r_13 = {
+    {STQ(1020.0f), STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(512.0f),  STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(512.0f),  STQ(1536.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_r_20 = {
+    {STQ(1532.0f), STQ(508.0f), 1.0f, 0.0f},
+    {STQ(1024.0f), STQ(508.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), 0.0f,        1.0f, 0.0f},
+    {STQ(1024.0f), 0.0f,        1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_r_21 = {
+    {STQ(1532.0f), STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(1024.0f), STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), STQ(512.0f),  1.0f, 0.0f},
+    {STQ(1024.0f), STQ(512.0f),  1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_r_22 = {
+    {STQ(1532.0f), STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(1024.0f), STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(1024.0f), STQ(1024.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_r_23 = {
+    {STQ(1532.0f), STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(1024.0f), STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(1024.0f), STQ(1536.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_r_30 = {
+    {STQ(2044.0f), STQ(508.0f), 1.0f, 0.0f},
+    {STQ(1536.0f), STQ(508.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), 0.0f,        1.0f, 0.0f},
+    {STQ(1536.0f), 0.0f,        1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_r_31 = {
+    {STQ(2044.0f), STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(1536.0f), STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), STQ(512.0f),  1.0f, 0.0f},
+    {STQ(1536.0f), STQ(512.0f),  1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_r_32 = {
+    {STQ(2044.0f), STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(1536.0f), STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(1536.0f), STQ(1024.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_r_33 = {
+    {STQ(2044.0f), STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(1536.0f), STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(1536.0f), STQ(1536.0f), 1.0f, 0.0f},
 };
 
 static float (*_square_stq_list[64])[4] = {
-    _square_stq_00_0x00376A50,
-    _square_stq_01_0x00376A90,
-    _square_stq_02_0x00376AD0,
-    _square_stq_03_0x00376B10,
-    _square_stq_10_0x00376B50,
-    _square_stq_11_0x00376B90,
-    _square_stq_12_0x00376BD0,
-    _square_stq_13_0x00376C10,
-    _square_stq_20_0x00376C50,
-    _square_stq_21_0x00376C90,
-    _square_stq_22_0x00376CD0,
-    _square_stq_23_0x00376D10,
-    _square_stq_30_0x00376D50,
-    _square_stq_31_0x00376D90,
-    _square_stq_32_0x00376DD0,
-    _square_stq_33_0x00376E10,
-    _square_stq_rev_00_0x00376E50,
-    _square_stq_rev_01_0x00376E90,
-    _square_stq_rev_02_0x00376ED0,
-    _square_stq_rev_03_0x00376F10,
-    _square_stq_rev_10_0x00376F50,
-    _square_stq_rev_11_0x00376F90,
-    _square_stq_rev_12_0x00376FD0,
-    _square_stq_rev_13_0x00377010,
-    _square_stq_rev_20_0x00377050,
-    _square_stq_rev_21_0x00377090,
-    _square_stq_rev_22_0x003770D0,
-    _square_stq_rev_23_0x00377110,
-    _square_stq_rev_30_0x00377150,
-    _square_stq_rev_31_0x00377190,
-    _square_stq_rev_32_0x003771D0,
-    _square_stq_rev_33_0x00377210,
-    _square_stq_lr_l_00_0x00377250,
-    _square_stq_lr_l_01_0x00377290,
-    _square_stq_lr_l_02_0x003772D0,
-    _square_stq_lr_l_03_0x00377310,
-    _square_stq_lr_l_10_0x00377350,
-    _square_stq_lr_l_11_0x00377390,
-    _square_stq_lr_l_12_0x003773D0,
-    _square_stq_lr_l_13_0x00377410,
-    _square_stq_lr_l_20_0x00377450,
-    _square_stq_lr_l_21_0x00377490,
-    _square_stq_lr_l_22_0x003774D0,
-    _square_stq_lr_l_23_0x00377510,
-    _square_stq_lr_l_30_0x00377550,
-    _square_stq_lr_l_31_0x00377590,
-    _square_stq_lr_l_32_0x003775D0,
-    _square_stq_lr_l_33_0x00377610,
-    _square_stq_lr_r_00_0x00377650,
-    _square_stq_lr_r_01_0x00377690,
-    _square_stq_lr_r_02_0x003776D0,
-    _square_stq_lr_r_03_0x00377710,
-    _square_stq_lr_r_10_0x00377750,
-    _square_stq_lr_r_11_0x00377790,
-    _square_stq_lr_r_12_0x003777D0,
-    _square_stq_lr_r_13_0x00377810,
-    _square_stq_lr_r_20_0x00377850,
-    _square_stq_lr_r_21_0x00377890,
-    _square_stq_lr_r_22_0x003778D0,
-    _square_stq_lr_r_23_0x00377910,
-    _square_stq_lr_r_30_0x00377950,
-    _square_stq_lr_r_31_0x00377990,
-    _square_stq_lr_r_32_0x003779D0,
-    _square_stq_lr_r_33_0x00377A10
+    _square_stq_00,
+    _square_stq_01,
+    _square_stq_02,
+    _square_stq_03,
+    _square_stq_10,
+    _square_stq_11,
+    _square_stq_12,
+    _square_stq_13,
+    _square_stq_20,
+    _square_stq_21,
+    _square_stq_22,
+    _square_stq_23,
+    _square_stq_30,
+    _square_stq_31,
+    _square_stq_32,
+    _square_stq_33,
+    _square_stq_rev_00,
+    _square_stq_rev_01,
+    _square_stq_rev_02,
+    _square_stq_rev_03,
+    _square_stq_rev_10,
+    _square_stq_rev_11,
+    _square_stq_rev_12,
+    _square_stq_rev_13,
+    _square_stq_rev_20,
+    _square_stq_rev_21,
+    _square_stq_rev_22,
+    _square_stq_rev_23,
+    _square_stq_rev_30,
+    _square_stq_rev_31,
+    _square_stq_rev_32,
+    _square_stq_rev_33,
+    _square_stq_lr_l_00,
+    _square_stq_lr_l_01,
+    _square_stq_lr_l_02,
+    _square_stq_lr_l_03,
+    _square_stq_lr_l_10,
+    _square_stq_lr_l_11,
+    _square_stq_lr_l_12,
+    _square_stq_lr_l_13,
+    _square_stq_lr_l_20,
+    _square_stq_lr_l_21,
+    _square_stq_lr_l_22,
+    _square_stq_lr_l_23,
+    _square_stq_lr_l_30,
+    _square_stq_lr_l_31,
+    _square_stq_lr_l_32,
+    _square_stq_lr_l_33,
+    _square_stq_lr_r_00,
+    _square_stq_lr_r_01,
+    _square_stq_lr_r_02,
+    _square_stq_lr_r_03,
+    _square_stq_lr_r_10,
+    _square_stq_lr_r_11,
+    _square_stq_lr_r_12,
+    _square_stq_lr_r_13,
+    _square_stq_lr_r_20,
+    _square_stq_lr_r_21,
+    _square_stq_lr_r_22,
+    _square_stq_lr_r_23,
+    _square_stq_lr_r_30,
+    _square_stq_lr_r_31,
+    _square_stq_lr_r_32,
+    _square_stq_lr_r_33
 };
 
 static Flame_Initialize_Parameter _flame_init_parm_table[8] = {
@@ -724,7 +724,7 @@ static u_int Object_Draw(HH_Object_Flame_00* pThis, ImpactQueue_Element* pElemen
     u_int result = false; // r2
     Flame_Initialize_Parameter* pParmTable = &_flame_init_parm_table[pElement->Option.Int_Value[0]]; // @note not in dwarf!
     sceVif1Packet* pPk = HH_Vif1Packet_Current_Get(); // r17
-    sceVu0FVECTOR* pVertex = _square_00_vertex_0x00376A10[0]; // r18
+    sceVu0FVECTOR* pVertex = _square_00_vertex[0]; // r18
     sceVu0FMATRIX lwm; // r29+0x90
     sceVu0FMATRIX lsm; // r29+0xD0
     sceVu0FMATRIX _lsm; // r29+0x110

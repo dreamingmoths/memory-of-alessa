@@ -37,9 +37,9 @@ static u_int Object_Draw(HH_Object_Flame_03* pThis, ImpactQueue_Element* pElemen
 #define STQ(x) ((x) / 2048.0f)
 
 static sceVu0FMATRIX _square_00_vertex = {
-    {STQ(-2048.0f), STQ(-4096.0f), 0.0f, 1.0f},
-    {STQ(-2048.0f), 0.0f,          0.0f, 1.0f},
-    {1.0f,          STQ(-4096.0f), 0.0f, 1.0f},
+    {-1.0f,         -2.0f,         0.0f, 1.0f},
+    {-1.0f,         0.0f,          0.0f, 1.0f},
+    {1.0f,          -2.0f,         0.0f, 1.0f},
     {1.0f,          0.0f,          0.0f, 1.0f},
 };
 static sceVu0FMATRIX _square_stq_00 = {
