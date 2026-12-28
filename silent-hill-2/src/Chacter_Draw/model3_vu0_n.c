@@ -483,3 +483,17 @@ void DrawParts0(struct ktVif1Ot2* ot, Model* model, ModelWork* work) {
 }
 
 INCLUDE_ASM("asm/nonmatchings/Chacter_Draw/model3_vu0_n", Model3DrawVu0Parts);
+
+RODATA_PAD_TO(0x0038d8d0);
+
+INCLUDE_RODATA("asm/nonmatchings/Chacter_Draw/model3_vu0_n", @244);
+
+INCLUDE_RODATA("asm/nonmatchings/Chacter_Draw/model3_vu0_n", @245);
+
+INCLUDE_RODATA("asm/nonmatchings/Chacter_Draw/model3_vu0_n", @246);
+
+INCLUDE_RODATA("asm/nonmatchings/Chacter_Draw/model3_vu0_n", @247);
+
+INCLUDE_RODATA("asm/nonmatchings/Chacter_Draw/model3_vu0_n", @325);
+
+INCLUDE_RODATA("asm/nonmatchings/Chacter_Draw/model3_vu0_n", @326);

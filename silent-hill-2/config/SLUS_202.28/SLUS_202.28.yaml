@@ -894,7 +894,7 @@ segments:
       - { start: 0x0028ddd0,    type: .rodata,    name: Chacter/skelton                                  }
       - { start: 0x0028de10,    type: .rodata,    name: Chacter_Draw/clani                               }
       - { start: 0x0028dee0,    type: .rodata,    name: Chacter_Draw/light_n                             }
-      - { start: 0x0028dfd0,    type: rodata,     name: Chacter_Draw/model3_vu0_n_0x28dfd0               }
+      - { start: 0x0028dfd0,    type: .rodata,    name: Chacter_Draw/model3_vu0_n                        }
       - { start: 0x0028e0b0,    type: .rodata,    name: Chacter_Draw/model3_vu1_n                        }
       - { start: 0x0028e2c0,    type: .rodata,    name: Chacter_Draw/sh2gfw_CharacterOT                  }
       - { start: 0x0028e2e0,    type: .rodata,    name: Chacter_Draw/sh2gfw_model_light                  }
@@ -1272,8 +1272,7 @@ segments:
       - { vram:  0x011B67D0,    type: .bss,       name: GFW/sh2gfw_SemiTrans_FrameWork                   }
       - { vram:  0x011b6990,    type: .bss,       name: jump_menu                                        }
       - { vram:  0x011b69a0,    type: .bss,       name: DBG/dbflow                                       }
-      - { vram:  0x011b69e8,    type: bss,        name: bss_0x11b69e8                                    }
-      - { vram:  0x011b6a70,    type: .bss,       name: Item/otn_option                                  }
+      - { vram:  0x011b69e8,    type: .bss,       name: Item/otn_option                                  }
       - { vram:  0x011b6af0,    type: .bss,       name: Chacter/m3_play_common                           }
       - { vram:  0x011b6b00,    type: bss,        name: bss_0x11b6b00                                    }
       - { vram:  0x011b6e48,    type: .bss,       name: DBG/dbswitch                                     }
@@ -1307,7 +1306,7 @@ segments:
       - { vram:  0x011eb690,    type: .bss,       name: Effect2/hh_class_water_12                        }
       - { vram:  0x011eb710,    type: .bss,       name: Effect2/hh_class_water_13                        }
       - { vram:  0x011eb730,    type: .bss,       name: Effect2/hh_class_water_14                        }
-      - { vram:  0x011eb760,    type: bss,        name: Effect2/hh_class_water_15_0x11eb760              }
+      - { vram:  0x011eb760,    type: .bss,       name: Effect2/hh_class_water_15                        }
       - { vram:  0x011eb7d0,    type: .bss,       name: Effect2/hh_class_water_30                        }
       - { vram:  0x011eb830,    type: bss,        name: Effect2/hh_class_wrapper                         }
       - { vram:  0x011eb8f0,    type: .bss,       name: Effect2/hh_dbg_wrapper                           }

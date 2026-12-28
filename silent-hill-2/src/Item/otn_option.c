@@ -12,6 +12,7 @@
 #include "Font/dic.h"
 
 #include "sound/sh_sound.h"
+#include "Event/picture.h"
 #include "Item/otn_option.h"
 
 static struct /* @anon2 */ {
@@ -31,9 +32,10 @@ static struct /* @anon2 */ {
 
 extern u_short msg_buffer[32768]; // size: 0x10000, address: 0x11B7040
 
-extern char key_cur; // size: 0x1, address: 0x11B6A60
-extern char key_cur2; // size: 0x1, address: 0x11B6A58
-extern u_char key_rem[20]; // size: 0x14, address: 0x11B6A40
+s_char key_cur;
+s_char key_cur2;
+u_char key_rem[20];
+static PicDraw_Data i_pic;
 
 INCLUDE_ASM("asm/nonmatchings/Item/otn_option", option_main);
 
