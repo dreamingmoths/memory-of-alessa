@@ -347,8 +347,8 @@
 static int _blood_splash_02_list[1]             = {7};
 static int _blood_05_list[1]                    = {7};
 static int _fire_pheno_list[1]                  = {170};
-static int _glass_list_0x00370878[1]            = {138};
-static int _water_01_list_0x00370880[1]         = {99};
+static int _glass_list[1]                       = {138};
+static int _water_01_list[1]                    = {99};
 static int _water_03_list[1]                    = {128};
 static int _water_04_list[1]                    = {133};
 static int _water_06_list[1]                    = {122};
@@ -596,7 +596,7 @@ static int _boat_mask_list[1]                   = {14};
         /* .pFreeBlock_List = */ NULL,
     },
     /* .LinkList_Max = */ 1,
-    /* .pLinkList = */ _glass_list_0x00370878,
+    /* .pLinkList = */ _glass_list,
 },
 {
     /* .Existent = */ 0,
@@ -607,7 +607,7 @@ static int _boat_mask_list[1]                   = {14};
         /* .pFreeBlock_List = */ NULL,
     },
     /* .LinkList_Max = */ 1,
-    /* .pLinkList = */ _glass_list_0x00370878,
+    /* .pLinkList = */ _glass_list,
 },
 {
     /* .Existent = */ 2,
@@ -640,7 +640,7 @@ static int _boat_mask_list[1]                   = {14};
         /* .pFreeBlock_List = */ NULL,
     },
     /* .LinkList_Max = */ 1,
-    /* .pLinkList = */ _water_01_list_0x00370880,
+    /* .pLinkList = */ _water_01_list,
 },
 {
     /* .Existent = */ 0,

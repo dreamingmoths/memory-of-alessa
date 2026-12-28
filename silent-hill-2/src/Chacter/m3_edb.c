@@ -17,7 +17,7 @@ static void EnemyEDBFunction(SubCharacter* this);
 
 static int dedb_anime_adr_list[2] = {0, 197524};
 
-static const AnimeInfo edb_anim[22] = {
+const static AnimeInfo edb_anim[22] = {
     {
         /* .name  = */ 0,
         /* .frame = */ 0,
@@ -217,7 +217,7 @@ static const AnimeInfo edb_anim[22] = {
         /* .pad   = */ 0,
     }
 };
-static const AnimeInfo d_edb_anim[2] = {
+const static AnimeInfo d_edb_anim[2] = {
     {0}, 
     {
         /* .name  = */ EDB_DRAMA_ANIM(1),

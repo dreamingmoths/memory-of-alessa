@@ -8,7 +8,7 @@
 static int EnemySCUInit(SubCharacter* scp);
 static void EnemySCUFunction(SubCharacter* this);
 
-static const AnimeInfo scu_anim[] = {
+const static AnimeInfo scu_anim[] = {
     {
         /* .name = */ 0,
         /* .frame = */ 0,
@@ -335,7 +335,7 @@ static const AnimeInfo scu_anim[] = {
     }
 };
 
-static const AnimeInfo d_scu_anim[] = {
+const static AnimeInfo d_scu_anim[] = {
     {
         /* .name = */ 0,
         /* .frame = */ 0,

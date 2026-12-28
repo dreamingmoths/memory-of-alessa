@@ -1,6 +1,6 @@
 #include "Chacter/character.h"
 
-static const AnimeInfo d_mar_anim[] = {
+const static AnimeInfo d_mar_anim[] = {
     {
         /* .name  = */ 0,
         /* .frame = */ 0,

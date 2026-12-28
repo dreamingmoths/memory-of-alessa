@@ -523,7 +523,7 @@ int LightNValidParallelMatrices(void) {
     return (light_work.n_valid_parallels + 3) / 4;
 }
 
-static const char N_LESS_THAN_2_STR[] = "n < 2";
+const static char N_LESS_THAN_2_STR[] = "n < 2";
 // @hack: rodata is out of order. @todo(keep_section): fix when dead code elimination for sh2 is restored.
 #define ASSERT_N_LESS_THAN_2_ON_LINE(line) \
 do { \

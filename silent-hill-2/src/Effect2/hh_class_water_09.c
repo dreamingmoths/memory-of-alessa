@@ -11,15 +11,15 @@
 
 #pragma divbyzerocheck off
 
-static u_int _area00_view_list_0x00375800[3] = {0, 1, 2};
-static u_int _area01_view_list_0x00375810[3] = {0, 1, 2};
-static u_int _area02_view_list_0x00375820[3] = {0, 1, 2};
+static u_int _area00_view_list[3] = {0, 1, 2};
+static u_int _area01_view_list[3] = {0, 1, 2};
+static u_int _area02_view_list[3] = {0, 1, 2};
 
-static WaveArea_Infomeation _Area_Info_List_0x00375830[3] = {
+static WaveArea_Infomeation _Area_Info_List[3] = {
     {/* .World_Location = */ {19500.0f, -180.0f, -58700.0f, 1.0f},
      /* .Grid_WH = */ {1600.0f, 0.0f, 5000.0f, 200.0f},
      /* .Grid_Index = */ {8, 25},
-     /* .pViewArea_List = */ &_area00_view_list_0x00375800,
+     /* .pViewArea_List = */ &_area00_view_list,
      /* .ViewArea_List_Max = */ 3,
      /* .pGrid_Y_Value = */ NULL,
      /* .Specular_BaseRGBA = */ {0.0f, 0.0f, 0.0f, 0.0f},
@@ -30,7 +30,7 @@ static WaveArea_Infomeation _Area_Info_List_0x00375830[3] = {
     {/* .World_Location = */ {19500.0f, -180.0f, -60100.0f, 1.0f},
      /* .Grid_WH = */ {4000.0f, 0.0f, 1600.0f, 200.0f},
      /* .Grid_Index = */ {20, 8},
-     /* .pViewArea_List = */ &_area01_view_list_0x00375810,
+     /* .pViewArea_List = */ &_area01_view_list,
      /* .ViewArea_List_Max = */ 3,
      /* .pGrid_Y_Value = */ NULL,
      /* .Specular_BaseRGBA = */ {0.0f, 0.0f, 0.0f, 0.0f},
@@ -41,7 +41,7 @@ static WaveArea_Infomeation _Area_Info_List_0x00375830[3] = {
     {/* .World_Location = */ {21900.0f, -180.0f, -62900.0f, 1.0f},
      /* .Grid_WH = */ {1600.0f, 0.0f, 3000.0f, 200.0f},
      /* .Grid_Index = */ {8, 15},
-     /* .pViewArea_List = */ &_area02_view_list_0x00375820,
+     /* .pViewArea_List = */ &_area02_view_list,
      /* .ViewArea_List_Max = */ 3,
      /* .pGrid_Y_Value = */ NULL,
      /* .Specular_BaseRGBA = */ {0.0f, 0.0f, 0.0f, 0.0f},
@@ -50,7 +50,7 @@ static WaveArea_Infomeation _Area_Info_List_0x00375830[3] = {
      /* .Light_BaseRGBA = */ {0.0f, 0.0f, 0.0f, 0.0f},
      /* .pST_Defference = */ NULL}};
 
-static WaveArea_GridLink_Infomeation _area00_01_grid_link_list_0x003759E0[1] = {
+static WaveArea_GridLink_Infomeation _area00_01_grid_link_list[1] = {
     {/* .pGrid_Y_Value_Link = */ {NULL, NULL},
      /* .Vertical_Horizontal_Flag = */ 1,
      /* .Length = */ 8,
@@ -58,7 +58,7 @@ static WaveArea_GridLink_Infomeation _area00_01_grid_link_list_0x003759E0[1] = {
      /* .X_Index_Start = */ {0, 0},
      /* .Z_Index_Start = */ {0, 7}}};
 
-static WaveArea_GridLink_Infomeation _area01_02_grid_link_list_0x00375A10[1] = {
+static WaveArea_GridLink_Infomeation _area01_02_grid_link_list[1] = {
     {/* .pGrid_Y_Value_Link = */ {NULL, NULL},
      /* .Vertical_Horizontal_Flag = */ 1,
      /* .Length = */ 8,
@@ -95,12 +95,12 @@ static u_int Object_Initialize(HH_Object_Water_09* pThis /* r16 */) {
 
     for (i = 0; i < HH_WATER_09_TABLE_MAX; i++) {
         pThis->Area_WavePostTime[i] = 0.0f;
-        _Area_Info_List_0x00375830[i].pGrid_Y_Value = pThis->pArea_Grid_Y_Value_Table[i];
+        _Area_Info_List[i].pGrid_Y_Value = pThis->pArea_Grid_Y_Value_Table[i];
     }
 
-    _area00_01_grid_link_list_0x003759E0->pGrid_Y_Value_Link[0] = pThis->Area00_Grid_Y_Value;
-    _area00_01_grid_link_list_0x003759E0->pGrid_Y_Value_Link[1] = _area01_02_grid_link_list_0x00375A10->pGrid_Y_Value_Link[0] = pThis->Area01_Grid_Y_Value;
-    _area01_02_grid_link_list_0x00375A10->pGrid_Y_Value_Link[1] = pThis->Area02_Grid_Y_Value;
+    _area00_01_grid_link_list->pGrid_Y_Value_Link[0] = pThis->Area00_Grid_Y_Value;
+    _area00_01_grid_link_list->pGrid_Y_Value_Link[1] = _area01_02_grid_link_list->pGrid_Y_Value_Link[0] = pThis->Area01_Grid_Y_Value;
+    _area01_02_grid_link_list->pGrid_Y_Value_Link[1] = pThis->Area02_Grid_Y_Value;
 
     return result;
 }
@@ -437,18 +437,18 @@ u_int HH_Class_Water_09(void* pBlock /* r2 */, ImpactQueue_Element* pElement /* 
             pThis->ST_Defference[0] = ((add_move_176 + (center_177 + (base_move_175 * HH_MathWrapper_Cosf(rad))) / 512.0f));
             pThis->ST_Defference[1] = ((add_move_176 + (center_177 + (base_move_175 * HH_MathWrapper_Sinf(rad))) / 512.0f));
             HH_ClassWrapper_JMS_WorldPosition_Get(pos);
-            area = HH_Class_WaterCommon_WaveArea_CurrentArea_Search(pos, _Area_Info_List_0x00375830, HH_WATER_09_TABLE_MAX);
+            area = HH_Class_WaterCommon_WaveArea_CurrentArea_Search(pos, _Area_Info_List, HH_WATER_09_TABLE_MAX);
             HH_Class_WaterCommon_Area_Enable_Table_Clear(pThis->Area_Enable_Table, HH_WATER_09_TABLE_MAX);
             if (area != -1) {
-                HH_Class_WaterCommon_Area_Enable_Manager(pThis->Area_Enable_Table, _Area_Info_List_0x00375830, HH_WATER_09_TABLE_MAX, area);
+                HH_Class_WaterCommon_Area_Enable_Manager(pThis->Area_Enable_Table, _Area_Info_List, HH_WATER_09_TABLE_MAX, area);
             }
             if (pElement->Option.Int_Value[0] != 0) {
-                area = HH_Class_WaterCommon_WaveArea_CurrentArea_Search(pElement->Option.Vector[0], _Area_Info_List_0x00375830, HH_WATER_09_TABLE_MAX);
+                area = HH_Class_WaterCommon_WaveArea_CurrentArea_Search(pElement->Option.Vector[0], _Area_Info_List, HH_WATER_09_TABLE_MAX);
                 if (area != -1) {
                     Wave_Element wave_element;
                     u_int x;
                     u_int z;
-                    CurrentPosition_AreaIndex_Calculator(pElement, &_Area_Info_List_0x00375830[area], &x, &z);
+                    CurrentPosition_AreaIndex_Calculator(pElement, &_Area_Info_List[area], &x, &z);
                     wave_element.Enable = 1;
                     wave_element.Area = area;
                     wave_element.Impact_Grid_Index[0] = x;
@@ -468,7 +468,7 @@ u_int HH_Class_Water_09(void* pBlock /* r2 */, ImpactQueue_Element* pElement /* 
                 for (i = 0; i < HH_WATER_09_TABLE_MAX; i++) {
                     if (pThis->Area_Enable_Table[i])
                         if ((pThis->Timer - pThis->Area_WavePostTime[i] > _interval_190_0x00375B28)) {
-                            WaveArea_Infomeation* pInfo = &_Area_Info_List_0x00375830[i];
+                            WaveArea_Infomeation* pInfo = &_Area_Info_List[i];
                             Wave_Element wave_element;
                             u_int x = rand() % pInfo->Grid_Index[0];
                             u_int z = rand() % pInfo->Grid_Index[1];
@@ -502,14 +502,14 @@ u_int HH_Class_Water_09(void* pBlock /* r2 */, ImpactQueue_Element* pElement /* 
                 u_int i;
                 for (i = 0; i < HH_WATER_09_TABLE_MAX; i++) {
                     if (pThis->Area_Enable_Table[i] != 0) {
-                        HH_Class_WaterCommon_WaveArea_Calculator(&_Area_Info_List_0x00375830[i], pThis->Wave_Info, 0x14, i);
+                        HH_Class_WaterCommon_WaveArea_Calculator(&_Area_Info_List[i], pThis->Wave_Info, 0x14, i);
                     }
                 }
-                HH_Class_WaterCommon_WaveArea_GridLink_Y_Value_Calculator(_area00_01_grid_link_list_0x003759E0);
-                HH_Class_WaterCommon_WaveArea_GridLink_Y_Value_Calculator(_area01_02_grid_link_list_0x00375A10);
+                HH_Class_WaterCommon_WaveArea_GridLink_Y_Value_Calculator(_area00_01_grid_link_list);
+                HH_Class_WaterCommon_WaveArea_GridLink_Y_Value_Calculator(_area01_02_grid_link_list);
                 for (i = 0; i < HH_WATER_09_TABLE_MAX; i++) {
                     if (pThis->Area_Enable_Table[i] != 0) {
-                        WaveArea_Infomeation* pInfo = _Area_Info_List_0x00375830;
+                        WaveArea_Infomeation* pInfo = _Area_Info_List;
                         WaveArea_Infomeation* pArea_Info = &pInfo[i];
                         Object_Draw(pThis, pThis->pArea_Grid_Y_Value_Table[i], pArea_Info->World_Location, pArea_Info->Grid_Index[0], pArea_Info->Grid_Index[1]);
                     }
