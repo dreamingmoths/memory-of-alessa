@@ -2685,6 +2685,37 @@ types:
       - id: rot
         type: vector4
 
+  maria_sound_info:
+    seq:
+      - id: vol
+        type: f4
+
+      - id: frame
+        type: s1
+
+      - id: domain
+        type: s1
+
+      - size: 2
+
+  maria_appear_point:
+    seq:
+      - id: room_name_prev
+        type: s2
+
+      - id: room_name_now
+        type: s2
+
+      - id: active_type
+        type: s4
+
+      - size: 8
+
+      - id: pos
+        type: f4
+        repeat: expr
+        repeat-expr: 4
+
   sh_in_area:
     seq:
       - id: look_on
@@ -5714,6 +5745,150 @@ types:
 
       - size: 12
 
+  sh2gfw_vif1_pkbuf:
+    seq:
+      - id: pk_top
+        type: pointer('data')
+
+      - id: p_tail
+        type: pointer('q_worddata')
+
+      - id: initflg
+        type: s4
+
+      - id: count
+        type: s4
+
+  sh2_semi_trans_triangle:
+    seq:
+      - id: giftag
+        type: q_worddata
+        size: 16
+
+      - id: tex0
+        type: q_worddata
+        size: 16
+
+      - id: alpha
+        type: q_worddata
+        size: 16
+
+      - id: color_0
+        type: q_worddata
+        size: 16
+
+      - id: st_0
+        type: q_worddata
+        size: 16
+
+      - id: xyzf2_0
+        type: q_worddata
+        size: 16
+
+      - id: color_1
+        type: q_worddata
+        size: 16
+
+      - id: st_1
+        type: q_worddata
+        size: 16
+
+      - id: xyzf2_1
+        type: q_worddata
+        size: 16
+
+      - id: color_2
+        type: q_worddata
+        size: 16
+
+      - id: st_2
+        type: q_worddata
+        size: 16
+
+      - id: xyzf2_2
+        type: q_worddata
+        size: 16
+
+  sh2_no_sort_header:
+    seq:
+      - id: dmacnt_all
+        type: q_worddata
+        size: 16
+
+      - id: giftag_reg
+        type: q_worddata
+        size: 16
+
+      - id: tex0
+        type: q_worddata
+        size: 16
+
+      - id: alpha
+        type: q_worddata
+        size: 16
+
+      - id: test
+        type: q_worddata
+        size: 16
+
+      - id: zbuf
+        type: q_worddata
+        size: 16
+
+      - id: giftag_prim
+        type: q_worddata
+        size: 16
+
+  semi_trans_spr_work:
+    seq:
+      - id: info
+        type: q_worddata
+        size: 16
+
+      - id: v_num
+        type: s4
+
+      - id: pad0
+        type: s4
+
+      - id: pad1
+        type: s4
+
+      - id: pad2
+        type: s4
+
+      - id: sstg
+        type: sh2_semi_trans_triangle
+        repeat: expr
+        repeat-expr: 2
+
+      - id: nsh
+        type: sh2_no_sort_header
+        repeat: expr
+        repeat-expr: 2
+
+  sh2gfw_vu0_trans_man:
+    seq:
+      - id: qkick
+        type: s4
+
+      - id: qtail
+        type: s4
+
+      - id: qaddr
+        type: pointer('data')
+
+      - id: qbase
+        type: pointer('data')
+
+      - id: qinfo
+        type: pointer('data')
+
+      - id: tsleng
+        type: s4
+        repeat: expr
+        repeat-expr: 2
+
   sh2gfw_area_head:
     seq:
       - id: area_id
@@ -5837,41 +6012,6 @@ types:
         type: u1
         repeat: expr
         repeat-expr: 16
-
-  sh2gfw_giftag_head:
-    seq:
-      - id: gsregs_amount
-        type: u2
-
-      - id: trans_flg
-        type: u1
-
-      - id: eop_flg
-        type: u1
-
-      - id: to_next_gifhead
-        type: u4
-
-      - id: id
-        type: u2
-
-      - id: tcc
-        type: u1
-
-      - id: tfx
-        type: u1
-
-      - id: abe
-        type: u1
-
-      - id: pad1
-        type: u1
-
-      - id: pad2
-        type: u1
-
-      - id: pad3
-        type: u1
 
   sh2gfw_tex_head:
     seq:
@@ -6422,6 +6562,275 @@ types:
         type: micro_frame_data
         repeat: expr
         repeat-expr: 32
+
+  check_draw_chara_work:
+    seq:
+      - id: camera_pos
+        type: f4
+        repeat: expr
+        repeat-expr: 4
+
+      - id: camera_dir
+        type: f4
+        repeat: expr
+        repeat-expr: 4
+
+      - id: farz
+        type: f4
+
+      - id: scz
+        type: f4
+
+      - id: hsx
+        type: f4
+
+      - id: clip_cs
+        type: f4
+
+  sh2gfw_chara_sync_cid:
+    seq:
+      - id: page_id
+        type: s4
+
+      - id: counter
+        type: s4
+
+      - id: sync_cid
+        type: s4
+        repeat: expr
+        repeat-expr: 2
+
+  light_env:
+    seq:
+      - id: light_vect
+        type: f4
+        repeat: expr
+        repeat-expr: 16
+
+      - id: light_col
+        type: f4
+        repeat: expr
+        repeat-expr: 16
+
+      - id: light_amb
+        type: f4
+        repeat: expr
+        repeat-expr: 4
+
+      - id: light_pam
+        type: f4
+        repeat: expr
+        repeat-expr: 8
+
+      - id: light_pos1
+        type: q_worddata
+        size: 16
+
+      - id: vertex_ambient
+        type: q_worddata
+        size: 16
+
+      - id: base_vertex_color
+        type: q_worddata
+        size: 16
+
+      - id: base_ambient
+        type: q_worddata
+        size: 16
+
+      - id: alpha_clear
+        type: q_worddata
+        size: 16
+
+      - id: light_real_pos
+        type: f4
+        repeat: expr
+        repeat-expr: 4
+
+      - id: light_real_dir
+        type: f4
+        repeat: expr
+        repeat-expr: 4
+
+      - id: light_type_buf
+        type: u4
+
+      - id: light_type_now
+        type: u4
+
+      - id: pad1
+        type: u4
+
+      - id: pad2
+        type: u4
+
+  sh2gfw_vu_parms:
+    seq:
+      - id: world_screen
+        type: f4
+        repeat: expr
+        repeat-expr: 16
+
+      - id: world_clip
+        type: f4
+        repeat: expr
+        repeat-expr: 16
+
+      - id: clip_screen
+        type: f4
+        repeat: expr
+        repeat-expr: 16
+
+      - id: fog_d
+        type: q_worddata
+        size: 16
+
+      - id: rgbamax
+        type: q_worddata
+        size: 16
+
+      - id: phong_rgbamax
+        type: q_worddata
+        size: 16
+
+      - id: rgbamin
+        type: q_worddata
+        size: 16
+
+      - id: local_screen
+        type: f4
+        repeat: expr
+        repeat-expr: 16
+
+      - id: local_clip
+        type: f4
+        repeat: expr
+        repeat-expr: 16
+
+      - id: light_vector0
+        type: f4
+        repeat: expr
+        repeat-expr: 16
+
+      - id: light_color0
+        type: f4
+        repeat: expr
+        repeat-expr: 16
+
+      - id: ambient_col
+        type: f4
+        repeat: expr
+        repeat-expr: 4
+
+      - id: light_pam
+        type: q_worddata
+        repeat: expr
+        repeat-expr: 2
+
+      - id: light_pos
+        type: f4
+        repeat: expr
+        repeat-expr: 16
+
+      - id: gif_tag_msk_rgb
+        type: q_worddata
+        size: 16
+
+      - id: frame_msk_rgb
+        type: q_worddata
+        size: 16
+
+      - id: gif_tag_msk_normal
+        type: q_worddata
+        size: 16
+
+      - id: frame_msk_normal
+        type: q_worddata
+        size: 16
+
+      - id: gif_tag_msk_alpha
+        type: q_worddata
+        size: 16
+
+      - id: frame_msk_alpha
+        type: q_worddata
+        size: 16
+
+      - id: gif_tag_msk_z
+        type: q_worddata
+        size: 16
+
+      - id: msk_z
+        type: q_worddata
+        size: 16
+
+      - id: gif_tag_unmsk_z
+        type: q_worddata
+        size: 16
+
+      - id: unmsk_z
+        type: q_worddata
+        size: 16
+
+  sh2gfw_giftag_head:
+    seq:
+      - id: gsregs_amount
+        type: u2
+
+      - id: trans_flg
+        type: u1
+
+      - id: eop_flg
+        type: u1
+
+      - id: to_next_gifhead
+        type: u4
+
+      - id: id
+        type: u2
+
+      - id: tcc
+        type: u1
+
+      - id: tfx
+        type: u1
+
+      - id: abe
+        type: u1
+
+      - id: pad1
+        type: u1
+
+      - id: pad2
+        type: u1
+
+      - id: pad3
+        type: u1
+
+  sh2gfw_vu_head:
+    seq:
+      - id: vuparm
+        type: u2
+        repeat: expr
+        repeat-expr: 10
+
+      - id: vukind
+        type: u1
+
+      - id: vuamount
+        type: u1
+
+      - id: eop_flg
+        type: u1
+
+      - id: padc
+        type: u1
+
+      - id: vupartsize
+        type: u4
+
+      - id: to_next_vupart
+        type: u4
 
   pic_draw_data:
     seq:
@@ -7303,6 +7712,23 @@ types:
 
       - id: expand
         type: f4
+
+  fog_area_data:
+    seq:
+      - id: x0
+        type: s2
+
+      - id: z0
+        type: s2
+
+      - id: x1
+        type: s2
+
+      - id: z1
+        type: s2
+
+      - id: env
+        type: u2
 
   scratchpad_fog:
     seq:
@@ -13766,6 +14192,63 @@ types:
 
       - id: color
         type: u4
+
+  drop_shadow_micro_frame:
+    seq:
+      - id: drop_shadow
+        type: f4
+        repeat: expr
+        repeat-expr: 16
+
+      - id: world_clip
+        type: f4
+        repeat: expr
+        repeat-expr: 16
+
+      - id: clip_screen
+        type: f4
+        repeat: expr
+        repeat-expr: 16
+
+      - id: color
+        type: q_worddata
+        size: 16
+
+      - id: giftag_color
+        type: q_worddata
+        size: 16
+
+      - id: giftag_dummy
+        type: q_worddata
+        size: 16
+
+      - id: giftag_default
+        type: q_worddata
+        size: 16
+
+      - id: fog_param
+        type: q_worddata
+        size: 16
+
+      - id: alpha0
+        type: q_worddata
+        size: 16
+
+      - id: alpha_range
+        type: q_worddata
+        size: 16
+
+      - id: alpha_switch
+        type: q_worddata
+        size: 16
+
+      - id: p_kick_addr
+        type: pointer('data')
+
+      - id: p_raw_data
+        type: pointer('data')
+
+      - size: 8
 
   u16:
     seq:

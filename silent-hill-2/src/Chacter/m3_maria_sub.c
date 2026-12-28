@@ -66,10 +66,20 @@ static int dt;
 static float dtf;
 
 /* unmigrated data */
-extern /* static */ AnimeInfo pmaria_anim_0x00397090[40];         // size: 0x1E0, address: 0x397090
-extern /* static */ AnimeInfo pmaria_anim[40];                    // size: 0x1E0, address: 0x397090
-extern /* static */ MariaAppearPoint maria_apeear_point_list[91]; // size: 0xB60, address: 0x397270
-extern /* static */ u_int pmaria_sub_status_flag[9];              // size: 0x24, address: 0x397DD0
+#include "Chacter/m3_maria_play_anim_info.inc"
+#include "Chacter/m3_maria_sub_appear_list.inc"
+
+const static u_int pmaria_sub_status_flag[9] = {
+    (1 << MAR_SUB_ST_RELAX) | (1 << MAR_SUB_ST_AFRAID) | (1 << MAR_SUB_ST_TIRED) | (1 << MAR_SUB_ST_WALK) | (1 << MAR_SUB_ST_RUN),
+    NULL,
+    1 << MAR_SUB_ST_RELAX_OFF,
+    NULL,
+    NULL,
+    NULL,
+    (1 << MAR_SUB_ST_WALK) | (1 << MAR_SUB_ST_RUN),
+    (1 << MAR_SUB_ST_WALK) | (1 << MAR_SUB_ST_RUN),
+    NULL
+};
 
 void mar_flg_on(u_int* type, u_int status) {
     *type |= status;
@@ -1467,7 +1477,7 @@ void MariaCheckAnime(void) {
     if ((mar_anime_flg_on(2) == 0) && ((w->sub_status_now != anime_change_check) || (mar_anime_flg_on(64) != 0))) {
         switch (w->sub_status_now) {
             case MAR_SUB_ST_STAND:
-                maria_anim_set_all(aip = &pmaria_anim_0x00397090[1], 4);
+                maria_anim_set_all(aip = (AnimeInfo*) &pmaria_anim[1], 4);
                 mar_flg_on(&w->anime_st_flg, 2);
                 break;
 
@@ -1485,33 +1495,33 @@ void MariaCheckAnime(void) {
                         anime = 19;
                         break;
                 }
-                maria_anim_set_all(aip = &pmaria_anim_0x00397090[anime - 10], 4);
+                maria_anim_set_all(aip = (AnimeInfo*) &pmaria_anim[anime - 10], 4);
                 mar_flg_on(&w->anime_st_flg, 2);
                 break;
 
             case MAR_SUB_ST_RELAX_OFF:
-                maria_anim_set_all(aip = &pmaria_anim_0x00397090[7], 4);
+                maria_anim_set_all(aip = (AnimeInfo*) &pmaria_anim[7], 4);
                 mar_flg_on(&w->anime_st_flg, 2);
                 break;
 
             case MAR_SUB_ST_AFRAID:
-                maria_anim_set_all(aip = &pmaria_anim_0x00397090[5], 4);
+                maria_anim_set_all(aip = (AnimeInfo*) &pmaria_anim[5], 4);
                 mar_flg_on(&w->anime_st_flg, 2);
                 break;
 
             case MAR_SUB_ST_TIRED:
-                maria_anim_set_all(aip = &pmaria_anim_0x00397090[4], 4);
+                maria_anim_set_all(aip = (AnimeInfo*) &pmaria_anim[4], 4);
                 mar_flg_on(&w->anime_st_flg, 2);
                 break;
 
             case MAR_SUB_ST_ONESTEP:
                 switch (sh2mar.pushed_dir) {
                     case -1:
-                        aip = &pmaria_anim_0x00397090[39];
+                        aip = (AnimeInfo*) &pmaria_anim[39];
                         break;
 
                     case 1:
-                        aip = &pmaria_anim_0x00397090[38];
+                        aip = (AnimeInfo*) &pmaria_anim[38];
                         break;
 
                     case 0:
@@ -1537,7 +1547,7 @@ void MariaCheckAnime(void) {
                         mar_flg_on(&w->anime_st_flg, 2);
                         break;
                 }
-                maria_anim_set_all(aip = &pmaria_anim_0x00397090[2], comp_type);
+                maria_anim_set_all(aip = (AnimeInfo*) &pmaria_anim[2], comp_type);
                 break;
             }
 
@@ -1550,11 +1560,11 @@ void MariaCheckAnime(void) {
                     comp_type = 4;
                     mar_flg_on(&w->anime_st_flg, 2);
                 }
-                maria_anim_set_all(aip = &pmaria_anim_0x00397090[3], comp_type);
+                maria_anim_set_all(aip = (AnimeInfo*) &pmaria_anim[3], comp_type);
                 break;
             }
             case MAR_SUB_ST_DAMAGE:
-                maria_anim_set_all(aip = &pmaria_anim_0x00397090[sh2mar.damage_no - 10], 4);
+                maria_anim_set_all(aip = (AnimeInfo*) &pmaria_anim[sh2mar.damage_no - 10], 4);
                 mar_flg_on(&w->anime_st_flg, 2);
                 break;
         }

@@ -136,3 +136,39 @@ INCLUDE_ASM("asm/nonmatchings/Fog/spack", spkDmatoSPR);
 INCLUDE_ASM("asm/nonmatchings/Fog/spack", spkDmafromSPR);
 
 INCLUDE_ASM("asm/nonmatchings/Fog/spack", spkDebugPrint);
+
+RODATA_PAD_TO(0x0038E9D0);
+
+INCLUDE_RODATA("asm/nonmatchings/Fog/spack", @511_0x0038E9D0);
+
+INCLUDE_RODATA("asm/nonmatchings/Fog/spack", @546);
+
+INCLUDE_RODATA("asm/nonmatchings/Fog/spack", @547_0x0038E9F0);
+
+INCLUDE_RODATA("asm/nonmatchings/Fog/spack", @617);
+
+INCLUDE_RODATA("asm/nonmatchings/Fog/spack", @626);
+
+INCLUDE_RODATA("asm/nonmatchings/Fog/spack", @663_0x0038EA30);
+
+INCLUDE_RODATA("asm/nonmatchings/Fog/spack", @664_0x0038EA60);
+
+INCLUDE_RODATA("asm/nonmatchings/Fog/spack", @665_0x0038EA70);
+
+INCLUDE_RODATA("asm/nonmatchings/Fog/spack", @666);
+
+INCLUDE_RODATA("asm/nonmatchings/Fog/spack", @715);
+
+INCLUDE_RODATA("asm/nonmatchings/Fog/spack", @716);
+
+INCLUDE_RODATA("asm/nonmatchings/Fog/spack", @717);
+
+INCLUDE_RODATA("asm/nonmatchings/Fog/spack", @821);
+
+INCLUDE_RODATA("asm/nonmatchings/Fog/spack", @834);
+
+INCLUDE_RODATA("asm/nonmatchings/Fog/spack", @933_0x0038EC00);
+
+INCLUDE_RODATA("asm/nonmatchings/Fog/spack", @934_0x0038EC10);
+
+INCLUDE_RODATA("asm/nonmatchings/Fog/spack", @935_0x0038EC18);

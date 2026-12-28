@@ -224,6 +224,19 @@ SH2_DATA: DataTable = [
     SimpleData(name="cmb_check_1042",                       type="<44i",                               pattern=[11, 4]                ),
     StructData(name="fog_defset_data",                      type=Sh2.FogEnvData,                       count=1                        ),
     StructData(name="fog_demoenv_grave",                    type=Sh2.FogEnvData,                       count=1                        ),
+    StructData(name="pjames_anim",                          type=Sh2.AnimeInfo,                        count=34                       ),
+    StructData(name="pjames_hg_anim",                       type=Sh2.AnimeInfo,                        count=11                       ),
+    StructData(name="pjames_sg_anim",                       type=Sh2.AnimeInfo,                        count=17                       ),
+    StructData(name="pjames_rg_anim",                       type=Sh2.AnimeInfo,                        count=5                        ),
+    StructData(name="pjames_sp_anim",                       type=Sh2.AnimeInfo,                        count=17                       ),
+    StructData(name="pjames_ka_anim",                       type=Sh2.AnimeInfo,                        count=33                       ),
+    StructData(name="pjames_pi_anim",                       type=Sh2.AnimeInfo,                        count=33                       ),
+    StructData(name="pjames_na_anim",                       type=Sh2.AnimeInfo,                        count=17                       ),
+    StructData(name="pjames_cs_anim",                       type=Sh2.AnimeInfo,                        count=24                       ),
+    StructData(name="pmaria_anim",                          type=Sh2.AnimeInfo,                        count=40                       ),
+    StructData(name="d_mar_anim",                           type=Sh2.AnimeInfo,                        count=7                        ),
+    StructData(name="maria_apeear_point_list",              type=Sh2.MariaAppearPoint,                 count=91                       ),
+    SimpleData(name="pmaria_sub_status_flag",               type="<9I",                                pattern=[9]                    ),
 ]
 
 SH3_DATA: DataTable = [

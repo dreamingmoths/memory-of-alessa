@@ -2756,12 +2756,12 @@ rom:0x00F4AC reloc:MIPS_LO16                           symbol:sh2jms
 rom:0x00F4B8 reloc:MIPS_26                             symbol:shCharacterAnimeSpeedAddY_
 rom:0x00F534 reloc:MIPS_26                             symbol:PlayerCheckInit
 rom:0x00F560 reloc:MIPS_26                             symbol:PlayerGetStageAnime
-rom:0x00F570 reloc:MIPS_HI16           addend:+0xC     symbol:pjames_demo_anim_0x0038BB60
-rom:0x00F574 reloc:MIPS_LO16           addend:+0xC     symbol:pjames_demo_anim_0x0038BB60
+rom:0x00F570 reloc:MIPS_HI16           addend:+0xC     symbol:pjames_demo_anim
+rom:0x00F574 reloc:MIPS_LO16           addend:+0xC     symbol:pjames_demo_anim
 rom:0x00F58C reloc:MIPS_HI16           addend:+0xC     symbol:pjames_anim
 rom:0x00F590 reloc:MIPS_LO16           addend:+0xC     symbol:pjames_anim
-rom:0x00F59C reloc:MIPS_HI16           addend:+0xC     symbol:pjames_demo_anim_0x0038BB60
-rom:0x00F5A0 reloc:MIPS_LO16           addend:+0xC     symbol:pjames_demo_anim_0x0038BB60
+rom:0x00F59C reloc:MIPS_HI16           addend:+0xC     symbol:pjames_demo_anim
+rom:0x00F5A0 reloc:MIPS_LO16           addend:+0xC     symbol:pjames_demo_anim
 rom:0x00F5AC reloc:MIPS_26                             symbol:james_anim_set_all
 rom:0x00F5D8 reloc:MIPS_26                             symbol:shCharacterSetPosAfterDemo
 rom:0x00F5E8 reloc:MIPS_HI16           addend:+0x24    symbol:sh2jms
@@ -56275,8 +56275,8 @@ rom:0x1209CC reloc:MIPS_HI16           addend:+0x30E   symbol:sh2mar
 rom:0x1209D0 reloc:MIPS_LO16           addend:+0x30E   symbol:sh2mar
 rom:0x120A3C reloc:MIPS_26                             symbol:HumanMARInit
 rom:0x120A4C reloc:MIPS_26                             symbol:SCAnimeTypeSwitch
-rom:0x120A54 reloc:MIPS_HI16           addend:+0xC     symbol:pmaria_anim_0x00396AB0
-rom:0x120A58 reloc:MIPS_LO16           addend:+0xC     symbol:pmaria_anim_0x00396AB0
+rom:0x120A54 reloc:MIPS_HI16           addend:+0xC     symbol:pmaria_anim
+rom:0x120A58 reloc:MIPS_LO16           addend:+0xC     symbol:pmaria_anim
 rom:0x120A60 reloc:MIPS_26                             symbol:shCharacterGetAnimeAdrForPlay
 rom:0x120A7C reloc:MIPS_26                             symbol:shCharacterAnimeSet
 rom:0x120AA0 reloc:MIPS_26                             symbol:MariaCheckSetParameterPhase2
@@ -57621,50 +57621,50 @@ rom:0x127D44 reloc:MIPS_LO16                           symbol:anime_change_check
 rom:0x127D54 reloc:MIPS_26                             symbol:mar_anime_flg_on
 rom:0x127D74 reloc:MIPS_HI16                           symbol:jtbl_003981A0
 rom:0x127D78 reloc:MIPS_LO16                           symbol:jtbl_003981A0
-rom:0x127D90 reloc:MIPS_HI16           addend:+0xC     symbol:pmaria_anim_0x00397090
-rom:0x127D94 reloc:MIPS_LO16           addend:+0xC     symbol:pmaria_anim_0x00397090
+rom:0x127D90 reloc:MIPS_HI16           addend:+0xC     symbol:pmaria_anim
+rom:0x127D94 reloc:MIPS_LO16           addend:+0xC     symbol:pmaria_anim
 rom:0x127DA0 reloc:MIPS_26                             symbol:maria_anim_set_all
 rom:0x127DB0 reloc:MIPS_26                             symbol:mar_flg_on
 rom:0x127DC0 reloc:MIPS_HI16           addend:+0x304   symbol:sh2mar
 rom:0x127DC4 reloc:MIPS_LO16           addend:+0x304   symbol:sh2mar
-rom:0x127E1C reloc:MIPS_HI16                           symbol:pmaria_anim_0x00397090
-rom:0x127E20 reloc:MIPS_LO16                           symbol:pmaria_anim_0x00397090
+rom:0x127E1C reloc:MIPS_HI16                           symbol:pmaria_anim
+rom:0x127E20 reloc:MIPS_LO16                           symbol:pmaria_anim
 rom:0x127E30 reloc:MIPS_26                             symbol:maria_anim_set_all
 rom:0x127E40 reloc:MIPS_26                             symbol:mar_flg_on
-rom:0x127E50 reloc:MIPS_HI16           addend:+0x54    symbol:pmaria_anim_0x00397090
-rom:0x127E54 reloc:MIPS_LO16           addend:+0x54    symbol:pmaria_anim_0x00397090
+rom:0x127E50 reloc:MIPS_HI16           addend:+0x54    symbol:pmaria_anim
+rom:0x127E54 reloc:MIPS_LO16           addend:+0x54    symbol:pmaria_anim
 rom:0x127E60 reloc:MIPS_26                             symbol:maria_anim_set_all
 rom:0x127E70 reloc:MIPS_26                             symbol:mar_flg_on
-rom:0x127E80 reloc:MIPS_HI16           addend:+0x3C    symbol:pmaria_anim_0x00397090
-rom:0x127E84 reloc:MIPS_LO16           addend:+0x3C    symbol:pmaria_anim_0x00397090
+rom:0x127E80 reloc:MIPS_HI16           addend:+0x3C    symbol:pmaria_anim
+rom:0x127E84 reloc:MIPS_LO16           addend:+0x3C    symbol:pmaria_anim
 rom:0x127E90 reloc:MIPS_26                             symbol:maria_anim_set_all
 rom:0x127EA0 reloc:MIPS_26                             symbol:mar_flg_on
-rom:0x127EB0 reloc:MIPS_HI16           addend:+0x30    symbol:pmaria_anim_0x00397090
-rom:0x127EB4 reloc:MIPS_LO16           addend:+0x30    symbol:pmaria_anim_0x00397090
+rom:0x127EB0 reloc:MIPS_HI16           addend:+0x30    symbol:pmaria_anim
+rom:0x127EB4 reloc:MIPS_LO16           addend:+0x30    symbol:pmaria_anim
 rom:0x127EC0 reloc:MIPS_26                             symbol:maria_anim_set_all
 rom:0x127ED0 reloc:MIPS_26                             symbol:mar_flg_on
 rom:0x127EE0 reloc:MIPS_HI16           addend:+0xB4    symbol:sh2mar
 rom:0x127EE4 reloc:MIPS_LO16           addend:+0xB4    symbol:sh2mar
-rom:0x127F10 reloc:MIPS_HI16           addend:+0x1D4   symbol:pmaria_anim_0x00397090
-rom:0x127F14 reloc:MIPS_LO16           addend:+0x1D4   symbol:pmaria_anim_0x00397090
-rom:0x127F20 reloc:MIPS_HI16           addend:+0x1C8   symbol:pmaria_anim_0x00397090
-rom:0x127F24 reloc:MIPS_LO16           addend:+0x1C8   symbol:pmaria_anim_0x00397090
+rom:0x127F10 reloc:MIPS_HI16           addend:+0x1D4   symbol:pmaria_anim
+rom:0x127F14 reloc:MIPS_LO16           addend:+0x1D4   symbol:pmaria_anim
+rom:0x127F20 reloc:MIPS_HI16           addend:+0x1C8   symbol:pmaria_anim
+rom:0x127F24 reloc:MIPS_LO16           addend:+0x1C8   symbol:pmaria_anim
 rom:0x127F30 reloc:MIPS_26                             symbol:maria_anim_set_all
 rom:0x127F40 reloc:MIPS_26                             symbol:mar_flg_on
 rom:0x127F80 reloc:MIPS_26                             symbol:mar_flg_on
 rom:0x127FA4 reloc:MIPS_26                             symbol:mar_flg_on
-rom:0x127FAC reloc:MIPS_HI16           addend:+0x18    symbol:pmaria_anim_0x00397090
-rom:0x127FB0 reloc:MIPS_LO16           addend:+0x18    symbol:pmaria_anim_0x00397090
+rom:0x127FAC reloc:MIPS_HI16           addend:+0x18    symbol:pmaria_anim
+rom:0x127FB0 reloc:MIPS_LO16           addend:+0x18    symbol:pmaria_anim
 rom:0x127FBC reloc:MIPS_26                             symbol:maria_anim_set_all
 rom:0x127FE8 reloc:MIPS_26                             symbol:mar_flg_on
 rom:0x128004 reloc:MIPS_26                             symbol:mar_flg_on
-rom:0x12800C reloc:MIPS_HI16           addend:+0x24    symbol:pmaria_anim_0x00397090
-rom:0x128010 reloc:MIPS_LO16           addend:+0x24    symbol:pmaria_anim_0x00397090
+rom:0x12800C reloc:MIPS_HI16           addend:+0x24    symbol:pmaria_anim
+rom:0x128010 reloc:MIPS_LO16           addend:+0x24    symbol:pmaria_anim
 rom:0x12801C reloc:MIPS_26                             symbol:maria_anim_set_all
 rom:0x12802C reloc:MIPS_HI16           addend:+0x308   symbol:sh2mar
 rom:0x128030 reloc:MIPS_LO16           addend:+0x308   symbol:sh2mar
-rom:0x128044 reloc:MIPS_HI16                           symbol:pmaria_anim_0x00397090
-rom:0x128048 reloc:MIPS_LO16                           symbol:pmaria_anim_0x00397090
+rom:0x128044 reloc:MIPS_HI16                           symbol:pmaria_anim
+rom:0x128048 reloc:MIPS_LO16                           symbol:pmaria_anim
 rom:0x128058 reloc:MIPS_26                             symbol:maria_anim_set_all
 rom:0x128068 reloc:MIPS_26                             symbol:mar_flg_on
 rom:0x128074 reloc:MIPS_HI16                           symbol:anime_change_check
@@ -76340,8 +76340,8 @@ rom:0x15310C reloc:MIPS_LO16           addend:+0x8     symbol:vcWork
 rom:0x153114 reloc:MIPS_HI16           addend:+0x8     symbol:vcWork
 rom:0x153118 reloc:MIPS_LO16           addend:+0x8     symbol:vcWork
 rom:0x153300 reloc:MIPS_26                             symbol:shAtan2
-rom:0x153320 reloc:MIPS_HI16                           symbol:far_tgt_watch_cir_r_0x00399F40
-rom:0x153324 reloc:MIPS_LO16                           symbol:far_tgt_watch_cir_r_0x00399F40
+rom:0x153320 reloc:MIPS_HI16                           symbol:far_tgt_watch_cir_r
+rom:0x153324 reloc:MIPS_LO16                           symbol:far_tgt_watch_cir_r
 rom:0x153334 reloc:MIPS_26                             symbol:shSinF
 rom:0x153344 reloc:MIPS_26                             symbol:shSinF
 rom:0x153358 reloc:MIPS_26                             symbol:shCosF

@@ -51,6 +51,7 @@
 #include "view/vb_main.h"
 
 #include "Font/fj_man.h"
+
 EnLOCAL_WORK enLocalWork; // size: 0x1E10, address: 0x5506A0
 
 static int (* EnAnimeSetFunc[12])(SubCharacter*, int, int) = {
@@ -1929,6 +1930,18 @@ int enGetDownMotion(EnLOCAL_DATA* dp) {
 INCLUDE_ASM("asm/nonmatchings/Enemy/en_common", enGetDownMotion)
 #endif
 
+RODATA_PAD_TO(0x0038E1D0);
+
+INCLUDE_RODATA("asm/nonmatchings/Enemy/en_common", @1074_0x0038E1D0);
+
+INCLUDE_RODATA("asm/nonmatchings/Enemy/en_common", @1075);
+
+INCLUDE_RODATA("asm/nonmatchings/Enemy/en_common", @2432);
+
+INCLUDE_RODATA("asm/nonmatchings/Enemy/en_common", @2475);
+
+INCLUDE_RODATA("asm/nonmatchings/Enemy/en_common", @2490);
+
 #ifdef HOLY_CANDLE
 int enGetLieDirection(int dm) {
     int m; // r16
@@ -1954,6 +1967,10 @@ int enGetLieDirection(int dm) {
 #else
 INCLUDE_ASM("asm/nonmatchings/Enemy/en_common", enGetLieDirection)
 #endif
+
+INCLUDE_RODATA("asm/nonmatchings/Enemy/en_common", @2754);
+
+INCLUDE_RODATA("asm/nonmatchings/Enemy/en_common", @2755);
 
 void enAnimeSet(EnLOCAL_DATA* dp /* r17 */, int anim /* r18 */, int id /* r16 */) {
     enAnimeRestart(dp);
