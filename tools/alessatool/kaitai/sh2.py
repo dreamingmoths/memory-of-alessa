@@ -16443,6 +16443,26 @@ class Sh2(KaitaiStruct):
             pass
 
 
+    class VertexInfomeationList(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.VertexInfomeationList, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.p_vertex_list = Sh2.Pointer(u"data", self._io, self, self._root)
+            self.p_normal_list = Sh2.Pointer(u"data", self._io, self, self._root)
+            self.vertex_max = self._io.read_u4le()
+            self.primitive_type = self._io.read_u4le()
+
+
+        def _fetch_instances(self):
+            pass
+            self.p_vertex_list._fetch_instances()
+            self.p_normal_list._fetch_instances()
+
+
     class ViBuf(KaitaiStruct):
         def __init__(self, _io, _parent=None, _root=None):
             super(Sh2.ViBuf, self).__init__(_io)

@@ -4713,6 +4713,20 @@ types:
         repeat: expr
         repeat-expr: 4
 
+  vertex_infomeation_list:
+    seq:
+      - id: p_vertex_list
+        type: pointer('data')
+
+      - id: p_normal_list
+        type: pointer('data')
+
+      - id: vertex_max
+        type: u4
+
+      - id: primitive_type
+        type: u4
+
   en_sound_queue:
     seq:
       - id: scp

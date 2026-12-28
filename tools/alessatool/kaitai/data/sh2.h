@@ -91,6 +91,7 @@ NOTE: currently two lines in `sh2.py` need fixups after this last step as they u
 #include "Effect2/hh_memory_manage.h"
 #include "Effect2/hh_class_smoke_00.h"
 #include "Effect2/hh_class_flame_00.h"
+#include "Effect2/hh_object_vertex_info.h"
 
 #include "Enemy/en_arm.h"
 #include "Enemy/en_common.h"

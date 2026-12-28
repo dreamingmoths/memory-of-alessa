@@ -771,9 +771,9 @@ segments:
       - { start: 0x00262110,    type: .data,      name: sound/shd_vs_sp                                  }
       - { start: 0x00262210,    type: .data,      name: GFW/sh2_DrawEnvData                              }
       - { start: 0x0026DE50,    type: data,       name: LoadBg/loadbg_common                             }
-      - { start: 0x0026DF10,    type: .data,      name: Multi_thr/scf/sh2_scf                            }
-      - { start: 0x0026DF20,    type: data,       name: Effect2/hh_class_blood_00                        }
-      - { start: 0x0026e560,    type: .data,      name: Effect2/hh_class_blood_01                        }
+      - { start: 0x0026df10,    type: .data,      name: Multi_thr/scf/sh2_scf                            }
+      - { start: 0x0026df20,    type: .data,      name: Effect2/hh_class_blood_00                        }
+      - { start: 0x0026e240,    type: .data,      name: Effect2/hh_class_blood_01                        }
       - { start: 0x0026e570,    type: data,       name: data_0x26e570                                    }
       - { start: 0x0026eb70,    type: .data,      name: Effect2/hh_class_blood_03                        }
       - { start: 0x0026eb80,    type: data,       name: data_0x26eb80                                    }
