@@ -562,6 +562,25 @@ SimpleData(name="_scale_start_list_0x0036E430", type="<1f", pattern=[1]),
 SimpleData(name="_scale_end_list_0x0036E438", type="<1f", pattern=[1]),
 StructData(name="_motion_info_0x0036E440", type=Sh2.MotionTableInfomeation, count=3),
 
+SimpleData(name="_fire_01_list", type="<1i", pattern=[1]),
+SimpleData(name="_ps_ground_list", type="<6i", pattern=[6]),
+SimpleData(name="_ps_gesui_list", type="<1i", pattern=[1]),
+SimpleData(name="_ru_bar_list", type="<1i", pattern=[1]),
+SimpleData(name="_ru_kitchen_list", type="<1i", pattern=[1]),
+SimpleData(name="_ru_passba_list", type="<1i", pattern=[1]),
+SimpleData(name="_ru_passbb_list", type="<1i", pattern=[1]),
+SimpleData(name="_ru_stair_list", type="<1i", pattern=[1]),
+SimpleData(name="_ap_stair_list", type="<1i", pattern=[1]),
+SimpleData(name="_water_01_list_0x003713D0", type="<1i", pattern=[1]),
+SimpleData(name="_water_02_list", type="<3i", pattern=[3]),
+SimpleData(name="_water_40_list", type="<3i", pattern=[3]),
+SimpleData(name="_glass_list_0x003713F8", type="<1i", pattern=[1]),
+SimpleData(name="_fly_01_list", type="<2i", pattern=[2]),
+SimpleData(name="_msi_00_list", type="<1i", pattern=[1]),
+SimpleData(name="_boatmask_list", type="<1i", pattern=[1]),
+StructData(name="_TextureInfomeation_Table", type=Sh2.HhLocalTextureInfomeation, count=21),
+SimpleData(name="_TextureHeader_Table", type=Pointer, pattern=[21]),
+
 
 
 ]

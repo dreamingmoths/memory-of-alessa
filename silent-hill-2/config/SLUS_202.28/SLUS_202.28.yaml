@@ -801,7 +801,7 @@ segments:
       - { start: 0x00270c30,    type: .data,      name: Effect2/hh_class_water_splash_phenomenon_00      }
       - { start: 0x00270c50,    type: data,       name: data_0x270c50                                    }
       - { start: 0x00270c60,    type: .data,      name: Effect2/hh_effect_object_def                     }
-      - { start: 0x00271a70,    type: data,       name: Effect2/hh_effect_object_texture                 }
+      - { start: 0x00271a70,    type: .data,      name: Effect2/hh_effect_object_texture                 }
       - { start: 0x00271e20,    type: data,       name: Effect2/hh_packet                                }
       - { start: 0x00271E90,    type: .data,      name: Chacter/m3_boat                                  }
       - { start: 0x002722A0,    type: data,       name: Chacter/m3_inu                                   }
