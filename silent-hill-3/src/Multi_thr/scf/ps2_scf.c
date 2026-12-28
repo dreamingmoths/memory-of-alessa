@@ -5,7 +5,7 @@
 
 #define TZ_UTC_9 540
 
-static const sceScfT10kConfig ps2ScfDefault = {
+const static sceScfT10kConfig ps2ScfDefault = {
     /* .TimeZone     = */ TZ_UTC_9,
     /* .Aspect       = */ SCE_ASPECT_43,
     /* .DateNotation = */ SCE_DATE_YYYYMMDD,
