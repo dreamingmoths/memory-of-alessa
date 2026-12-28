@@ -5,7 +5,7 @@
 #include "sce/libvu0.h"
 #include "vec.h"
 
-static const AnimeInfo weapon_anim[9] = {
+const static AnimeInfo weapon_anim[9] = {
     // name,  frame, speed, start, end, loop, pad
     { 0x0000, 0,     0,     0,     0,   0,    0 }, // [0]
     { 0x1B59, 1,     0,     0,     0,   0,    0 }, // [1] handgun

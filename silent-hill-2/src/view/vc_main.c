@@ -14,39 +14,39 @@
 #include "SH2_common/sh2dt.h"
 #include "vec.h"
 
-static const VC_WATCH_MV_PARAM watch_mv_prm_user = {7.539823f, 13.823008f, 1.3823007f, 4.3982296f};
+const static VC_WATCH_MV_PARAM watch_mv_prm_user = {7.539823f, 13.823008f, 1.3823007f, 4.3982296f};
 
-static const VC_WATCH_MV_PARAM watch_mv_prm_nrml = {6.031858f, 11.058406f, 1.1058406f, 3.5185838f};
+const static VC_WATCH_MV_PARAM watch_mv_prm_nrml = {6.031858f, 11.058406f, 1.1058406f, 3.5185838f};
 
-static const VC_WATCH_MV_PARAM watch_mv_prm_outdoor = {8.4822998f, 15.550882f, 1.5550883f, 4.9480085f};
+const static VC_WATCH_MV_PARAM watch_mv_prm_outdoor = {8.4822998f, 15.550882f, 1.5550883f, 4.9480085f};
 
-static const VC_WATCH_MV_PARAM watch_mv_prm_on_boat = {2.2619469f, 4.1469026f, 1.1058406f, 3.5185838f};
+const static VC_WATCH_MV_PARAM watch_mv_prm_on_boat = {2.2619469f, 4.1469026f, 1.1058406f, 3.5185838f};
 
-static const VC_WATCH_MV_PARAM self_view_watch_mv_prm = {10.555752f, 19.352209f, 2.7646015f, 8.796459f};
+const static VC_WATCH_MV_PARAM self_view_watch_mv_prm = {10.555752f, 19.352209f, 2.7646015f, 8.796459f};
 
-static const VC_CAM_MV_PARAM cam_mv_prm_user = {5000.0f, 1500.0f, 3000.0f, 1000.0f};
+const static VC_CAM_MV_PARAM cam_mv_prm_user = {5000.0f, 1500.0f, 3000.0f, 1000.0f};
 
-static const VC_CAM_MV_PARAM cam_mv_prm_nrml = {4000.0f, 1500.0f, 2400.0f, 1000.0f};
+const static VC_CAM_MV_PARAM cam_mv_prm_nrml = {4000.0f, 1500.0f, 2400.0f, 1000.0f};
 
-static const VC_CAM_MV_PARAM cam_mv_prm_outdoor = {5625.0f, 1687.5f, 3375.0f, 1125.0f};
+const static VC_CAM_MV_PARAM cam_mv_prm_outdoor = {5625.0f, 1687.5f, 3375.0f, 1125.0f};
 
-static const VC_CAM_MV_PARAM cam_mv_prm_on_boat = {1500.0f, 450.0f, 2400.0f, 800.0f};
+const static VC_CAM_MV_PARAM cam_mv_prm_on_boat = {1500.0f, 450.0f, 2400.0f, 800.0f};
 
-static const float nml_tgt_watch_cir_r[4] = {400.0f, 600.0f, 1000.0f, 1200.0f};
+const static float nml_tgt_watch_cir_r[4] = {400.0f, 600.0f, 1000.0f, 1200.0f};
 
-static const float nml_cam2wth_min_dist[4] = {1400.0f, 1800.0f, 2800.0f, 3200.0f};
+const static float nml_cam2wth_min_dist[4] = {1400.0f, 1800.0f, 2800.0f, 3200.0f};
 
-static const float far_tgt_watch_cir_r[4] = {1600.0f, 2800.0f, 5000.0f, 6000.0f};
+const static float far_tgt_watch_cir_r[4] = {1600.0f, 2800.0f, 5000.0f, 6000.0f};
 
-static const float mv_nml_chr2cam_r[4] = {600.0f, 800.0f, 1000.0f, 1250.0f};
+const static float mv_nml_chr2cam_r[4] = {600.0f, 800.0f, 1000.0f, 1250.0f};
 
-static const float mv_nml_no_adj_max_dist[4] = {400.0f, 600.0f, 800.0f, 1000.0f};
+const static float mv_nml_no_adj_max_dist[4] = {400.0f, 600.0f, 800.0f, 1000.0f};
 
-static const float mv_nml_full_adj_min_dist[4] = {1200.0f, 1600.0f, 2400.0f, 2800.0f};
+const static float mv_nml_full_adj_min_dist[4] = {1200.0f, 1600.0f, 2400.0f, 2800.0f};
 
-static const float extra_boundary_width[4] = {75.0f, 125.0f, 175.0f, 250.0f};
+const static float extra_boundary_width[4] = {75.0f, 125.0f, 175.0f, 250.0f};
 
-static const float excl_max_rate[4] = {0.7f, 0.85f, 0.95f, 1.0f};
+const static float excl_max_rate[4] = {0.7f, 0.85f, 0.95f, 1.0f};
 
 #line 364
 void vcInitVCSystem(VC_ROAD_DATA** vc_road_ary_list) {

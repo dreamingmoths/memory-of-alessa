@@ -10,7 +10,7 @@
 extern /* static */ AnimeInfo tyu_anim[3];
 
 /*
-static const AnimeInfo tyu_anim[3] = {
+const static AnimeInfo tyu_anim[3] = {
     { // [0]
          .name  =  0x0000,
          .frame =  0x0000,

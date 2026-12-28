@@ -9,7 +9,7 @@
 
 #include "vec.h"
 
-static const AnimeInfo djames_anim[188] = {
+const static AnimeInfo djames_anim[188] = {
     {
         /* .name = */ 0,
         /* .frame = */ 0,
