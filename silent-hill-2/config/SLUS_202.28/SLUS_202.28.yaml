@@ -570,6 +570,7 @@ segments:
       - { start: 0x001988b0,    type: c,          name: Effect2/hh_class_boatmask                        }
       - { start: 0x00199090,    type: c,          name: pause                                            }
       - { start: 0x001996a0,    type: c,          name: now_loading                                      }
+      - { start: auto,          type: asmtu,      name: data/gcc/common                                  }
       # -----------------------------------------    vutext   ------------------------------------------ #
       - { start: 0x00199a00,    type: vutext,     name: vsm/vutext/vu0_mic_cal_util                      }
       - { start: 0x00199b10,    type: vutext,     name: vsm/vutext/sh2gfw_mf_load                        }
@@ -1138,12 +1139,12 @@ segments:
       - { vram:  0x003c7d88,    type: bss,        name: bss_0x03c7d88                                    }
       - { vram:  0x003c7e00,    type: .bss,       name: Chacter/anime                                    }
 #     - { vram:  0x003c7e60,    type: bss,        name: Chacter/kt                                       }
-      - { vram:  0x003c7ea0,    type: bss,        name: Chacter/m3_angela                                }
+      - { vram:  0x003c7ea0,    type: .bss,       name: Chacter/m3_angela                                }
       - { vram:  0x003c7eb0,    type: .bss,       name: Chacter/m3_bgobj                                 }
       - { vram:  0x003c7ec0,    type: .bss,       name: Chacter/m3_djames                                }
       - { vram:  0x003c7ed0,    type: bss,        name: Chacter/m3_play                                  }
-      - { vram:  0x003c8428,    type: bss,        name: Chacter/m3_play_2d                               }
-      - { vram:  0x003c8460,    type: bss,        name: Chacter/m3_play_3d                               }
+      - { vram:  0x003c8428,    type: .bss,       name: Chacter/m3_play_2d                               }
+      - { vram:  0x003c8460,    type: .bss,       name: Chacter/m3_play_3d                               }
       - { vram:  0x003c84a0,    type: .bss,       name: Chacter/m3_sc                                    }
       - { vram:  0x003c84d0,    type: bss,        name: bss_0x03c84d0                                    }
       - { vram:  0x003cece0,    type: .bss,       name: Chacter/sh_character_battle                      }
@@ -1159,9 +1160,7 @@ segments:
       - { vram:  0x00419d60,    type: .bss,       name: Chacter_Draw/model3_cluster_n                    }
       - { vram:  0x00419dc0,    type: bss,        name: Chacter_Draw/model3_junk                         }
       - { vram:  0x00419f80,    type: .bss,       name: Chacter_Draw/model3_sub_n                        }
-      - { vram:  0x00419f88,    type: bss,        name: Chacter_Draw/model3_vu0_n_bss                    }
-      - { vram:  0x00419fa0,    type: .bss,       name: Chacter_Draw/model3_vu0_n                        }
-      - { vram:  0x00419fa8,    type: bss,        name: bss_0x0419fa8                                    }
+      - { vram:  0x00419f88,    type: .bss,       name: Chacter_Draw/model3_vu0_n                        }
       - { vram:  0x0041ac68,    type: .bss,       name: Chacter_Draw/model3_vu1_n                        }
       - { vram:  0x0041bf10,    type: .bss,       name: Chacter_Draw/model_common                        }
       - { vram:  0x00438588,    type: .bss,       name: Chacter_Draw/sh2gfw_CharacterOT                  }
@@ -1197,7 +1196,7 @@ segments:
       - { vram:  0x00e1d1a0,    type: bss,        name: GFW/sh2gfw_globaldef                             }
       - { vram:  0x00e3c250,    type: .bss,       name: GFW/sh2gfw_GSCTL_man                             }
       - { vram:  0x00e40280,    type: bss,        name: bss_0x0e40280                                    }
-      - { vram:  0x00e4e6a0,    type: bss,        name: GFW/sh2gfw_parse_and_packet                      }
+      - { vram:  0x00e4e6a0,    type: .bss,       name: GFW/sh2gfw_parse_and_packet                      }
       - { vram:  0x00f8e700,    type: bss,        name: GFW/sh2gfw_viewclip                              }
       - { vram:  0x00f8e708,    type: .bss,       name: Heap/sh2_ch_malloc                               }
       - { vram:  0x0100e750,    type: bss,        name: Lens/kari_lf_draw                                }
@@ -1299,7 +1298,7 @@ segments:
       - { vram: 0x011EACC0,     type: .bss,       name: GFW/sh2_DrawEnvData                              }
       - { vram: 0x011EACE0,     type: bss,        name: LoadBg/loadbg_camdata                            }
       - { vram: 0x011EB500,     type: bss,        name: LoadBg/loadbg_common                             }
-      - { vram: 0x011EB510,     type: bss,        name: Chacter/bg_chara                                 }
+      - { vram: 0x011EB510,     type: .bss,       name: Chacter/bg_chara                                 }
       - { vram: 0x011EB540,     type: .bss,       name: Effect2/hh_class_glass_piece_00                  }
       - { vram:  0x011eb550,    type: .bss,       name: Effect2/hh_class_water_01                        }
       - { vram:  0x011eb570,    type: .bss,       name: Effect2/hh_class_water_02                        }
@@ -1336,7 +1335,7 @@ segments:
       - { vram:  0x01217b00,    type: bss,        name: movie/pss_common                                 }
       - { vram:  0x01217b88,    type: bss,        name: movie/pss_disp                                   }
       - { vram:  0x01217fc0,    type: bss,        name: movie/pss_main                                   }
-      - { vram:  0x01219310,    type: bss,        name: LoadBg/loadbg_event                              }
+      - { vram:  0x01219310,    type: .bss,       name: LoadBg/loadbg_event                              }
       - { vram:  0x0122a330,    type: bss,        name: LoadBg/mem/loadbg_buf                            }
       - { vram:  0x0122b2f0,    type: .bss,       name: LoadBg/loadbg_chara                              }
       - { vram:  0x0122b308,    type: bss,        name: sound/sh_sd_call                                 }
@@ -1346,4 +1345,5 @@ segments:
       - { vram:  0x01f01bf0,    type: .bss,       name: Effect2/hh_class_water_90                        }
       - { vram:  0x01f01c28,    type: .bss,       name: pause                                            }
       - { vram:  0x01f01dd0,    type: bss,        name: now_loading                                      }
+      - { vram:  0x01f01df0,    type: .bss,       name: data/gcc/common                                  }
   - [0x2c8480]

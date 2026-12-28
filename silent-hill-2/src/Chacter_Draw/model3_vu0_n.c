@@ -11,12 +11,45 @@
 #include "model_common.h"
 #include "sce/libdma.h"
 #include "sce/libdmapk.h"
+#include "Chacter_Draw/vifot/sh_kt_vif1ot2.h"
 #include "light_n.h"
 #include "GFW/sh2gfw_Init_ModelDrawData.h"
 #include "Chacter_Draw/vifot/sh_kt_pkbuf.h"
 #include "Chacter_Draw/vifot/sh_kt_vif0.h"
 #include "Chacter_Draw/vifot/sh_kt_vif0pkbuf.h"
 #include "Chacter_Draw/model3_structs.h"
+
+/* bss */
+static int hogehoge = 0;
+static int fugahoge = 0;
+
+static int alldata_Vu0_page = 0;
+static int initialized = 0;
+static int chr_flg = 0;
+
+UNMIGRATED(/* static */ float mag_114);
+UNMIGRATED(/* static */ float offset_115);
+UNMIGRATED(/* static */ AllPacket* all_packet);
+UNMIGRATED(/* static */ void (*sort_functions[8])(ktVif1Ot2*, Part*));
+
+static int n_bad_depths;
+static int calc_base;
+static int draw_base;
+
+static u_int xitop;
+static u_int xmtop;
+
+static AllData_Vu0 alldata_Vu0_Dblbuffer[2];
+static AllData_Vu0* pAllData_Vu0 __attribute__((aligned(128)));
+
+/* from vsm */
+extern int model3_mpg0_clipv_size;
+extern int model3_mpg0_clip1_size;
+extern int model3_mpg0_clip0v_size;
+extern u_long128 model3_mpg0_clip0v[];
+extern u_long128 model3_mpg0_clip1[];
+extern u_long128 model3_mpg0_clipv[];
+extern u_long128 model3_mpg0_skel_load[];
 
 void InitTriangleNormal(TriangleNormal* p) {
     int qwc = 12;
@@ -192,7 +225,8 @@ INCLUDE_ASM("asm/nonmatchings/Chacter_Draw/model3_vu0_n", InitAllPacket0);
 #endif
 
 static void LoadProgram_Vu0(void) {
-    static int initialized;
+    static u_long128* packet_buffer __attribute__((aligned(64)));
+
     if (initialized == 0) {
         sceVif0Packet packet;
         sceVif0Packet* pk = &packet;

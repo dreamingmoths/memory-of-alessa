@@ -12,8 +12,9 @@
 #define ANGELA_PLAY_ANIM_3905       3905
 
 // @todo: migrate data
-extern float wall_pos_0x003C7EA8;
-extern int mirror_mode_0x003C7EA0;
+static int mirror_mode = 0;
+static float wall_pos = 0.0f;
+
 extern /* static */ AnimeInfo dangela_anim[32]; // size: 0x180, address: 0x0
 extern /* static */ AnimeInfo pangela_anim[6]; // size: 0x48, address: 0x0
 extern /* static */ int dangela_anime_adr_list[32]; // size: 0x80, address: 0x2A7BD0
@@ -99,7 +100,7 @@ int shCharacterHumanAGLAnimeSetP(SubCharacter* scp, int anime_id) {
             0,
             0,
             aip,
-            (int)shCharacterGetAnimeAdrForPlay(scp));
+            (int) shCharacterGetAnimeAdrForPlay(scp));
 
         return 0;
     }
@@ -114,12 +115,12 @@ int HumanRAGLInit(SubCharacter* scp) {
 
     switch (RoomNameJms()) {
         case 1:
-            mirror_mode_0x003C7EA0 = 0;
-            wall_pos_0x003C7EA8 = -20000.0f;
+            mirror_mode = 0;
+            wall_pos = -20000.0f;
             break;
         case 36:
-            mirror_mode_0x003C7EA0 = 2;
-            wall_pos_0x003C7EA8 = -99995.0f;
+            mirror_mode = 2;
+            wall_pos = -99995.0f;
             break;
     }
 
@@ -141,10 +142,10 @@ void HumanRAGLFunction(SubCharacter* this) {
             if (!scp)
                 break;
 
-            switch (mirror_mode_0x003C7EA0) {
+            switch (mirror_mode) {
                 case 0:
 
-                    this->pos.x = wall_pos_0x003C7EA8 + (wall_pos_0x003C7EA8 - scp->pos.x);
+                    this->pos.x = wall_pos + (wall_pos - scp->pos.x);
                     this->pos.y = scp->pos.y;
                     this->pos.z = scp->pos.z;
                     this->rot.y = -scp->rot.y;
@@ -153,7 +154,7 @@ void HumanRAGLFunction(SubCharacter* this) {
                 case 1:
                     this->pos.x = scp->pos.x;
 
-                    this->pos.y = wall_pos_0x003C7EA8 + (wall_pos_0x003C7EA8 - scp->pos.y);
+                    this->pos.y = wall_pos + (wall_pos - scp->pos.y);
 
                     this->pos.z = scp->pos.z;
                     this->rot.y = scp->rot.y;
@@ -163,7 +164,7 @@ void HumanRAGLFunction(SubCharacter* this) {
                 case 2:
                     this->pos.x = scp->pos.x;
                     this->pos.y = scp->pos.y;
-                    this->pos.z = wall_pos_0x003C7EA8 + (wall_pos_0x003C7EA8 - scp->pos.z);
+                    this->pos.z = wall_pos + (wall_pos - scp->pos.z);
                     if (scp->rot.y >= 0.0f)
                         this->rot.y = PI - scp->rot.y;
                     else

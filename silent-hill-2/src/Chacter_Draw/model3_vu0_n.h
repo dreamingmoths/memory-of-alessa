@@ -197,25 +197,4 @@ void PrepareSort(void);
 static void MakeData0(void);
 static void LoadProgram_Vu0(void);
 
-extern u_int xmtop;                 // size: 0x4, address: 0x41AC40
-extern int model3_mpg0_clipv_size;  // size: 0x4, address: 0x37FF20
-extern int model3_mpg0_clip1_size;  // size: 0x4, address: 0x37FD90
-extern int model3_mpg0_clip0v_size; // size: 0x4, address: 0x37FB70
-
-extern u_long128 model3_mpg0_clip0v[];
-extern u_long128 model3_mpg0_clip1[];
-extern u_long128 model3_mpg0_clipv[];
-
-extern u_long128 model3_mpg0_skel_load[];
-extern int initialized;          // @ 0x00419FA0
-extern u_long128* packet_buffer; // r2
-
-extern struct AllData_Vu0 alldata_Vu0_Dblbuffer[2]; // size: 0xC00, address: 0x41A040
-extern int alldata_Vu0_page;
-extern f32 mag_114;
-extern f32 offset_115;
-extern struct AllData_Vu0* pAllData_Vu0;
-extern AllPacket* all_packet;
-extern int calc_base;
-
 #endif

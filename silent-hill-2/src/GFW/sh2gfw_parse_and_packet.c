@@ -1,4 +1,14 @@
-#include "common.h"
+#include "sh2_common.h"
+
+int one_block_tupk = 0; // size: 0x4, address: 0xE4E6A0
+int one_block_gpk  = 0; // size: 0x4, address: 0xE4E6A8
+
+Q_WORDDATA areabuf[2][17664] __attribute__((aligned(128))); // size: 0x8A000, address: 0xF04700
+Q_WORDDATA SemiTrans_Packet_Buffer[5][2048]; // size: 0x28000, address: 0xEDC6C0
+Q_WORDDATA BLOCK_TEXUNIT_PACK[5][1024]; // size: 0x14000, address: 0xEC86C0
+Q_WORDDATA GEOM_PACK[5][6144]; // size: 0x78000, address: 0xE506C0
+Q_WORDDATA BLOCK_MAIN_PACK[512]; // size: 0x2000, address: 0xE4E6C0
+static Q_WORDDATA sh2gfw_packet_Poly_SemiTrans_qword;
 
 INCLUDE_ASM("asm/nonmatchings/GFW/sh2gfw_parse_and_packet", sh2gfw_Get_BTADDR);
 

@@ -3384,8 +3384,8 @@ rom:0x011A64 reloc:MIPS_LO16           addend:+0x32B   symbol:sh2jms
 rom:0x011A94 reloc:MIPS_26                             symbol:shAngleRegulate
 rom:0x011AA4 reloc:MIPS_26                             symbol:fptodp
 rom:0x011AC8 reloc:MIPS_26                             symbol:dpdiv
-rom:0x011ADC reloc:MIPS_HI16                           symbol:dtf_0x003C8450
-rom:0x011AE0 reloc:MIPS_LO16                           symbol:dtf_0x003C8450
+rom:0x011ADC reloc:MIPS_HI16                           symbol:dtf
+rom:0x011AE0 reloc:MIPS_LO16                           symbol:dtf
 rom:0x011AE8 reloc:MIPS_26                             symbol:fptodp
 rom:0x011AF8 reloc:MIPS_26                             symbol:dpmul
 rom:0x011B04 reloc:MIPS_26                             symbol:dptofp
@@ -3421,12 +3421,12 @@ rom:0x011E98 reloc:MIPS_HI16           addend:+0x48A   symbol:sh2jms
 rom:0x011E9C reloc:MIPS_LO16           addend:+0x48A   symbol:sh2jms
 rom:0x011ED8 reloc:MIPS_HI16           addend:+0x79    symbol:sh2jms
 rom:0x011EDC reloc:MIPS_LO16           addend:+0x79    symbol:sh2jms
-rom:0x011EF0 reloc:MIPS_HI16                           symbol:dtf_0x003C8450
-rom:0x011EF4 reloc:MIPS_LO16                           symbol:dtf_0x003C8450
-rom:0x011F54 reloc:MIPS_HI16                           symbol:dtf_0x003C8450
-rom:0x011F58 reloc:MIPS_LO16                           symbol:dtf_0x003C8450
-rom:0x011F9C reloc:MIPS_HI16                           symbol:dtf_0x003C8450
-rom:0x011FA0 reloc:MIPS_LO16                           symbol:dtf_0x003C8450
+rom:0x011EF0 reloc:MIPS_HI16                           symbol:dtf
+rom:0x011EF4 reloc:MIPS_LO16                           symbol:dtf
+rom:0x011F54 reloc:MIPS_HI16                           symbol:dtf
+rom:0x011F58 reloc:MIPS_LO16                           symbol:dtf
+rom:0x011F9C reloc:MIPS_HI16                           symbol:dtf
+rom:0x011FA0 reloc:MIPS_LO16                           symbol:dtf
 rom:0x011FD8 reloc:MIPS_HI16           addend:+0x47C   symbol:sh2jms
 rom:0x011FDC reloc:MIPS_LO16           addend:+0x47C   symbol:sh2jms
 rom:0x011FF0 reloc:MIPS_HI16           addend:+0x47C   symbol:sh2jms
@@ -3463,14 +3463,14 @@ rom:0x012214 reloc:MIPS_HI16           addend:+0x48A   symbol:sh2jms
 rom:0x012218 reloc:MIPS_LO16           addend:+0x48A   symbol:sh2jms
 rom:0x012254 reloc:MIPS_HI16           addend:+0x79    symbol:sh2jms
 rom:0x012258 reloc:MIPS_LO16           addend:+0x79    symbol:sh2jms
-rom:0x012270 reloc:MIPS_HI16                           symbol:dtf_0x003C8450
-rom:0x012274 reloc:MIPS_LO16                           symbol:dtf_0x003C8450
+rom:0x012270 reloc:MIPS_HI16                           symbol:dtf
+rom:0x012274 reloc:MIPS_LO16                           symbol:dtf
 rom:0x0122C0 reloc:MIPS_HI16           addend:+0x79    symbol:sh2jms
 rom:0x0122C4 reloc:MIPS_LO16           addend:+0x79    symbol:sh2jms
-rom:0x0122FC reloc:MIPS_HI16                           symbol:dtf_0x003C8450
-rom:0x012300 reloc:MIPS_LO16                           symbol:dtf_0x003C8450
-rom:0x012344 reloc:MIPS_HI16                           symbol:dtf_0x003C8450
-rom:0x012348 reloc:MIPS_LO16                           symbol:dtf_0x003C8450
+rom:0x0122FC reloc:MIPS_HI16                           symbol:dtf
+rom:0x012300 reloc:MIPS_LO16                           symbol:dtf
+rom:0x012344 reloc:MIPS_HI16                           symbol:dtf
+rom:0x012348 reloc:MIPS_LO16                           symbol:dtf
 rom:0x012384 reloc:MIPS_HI16           addend:+0x47C   symbol:sh2jms
 rom:0x012388 reloc:MIPS_LO16           addend:+0x47C   symbol:sh2jms
 rom:0x012394 reloc:MIPS_HI16           addend:+0x32D   symbol:sh2jms
@@ -3492,10 +3492,10 @@ rom:0x012504 reloc:MIPS_HI16           addend:+0x48A   symbol:sh2jms
 rom:0x012508 reloc:MIPS_LO16           addend:+0x48A   symbol:sh2jms
 rom:0x012544 reloc:MIPS_HI16           addend:+0x79    symbol:sh2jms
 rom:0x012548 reloc:MIPS_LO16           addend:+0x79    symbol:sh2jms
-rom:0x012564 reloc:MIPS_HI16                           symbol:dtf_0x003C8450
-rom:0x012568 reloc:MIPS_LO16                           symbol:dtf_0x003C8450
-rom:0x012618 reloc:MIPS_HI16                           symbol:dtf_0x003C8450
-rom:0x01261C reloc:MIPS_LO16                           symbol:dtf_0x003C8450
+rom:0x012564 reloc:MIPS_HI16                           symbol:dtf
+rom:0x012568 reloc:MIPS_LO16                           symbol:dtf
+rom:0x012618 reloc:MIPS_HI16                           symbol:dtf
+rom:0x01261C reloc:MIPS_LO16                           symbol:dtf
 rom:0x012658 reloc:MIPS_HI16           addend:+0x47C   symbol:sh2jms
 rom:0x01265C reloc:MIPS_LO16           addend:+0x47C   symbol:sh2jms
 rom:0x012670 reloc:MIPS_HI16           addend:+0x47C   symbol:sh2jms
@@ -3516,10 +3516,10 @@ rom:0x0127C4 reloc:MIPS_HI16           addend:+0x48A   symbol:sh2jms
 rom:0x0127C8 reloc:MIPS_LO16           addend:+0x48A   symbol:sh2jms
 rom:0x012804 reloc:MIPS_HI16           addend:+0x79    symbol:sh2jms
 rom:0x012808 reloc:MIPS_LO16           addend:+0x79    symbol:sh2jms
-rom:0x012824 reloc:MIPS_HI16                           symbol:dtf_0x003C8450
-rom:0x012828 reloc:MIPS_LO16                           symbol:dtf_0x003C8450
-rom:0x0128D4 reloc:MIPS_HI16                           symbol:dtf_0x003C8450
-rom:0x0128D8 reloc:MIPS_LO16                           symbol:dtf_0x003C8450
+rom:0x012824 reloc:MIPS_HI16                           symbol:dtf
+rom:0x012828 reloc:MIPS_LO16                           symbol:dtf
+rom:0x0128D4 reloc:MIPS_HI16                           symbol:dtf
+rom:0x0128D8 reloc:MIPS_LO16                           symbol:dtf
 rom:0x012914 reloc:MIPS_HI16           addend:+0x47C   symbol:sh2jms
 rom:0x012918 reloc:MIPS_LO16           addend:+0x47C   symbol:sh2jms
 rom:0x01292C reloc:MIPS_HI16           addend:+0x47C   symbol:sh2jms
@@ -3542,16 +3542,16 @@ rom:0x012A80 reloc:MIPS_HI16                           symbol:lstickY_tmp_1211
 rom:0x012A84 reloc:MIPS_LO16                           symbol:lstickY_tmp_1211
 rom:0x012A88 reloc:MIPS_HI16           addend:+0x48A   symbol:sh2jms
 rom:0x012A8C reloc:MIPS_LO16           addend:+0x48A   symbol:sh2jms
-rom:0x012AD4 reloc:MIPS_HI16                           symbol:dtf_0x003C8450
-rom:0x012AD8 reloc:MIPS_LO16                           symbol:dtf_0x003C8450
-rom:0x012B18 reloc:MIPS_HI16                           symbol:dtf_0x003C8450
-rom:0x012B1C reloc:MIPS_LO16                           symbol:dtf_0x003C8450
+rom:0x012AD4 reloc:MIPS_HI16                           symbol:dtf
+rom:0x012AD8 reloc:MIPS_LO16                           symbol:dtf
+rom:0x012B18 reloc:MIPS_HI16                           symbol:dtf
+rom:0x012B1C reloc:MIPS_LO16                           symbol:dtf
 rom:0x012B54 reloc:MIPS_HI16           addend:+0x47C   symbol:sh2jms
 rom:0x012B58 reloc:MIPS_LO16           addend:+0x47C   symbol:sh2jms
-rom:0x012B7C reloc:MIPS_HI16                           symbol:dtf_0x003C8450
-rom:0x012B80 reloc:MIPS_LO16                           symbol:dtf_0x003C8450
-rom:0x012BA0 reloc:MIPS_HI16                           symbol:dtf_0x003C8450
-rom:0x012BA4 reloc:MIPS_LO16                           symbol:dtf_0x003C8450
+rom:0x012B7C reloc:MIPS_HI16                           symbol:dtf
+rom:0x012B80 reloc:MIPS_LO16                           symbol:dtf
+rom:0x012BA0 reloc:MIPS_HI16                           symbol:dtf
+rom:0x012BA4 reloc:MIPS_LO16                           symbol:dtf
 rom:0x012C2C reloc:MIPS_HI16           addend:+0x8C    symbol:sh2jms
 rom:0x012C30 reloc:MIPS_LO16           addend:+0x8C    symbol:sh2jms
 rom:0x012C3C reloc:MIPS_HI16           addend:+0x84    symbol:sh2jms
@@ -3569,16 +3569,16 @@ rom:0x012CBC reloc:MIPS_LO16                           symbol:lstickY_tmp_1266
 rom:0x012CC0 reloc:MIPS_26                             symbol:ItemAmpolueEfficacy
 rom:0x012CE0 reloc:MIPS_HI16           addend:+0x510   symbol:sh2jms
 rom:0x012CE4 reloc:MIPS_LO16           addend:+0x510   symbol:sh2jms
-rom:0x012CE8 reloc:MIPS_HI16                           symbol:dt_0x003C8458
-rom:0x012CEC reloc:MIPS_LO16                           symbol:dt_0x003C8458
+rom:0x012CE8 reloc:MIPS_HI16                           symbol:dt
+rom:0x012CEC reloc:MIPS_LO16                           symbol:dt
 rom:0x012CF4 reloc:MIPS_HI16           addend:+0x510   symbol:sh2jms
 rom:0x012CF8 reloc:MIPS_LO16           addend:+0x510   symbol:sh2jms
 rom:0x012CFC reloc:MIPS_HI16           addend:+0x48A   symbol:sh2jms
 rom:0x012D00 reloc:MIPS_LO16           addend:+0x48A   symbol:sh2jms
-rom:0x012D48 reloc:MIPS_HI16                           symbol:dtf_0x003C8450
-rom:0x012D4C reloc:MIPS_LO16                           symbol:dtf_0x003C8450
-rom:0x012D8C reloc:MIPS_HI16                           symbol:dtf_0x003C8450
-rom:0x012D90 reloc:MIPS_LO16                           symbol:dtf_0x003C8450
+rom:0x012D48 reloc:MIPS_HI16                           symbol:dtf
+rom:0x012D4C reloc:MIPS_LO16                           symbol:dtf
+rom:0x012D8C reloc:MIPS_HI16                           symbol:dtf
+rom:0x012D90 reloc:MIPS_LO16                           symbol:dtf
 rom:0x012DD8 reloc:MIPS_HI16           addend:+0x8C    symbol:sh2jms
 rom:0x012DDC reloc:MIPS_LO16           addend:+0x8C    symbol:sh2jms
 rom:0x012DE8 reloc:MIPS_HI16           addend:+0x510   symbol:sh2jms
@@ -3595,10 +3595,10 @@ rom:0x012E2C reloc:MIPS_LO16           addend:+0x84    symbol:sh2jms
 rom:0x012E34 reloc:MIPS_26                             symbol:player_flg_off
 rom:0x012E4C reloc:MIPS_HI16           addend:+0x47C   symbol:sh2jms
 rom:0x012E50 reloc:MIPS_LO16           addend:+0x47C   symbol:sh2jms
-rom:0x012E74 reloc:MIPS_HI16                           symbol:dtf_0x003C8450
-rom:0x012E78 reloc:MIPS_LO16                           symbol:dtf_0x003C8450
-rom:0x012EB8 reloc:MIPS_HI16                           symbol:dtf_0x003C8450
-rom:0x012EBC reloc:MIPS_LO16                           symbol:dtf_0x003C8450
+rom:0x012E74 reloc:MIPS_HI16                           symbol:dtf
+rom:0x012E78 reloc:MIPS_LO16                           symbol:dtf
+rom:0x012EB8 reloc:MIPS_HI16                           symbol:dtf
+rom:0x012EBC reloc:MIPS_LO16                           symbol:dtf
 rom:0x012F0C reloc:MIPS_HI16           addend:+0x8C    symbol:sh2jms
 rom:0x012F10 reloc:MIPS_LO16           addend:+0x8C    symbol:sh2jms
 rom:0x012F1C reloc:MIPS_HI16           addend:+0x84    symbol:sh2jms
@@ -3635,14 +3635,14 @@ rom:0x01304C reloc:MIPS_LO16                           symbol:lstickY_tmp_1337
 rom:0x013050 reloc:MIPS_26                             symbol:ItemAmpolueEfficacy
 rom:0x013070 reloc:MIPS_HI16           addend:+0x510   symbol:sh2jms
 rom:0x013074 reloc:MIPS_LO16           addend:+0x510   symbol:sh2jms
-rom:0x013078 reloc:MIPS_HI16                           symbol:dt_0x003C8458
-rom:0x01307C reloc:MIPS_LO16                           symbol:dt_0x003C8458
+rom:0x013078 reloc:MIPS_HI16                           symbol:dt
+rom:0x01307C reloc:MIPS_LO16                           symbol:dt
 rom:0x013084 reloc:MIPS_HI16           addend:+0x510   symbol:sh2jms
 rom:0x013088 reloc:MIPS_LO16           addend:+0x510   symbol:sh2jms
 rom:0x01308C reloc:MIPS_HI16           addend:+0x48A   symbol:sh2jms
 rom:0x013090 reloc:MIPS_LO16           addend:+0x48A   symbol:sh2jms
-rom:0x0130BC reloc:MIPS_HI16                           symbol:dtf_0x003C8450
-rom:0x0130C0 reloc:MIPS_LO16                           symbol:dtf_0x003C8450
+rom:0x0130BC reloc:MIPS_HI16                           symbol:dtf
+rom:0x0130C0 reloc:MIPS_LO16                           symbol:dtf
 rom:0x0130F8 reloc:MIPS_HI16           addend:+0x510   symbol:sh2jms
 rom:0x0130FC reloc:MIPS_LO16           addend:+0x510   symbol:sh2jms
 rom:0x013100 reloc:MIPS_HI16           addend:+0x514   symbol:sh2jms
@@ -3659,10 +3659,10 @@ rom:0x013160 reloc:MIPS_HI16           addend:+0x47C   symbol:sh2jms
 rom:0x013164 reloc:MIPS_LO16           addend:+0x47C   symbol:sh2jms
 rom:0x01316C reloc:MIPS_HI16           addend:+0x79    symbol:sh2jms
 rom:0x013170 reloc:MIPS_LO16           addend:+0x79    symbol:sh2jms
-rom:0x0131A8 reloc:MIPS_HI16                           symbol:dtf_0x003C8450
-rom:0x0131AC reloc:MIPS_LO16                           symbol:dtf_0x003C8450
-rom:0x0131CC reloc:MIPS_HI16                           symbol:dtf_0x003C8450
-rom:0x0131D0 reloc:MIPS_LO16                           symbol:dtf_0x003C8450
+rom:0x0131A8 reloc:MIPS_HI16                           symbol:dtf
+rom:0x0131AC reloc:MIPS_LO16                           symbol:dtf
+rom:0x0131CC reloc:MIPS_HI16                           symbol:dtf
+rom:0x0131D0 reloc:MIPS_LO16                           symbol:dtf
 rom:0x013220 reloc:MIPS_HI16           addend:+0x510   symbol:sh2jms
 rom:0x013224 reloc:MIPS_LO16           addend:+0x510   symbol:sh2jms
 rom:0x013228 reloc:MIPS_HI16           addend:+0x514   symbol:sh2jms
@@ -3685,14 +3685,14 @@ rom:0x0132C8 reloc:MIPS_26                             symbol:upper_run3
 rom:0x0132F0 reloc:MIPS_26                             symbol:ItemAmpolueEfficacy
 rom:0x013310 reloc:MIPS_HI16           addend:+0x510   symbol:sh2jms
 rom:0x013314 reloc:MIPS_LO16           addend:+0x510   symbol:sh2jms
-rom:0x013318 reloc:MIPS_HI16                           symbol:dt_0x003C8458
-rom:0x01331C reloc:MIPS_LO16                           symbol:dt_0x003C8458
+rom:0x013318 reloc:MIPS_HI16                           symbol:dt
+rom:0x01331C reloc:MIPS_LO16                           symbol:dt
 rom:0x013324 reloc:MIPS_HI16           addend:+0x510   symbol:sh2jms
 rom:0x013328 reloc:MIPS_LO16           addend:+0x510   symbol:sh2jms
 rom:0x01332C reloc:MIPS_HI16           addend:+0x48A   symbol:sh2jms
 rom:0x013330 reloc:MIPS_LO16           addend:+0x48A   symbol:sh2jms
-rom:0x01335C reloc:MIPS_HI16                           symbol:dtf_0x003C8450
-rom:0x013360 reloc:MIPS_LO16                           symbol:dtf_0x003C8450
+rom:0x01335C reloc:MIPS_HI16                           symbol:dtf
+rom:0x013360 reloc:MIPS_LO16                           symbol:dtf
 rom:0x0133AC reloc:MIPS_HI16           addend:+0x47C   symbol:sh2jms
 rom:0x0133B0 reloc:MIPS_LO16           addend:+0x47C   symbol:sh2jms
 rom:0x0133B8 reloc:MIPS_HI16           addend:+0x64    symbol:sh2jms
@@ -3710,14 +3710,14 @@ rom:0x013460 reloc:MIPS_26                             symbol:player_flg_on
 rom:0x013490 reloc:MIPS_26                             symbol:ItemAmpolueEfficacy
 rom:0x0134B0 reloc:MIPS_HI16           addend:+0x510   symbol:sh2jms
 rom:0x0134B4 reloc:MIPS_LO16           addend:+0x510   symbol:sh2jms
-rom:0x0134B8 reloc:MIPS_HI16                           symbol:dt_0x003C8458
-rom:0x0134BC reloc:MIPS_LO16                           symbol:dt_0x003C8458
+rom:0x0134B8 reloc:MIPS_HI16                           symbol:dt
+rom:0x0134BC reloc:MIPS_LO16                           symbol:dt
 rom:0x0134C4 reloc:MIPS_HI16           addend:+0x510   symbol:sh2jms
 rom:0x0134C8 reloc:MIPS_LO16           addend:+0x510   symbol:sh2jms
 rom:0x0134CC reloc:MIPS_HI16           addend:+0x48A   symbol:sh2jms
 rom:0x0134D0 reloc:MIPS_LO16           addend:+0x48A   symbol:sh2jms
-rom:0x0134FC reloc:MIPS_HI16                           symbol:dtf_0x003C8450
-rom:0x013500 reloc:MIPS_LO16                           symbol:dtf_0x003C8450
+rom:0x0134FC reloc:MIPS_HI16                           symbol:dtf
+rom:0x013500 reloc:MIPS_LO16                           symbol:dtf
 rom:0x01354C reloc:MIPS_HI16           addend:+0x47C   symbol:sh2jms
 rom:0x013550 reloc:MIPS_LO16           addend:+0x47C   symbol:sh2jms
 rom:0x013558 reloc:MIPS_HI16           addend:+0x64    symbol:sh2jms
@@ -3780,8 +3780,8 @@ rom:0x013968 reloc:MIPS_26                             symbol:upper_damage
 rom:0x013988 reloc:MIPS_26                             symbol:lower_to_stand
 rom:0x0139A8 reloc:MIPS_26                             symbol:upper_to_stand
 rom:0x0139D4 reloc:MIPS_26                             symbol:shCharacterAnimeFrameGet_
-rom:0x013A28 reloc:MIPS_HI16                           symbol:dtf_0x003C8450
-rom:0x013A2C reloc:MIPS_LO16                           symbol:dtf_0x003C8450
+rom:0x013A28 reloc:MIPS_HI16                           symbol:dtf
+rom:0x013A2C reloc:MIPS_LO16                           symbol:dtf
 rom:0x013A6C reloc:MIPS_HI16           addend:+0x90    symbol:sh2jms
 rom:0x013A70 reloc:MIPS_LO16           addend:+0x90    symbol:sh2jms
 rom:0x013A80 reloc:MIPS_HI16           addend:+0x84    symbol:sh2jms
@@ -3842,11 +3842,11 @@ rom:0x1A96E8 reloc:MIPS_32                             symbol:upper_alert_2d
 rom:0x1A96E4 reloc:MIPS_32                             symbol:upper_relax_2d
 rom:0x1A96E0 reloc:MIPS_32                             symbol:upper_stand_2d
 rom:0x013B20 reloc:MIPS_26                             symbol:shGetDF
-rom:0x013B28 reloc:MIPS_HI16                           symbol:dt_0x003C8458
-rom:0x013B2C reloc:MIPS_LO16                           symbol:dt_0x003C8458
+rom:0x013B28 reloc:MIPS_HI16                           symbol:dt
+rom:0x013B2C reloc:MIPS_LO16                           symbol:dt
 rom:0x013B30 reloc:MIPS_26                             symbol:shGetDT
-rom:0x013B38 reloc:MIPS_HI16                           symbol:dtf_0x003C8450
-rom:0x013B3C reloc:MIPS_LO16                           symbol:dtf_0x003C8450
+rom:0x013B38 reloc:MIPS_HI16                           symbol:dtf
+rom:0x013B3C reloc:MIPS_LO16                           symbol:dtf
 rom:0x013B40 reloc:MIPS_26                             symbol:PlayerSetDT
 rom:0x013B4C reloc:MIPS_26                             symbol:PlayerUpdateStatus
 rom:0x013B8C reloc:MIPS_HI16                           symbol:sh2jms
@@ -4081,8 +4081,8 @@ rom:0x014E80 reloc:MIPS_LO16           addend:+0x4F8   symbol:sh2jms
 rom:0x014E90 reloc:MIPS_HI16           addend:+0x3C    symbol:key_config
 rom:0x014E94 reloc:MIPS_LO16           addend:+0x3C    symbol:key_config
 rom:0x014E98 reloc:MIPS_26                             symbol:shPadPress
-rom:0x014EAC reloc:MIPS_HI16                           symbol:dtf_0x003C8450
-rom:0x014EB0 reloc:MIPS_LO16                           symbol:dtf_0x003C8450
+rom:0x014EAC reloc:MIPS_HI16                           symbol:dtf
+rom:0x014EB0 reloc:MIPS_LO16                           symbol:dtf
 rom:0x014EDC reloc:MIPS_26                             symbol:PlayerSearchVIewButtonCheck
 rom:0x014EFC reloc:MIPS_26                             symbol:lower_flg_on
 rom:0x014F20 reloc:MIPS_26                             symbol:lower_st_set
@@ -4242,26 +4242,26 @@ rom:0x015BAC reloc:MIPS_26                             symbol:PlayerWaterRoadIsO
 rom:0x015BD4 reloc:MIPS_HI16           addend:+0x70    symbol:sh2jms
 rom:0x015BD8 reloc:MIPS_LO16           addend:+0x70    symbol:sh2jms
 rom:0x015C8C reloc:MIPS_26                             symbol:shSinF
-rom:0x015C98 reloc:MIPS_HI16                           symbol:dtf_0x003C8450
-rom:0x015C9C reloc:MIPS_LO16                           symbol:dtf_0x003C8450
+rom:0x015C98 reloc:MIPS_HI16                           symbol:dtf
+rom:0x015C9C reloc:MIPS_LO16                           symbol:dtf
 rom:0x015D3C reloc:MIPS_26                             symbol:shCosF
-rom:0x015D48 reloc:MIPS_HI16                           symbol:dtf_0x003C8450
-rom:0x015D4C reloc:MIPS_LO16                           symbol:dtf_0x003C8450
+rom:0x015D48 reloc:MIPS_HI16                           symbol:dtf
+rom:0x015D4C reloc:MIPS_LO16                           symbol:dtf
 rom:0x015D64 reloc:MIPS_HI16           addend:+0x523   symbol:sh2jms
 rom:0x015D68 reloc:MIPS_LO16           addend:+0x523   symbol:sh2jms
 rom:0x015DFC reloc:MIPS_26                             symbol:shSinF
-rom:0x015E08 reloc:MIPS_HI16                           symbol:dtf_0x003C8450
-rom:0x015E0C reloc:MIPS_LO16                           symbol:dtf_0x003C8450
+rom:0x015E08 reloc:MIPS_HI16                           symbol:dtf
+rom:0x015E0C reloc:MIPS_LO16                           symbol:dtf
 rom:0x015EA4 reloc:MIPS_26                             symbol:shCosF
-rom:0x015EB0 reloc:MIPS_HI16                           symbol:dtf_0x003C8450
-rom:0x015EB4 reloc:MIPS_LO16                           symbol:dtf_0x003C8450
+rom:0x015EB0 reloc:MIPS_HI16                           symbol:dtf
+rom:0x015EB4 reloc:MIPS_LO16                           symbol:dtf
 rom:0x015ED0 reloc:MIPS_26                             symbol:PlayerChangeAngleToCameraY
 rom:0x015F60 reloc:MIPS_26                             symbol:shSinF
-rom:0x015F6C reloc:MIPS_HI16                           symbol:dtf_0x003C8450
-rom:0x015F70 reloc:MIPS_LO16                           symbol:dtf_0x003C8450
+rom:0x015F6C reloc:MIPS_HI16                           symbol:dtf
+rom:0x015F70 reloc:MIPS_LO16                           symbol:dtf
 rom:0x016008 reloc:MIPS_26                             symbol:shCosF
-rom:0x016014 reloc:MIPS_HI16                           symbol:dtf_0x003C8450
-rom:0x016018 reloc:MIPS_LO16                           symbol:dtf_0x003C8450
+rom:0x016014 reloc:MIPS_HI16                           symbol:dtf
+rom:0x016018 reloc:MIPS_LO16                           symbol:dtf
 rom:0x016030 reloc:MIPS_HI16           addend:+0x260   symbol:sh2jms
 rom:0x016034 reloc:MIPS_LO16           addend:+0x260   symbol:sh2jms
 rom:0x016038 reloc:MIPS_26                             symbol:shCosF
@@ -4382,8 +4382,8 @@ rom:0x016A9C reloc:MIPS_LO16           addend:+0x474   symbol:sh2jms
 rom:0x016ABC reloc:MIPS_HI16           addend:+0x32D   symbol:sh2jms
 rom:0x016AC0 reloc:MIPS_LO16           addend:+0x32D   symbol:sh2jms
 rom:0x016AE4 reloc:MIPS_26                             symbol:PlayerSpeedDownToStand
-rom:0x016AF4 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x016AF8 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x016AF4 reloc:MIPS_HI16                           symbol:dtf
+rom:0x016AF8 reloc:MIPS_LO16                           symbol:dtf
 rom:0x016BC0 reloc:MIPS_HI16           addend:+0x528   symbol:sh2jms
 rom:0x016BC4 reloc:MIPS_LO16           addend:+0x528   symbol:sh2jms
 rom:0x016BD8 reloc:MIPS_26                             symbol:lower_rround_3d_nata
@@ -4394,8 +4394,8 @@ rom:0x016C1C reloc:MIPS_LO16           addend:+0x474   symbol:sh2jms
 rom:0x016C3C reloc:MIPS_HI16           addend:+0x32D   symbol:sh2jms
 rom:0x016C40 reloc:MIPS_LO16           addend:+0x32D   symbol:sh2jms
 rom:0x016C64 reloc:MIPS_26                             symbol:PlayerSpeedDownToStand
-rom:0x016C74 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x016C78 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x016C74 reloc:MIPS_HI16                           symbol:dtf
+rom:0x016C78 reloc:MIPS_LO16                           symbol:dtf
 rom:0x016D4C reloc:MIPS_HI16           addend:+0x70    symbol:sh2jms
 rom:0x016D50 reloc:MIPS_LO16           addend:+0x70    symbol:sh2jms
 rom:0x016D60 reloc:MIPS_HI16           addend:+0x478   symbol:sh2jms
@@ -4409,12 +4409,12 @@ rom:0x016D98 reloc:MIPS_HI16           addend:+0x48A   symbol:sh2jms
 rom:0x016D9C reloc:MIPS_LO16           addend:+0x48A   symbol:sh2jms
 rom:0x016DD8 reloc:MIPS_HI16           addend:+0x79    symbol:sh2jms
 rom:0x016DDC reloc:MIPS_LO16           addend:+0x79    symbol:sh2jms
-rom:0x016DF0 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x016DF4 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
-rom:0x016E50 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x016E54 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
-rom:0x016E90 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x016E94 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x016DF0 reloc:MIPS_HI16                           symbol:dtf
+rom:0x016DF4 reloc:MIPS_LO16                           symbol:dtf
+rom:0x016E50 reloc:MIPS_HI16                           symbol:dtf
+rom:0x016E54 reloc:MIPS_LO16                           symbol:dtf
+rom:0x016E90 reloc:MIPS_HI16                           symbol:dtf
+rom:0x016E94 reloc:MIPS_LO16                           symbol:dtf
 rom:0x016ED0 reloc:MIPS_HI16                           symbol:lstickY_tmp_1122
 rom:0x016ED4 reloc:MIPS_LO16                           symbol:lstickY_tmp_1122
 rom:0x016EF0 reloc:MIPS_HI16                           symbol:lstickY_tmp_1122
@@ -4436,8 +4436,8 @@ rom:0x017060 reloc:MIPS_HI16           addend:+0x79    symbol:sh2jms
 rom:0x017064 reloc:MIPS_LO16           addend:+0x79    symbol:sh2jms
 rom:0x017078 reloc:MIPS_HI16                           symbol:jtbl_0038C450
 rom:0x01707C reloc:MIPS_LO16                           symbol:jtbl_0038C450
-rom:0x0170A0 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x0170A4 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x0170A0 reloc:MIPS_HI16                           symbol:dtf
+rom:0x0170A4 reloc:MIPS_LO16                           symbol:dtf
 rom:0x0170B0 reloc:MIPS_26                             symbol:close_to_value
 rom:0x0170C4 reloc:MIPS_HI16           addend:+0x523   symbol:sh2jms
 rom:0x0170C8 reloc:MIPS_LO16           addend:+0x523   symbol:sh2jms
@@ -4445,18 +4445,18 @@ rom:0x0170D4 reloc:MIPS_HI16           addend:+0x528   symbol:sh2jms
 rom:0x0170D8 reloc:MIPS_LO16           addend:+0x528   symbol:sh2jms
 rom:0x017108 reloc:MIPS_HI16           addend:+0x344   symbol:sh2jms
 rom:0x01710C reloc:MIPS_LO16           addend:+0x344   symbol:sh2jms
-rom:0x017124 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x017128 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x017124 reloc:MIPS_HI16                           symbol:dtf
+rom:0x017128 reloc:MIPS_LO16                           symbol:dtf
 rom:0x017148 reloc:MIPS_HI16           addend:+0x48A   symbol:sh2jms
 rom:0x01714C reloc:MIPS_LO16           addend:+0x48A   symbol:sh2jms
 rom:0x01716C reloc:MIPS_HI16           addend:+0x344   symbol:sh2jms
 rom:0x017170 reloc:MIPS_LO16           addend:+0x344   symbol:sh2jms
-rom:0x01718C reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x017190 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x01718C reloc:MIPS_HI16                           symbol:dtf
+rom:0x017190 reloc:MIPS_LO16                           symbol:dtf
 rom:0x0171A4 reloc:MIPS_HI16           addend:+0x474   symbol:sh2jms
 rom:0x0171A8 reloc:MIPS_LO16           addend:+0x474   symbol:sh2jms
-rom:0x0171C4 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x0171C8 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x0171C4 reloc:MIPS_HI16                           symbol:dtf
+rom:0x0171C8 reloc:MIPS_LO16                           symbol:dtf
 rom:0x0171D0 reloc:MIPS_HI16           addend:+0x344   symbol:sh2jms
 rom:0x0171D4 reloc:MIPS_LO16           addend:+0x344   symbol:sh2jms
 rom:0x0171E8 reloc:MIPS_HI16           addend:+0x64    symbol:sh2jms
@@ -4483,14 +4483,14 @@ rom:0x0173E0 reloc:MIPS_HI16           addend:+0x48A   symbol:sh2jms
 rom:0x0173E4 reloc:MIPS_LO16           addend:+0x48A   symbol:sh2jms
 rom:0x017420 reloc:MIPS_HI16           addend:+0x79    symbol:sh2jms
 rom:0x017424 reloc:MIPS_LO16           addend:+0x79    symbol:sh2jms
-rom:0x017438 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x01743C reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x017438 reloc:MIPS_HI16                           symbol:dtf
+rom:0x01743C reloc:MIPS_LO16                           symbol:dtf
 rom:0x017484 reloc:MIPS_HI16           addend:+0x79    symbol:sh2jms
 rom:0x017488 reloc:MIPS_LO16           addend:+0x79    symbol:sh2jms
-rom:0x0174C0 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x0174C4 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
-rom:0x017500 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x017504 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x0174C0 reloc:MIPS_HI16                           symbol:dtf
+rom:0x0174C4 reloc:MIPS_LO16                           symbol:dtf
+rom:0x017500 reloc:MIPS_HI16                           symbol:dtf
+rom:0x017504 reloc:MIPS_LO16                           symbol:dtf
 rom:0x017540 reloc:MIPS_HI16           addend:+0x478   symbol:sh2jms
 rom:0x017544 reloc:MIPS_LO16           addend:+0x478   symbol:sh2jms
 rom:0x017564 reloc:MIPS_HI16           addend:+0x478   symbol:sh2jms
@@ -4516,16 +4516,16 @@ rom:0x0176C8 reloc:MIPS_HI16           addend:+0x344   symbol:sh2jms
 rom:0x0176CC reloc:MIPS_LO16           addend:+0x344   symbol:sh2jms
 rom:0x0176D4 reloc:MIPS_HI16           addend:+0x528   symbol:sh2jms
 rom:0x0176D8 reloc:MIPS_LO16           addend:+0x528   symbol:sh2jms
-rom:0x017720 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x017724 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x017720 reloc:MIPS_HI16                           symbol:dtf
+rom:0x017724 reloc:MIPS_LO16                           symbol:dtf
 rom:0x017744 reloc:MIPS_HI16           addend:+0x48A   symbol:sh2jms
 rom:0x017748 reloc:MIPS_LO16           addend:+0x48A   symbol:sh2jms
-rom:0x017780 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x017784 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x017780 reloc:MIPS_HI16                           symbol:dtf
+rom:0x017784 reloc:MIPS_LO16                           symbol:dtf
 rom:0x017798 reloc:MIPS_HI16           addend:+0x474   symbol:sh2jms
 rom:0x01779C reloc:MIPS_LO16           addend:+0x474   symbol:sh2jms
-rom:0x0177B8 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x0177BC reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x0177B8 reloc:MIPS_HI16                           symbol:dtf
+rom:0x0177BC reloc:MIPS_LO16                           symbol:dtf
 rom:0x0177D4 reloc:MIPS_HI16           addend:+0x64    symbol:sh2jms
 rom:0x0177D8 reloc:MIPS_LO16           addend:+0x64    symbol:sh2jms
 rom:0x017880 reloc:MIPS_26                             symbol:PlayerSetAttackWithWalkIsOk
@@ -4551,12 +4551,12 @@ rom:0x017A34 reloc:MIPS_LO16           addend:+0x528   symbol:sh2jms
 rom:0x017A44 reloc:MIPS_26                             symbol:lower_lswalk_3d_nata
 rom:0x017A70 reloc:MIPS_HI16           addend:+0x79    symbol:sh2jms
 rom:0x017A74 reloc:MIPS_LO16           addend:+0x79    symbol:sh2jms
-rom:0x017A8C reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x017A90 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
-rom:0x017AF4 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x017AF8 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
-rom:0x017B38 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x017B3C reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x017A8C reloc:MIPS_HI16                           symbol:dtf
+rom:0x017A90 reloc:MIPS_LO16                           symbol:dtf
+rom:0x017AF4 reloc:MIPS_HI16                           symbol:dtf
+rom:0x017AF8 reloc:MIPS_LO16                           symbol:dtf
+rom:0x017B38 reloc:MIPS_HI16                           symbol:dtf
+rom:0x017B3C reloc:MIPS_LO16                           symbol:dtf
 rom:0x017B70 reloc:MIPS_HI16           addend:+0x523   symbol:sh2jms
 rom:0x017B74 reloc:MIPS_LO16           addend:+0x523   symbol:sh2jms
 rom:0x017B78 reloc:MIPS_HI16           addend:+0x32D   symbol:sh2jms
@@ -4564,26 +4564,26 @@ rom:0x017B7C reloc:MIPS_LO16           addend:+0x32D   symbol:sh2jms
 rom:0x017BAC reloc:MIPS_26                             symbol:shCharacterAnimeSpeedAdd_
 rom:0x017C1C reloc:MIPS_HI16           addend:+0x79    symbol:sh2jms
 rom:0x017C20 reloc:MIPS_LO16           addend:+0x79    symbol:sh2jms
-rom:0x017C68 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x017C6C reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x017C68 reloc:MIPS_HI16                           symbol:dtf
+rom:0x017C6C reloc:MIPS_LO16                           symbol:dtf
 rom:0x017CAC reloc:MIPS_HI16           addend:+0x523   symbol:sh2jms
 rom:0x017CB0 reloc:MIPS_LO16           addend:+0x523   symbol:sh2jms
 rom:0x017CBC reloc:MIPS_HI16           addend:+0x528   symbol:sh2jms
 rom:0x017CC0 reloc:MIPS_LO16           addend:+0x528   symbol:sh2jms
 rom:0x017CF4 reloc:MIPS_HI16           addend:+0x344   symbol:sh2jms
 rom:0x017CF8 reloc:MIPS_LO16           addend:+0x344   symbol:sh2jms
-rom:0x017D10 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x017D14 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x017D10 reloc:MIPS_HI16                           symbol:dtf
+rom:0x017D14 reloc:MIPS_LO16                           symbol:dtf
 rom:0x017DA8 reloc:MIPS_HI16           addend:+0x48A   symbol:sh2jms
 rom:0x017DAC reloc:MIPS_LO16           addend:+0x48A   symbol:sh2jms
 rom:0x017DD0 reloc:MIPS_HI16           addend:+0x344   symbol:sh2jms
 rom:0x017DD4 reloc:MIPS_LO16           addend:+0x344   symbol:sh2jms
-rom:0x017DF0 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x017DF4 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x017DF0 reloc:MIPS_HI16                           symbol:dtf
+rom:0x017DF4 reloc:MIPS_LO16                           symbol:dtf
 rom:0x017E88 reloc:MIPS_HI16           addend:+0x474   symbol:sh2jms
 rom:0x017E8C reloc:MIPS_LO16           addend:+0x474   symbol:sh2jms
-rom:0x017EA8 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x017EAC reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x017EA8 reloc:MIPS_HI16                           symbol:dtf
+rom:0x017EAC reloc:MIPS_LO16                           symbol:dtf
 rom:0x017EB4 reloc:MIPS_HI16           addend:+0x344   symbol:sh2jms
 rom:0x017EB8 reloc:MIPS_LO16           addend:+0x344   symbol:sh2jms
 rom:0x017EF4 reloc:MIPS_HI16           addend:+0x474   symbol:sh2jms
@@ -4600,12 +4600,12 @@ rom:0x018004 reloc:MIPS_LO16           addend:+0x528   symbol:sh2jms
 rom:0x018014 reloc:MIPS_26                             symbol:lower_rswalk_3d_nata
 rom:0x018040 reloc:MIPS_HI16           addend:+0x79    symbol:sh2jms
 rom:0x018044 reloc:MIPS_LO16           addend:+0x79    symbol:sh2jms
-rom:0x01805C reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x018060 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
-rom:0x0180C4 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x0180C8 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
-rom:0x018108 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x01810C reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x01805C reloc:MIPS_HI16                           symbol:dtf
+rom:0x018060 reloc:MIPS_LO16                           symbol:dtf
+rom:0x0180C4 reloc:MIPS_HI16                           symbol:dtf
+rom:0x0180C8 reloc:MIPS_LO16                           symbol:dtf
+rom:0x018108 reloc:MIPS_HI16                           symbol:dtf
+rom:0x01810C reloc:MIPS_LO16                           symbol:dtf
 rom:0x018140 reloc:MIPS_HI16           addend:+0x523   symbol:sh2jms
 rom:0x018144 reloc:MIPS_LO16           addend:+0x523   symbol:sh2jms
 rom:0x018150 reloc:MIPS_HI16           addend:+0x32D   symbol:sh2jms
@@ -4613,26 +4613,26 @@ rom:0x018154 reloc:MIPS_LO16           addend:+0x32D   symbol:sh2jms
 rom:0x018180 reloc:MIPS_26                             symbol:shCharacterAnimeSpeedAdd_
 rom:0x0181F0 reloc:MIPS_HI16           addend:+0x79    symbol:sh2jms
 rom:0x0181F4 reloc:MIPS_LO16           addend:+0x79    symbol:sh2jms
-rom:0x01823C reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x018240 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x01823C reloc:MIPS_HI16                           symbol:dtf
+rom:0x018240 reloc:MIPS_LO16                           symbol:dtf
 rom:0x018280 reloc:MIPS_HI16           addend:+0x523   symbol:sh2jms
 rom:0x018284 reloc:MIPS_LO16           addend:+0x523   symbol:sh2jms
 rom:0x018290 reloc:MIPS_HI16           addend:+0x528   symbol:sh2jms
 rom:0x018294 reloc:MIPS_LO16           addend:+0x528   symbol:sh2jms
 rom:0x0182C8 reloc:MIPS_HI16           addend:+0x344   symbol:sh2jms
 rom:0x0182CC reloc:MIPS_LO16           addend:+0x344   symbol:sh2jms
-rom:0x0182E4 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x0182E8 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x0182E4 reloc:MIPS_HI16                           symbol:dtf
+rom:0x0182E8 reloc:MIPS_LO16                           symbol:dtf
 rom:0x01837C reloc:MIPS_HI16           addend:+0x48A   symbol:sh2jms
 rom:0x018380 reloc:MIPS_LO16           addend:+0x48A   symbol:sh2jms
 rom:0x0183A4 reloc:MIPS_HI16           addend:+0x344   symbol:sh2jms
 rom:0x0183A8 reloc:MIPS_LO16           addend:+0x344   symbol:sh2jms
-rom:0x0183C4 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x0183C8 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x0183C4 reloc:MIPS_HI16                           symbol:dtf
+rom:0x0183C8 reloc:MIPS_LO16                           symbol:dtf
 rom:0x01845C reloc:MIPS_HI16           addend:+0x474   symbol:sh2jms
 rom:0x018460 reloc:MIPS_LO16           addend:+0x474   symbol:sh2jms
-rom:0x01847C reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x018480 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x01847C reloc:MIPS_HI16                           symbol:dtf
+rom:0x018480 reloc:MIPS_LO16                           symbol:dtf
 rom:0x018488 reloc:MIPS_HI16           addend:+0x344   symbol:sh2jms
 rom:0x01848C reloc:MIPS_LO16           addend:+0x344   symbol:sh2jms
 rom:0x0184C8 reloc:MIPS_HI16           addend:+0x474   symbol:sh2jms
@@ -4650,28 +4650,28 @@ rom:0x0185D8 reloc:MIPS_HI16                           symbol:lstickY_tmp_1481
 rom:0x0185DC reloc:MIPS_LO16                           symbol:lstickY_tmp_1481
 rom:0x0185E0 reloc:MIPS_HI16           addend:+0x48A   symbol:sh2jms
 rom:0x0185E4 reloc:MIPS_LO16           addend:+0x48A   symbol:sh2jms
-rom:0x01862C reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x018630 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
-rom:0x01866C reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x018670 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x01862C reloc:MIPS_HI16                           symbol:dtf
+rom:0x018630 reloc:MIPS_LO16                           symbol:dtf
+rom:0x01866C reloc:MIPS_HI16                           symbol:dtf
+rom:0x018670 reloc:MIPS_LO16                           symbol:dtf
 rom:0x0186A4 reloc:MIPS_HI16           addend:+0x523   symbol:sh2jms
 rom:0x0186A8 reloc:MIPS_LO16           addend:+0x523   symbol:sh2jms
 rom:0x0186B8 reloc:MIPS_HI16           addend:+0x344   symbol:sh2jms
 rom:0x0186BC reloc:MIPS_LO16           addend:+0x344   symbol:sh2jms
-rom:0x0186D8 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x0186DC reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x0186D8 reloc:MIPS_HI16                           symbol:dtf
+rom:0x0186DC reloc:MIPS_LO16                           symbol:dtf
 rom:0x018770 reloc:MIPS_HI16                           symbol:lstickY_tmp_1481
 rom:0x018774 reloc:MIPS_LO16                           symbol:lstickY_tmp_1481
-rom:0x0187A8 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x0187AC reloc:MIPS_LO16                           symbol:dtf_0x003C8488
-rom:0x0187CC reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x0187D0 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x0187A8 reloc:MIPS_HI16                           symbol:dtf
+rom:0x0187AC reloc:MIPS_LO16                           symbol:dtf
+rom:0x0187CC reloc:MIPS_HI16                           symbol:dtf
+rom:0x0187D0 reloc:MIPS_LO16                           symbol:dtf
 rom:0x018834 reloc:MIPS_HI16           addend:+0x523   symbol:sh2jms
 rom:0x018838 reloc:MIPS_LO16           addend:+0x523   symbol:sh2jms
 rom:0x018844 reloc:MIPS_HI16           addend:+0x474   symbol:sh2jms
 rom:0x018848 reloc:MIPS_LO16           addend:+0x474   symbol:sh2jms
-rom:0x018864 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x018868 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x018864 reloc:MIPS_HI16                           symbol:dtf
+rom:0x018868 reloc:MIPS_LO16                           symbol:dtf
 rom:0x018870 reloc:MIPS_HI16           addend:+0x344   symbol:sh2jms
 rom:0x018874 reloc:MIPS_LO16           addend:+0x344   symbol:sh2jms
 rom:0x0188B0 reloc:MIPS_HI16           addend:+0x474   symbol:sh2jms
@@ -4686,8 +4686,8 @@ rom:0x0189A0 reloc:MIPS_HI16           addend:+0x79    symbol:sh2jms
 rom:0x0189A4 reloc:MIPS_LO16           addend:+0x79    symbol:sh2jms
 rom:0x0189B8 reloc:MIPS_HI16                           symbol:jtbl_0038C470
 rom:0x0189BC reloc:MIPS_LO16                           symbol:jtbl_0038C470
-rom:0x0189E0 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x0189E4 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x0189E0 reloc:MIPS_HI16                           symbol:dtf
+rom:0x0189E4 reloc:MIPS_LO16                           symbol:dtf
 rom:0x0189F0 reloc:MIPS_26                             symbol:close_to_value
 rom:0x018A24 reloc:MIPS_HI16           addend:+0x8C    symbol:sh2jms
 rom:0x018A28 reloc:MIPS_LO16           addend:+0x8C    symbol:sh2jms
@@ -4706,22 +4706,22 @@ rom:0x018ABC reloc:MIPS_LO16                           symbol:lstickY_tmp_1562
 rom:0x018AC0 reloc:MIPS_26                             symbol:ItemAmpolueEfficacy
 rom:0x018AE0 reloc:MIPS_HI16           addend:+0x510   symbol:sh2jms
 rom:0x018AE4 reloc:MIPS_LO16           addend:+0x510   symbol:sh2jms
-rom:0x018AE8 reloc:MIPS_HI16                           symbol:dt_0x003C8490
-rom:0x018AEC reloc:MIPS_LO16                           symbol:dt_0x003C8490
+rom:0x018AE8 reloc:MIPS_HI16                           symbol:dt
+rom:0x018AEC reloc:MIPS_LO16                           symbol:dt
 rom:0x018AF4 reloc:MIPS_HI16           addend:+0x510   symbol:sh2jms
 rom:0x018AF8 reloc:MIPS_LO16           addend:+0x510   symbol:sh2jms
 rom:0x018AFC reloc:MIPS_HI16           addend:+0x48A   symbol:sh2jms
 rom:0x018B00 reloc:MIPS_LO16           addend:+0x48A   symbol:sh2jms
-rom:0x018B48 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x018B4C reloc:MIPS_LO16                           symbol:dtf_0x003C8488
-rom:0x018B88 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x018B8C reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x018B48 reloc:MIPS_HI16                           symbol:dtf
+rom:0x018B4C reloc:MIPS_LO16                           symbol:dtf
+rom:0x018B88 reloc:MIPS_HI16                           symbol:dtf
+rom:0x018B8C reloc:MIPS_LO16                           symbol:dtf
 rom:0x018BC0 reloc:MIPS_HI16           addend:+0x523   symbol:sh2jms
 rom:0x018BC4 reloc:MIPS_LO16           addend:+0x523   symbol:sh2jms
 rom:0x018BD4 reloc:MIPS_HI16           addend:+0x344   symbol:sh2jms
 rom:0x018BD8 reloc:MIPS_LO16           addend:+0x344   symbol:sh2jms
-rom:0x018BF4 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x018BF8 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x018BF4 reloc:MIPS_HI16                           symbol:dtf
+rom:0x018BF8 reloc:MIPS_LO16                           symbol:dtf
 rom:0x018CA4 reloc:MIPS_HI16           addend:+0x8C    symbol:sh2jms
 rom:0x018CA8 reloc:MIPS_LO16           addend:+0x8C    symbol:sh2jms
 rom:0x018CB4 reloc:MIPS_HI16           addend:+0x510   symbol:sh2jms
@@ -4738,16 +4738,16 @@ rom:0x018CF8 reloc:MIPS_LO16           addend:+0x84    symbol:sh2jms
 rom:0x018D00 reloc:MIPS_26                             symbol:player_flg_off
 rom:0x018D10 reloc:MIPS_HI16           addend:+0x478   symbol:sh2jms
 rom:0x018D14 reloc:MIPS_LO16           addend:+0x478   symbol:sh2jms
-rom:0x018D48 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x018D4C reloc:MIPS_LO16                           symbol:dtf_0x003C8488
-rom:0x018D90 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x018D94 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x018D48 reloc:MIPS_HI16                           symbol:dtf
+rom:0x018D4C reloc:MIPS_LO16                           symbol:dtf
+rom:0x018D90 reloc:MIPS_HI16                           symbol:dtf
+rom:0x018D94 reloc:MIPS_LO16                           symbol:dtf
 rom:0x018DC0 reloc:MIPS_HI16           addend:+0x523   symbol:sh2jms
 rom:0x018DC4 reloc:MIPS_LO16           addend:+0x523   symbol:sh2jms
 rom:0x018DD0 reloc:MIPS_HI16           addend:+0x474   symbol:sh2jms
 rom:0x018DD4 reloc:MIPS_LO16           addend:+0x474   symbol:sh2jms
-rom:0x018DF0 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x018DF4 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x018DF0 reloc:MIPS_HI16                           symbol:dtf
+rom:0x018DF4 reloc:MIPS_LO16                           symbol:dtf
 rom:0x018DFC reloc:MIPS_HI16           addend:+0x344   symbol:sh2jms
 rom:0x018E00 reloc:MIPS_LO16           addend:+0x344   symbol:sh2jms
 rom:0x018E3C reloc:MIPS_HI16           addend:+0x474   symbol:sh2jms
@@ -4784,8 +4784,8 @@ rom:0x019008 reloc:MIPS_HI16           addend:+0x79    symbol:sh2jms
 rom:0x01900C reloc:MIPS_LO16           addend:+0x79    symbol:sh2jms
 rom:0x019020 reloc:MIPS_HI16                           symbol:jtbl_0038C490
 rom:0x019024 reloc:MIPS_LO16                           symbol:jtbl_0038C490
-rom:0x019048 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x01904C reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x019048 reloc:MIPS_HI16                           symbol:dtf
+rom:0x01904C reloc:MIPS_LO16                           symbol:dtf
 rom:0x019058 reloc:MIPS_26                             symbol:close_to_value
 rom:0x01906C reloc:MIPS_26                             symbol:PlayerSetAttackWithRunIsOk
 rom:0x019074 reloc:MIPS_HI16           addend:+0x525   symbol:sh2jms
@@ -4801,20 +4801,20 @@ rom:0x0190EC reloc:MIPS_LO16                           symbol:lstickY_tmp_1659
 rom:0x0190F0 reloc:MIPS_26                             symbol:ItemAmpolueEfficacy
 rom:0x019110 reloc:MIPS_HI16           addend:+0x510   symbol:sh2jms
 rom:0x019114 reloc:MIPS_LO16           addend:+0x510   symbol:sh2jms
-rom:0x019118 reloc:MIPS_HI16                           symbol:dt_0x003C8490
-rom:0x01911C reloc:MIPS_LO16                           symbol:dt_0x003C8490
+rom:0x019118 reloc:MIPS_HI16                           symbol:dt
+rom:0x01911C reloc:MIPS_LO16                           symbol:dt
 rom:0x019124 reloc:MIPS_HI16           addend:+0x510   symbol:sh2jms
 rom:0x019128 reloc:MIPS_LO16           addend:+0x510   symbol:sh2jms
 rom:0x01912C reloc:MIPS_HI16           addend:+0x48A   symbol:sh2jms
 rom:0x019130 reloc:MIPS_LO16           addend:+0x48A   symbol:sh2jms
-rom:0x01915C reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x019160 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x01915C reloc:MIPS_HI16                           symbol:dtf
+rom:0x019160 reloc:MIPS_LO16                           symbol:dtf
 rom:0x0191A4 reloc:MIPS_HI16           addend:+0x523   symbol:sh2jms
 rom:0x0191A8 reloc:MIPS_LO16           addend:+0x523   symbol:sh2jms
 rom:0x0191B8 reloc:MIPS_HI16           addend:+0x344   symbol:sh2jms
 rom:0x0191BC reloc:MIPS_LO16           addend:+0x344   symbol:sh2jms
-rom:0x0191D8 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x0191DC reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x0191D8 reloc:MIPS_HI16                           symbol:dtf
+rom:0x0191DC reloc:MIPS_LO16                           symbol:dtf
 rom:0x019268 reloc:MIPS_HI16           addend:+0x510   symbol:sh2jms
 rom:0x01926C reloc:MIPS_LO16           addend:+0x510   symbol:sh2jms
 rom:0x019270 reloc:MIPS_HI16           addend:+0x514   symbol:sh2jms
@@ -4831,16 +4831,16 @@ rom:0x0192C4 reloc:MIPS_HI16           addend:+0x478   symbol:sh2jms
 rom:0x0192C8 reloc:MIPS_LO16           addend:+0x478   symbol:sh2jms
 rom:0x0192E4 reloc:MIPS_HI16           addend:+0x79    symbol:sh2jms
 rom:0x0192E8 reloc:MIPS_LO16           addend:+0x79    symbol:sh2jms
-rom:0x019320 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x019324 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
-rom:0x019344 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x019348 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x019320 reloc:MIPS_HI16                           symbol:dtf
+rom:0x019324 reloc:MIPS_LO16                           symbol:dtf
+rom:0x019344 reloc:MIPS_HI16                           symbol:dtf
+rom:0x019348 reloc:MIPS_LO16                           symbol:dtf
 rom:0x01937C reloc:MIPS_HI16           addend:+0x523   symbol:sh2jms
 rom:0x019380 reloc:MIPS_LO16           addend:+0x523   symbol:sh2jms
 rom:0x01938C reloc:MIPS_HI16           addend:+0x474   symbol:sh2jms
 rom:0x019390 reloc:MIPS_LO16           addend:+0x474   symbol:sh2jms
-rom:0x0193AC reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x0193B0 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x0193AC reloc:MIPS_HI16                           symbol:dtf
+rom:0x0193B0 reloc:MIPS_LO16                           symbol:dtf
 rom:0x0193B8 reloc:MIPS_HI16           addend:+0x344   symbol:sh2jms
 rom:0x0193BC reloc:MIPS_LO16           addend:+0x344   symbol:sh2jms
 rom:0x0193F8 reloc:MIPS_HI16           addend:+0x474   symbol:sh2jms
@@ -4867,8 +4867,8 @@ rom:0x01955C reloc:MIPS_HI16           addend:+0x79    symbol:sh2jms
 rom:0x019560 reloc:MIPS_LO16           addend:+0x79    symbol:sh2jms
 rom:0x019574 reloc:MIPS_HI16                           symbol:jtbl_0038C4B0
 rom:0x019578 reloc:MIPS_LO16                           symbol:jtbl_0038C4B0
-rom:0x01959C reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x0195A0 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x01959C reloc:MIPS_HI16                           symbol:dtf
+rom:0x0195A0 reloc:MIPS_LO16                           symbol:dtf
 rom:0x0195AC reloc:MIPS_26                             symbol:close_to_value
 rom:0x0195C0 reloc:MIPS_26                             symbol:PlayerSetAttackWithRunIsOk
 rom:0x0195C8 reloc:MIPS_HI16           addend:+0x525   symbol:sh2jms
@@ -4880,28 +4880,28 @@ rom:0x019608 reloc:MIPS_26                             symbol:upper_run3
 rom:0x019630 reloc:MIPS_26                             symbol:ItemAmpolueEfficacy
 rom:0x019650 reloc:MIPS_HI16           addend:+0x510   symbol:sh2jms
 rom:0x019654 reloc:MIPS_LO16           addend:+0x510   symbol:sh2jms
-rom:0x019658 reloc:MIPS_HI16                           symbol:dt_0x003C8490
-rom:0x01965C reloc:MIPS_LO16                           symbol:dt_0x003C8490
+rom:0x019658 reloc:MIPS_HI16                           symbol:dt
+rom:0x01965C reloc:MIPS_LO16                           symbol:dt
 rom:0x019664 reloc:MIPS_HI16           addend:+0x510   symbol:sh2jms
 rom:0x019668 reloc:MIPS_LO16           addend:+0x510   symbol:sh2jms
-rom:0x019678 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x01967C reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x019678 reloc:MIPS_HI16                           symbol:dtf
+rom:0x01967C reloc:MIPS_LO16                           symbol:dtf
 rom:0x0196E8 reloc:MIPS_HI16           addend:+0x79    symbol:sh2jms
 rom:0x0196EC reloc:MIPS_LO16           addend:+0x79    symbol:sh2jms
-rom:0x019734 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x019738 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x019734 reloc:MIPS_HI16                           symbol:dtf
+rom:0x019738 reloc:MIPS_LO16                           symbol:dtf
 rom:0x019778 reloc:MIPS_HI16           addend:+0x523   symbol:sh2jms
 rom:0x01977C reloc:MIPS_LO16           addend:+0x523   symbol:sh2jms
 rom:0x019788 reloc:MIPS_HI16           addend:+0x48A   symbol:sh2jms
 rom:0x01978C reloc:MIPS_LO16           addend:+0x48A   symbol:sh2jms
 rom:0x0197B0 reloc:MIPS_HI16           addend:+0x344   symbol:sh2jms
 rom:0x0197B4 reloc:MIPS_LO16           addend:+0x344   symbol:sh2jms
-rom:0x0197D0 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x0197D4 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x0197D0 reloc:MIPS_HI16                           symbol:dtf
+rom:0x0197D4 reloc:MIPS_LO16                           symbol:dtf
 rom:0x019868 reloc:MIPS_HI16           addend:+0x474   symbol:sh2jms
 rom:0x01986C reloc:MIPS_LO16           addend:+0x474   symbol:sh2jms
-rom:0x019888 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x01988C reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x019888 reloc:MIPS_HI16                           symbol:dtf
+rom:0x01988C reloc:MIPS_LO16                           symbol:dtf
 rom:0x019894 reloc:MIPS_HI16           addend:+0x344   symbol:sh2jms
 rom:0x019898 reloc:MIPS_LO16           addend:+0x344   symbol:sh2jms
 rom:0x0198D4 reloc:MIPS_HI16           addend:+0x474   symbol:sh2jms
@@ -4921,28 +4921,28 @@ rom:0x0199C4 reloc:MIPS_26                             symbol:player_flg_on
 rom:0x019A00 reloc:MIPS_26                             symbol:ItemAmpolueEfficacy
 rom:0x019A20 reloc:MIPS_HI16           addend:+0x510   symbol:sh2jms
 rom:0x019A24 reloc:MIPS_LO16           addend:+0x510   symbol:sh2jms
-rom:0x019A28 reloc:MIPS_HI16                           symbol:dt_0x003C8490
-rom:0x019A2C reloc:MIPS_LO16                           symbol:dt_0x003C8490
+rom:0x019A28 reloc:MIPS_HI16                           symbol:dt
+rom:0x019A2C reloc:MIPS_LO16                           symbol:dt
 rom:0x019A34 reloc:MIPS_HI16           addend:+0x510   symbol:sh2jms
 rom:0x019A38 reloc:MIPS_LO16           addend:+0x510   symbol:sh2jms
-rom:0x019A48 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x019A4C reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x019A48 reloc:MIPS_HI16                           symbol:dtf
+rom:0x019A4C reloc:MIPS_LO16                           symbol:dtf
 rom:0x019AB8 reloc:MIPS_HI16           addend:+0x79    symbol:sh2jms
 rom:0x019ABC reloc:MIPS_LO16           addend:+0x79    symbol:sh2jms
-rom:0x019B04 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x019B08 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x019B04 reloc:MIPS_HI16                           symbol:dtf
+rom:0x019B08 reloc:MIPS_LO16                           symbol:dtf
 rom:0x019B48 reloc:MIPS_HI16           addend:+0x523   symbol:sh2jms
 rom:0x019B4C reloc:MIPS_LO16           addend:+0x523   symbol:sh2jms
 rom:0x019B58 reloc:MIPS_HI16           addend:+0x48A   symbol:sh2jms
 rom:0x019B5C reloc:MIPS_LO16           addend:+0x48A   symbol:sh2jms
 rom:0x019B80 reloc:MIPS_HI16           addend:+0x344   symbol:sh2jms
 rom:0x019B84 reloc:MIPS_LO16           addend:+0x344   symbol:sh2jms
-rom:0x019BA0 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x019BA4 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x019BA0 reloc:MIPS_HI16                           symbol:dtf
+rom:0x019BA4 reloc:MIPS_LO16                           symbol:dtf
 rom:0x019C38 reloc:MIPS_HI16           addend:+0x474   symbol:sh2jms
 rom:0x019C3C reloc:MIPS_LO16           addend:+0x474   symbol:sh2jms
-rom:0x019C58 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x019C5C reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x019C58 reloc:MIPS_HI16                           symbol:dtf
+rom:0x019C5C reloc:MIPS_LO16                           symbol:dtf
 rom:0x019C64 reloc:MIPS_HI16           addend:+0x344   symbol:sh2jms
 rom:0x019C68 reloc:MIPS_LO16           addend:+0x344   symbol:sh2jms
 rom:0x019CA4 reloc:MIPS_HI16           addend:+0x474   symbol:sh2jms
@@ -4961,12 +4961,12 @@ rom:0x019D8C reloc:MIPS_LO16           addend:+0x84    symbol:sh2jms
 rom:0x019D94 reloc:MIPS_26                             symbol:player_flg_on
 rom:0x019DD4 reloc:MIPS_HI16           addend:+0x528   symbol:sh2jms
 rom:0x019DD8 reloc:MIPS_LO16           addend:+0x528   symbol:sh2jms
-rom:0x019DF4 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x019DF8 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x019DF4 reloc:MIPS_HI16                           symbol:dtf
+rom:0x019DF8 reloc:MIPS_LO16                           symbol:dtf
 rom:0x019E08 reloc:MIPS_26                             symbol:shCharacterAnimeSpeedAdd_
 rom:0x019E1C reloc:MIPS_26                             symbol:shCharacterAnimeSpeedAdd_
-rom:0x019E38 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x019E3C reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x019E38 reloc:MIPS_HI16                           symbol:dtf
+rom:0x019E3C reloc:MIPS_LO16                           symbol:dtf
 rom:0x019E4C reloc:MIPS_HI16           addend:+0x1C    symbol:sh2jms
 rom:0x019E50 reloc:MIPS_LO16           addend:+0x1C    symbol:sh2jms
 rom:0x019E58 reloc:MIPS_HI16           addend:+0x1C    symbol:sh2jms
@@ -4978,12 +4978,12 @@ rom:0x019EA0 reloc:MIPS_HI16           addend:+0x14    symbol:sh2jms
 rom:0x019EA4 reloc:MIPS_LO16           addend:+0x14    symbol:sh2jms
 rom:0x019F74 reloc:MIPS_HI16           addend:+0x528   symbol:sh2jms
 rom:0x019F78 reloc:MIPS_LO16           addend:+0x528   symbol:sh2jms
-rom:0x019F94 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x019F98 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x019F94 reloc:MIPS_HI16                           symbol:dtf
+rom:0x019F98 reloc:MIPS_LO16                           symbol:dtf
 rom:0x019FA8 reloc:MIPS_26                             symbol:shCharacterAnimeSpeedAdd_
 rom:0x019FBC reloc:MIPS_26                             symbol:shCharacterAnimeSpeedAdd_
-rom:0x019FD8 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x019FDC reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x019FD8 reloc:MIPS_HI16                           symbol:dtf
+rom:0x019FDC reloc:MIPS_LO16                           symbol:dtf
 rom:0x019FEC reloc:MIPS_HI16           addend:+0x1C    symbol:sh2jms
 rom:0x019FF0 reloc:MIPS_LO16           addend:+0x1C    symbol:sh2jms
 rom:0x019FF8 reloc:MIPS_HI16           addend:+0x1C    symbol:sh2jms
@@ -5000,8 +5000,8 @@ rom:0x01A154 reloc:MIPS_HI16           addend:+0x79    symbol:sh2jms
 rom:0x01A158 reloc:MIPS_LO16           addend:+0x79    symbol:sh2jms
 rom:0x01A18C reloc:MIPS_HI16           addend:+0x508   symbol:sh2jms
 rom:0x01A190 reloc:MIPS_LO16           addend:+0x508   symbol:sh2jms
-rom:0x01A194 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x01A198 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x01A194 reloc:MIPS_HI16                           symbol:dtf
+rom:0x01A198 reloc:MIPS_LO16                           symbol:dtf
 rom:0x01A1B8 reloc:MIPS_HI16           addend:+0x90    symbol:sh2jms
 rom:0x01A1BC reloc:MIPS_LO16           addend:+0x90    symbol:sh2jms
 rom:0x01A1CC reloc:MIPS_HI16           addend:+0x531   symbol:sh2jms
@@ -5047,8 +5047,8 @@ rom:0x01A404 reloc:MIPS_HI16           addend:+0x474   symbol:sh2jms
 rom:0x01A408 reloc:MIPS_LO16           addend:+0x474   symbol:sh2jms
 rom:0x01A410 reloc:MIPS_HI16           addend:+0x344   symbol:sh2jms
 rom:0x01A414 reloc:MIPS_LO16           addend:+0x344   symbol:sh2jms
-rom:0x01A440 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x01A444 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x01A440 reloc:MIPS_HI16                           symbol:dtf
+rom:0x01A444 reloc:MIPS_LO16                           symbol:dtf
 rom:0x01A4F8 reloc:MIPS_26                             symbol:upper_hold
 rom:0x01A524 reloc:MIPS_26                             symbol:lower_release
 rom:0x01A52C reloc:MIPS_HI16           addend:+0x48A   symbol:sh2jms
@@ -5069,8 +5069,8 @@ rom:0x01A624 reloc:MIPS_HI16           addend:+0x474   symbol:sh2jms
 rom:0x01A628 reloc:MIPS_LO16           addend:+0x474   symbol:sh2jms
 rom:0x01A630 reloc:MIPS_HI16           addend:+0x344   symbol:sh2jms
 rom:0x01A634 reloc:MIPS_LO16           addend:+0x344   symbol:sh2jms
-rom:0x01A660 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x01A664 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x01A660 reloc:MIPS_HI16                           symbol:dtf
+rom:0x01A664 reloc:MIPS_LO16                           symbol:dtf
 rom:0x01A718 reloc:MIPS_26                             symbol:upper_release
 rom:0x01A738 reloc:MIPS_26                             symbol:lower_attack
 rom:0x01A758 reloc:MIPS_26                             symbol:upper_attack
@@ -5085,8 +5085,8 @@ rom:0x01A858 reloc:MIPS_26                             symbol:upper_to_stand
 rom:0x01A884 reloc:MIPS_26                             symbol:shCharacterAnimeFrameGet_
 rom:0x01A8CC reloc:MIPS_HI16           addend:+0x79    symbol:sh2jms
 rom:0x01A8D0 reloc:MIPS_LO16           addend:+0x79    symbol:sh2jms
-rom:0x01A958 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x01A95C reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x01A958 reloc:MIPS_HI16                           symbol:dtf
+rom:0x01A95C reloc:MIPS_LO16                           symbol:dtf
 rom:0x01A99C reloc:MIPS_HI16           addend:+0x90    symbol:sh2jms
 rom:0x01A9A0 reloc:MIPS_LO16           addend:+0x90    symbol:sh2jms
 rom:0x01A9B0 reloc:MIPS_HI16           addend:+0x84    symbol:sh2jms
@@ -5160,11 +5160,11 @@ rom:0x1A9A28 reloc:MIPS_32                             symbol:upper_alert_3d
 rom:0x1A9A24 reloc:MIPS_32                             symbol:upper_relax_3d
 rom:0x1A9A20 reloc:MIPS_32                             symbol:upper_stand_3d
 rom:0x01AA50 reloc:MIPS_26                             symbol:shGetDF
-rom:0x01AA58 reloc:MIPS_HI16                           symbol:dt_0x003C8490
-rom:0x01AA5C reloc:MIPS_LO16                           symbol:dt_0x003C8490
+rom:0x01AA58 reloc:MIPS_HI16                           symbol:dt
+rom:0x01AA5C reloc:MIPS_LO16                           symbol:dt
 rom:0x01AA60 reloc:MIPS_26                             symbol:shGetDT
-rom:0x01AA68 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x01AA6C reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x01AA68 reloc:MIPS_HI16                           symbol:dtf
+rom:0x01AA6C reloc:MIPS_LO16                           symbol:dtf
 rom:0x01AA70 reloc:MIPS_26                             symbol:PlayerSetDT
 rom:0x01AA7C reloc:MIPS_26                             symbol:PlayerUpdateStatus
 rom:0x01AAAC reloc:MIPS_HI16                           symbol:sh2jms
@@ -5371,8 +5371,8 @@ rom:0x01BDD0 reloc:MIPS_LO16           addend:+0x4F8   symbol:sh2jms
 rom:0x01BDE0 reloc:MIPS_HI16           addend:+0x3C    symbol:key_config
 rom:0x01BDE4 reloc:MIPS_LO16           addend:+0x3C    symbol:key_config
 rom:0x01BDE8 reloc:MIPS_26                             symbol:shPadPress
-rom:0x01BDFC reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x01BE00 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x01BDFC reloc:MIPS_HI16                           symbol:dtf
+rom:0x01BE00 reloc:MIPS_LO16                           symbol:dtf
 rom:0x01BE2C reloc:MIPS_26                             symbol:PlayerSearchVIewButtonCheck
 rom:0x01BE4C reloc:MIPS_26                             symbol:lower_flg_on
 rom:0x01BE70 reloc:MIPS_26                             symbol:lower_st_set
@@ -5546,11 +5546,11 @@ rom:0x01CB00 reloc:MIPS_HI16                           symbol:func_list_upper_0x
 rom:0x01CB04 reloc:MIPS_LO16                           symbol:func_list_upper_0x002A9320
 rom:0x01CB1C reloc:MIPS_26                             symbol:PlayerWaterRoadIsOn
 rom:0x01CBD4 reloc:MIPS_26                             symbol:shSinF
-rom:0x01CBE0 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x01CBE4 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x01CBE0 reloc:MIPS_HI16                           symbol:dtf
+rom:0x01CBE4 reloc:MIPS_LO16                           symbol:dtf
 rom:0x01CC84 reloc:MIPS_26                             symbol:shCosF
-rom:0x01CC90 reloc:MIPS_HI16                           symbol:dtf_0x003C8488
-rom:0x01CC94 reloc:MIPS_LO16                           symbol:dtf_0x003C8488
+rom:0x01CC90 reloc:MIPS_HI16                           symbol:dtf
+rom:0x01CC94 reloc:MIPS_LO16                           symbol:dtf
 rom:0x01CCAC reloc:MIPS_HI16           addend:+0x260   symbol:sh2jms
 rom:0x01CCB0 reloc:MIPS_LO16           addend:+0x260   symbol:sh2jms
 rom:0x01CCB4 reloc:MIPS_26                             symbol:shCosF
@@ -7430,20 +7430,20 @@ rom:0x02A1C8 reloc:MIPS_LO16                           symbol:model3_mpg0_para
 rom:0x02A1D0 reloc:MIPS_26                             symbol:sceVif0PkRefMpg
 rom:0x02A1E8 reloc:MIPS_HI16                           symbol:pAllData_Vu0
 rom:0x02A1EC reloc:MIPS_LO16                           symbol:pAllData_Vu0
-rom:0x02A1F4 reloc:MIPS_HI16                           symbol:xitop_0x0041AC48
-rom:0x02A1F8 reloc:MIPS_LO16                           symbol:xitop_0x0041AC48
+rom:0x02A1F4 reloc:MIPS_HI16                           symbol:xitop
+rom:0x02A1F8 reloc:MIPS_LO16                           symbol:xitop
 rom:0x02A218 reloc:MIPS_26                             symbol:sceVif0PkRef
 rom:0x02A228 reloc:MIPS_26                             symbol:sceVif0PkCnt
-rom:0x02A230 reloc:MIPS_HI16                           symbol:xitop_0x0041AC48
-rom:0x02A234 reloc:MIPS_LO16                           symbol:xitop_0x0041AC48
+rom:0x02A230 reloc:MIPS_HI16                           symbol:xitop
+rom:0x02A234 reloc:MIPS_LO16                           symbol:xitop
 rom:0x02A244 reloc:MIPS_26                             symbol:sceVif0PkAddCode
 rom:0x02A24C reloc:MIPS_HI16                           symbol:xmtop
 rom:0x02A250 reloc:MIPS_LO16                           symbol:xmtop
 rom:0x02A260 reloc:MIPS_26                             symbol:sceVif0PkAddCode
-rom:0x02A268 reloc:MIPS_HI16                           symbol:xitop_0x0041AC48
-rom:0x02A26C reloc:MIPS_LO16                           symbol:xitop_0x0041AC48
-rom:0x02A274 reloc:MIPS_HI16                           symbol:xitop_0x0041AC48
-rom:0x02A278 reloc:MIPS_LO16                           symbol:xitop_0x0041AC48
+rom:0x02A268 reloc:MIPS_HI16                           symbol:xitop
+rom:0x02A26C reloc:MIPS_LO16                           symbol:xitop
+rom:0x02A274 reloc:MIPS_HI16                           symbol:xitop
+rom:0x02A278 reloc:MIPS_LO16                           symbol:xitop
 rom:0x02A29C reloc:MIPS_26                             symbol:LightNthValidExtra
 rom:0x02A2A4 reloc:MIPS_HI16                           symbol:xmtop
 rom:0x02A2A8 reloc:MIPS_LO16                           symbol:xmtop
@@ -7470,20 +7470,20 @@ rom:0x02A348 reloc:MIPS_LO16                           symbol:"@245"
 rom:0x02A34C reloc:MIPS_26                             symbol:printf
 rom:0x02A368 reloc:MIPS_HI16                           symbol:pAllData_Vu0
 rom:0x02A36C reloc:MIPS_LO16                           symbol:pAllData_Vu0
-rom:0x02A378 reloc:MIPS_HI16                           symbol:xitop_0x0041AC48
-rom:0x02A37C reloc:MIPS_LO16                           symbol:xitop_0x0041AC48
+rom:0x02A378 reloc:MIPS_HI16                           symbol:xitop
+rom:0x02A37C reloc:MIPS_LO16                           symbol:xitop
 rom:0x02A39C reloc:MIPS_26                             symbol:sceVif0PkRef
 rom:0x02A3AC reloc:MIPS_26                             symbol:sceVif0PkCnt
-rom:0x02A3B4 reloc:MIPS_HI16                           symbol:xitop_0x0041AC48
-rom:0x02A3B8 reloc:MIPS_LO16                           symbol:xitop_0x0041AC48
+rom:0x02A3B4 reloc:MIPS_HI16                           symbol:xitop
+rom:0x02A3B8 reloc:MIPS_LO16                           symbol:xitop
 rom:0x02A3C8 reloc:MIPS_26                             symbol:sceVif0PkAddCode
 rom:0x02A3D0 reloc:MIPS_HI16                           symbol:xmtop
 rom:0x02A3D4 reloc:MIPS_LO16                           symbol:xmtop
 rom:0x02A3E4 reloc:MIPS_26                             symbol:sceVif0PkAddCode
-rom:0x02A3EC reloc:MIPS_HI16                           symbol:xitop_0x0041AC48
-rom:0x02A3F0 reloc:MIPS_LO16                           symbol:xitop_0x0041AC48
-rom:0x02A3F8 reloc:MIPS_HI16                           symbol:xitop_0x0041AC48
-rom:0x02A3FC reloc:MIPS_LO16                           symbol:xitop_0x0041AC48
+rom:0x02A3EC reloc:MIPS_HI16                           symbol:xitop
+rom:0x02A3F0 reloc:MIPS_LO16                           symbol:xitop
+rom:0x02A3F8 reloc:MIPS_HI16                           symbol:xitop
+rom:0x02A3FC reloc:MIPS_LO16                           symbol:xitop
 rom:0x02A414 reloc:MIPS_HI16                           symbol:xmtop
 rom:0x02A418 reloc:MIPS_LO16                           symbol:xmtop
 rom:0x02A420 reloc:MIPS_HI16                           symbol:xmtop
@@ -7497,30 +7497,30 @@ rom:0x02A440 reloc:MIPS_LO16                           symbol:model3_mpg0_lamber
 rom:0x02A448 reloc:MIPS_26                             symbol:sceVif0PkRefMpg
 rom:0x02A450 reloc:MIPS_HI16                           symbol:pAllData_Vu0
 rom:0x02A454 reloc:MIPS_LO16                           symbol:pAllData_Vu0
-rom:0x02A464 reloc:MIPS_HI16                           symbol:xitop_0x0041AC48
-rom:0x02A468 reloc:MIPS_LO16                           symbol:xitop_0x0041AC48
+rom:0x02A464 reloc:MIPS_HI16                           symbol:xitop
+rom:0x02A468 reloc:MIPS_LO16                           symbol:xitop
 rom:0x02A480 reloc:MIPS_26                             symbol:sceVif0PkRef
 rom:0x02A490 reloc:MIPS_26                             symbol:sceVif0PkCnt
-rom:0x02A498 reloc:MIPS_HI16                           symbol:xitop_0x0041AC48
-rom:0x02A49C reloc:MIPS_LO16                           symbol:xitop_0x0041AC48
+rom:0x02A498 reloc:MIPS_HI16                           symbol:xitop
+rom:0x02A49C reloc:MIPS_LO16                           symbol:xitop
 rom:0x02A4AC reloc:MIPS_26                             symbol:sceVif0PkAddCode
 rom:0x02A4B4 reloc:MIPS_HI16                           symbol:xmtop
 rom:0x02A4B8 reloc:MIPS_LO16                           symbol:xmtop
 rom:0x02A4C8 reloc:MIPS_26                             symbol:sceVif0PkAddCode
-rom:0x02A4D0 reloc:MIPS_HI16                           symbol:xitop_0x0041AC48
-rom:0x02A4D4 reloc:MIPS_LO16                           symbol:xitop_0x0041AC48
-rom:0x02A4DC reloc:MIPS_HI16                           symbol:xitop_0x0041AC48
-rom:0x02A4E0 reloc:MIPS_LO16                           symbol:xitop_0x0041AC48
+rom:0x02A4D0 reloc:MIPS_HI16                           symbol:xitop
+rom:0x02A4D4 reloc:MIPS_LO16                           symbol:xitop
+rom:0x02A4DC reloc:MIPS_HI16                           symbol:xitop
+rom:0x02A4E0 reloc:MIPS_LO16                           symbol:xitop
 rom:0x02A4E4 reloc:MIPS_26                             symbol:LightReflectionBrightness
 rom:0x02A4F0 reloc:MIPS_HI16                           symbol:pAllData_Vu0
 rom:0x02A4F4 reloc:MIPS_LO16                           symbol:pAllData_Vu0
-rom:0x02A4FC reloc:MIPS_HI16                           symbol:xitop_0x0041AC48
-rom:0x02A500 reloc:MIPS_LO16                           symbol:xitop_0x0041AC48
+rom:0x02A4FC reloc:MIPS_HI16                           symbol:xitop
+rom:0x02A500 reloc:MIPS_LO16                           symbol:xitop
 rom:0x02A520 reloc:MIPS_26                             symbol:sceVif0PkRef
 rom:0x02A530 reloc:MIPS_26                             symbol:sceVif0PkCnt
 rom:0x02A544 reloc:MIPS_26                             symbol:sceVif0PkAddCode
-rom:0x02A54C reloc:MIPS_HI16                           symbol:xitop_0x0041AC48
-rom:0x02A550 reloc:MIPS_LO16                           symbol:xitop_0x0041AC48
+rom:0x02A54C reloc:MIPS_HI16                           symbol:xitop
+rom:0x02A550 reloc:MIPS_LO16                           symbol:xitop
 rom:0x02A564 reloc:MIPS_26                             symbol:sceVif0PkAddCode
 rom:0x02A574 reloc:MIPS_26                             symbol:sceVif0PkReserve
 rom:0x02A58C reloc:MIPS_HI16                           symbol:"@246"
@@ -7530,16 +7530,16 @@ rom:0x02A598 reloc:MIPS_LO16                           symbol:"@247"
 rom:0x02A59C reloc:MIPS_26                             symbol:printf
 rom:0x02A5BC reloc:MIPS_26                             symbol:sceVu0CopyVector
 rom:0x02A5D4 reloc:MIPS_26                             symbol:sceVu0CopyVector
-rom:0x02A5FC reloc:MIPS_HI16                           symbol:xitop_0x0041AC48
-rom:0x02A600 reloc:MIPS_LO16                           symbol:xitop_0x0041AC48
+rom:0x02A5FC reloc:MIPS_HI16                           symbol:xitop
+rom:0x02A600 reloc:MIPS_LO16                           symbol:xitop
 rom:0x02A610 reloc:MIPS_26                             symbol:sceVif0PkAddCode
 rom:0x02A618 reloc:MIPS_HI16                           symbol:xmtop
 rom:0x02A61C reloc:MIPS_LO16                           symbol:xmtop
 rom:0x02A630 reloc:MIPS_26                             symbol:sceVif0PkAddCode
-rom:0x02A638 reloc:MIPS_HI16                           symbol:xitop_0x0041AC48
-rom:0x02A63C reloc:MIPS_LO16                           symbol:xitop_0x0041AC48
-rom:0x02A644 reloc:MIPS_HI16                           symbol:xitop_0x0041AC48
-rom:0x02A648 reloc:MIPS_LO16                           symbol:xitop_0x0041AC48
+rom:0x02A638 reloc:MIPS_HI16                           symbol:xitop
+rom:0x02A63C reloc:MIPS_LO16                           symbol:xitop
+rom:0x02A644 reloc:MIPS_HI16                           symbol:xitop
+rom:0x02A648 reloc:MIPS_LO16                           symbol:xitop
 rom:0x02A69C reloc:MIPS_HI16           addend:+0x1B1   symbol:model3_junk
 rom:0x02A6A0 reloc:MIPS_LO16           addend:+0x1B1   symbol:model3_junk
 rom:0x02A6B4 reloc:MIPS_HI16           addend:+0x1B1   symbol:model3_junk
@@ -7588,8 +7588,8 @@ rom:0x02A81C reloc:MIPS_HI16                           symbol:xmtop
 rom:0x02A820 reloc:MIPS_LO16                           symbol:xmtop
 rom:0x02A844 reloc:MIPS_26                             symbol:ktVif0PkBufNext
 rom:0x02A864 reloc:MIPS_26                             symbol:sceVif0PkInit
-rom:0x02A870 reloc:MIPS_HI16                           symbol:xitop_0x0041AC48
-rom:0x02A874 reloc:MIPS_LO16                           symbol:xitop_0x0041AC48
+rom:0x02A870 reloc:MIPS_HI16                           symbol:xitop
+rom:0x02A874 reloc:MIPS_LO16                           symbol:xitop
 rom:0x02A87C reloc:MIPS_HI16                           symbol:xmtop
 rom:0x02A880 reloc:MIPS_LO16                           symbol:xmtop
 rom:0x02A894 reloc:MIPS_HI16           addend:+0x1A4   symbol:model3_junk
@@ -7597,8 +7597,8 @@ rom:0x02A898 reloc:MIPS_LO16           addend:+0x1A4   symbol:model3_junk
 rom:0x02A8A4 reloc:MIPS_26                             symbol:MakePartTransferPacket_Vu0
 rom:0x02A8B4 reloc:MIPS_26                             symbol:sceVif0PkCnt
 rom:0x02A8CC reloc:MIPS_26                             symbol:sceVif0PkAddCode
-rom:0x02A8D4 reloc:MIPS_HI16                           symbol:xitop_0x0041AC48
-rom:0x02A8D8 reloc:MIPS_LO16                           symbol:xitop_0x0041AC48
+rom:0x02A8D4 reloc:MIPS_HI16                           symbol:xitop
+rom:0x02A8D8 reloc:MIPS_LO16                           symbol:xitop
 rom:0x02A8E8 reloc:MIPS_26                             symbol:sceVif0PkAddCode
 rom:0x02A914 reloc:MIPS_26                             symbol:sceVif0PkAddData
 rom:0x02A930 reloc:MIPS_26                             symbol:sceVif0PkAddData
@@ -7608,10 +7608,10 @@ rom:0x02A974 reloc:MIPS_26                             symbol:sceVif0PkAddData
 rom:0x02A984 reloc:MIPS_26                             symbol:sceVif0PkAddData
 rom:0x02A994 reloc:MIPS_26                             symbol:sceVif0PkAddData
 rom:0x02A9A8 reloc:MIPS_26                             symbol:sceVif0PkAddCode
-rom:0x02A9B0 reloc:MIPS_HI16                           symbol:xitop_0x0041AC48
-rom:0x02A9B4 reloc:MIPS_LO16                           symbol:xitop_0x0041AC48
-rom:0x02A9BC reloc:MIPS_HI16                           symbol:xitop_0x0041AC48
-rom:0x02A9C0 reloc:MIPS_LO16                           symbol:xitop_0x0041AC48
+rom:0x02A9B0 reloc:MIPS_HI16                           symbol:xitop
+rom:0x02A9B4 reloc:MIPS_LO16                           symbol:xitop
+rom:0x02A9BC reloc:MIPS_HI16                           symbol:xitop
+rom:0x02A9C0 reloc:MIPS_LO16                           symbol:xitop
 rom:0x02AA08 reloc:MIPS_26                             symbol:MakeLambertShadingPacket
 rom:0x02AA18 reloc:MIPS_HI16                           symbol:"@325"
 rom:0x02AA1C reloc:MIPS_LO16                           symbol:"@325"
@@ -7631,20 +7631,20 @@ rom:0x02AA74 reloc:MIPS_LO16                           symbol:model3_mpg0_venvma
 rom:0x02AA7C reloc:MIPS_26                             symbol:sceVif0PkRefMpg
 rom:0x02AA84 reloc:MIPS_HI16                           symbol:pAllData_Vu0
 rom:0x02AA88 reloc:MIPS_LO16                           symbol:pAllData_Vu0
-rom:0x02AA90 reloc:MIPS_HI16                           symbol:xitop_0x0041AC48
-rom:0x02AA94 reloc:MIPS_LO16                           symbol:xitop_0x0041AC48
+rom:0x02AA90 reloc:MIPS_HI16                           symbol:xitop
+rom:0x02AA94 reloc:MIPS_LO16                           symbol:xitop
 rom:0x02AAB4 reloc:MIPS_26                             symbol:sceVif0PkRef
 rom:0x02AAC4 reloc:MIPS_26                             symbol:sceVif0PkCnt
-rom:0x02AACC reloc:MIPS_HI16                           symbol:xitop_0x0041AC48
-rom:0x02AAD0 reloc:MIPS_LO16                           symbol:xitop_0x0041AC48
+rom:0x02AACC reloc:MIPS_HI16                           symbol:xitop
+rom:0x02AAD0 reloc:MIPS_LO16                           symbol:xitop
 rom:0x02AAE0 reloc:MIPS_26                             symbol:sceVif0PkAddCode
 rom:0x02AAE8 reloc:MIPS_HI16                           symbol:xmtop
 rom:0x02AAEC reloc:MIPS_LO16                           symbol:xmtop
 rom:0x02AAFC reloc:MIPS_26                             symbol:sceVif0PkAddCode
-rom:0x02AB04 reloc:MIPS_HI16                           symbol:xitop_0x0041AC48
-rom:0x02AB08 reloc:MIPS_LO16                           symbol:xitop_0x0041AC48
-rom:0x02AB10 reloc:MIPS_HI16                           symbol:xitop_0x0041AC48
-rom:0x02AB14 reloc:MIPS_LO16                           symbol:xitop_0x0041AC48
+rom:0x02AB04 reloc:MIPS_HI16                           symbol:xitop
+rom:0x02AB08 reloc:MIPS_LO16                           symbol:xitop
+rom:0x02AB10 reloc:MIPS_HI16                           symbol:xitop
+rom:0x02AB14 reloc:MIPS_LO16                           symbol:xitop
 rom:0x02AB28 reloc:MIPS_HI16                           symbol:xmtop
 rom:0x02AB2C reloc:MIPS_LO16                           symbol:xmtop
 rom:0x02AB34 reloc:MIPS_HI16                           symbol:xmtop
@@ -7658,13 +7658,13 @@ rom:0x02AB54 reloc:MIPS_LO16                           symbol:model3_mpg0_specul
 rom:0x02AB5C reloc:MIPS_26                             symbol:sceVif0PkRefMpg
 rom:0x02AB64 reloc:MIPS_HI16                           symbol:pAllData_Vu0
 rom:0x02AB68 reloc:MIPS_LO16                           symbol:pAllData_Vu0
-rom:0x02AB78 reloc:MIPS_HI16                           symbol:xitop_0x0041AC48
-rom:0x02AB7C reloc:MIPS_LO16                           symbol:xitop_0x0041AC48
+rom:0x02AB78 reloc:MIPS_HI16                           symbol:xitop
+rom:0x02AB7C reloc:MIPS_LO16                           symbol:xitop
 rom:0x02AB94 reloc:MIPS_26                             symbol:sceVif0PkRef
 rom:0x02ABA4 reloc:MIPS_26                             symbol:sceVif0PkCnt
 rom:0x02ABB8 reloc:MIPS_26                             symbol:sceVif0PkAddCode
-rom:0x02ABC0 reloc:MIPS_HI16                           symbol:xitop_0x0041AC48
-rom:0x02ABC4 reloc:MIPS_LO16                           symbol:xitop_0x0041AC48
+rom:0x02ABC0 reloc:MIPS_HI16                           symbol:xitop
+rom:0x02ABC4 reloc:MIPS_LO16                           symbol:xitop
 rom:0x02ABD8 reloc:MIPS_26                             symbol:sceVif0PkAddCode
 rom:0x02ABE8 reloc:MIPS_26                             symbol:sceVif0PkReserve
 rom:0x02ABFC reloc:MIPS_HI16                           symbol:"@326"
@@ -7672,16 +7672,16 @@ rom:0x02AC00 reloc:MIPS_LO16                           symbol:"@326"
 rom:0x02AC04 reloc:MIPS_HI16                           symbol:"@247"
 rom:0x02AC08 reloc:MIPS_LO16                           symbol:"@247"
 rom:0x02AC0C reloc:MIPS_26                             symbol:printf
-rom:0x02AC2C reloc:MIPS_HI16                           symbol:xitop_0x0041AC48
-rom:0x02AC30 reloc:MIPS_LO16                           symbol:xitop_0x0041AC48
+rom:0x02AC2C reloc:MIPS_HI16                           symbol:xitop
+rom:0x02AC30 reloc:MIPS_LO16                           symbol:xitop
 rom:0x02AC40 reloc:MIPS_26                             symbol:sceVif0PkAddCode
 rom:0x02AC48 reloc:MIPS_HI16                           symbol:xmtop
 rom:0x02AC4C reloc:MIPS_LO16                           symbol:xmtop
 rom:0x02AC5C reloc:MIPS_26                             symbol:sceVif0PkAddCode
-rom:0x02AC64 reloc:MIPS_HI16                           symbol:xitop_0x0041AC48
-rom:0x02AC68 reloc:MIPS_LO16                           symbol:xitop_0x0041AC48
-rom:0x02AC70 reloc:MIPS_HI16                           symbol:xitop_0x0041AC48
-rom:0x02AC74 reloc:MIPS_LO16                           symbol:xitop_0x0041AC48
+rom:0x02AC64 reloc:MIPS_HI16                           symbol:xitop
+rom:0x02AC68 reloc:MIPS_LO16                           symbol:xitop
+rom:0x02AC70 reloc:MIPS_HI16                           symbol:xitop
+rom:0x02AC74 reloc:MIPS_LO16                           symbol:xitop
 rom:0x02AC78 reloc:MIPS_HI16                           symbol:xmtop
 rom:0x02AC7C reloc:MIPS_LO16                           symbol:xmtop
 rom:0x02AC84 reloc:MIPS_HI16                           symbol:xmtop
@@ -7695,21 +7695,21 @@ rom:0x02ACA4 reloc:MIPS_LO16                           symbol:model3_mpg0_persfv
 rom:0x02ACAC reloc:MIPS_26                             symbol:sceVif0PkRefMpg
 rom:0x02ACB4 reloc:MIPS_HI16                           symbol:pAllData_Vu0
 rom:0x02ACB8 reloc:MIPS_LO16                           symbol:pAllData_Vu0
-rom:0x02ACC0 reloc:MIPS_HI16                           symbol:xitop_0x0041AC48
-rom:0x02ACC4 reloc:MIPS_LO16                           symbol:xitop_0x0041AC48
+rom:0x02ACC0 reloc:MIPS_HI16                           symbol:xitop
+rom:0x02ACC4 reloc:MIPS_LO16                           symbol:xitop
 rom:0x02ACE4 reloc:MIPS_26                             symbol:sceVif0PkRef
 rom:0x02ACF4 reloc:MIPS_26                             symbol:sceVif0PkCnt
-rom:0x02ACFC reloc:MIPS_HI16                           symbol:xitop_0x0041AC48
-rom:0x02AD00 reloc:MIPS_LO16                           symbol:xitop_0x0041AC48
+rom:0x02ACFC reloc:MIPS_HI16                           symbol:xitop
+rom:0x02AD00 reloc:MIPS_LO16                           symbol:xitop
 rom:0x02AD10 reloc:MIPS_26                             symbol:sceVif0PkAddCode
 rom:0x02AD18 reloc:MIPS_HI16                           symbol:xmtop
 rom:0x02AD1C reloc:MIPS_LO16                           symbol:xmtop
 rom:0x02AD2C reloc:MIPS_26                             symbol:sceVif0PkAddCode
 rom:0x02AD3C reloc:MIPS_26                             symbol:sceVif0PkAddCode
-rom:0x02AD44 reloc:MIPS_HI16                           symbol:xitop_0x0041AC48
-rom:0x02AD48 reloc:MIPS_LO16                           symbol:xitop_0x0041AC48
-rom:0x02AD50 reloc:MIPS_HI16                           symbol:xitop_0x0041AC48
-rom:0x02AD54 reloc:MIPS_LO16                           symbol:xitop_0x0041AC48
+rom:0x02AD44 reloc:MIPS_HI16                           symbol:xitop
+rom:0x02AD48 reloc:MIPS_LO16                           symbol:xitop
+rom:0x02AD50 reloc:MIPS_HI16                           symbol:xitop
+rom:0x02AD54 reloc:MIPS_LO16                           symbol:xitop
 rom:0x02AD60 reloc:MIPS_26                             symbol:MakeClipPacket
 rom:0x02AD70 reloc:MIPS_26                             symbol:sceVif0PkCnt
 rom:0x02AD80 reloc:MIPS_26                             symbol:sceVif0PkAddCode
@@ -19679,8 +19679,8 @@ rom:0x081F5C reloc:MIPS_LO16                           symbol:one_block_tupk
 rom:0x081F60 reloc:MIPS_HI16                           symbol:one_block_gpk
 rom:0x081F64 reloc:MIPS_LO16                           symbol:one_block_gpk
 rom:0x081F68 reloc:MIPS_26                             symbol:sh2gfw_DBG_packsize
-rom:0x081FE0 reloc:MIPS_HI16                           symbol:"@290_0x00E4E6B0"
-rom:0x081FE4 reloc:MIPS_LO16                           symbol:"@290_0x00E4E6B0"
+rom:0x081FE0 reloc:MIPS_HI16                           symbol:"sh2gfw_packet_Poly_SemiTrans_qword"
+rom:0x081FE4 reloc:MIPS_LO16                           symbol:"sh2gfw_packet_Poly_SemiTrans_qword"
 rom:0x082068 reloc:MIPS_26                             symbol:TransFormTileNo
 rom:0x082080 reloc:MIPS_26                             symbol:sh2gfw_SemiTrans_GeomPacket
 rom:0x082180 reloc:MIPS_26                             symbol:TransFormTileNo
