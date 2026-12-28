@@ -120,6 +120,7 @@ NOTE: currently two lines in `sh2.py` need fixups after this last step as they u
 #include "GFW/sh2gfw_alltexman.h"
 
 #include "LoadBg/loadbg_common.h"
+#include "LoadBg/loadbg_chara.h"
 
 #include "MC/mc.h"
 #include "MC/mc_menu.h"

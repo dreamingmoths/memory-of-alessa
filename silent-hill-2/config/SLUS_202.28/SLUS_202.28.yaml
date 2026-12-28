@@ -628,7 +628,7 @@ segments:
       - { start: 0x001abae0,    type: .data,      name: Exec_Env/local_env                               }
       - { start: 0x001abb00,    type: .data,      name: Fog/fog                                          }
       - { start: 0x001abc30,    type: .data,      name: Fog/fogdata                                      }
-      - { start: 0x001abc68,    type: data,       name: SH2_common/sh_vu0                                }
+      - { start: 0x001abc68,    type: .data,      name: SH2_common/sh_vu0                                }
       - { start: 0x001abc70,    type: data,       name: Font/dic                                         }
       - { start: 0x001abcc0,    type: .data,      name: GFW/gfw_test/kari_probe_draw                     }
       - { start: 0x001abd10,    type: .data,      name: GFW/sh2_get_drawenv                              }
@@ -664,7 +664,6 @@ segments:
       - { start: 0x001ba780,    type: .data,      name: Event/demoview                                   }
       - { start: 0x001bb3d8,    type: data,       name: data_0x1bb3d8                                    }
       - { start: 0x001bb580,    type: .data,      name: Font/font                                        }
-      - { start: 0x001bb5c0,    type: data,       name: data_0x1bb5c0                                    }
       - { start: 0x001bb648,    type: data,       name: sdk/lib_002BAF48                                 }
       - { start: 0x0023b920,    type: .data,      name: Multi_thr/filesys/filecmd                        }
       - { start: 0x0023bab8,    type: .data,      name: Multi_thr/filesys/filepath                       }
@@ -835,7 +834,8 @@ segments:
       - { start: 0x0027bbf0,    type: data,       name: movie/pss_main                                   }
       - { start: 0x0027bbf8,    type: .data,      name: movie/pss_strfile                                }
       - { start: 0x0027bc08,    type: .data,      name: movie/pss_videodec                               }
-      - { start: 0x0027bc10,    type: data,       name: data_0x27bc10                                    }
+      - { start: 0x0027bc10,    type: data,       name: Chacter_Draw/sh2_JmsSpot_Man                     }
+      - { start: 0x0027bcc0,    type: .data,      name: LoadBg/loadbg_chara                              }
       - { start: 0x0027bfd8,    type: .data,      name: sound/sh_sd_call                                 }
       - { start: 0x0027bfe0,    type: .data,      name: Effect2/hh_class_blood_04                        }
       - { start: 0x0027c210,    type: .data,      name: Effect2/hh_class_blood_pool_phenomenon_01        }
@@ -845,7 +845,7 @@ segments:
       - { start: 0x0027d710,    type: data,       name: FilesList/fileslist_bg_qt                        }
       - { start: 0x0027d8b0,    type: .data,      name: SH2_common/result                                }
       - { start: 0x0027d8d0,    type: .data,      name: Effect2/hh_class_blood_05                        }
-      - { start: 0x0027dc10,    type: data,       name: Effect2/hh_class_blood_splash_phenomenon_02      }
+      - { start: 0x0027dc10,    type: .data,      name: Effect2/hh_class_blood_splash_phenomenon_02      }
       - { start: 0x0027dc40,    type: .data,      name: Effect2/hh_class_water_80                        }
       - { start: 0x0027dea8,    type: .data,      name: Effect2/hh_class_water_90                        }
       - { start: 0x0027e040,    type: .data,      name: Effect2/hh_class_boatmask                        }

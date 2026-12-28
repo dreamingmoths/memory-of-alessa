@@ -28602,8 +28602,8 @@ rom:0x0B7860 reloc:MIPS_LO16                           symbol:"rodata_954"
 rom:0x0B7864 reloc:MIPS_26                             symbol:printf
 rom:0x0B7884 reloc:MIPS_HI16                           symbol:font
 rom:0x0B7888 reloc:MIPS_LO16                           symbol:font
-rom:0x0B7AB0 reloc:MIPS_HI16                           symbol:"@1369"
-rom:0x0B7AB4 reloc:MIPS_LO16                           symbol:"@1369"
+rom:0x0B7AB0 reloc:MIPS_HI16                           symbol:"font_color_data"
+rom:0x0B7AB4 reloc:MIPS_LO16                           symbol:"font_color_data"
 rom:0x0B7B10 reloc:MIPS_HI16                           symbol:"@565"
 rom:0x0B7B14 reloc:MIPS_LO16                           symbol:"@565"
 rom:0x0B7B1C reloc:MIPS_HI16                           symbol:"rodata_1377_0x003914C0"

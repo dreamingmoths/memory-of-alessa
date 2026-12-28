@@ -15,23 +15,40 @@
 #include "Event/stg_name.h"
 #include "FilesList/fileslist_bg.h"
 
-typedef struct {
-    // Members
-    loadBgMem_LoadCtrl ctrl; // offset 0x0, size 0x18
-    loadBgMem_UnitL UnitLArray[16]; // offset 0x18, size 0x100
-    loadBgMem_UnitR UnitRArray[16]; // offset 0x118, size 0x100
-    loadBgMem_CacheCtrl cache; // offset 0x218, size 0x18
-    loadBgMem_UnitC UnitCArray[8]; // offset 0x230, size 0x80
-    loadBgMem_Sect* SectList[3]; // offset 0x2B0, size 0xC
-    loadBgMem_Sect SectListBuf[2]; // offset 0x2BC, size 0x28
-    loadBgMem_File filelist[2]; // offset 0x2E4, size 0x20
-    loadBgMem_Sect* CheckList[2]; // offset 0x304, size 0x8
-    int memflg; // offset 0x30C, size 0x4
-    loadBgMem_LoadCtrl* ctrlp; // offset 0x310, size 0x4
-} LoadBgCharaData;
-
-extern /* static */ LoadBgCharaData d_0x0037B5C0;
-#define d d_0x0037B5C0
+static LoadBgCharaData d = {
+    /* .ctrl        = */ {0},
+    /* .unitLarray  = */ {0},
+    /* .unitRarray  = */ {0},
+    /* .cache       = */ {0},
+    /* .unitCarray  = */ {0},
+    /* .sectList    = */ {0},
+    /* .sectListBuf = */ {
+        {
+            /* .ofsS        = */ 0,
+            /* .ofsE        = */ 524288,
+            /* .files       = */ 1,
+            /* .filelist    = */ &d.filelist[0],
+            /* .reduceRate8 = */ 0,
+            /* .upper       = */ 0,
+            /* .overwrite   = */ 0,
+            /* .sectId      = */ 0,
+        },
+        {
+            /* .ofsS        = */ 0,
+            /* .ofsE        = */ 524288,
+            /* .files       = */ 1,
+            /* .filelist    = */ &d.filelist[1],
+            /* .reduceRate8 = */ 0,
+            /* .upper       = */ 1,
+            /* .overwrite   = */ 0,
+            /* .sectId      = */ 0,
+        }
+    },
+    /* .filelist    = */ {0},
+    /* .checkList   = */ {0},
+    /* .memflg      = */ 0,
+    /* .ctrlp       = */ NULL,
+};
 
 #line 59
 static void initwork(void) {

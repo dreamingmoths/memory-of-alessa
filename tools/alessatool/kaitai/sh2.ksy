@@ -9433,6 +9433,186 @@ types:
       - id: hide_map_request
         type: s4
 
+  load_bg_mem_unit_c:
+    seq:
+      - id: file
+        type: pointer('fs_file_index')
+
+      - id: unit_id
+        type: u2
+
+      - id: unit_no
+        type: u2
+
+      - id: prev_c
+        type: pointer('load_bg_mem_unit_c')
+
+      - id: next_c
+        type: pointer('load_bg_mem_unit_c')
+
+  load_bg_mem_cache_ctrl:
+    seq:
+      - id: unit_size
+        type: s4
+
+      - id: units
+        type: s4
+
+      - id: buffer
+        type: pointer('data')
+
+      - id: unit_carray
+        type: pointer('load_bg_mem_unit_c')
+
+      - id: head_c
+        type: pointer('load_bg_mem_unit_c')
+
+      - id: tail_c
+        type: pointer('load_bg_mem_unit_c')
+
+  load_bg_mem_file:
+    seq:
+      - id: file
+        type: pointer('fs_file_index')
+
+      - id: ofs_s
+        type: s4
+
+      - id: ofs_e
+        type: s4
+
+      - id: addr
+        type: pointer('data')
+
+  load_bg_mem_sect:
+    seq:
+      - id: ofs_s
+        type: s4
+
+      - id: ofs_e
+        type: s4
+
+      - id: files
+        type: s4
+
+      - id: filelist
+        type: pointer('load_bg_mem_file')
+
+      - id: reduce_rate8
+        type: s1
+
+      - id: upper
+        type: s1
+
+      - id: overwrite
+        type: s1
+
+      - id: sect_id
+        type: s1
+
+  load_bg_mem_unit_r:
+    seq:
+      - id: file
+        type: pointer('fs_file_index')
+
+      - id: unit_id
+        type: u2
+
+      - id: unit_no
+        type: u2
+
+      - id: sect_id
+        type: s4
+
+      - id: next_r
+        type: pointer('load_bg_mem_unit_r')
+
+  load_bg_mem_unit_l:
+    seq:
+      - id: file
+        type: pointer('fs_file_index')
+
+      - id: unit_id
+        type: u2
+
+      - id: unit_no
+        type: u2
+
+      - id: fid
+        type: s4
+
+      - id: pad
+        type: s4
+
+  load_bg_mem_load_ctrl:
+    seq:
+      - id: unit_size
+        type: s4
+
+      - id: units
+        type: s4
+
+      - id: buffer
+        type: pointer('data')
+
+      - id: unit_larray
+        type: pointer('load_bg_mem_unit_l')
+
+      - id: unit_rarray
+        type: pointer('load_bg_mem_unit_r')
+
+      - id: head_r
+        type: pointer('load_bg_mem_unit_r')
+
+  load_bg_chara_data:
+    seq:
+      - id: ctrl
+        type: load_bg_mem_load_ctrl
+
+      - id: unit_larray
+        type: load_bg_mem_unit_l
+        repeat: expr
+        repeat-expr: 16
+
+      - id: unit_rarray
+        type: load_bg_mem_unit_r
+        repeat: expr
+        repeat-expr: 16
+
+      - id: cache
+        type: load_bg_mem_cache_ctrl
+
+      - id: unit_carray
+        type: load_bg_mem_unit_c
+        repeat: expr
+        repeat-expr: 8
+
+      - id: sect_list
+        type: pointer('load_bg_mem_sect')
+        repeat: expr
+        repeat-expr: 3
+
+      - id: sect_list_buf
+        type: load_bg_mem_sect
+        repeat: expr
+        repeat-expr: 2
+
+      - id: filelist
+        type: load_bg_mem_file
+        repeat: expr
+        repeat-expr: 2
+
+      - id: check_list
+        type: pointer('load_bg_mem_sect')
+        repeat: expr
+        repeat-expr: 2
+
+      - id: memflg
+        type: s4
+
+      - id: ctrlp
+        type: pointer('load_bg_mem_load_ctrl')
+
   sce_mc_st_date_time:
     seq:
       - id: resv2

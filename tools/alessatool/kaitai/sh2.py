@@ -5450,6 +5450,83 @@ class Sh2(KaitaiStruct):
 
 
 
+    class LoadBgCharaData(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.LoadBgCharaData, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.ctrl = Sh2.LoadBgMemLoadCtrl(self._io, self, self._root)
+            self.unit_larray = []
+            for i in range(16):
+                self.unit_larray.append(Sh2.LoadBgMemUnitL(self._io, self, self._root))
+
+            self.unit_rarray = []
+            for i in range(16):
+                self.unit_rarray.append(Sh2.LoadBgMemUnitR(self._io, self, self._root))
+
+            self.cache = Sh2.LoadBgMemCacheCtrl(self._io, self, self._root)
+            self.unit_carray = []
+            for i in range(8):
+                self.unit_carray.append(Sh2.LoadBgMemUnitC(self._io, self, self._root))
+
+            self.sect_list = []
+            for i in range(3):
+                self.sect_list.append(Sh2.Pointer(u"load_bg_mem_sect", self._io, self, self._root))
+
+            self.sect_list_buf = []
+            for i in range(2):
+                self.sect_list_buf.append(Sh2.LoadBgMemSect(self._io, self, self._root))
+
+            self.filelist = []
+            for i in range(2):
+                self.filelist.append(Sh2.LoadBgMemFile(self._io, self, self._root))
+
+            self.check_list = []
+            for i in range(2):
+                self.check_list.append(Sh2.Pointer(u"load_bg_mem_sect", self._io, self, self._root))
+
+            self.memflg = self._io.read_s4le()
+            self.ctrlp = Sh2.Pointer(u"load_bg_mem_load_ctrl", self._io, self, self._root)
+
+
+        def _fetch_instances(self):
+            pass
+            self.ctrl._fetch_instances()
+            for i in range(len(self.unit_larray)):
+                pass
+                self.unit_larray[i]._fetch_instances()
+
+            for i in range(len(self.unit_rarray)):
+                pass
+                self.unit_rarray[i]._fetch_instances()
+
+            self.cache._fetch_instances()
+            for i in range(len(self.unit_carray)):
+                pass
+                self.unit_carray[i]._fetch_instances()
+
+            for i in range(len(self.sect_list)):
+                pass
+                self.sect_list[i]._fetch_instances()
+
+            for i in range(len(self.sect_list_buf)):
+                pass
+                self.sect_list_buf[i]._fetch_instances()
+
+            for i in range(len(self.filelist)):
+                pass
+                self.filelist[i]._fetch_instances()
+
+            for i in range(len(self.check_list)):
+                pass
+                self.check_list[i]._fetch_instances()
+
+            self.ctrlp._fetch_instances()
+
+
     class LoadBgCommonInfoT(KaitaiStruct):
         def __init__(self, _io, _parent=None, _root=None):
             super(Sh2.LoadBgCommonInfoT, self).__init__(_io)
@@ -5494,6 +5571,160 @@ class Sh2(KaitaiStruct):
             for i in range(len(self.around_id)):
                 pass
 
+
+
+    class LoadBgMemCacheCtrl(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.LoadBgMemCacheCtrl, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.unit_size = self._io.read_s4le()
+            self.units = self._io.read_s4le()
+            self.buffer = Sh2.Pointer(u"data", self._io, self, self._root)
+            self.unit_carray = Sh2.Pointer(u"load_bg_mem_unit_c", self._io, self, self._root)
+            self.head_c = Sh2.Pointer(u"load_bg_mem_unit_c", self._io, self, self._root)
+            self.tail_c = Sh2.Pointer(u"load_bg_mem_unit_c", self._io, self, self._root)
+
+
+        def _fetch_instances(self):
+            pass
+            self.buffer._fetch_instances()
+            self.unit_carray._fetch_instances()
+            self.head_c._fetch_instances()
+            self.tail_c._fetch_instances()
+
+
+    class LoadBgMemFile(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.LoadBgMemFile, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.file = Sh2.Pointer(u"fs_file_index", self._io, self, self._root)
+            self.ofs_s = self._io.read_s4le()
+            self.ofs_e = self._io.read_s4le()
+            self.addr = Sh2.Pointer(u"data", self._io, self, self._root)
+
+
+        def _fetch_instances(self):
+            pass
+            self.file._fetch_instances()
+            self.addr._fetch_instances()
+
+
+    class LoadBgMemLoadCtrl(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.LoadBgMemLoadCtrl, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.unit_size = self._io.read_s4le()
+            self.units = self._io.read_s4le()
+            self.buffer = Sh2.Pointer(u"data", self._io, self, self._root)
+            self.unit_larray = Sh2.Pointer(u"load_bg_mem_unit_l", self._io, self, self._root)
+            self.unit_rarray = Sh2.Pointer(u"load_bg_mem_unit_r", self._io, self, self._root)
+            self.head_r = Sh2.Pointer(u"load_bg_mem_unit_r", self._io, self, self._root)
+
+
+        def _fetch_instances(self):
+            pass
+            self.buffer._fetch_instances()
+            self.unit_larray._fetch_instances()
+            self.unit_rarray._fetch_instances()
+            self.head_r._fetch_instances()
+
+
+    class LoadBgMemSect(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.LoadBgMemSect, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.ofs_s = self._io.read_s4le()
+            self.ofs_e = self._io.read_s4le()
+            self.files = self._io.read_s4le()
+            self.filelist = Sh2.Pointer(u"load_bg_mem_file", self._io, self, self._root)
+            self.reduce_rate8 = self._io.read_s1()
+            self.upper = self._io.read_s1()
+            self.overwrite = self._io.read_s1()
+            self.sect_id = self._io.read_s1()
+
+
+        def _fetch_instances(self):
+            pass
+            self.filelist._fetch_instances()
+
+
+    class LoadBgMemUnitC(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.LoadBgMemUnitC, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.file = Sh2.Pointer(u"fs_file_index", self._io, self, self._root)
+            self.unit_id = self._io.read_u2le()
+            self.unit_no = self._io.read_u2le()
+            self.prev_c = Sh2.Pointer(u"load_bg_mem_unit_c", self._io, self, self._root)
+            self.next_c = Sh2.Pointer(u"load_bg_mem_unit_c", self._io, self, self._root)
+
+
+        def _fetch_instances(self):
+            pass
+            self.file._fetch_instances()
+            self.prev_c._fetch_instances()
+            self.next_c._fetch_instances()
+
+
+    class LoadBgMemUnitL(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.LoadBgMemUnitL, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.file = Sh2.Pointer(u"fs_file_index", self._io, self, self._root)
+            self.unit_id = self._io.read_u2le()
+            self.unit_no = self._io.read_u2le()
+            self.fid = self._io.read_s4le()
+            self.pad = self._io.read_s4le()
+
+
+        def _fetch_instances(self):
+            pass
+            self.file._fetch_instances()
+
+
+    class LoadBgMemUnitR(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.LoadBgMemUnitR, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.file = Sh2.Pointer(u"fs_file_index", self._io, self, self._root)
+            self.unit_id = self._io.read_u2le()
+            self.unit_no = self._io.read_u2le()
+            self.sect_id = self._io.read_s4le()
+            self.next_r = Sh2.Pointer(u"load_bg_mem_unit_r", self._io, self, self._root)
+
+
+        def _fetch_instances(self):
+            pass
+            self.file._fetch_instances()
+            self.next_r._fetch_instances()
 
 
     class MariaAppearPoint(KaitaiStruct):
