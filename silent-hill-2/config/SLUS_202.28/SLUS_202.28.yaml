@@ -570,7 +570,6 @@ segments:
       - { start: 0x001988b0,    type: c,          name: Effect2/hh_class_boatmask                        }
       - { start: 0x00199090,    type: c,          name: pause                                            }
       - { start: 0x001996a0,    type: c,          name: now_loading                                      }
-      - { start: auto,          type: asmtu,      name: data/gcc/common                                  }
       # -----------------------------------------    vutext   ------------------------------------------ #
       - { start: 0x00199a00,    type: vutext,     name: vsm/vutext/vu0_mic_cal_util                      }
       - { start: 0x00199b10,    type: vutext,     name: vsm/vutext/sh2gfw_mf_load                        }
@@ -1344,5 +1343,5 @@ segments:
       - { vram:  0x01f01bf0,    type: .bss,       name: Effect2/hh_class_water_90                        }
       - { vram:  0x01f01c28,    type: .bss,       name: pause                                            }
       - { vram:  0x01f01dd0,    type: bss,        name: now_loading                                      }
-      - { vram:  0x01f01df0,    type: .bss,       name: data/gcc/common                                  }
+      - { vram:  0x01f01df0,    type: bss,        name: data/gcc/common                                  }
   - [0x2c8480]
