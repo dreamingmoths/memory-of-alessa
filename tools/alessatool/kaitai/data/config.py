@@ -610,7 +610,21 @@ SimpleData(name="_square_00_rgba", type="<16f", pattern=[4, 4]),
 StructData(name="_vertex_info_list_0x0036E620", type=Sh2.VertexInfomeationList, count=2),
 StructData(name="_Time_Table", type=Sh2.TimeTableInfomeation, count=5),
 
+SimpleData(name="_unit_vector_x_0x0036E6A0", type="<4f", pattern=[4]),
+SimpleData(name="_unit_vector_z_0x0036E6B0", type="<4f", pattern=[4]),
+SimpleData(name="_discharge_full_number_0x0036E6C0", type="<2f", pattern=[2]),
+SimpleData(name="_discharge_time_0x0036E6C8", type="<2f", pattern=[2]),
 
+SimpleData(name="clip_volume", type="<4f", pattern=[4]),
+SimpleData(name="inclip", type="<1f", pattern=[1]),
+SimpleData(name="y_dirvec", type="<4f", pattern=[4]),
+SimpleData(name="ChrClip_FLG", type="<1i", pattern=[1]),
+
+
+SimpleData(name="EFCTControlFunc", type=Pointer, pattern=[9]),
+SimpleData(name="data_angela_papa_tv_pos", type="<4f", pattern=[4]),
+SimpleData(name="data_angela_papa_tv_dir", type="<4f", pattern=[4]),
+SimpleData(name="data_angela_papa_chara_pos", type="<4f", pattern=[4]),
 ]
 
 SH3_DATA: DataTable = [

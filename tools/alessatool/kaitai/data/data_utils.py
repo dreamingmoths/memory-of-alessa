@@ -350,9 +350,16 @@ def migrate_struct_data(request: StructDataMigrationRequest):
         
         request.stream.write("};\n")
 
-def default_to_str(value, hex=False):
+def default_to_str(value, hex=False, q=0, macro_name="STQ"):
     if isinstance(value, float):
-        return alessaformat.pretty_print_float(value)
+        if value ==  0: return "0.0f"
+        if value ==  1: return "1.0f"
+        if value == -1: return "-1.0f"
+
+        if q > 0: value *= q
+        result = alessaformat.pretty_print_float(value)
+        if q > 0: return f"{macro_name}({result})"
+        return result
     if isinstance(value, bytes):
         assert len(value) == 1
         value = int(value[0])

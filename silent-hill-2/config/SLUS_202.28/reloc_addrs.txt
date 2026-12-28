@@ -10841,8 +10841,8 @@ rom:0x03DA44 reloc:MIPS_26                             symbol:shEfctPkTaskHead
 rom:0x03DA58 reloc:MIPS_26                             symbol:EFCTSetAlphaEnvironment
 rom:0x03DA68 reloc:MIPS_26                             symbol:EFCTMakePacket
 rom:0x03DA70 reloc:MIPS_26                             symbol:shEfctPkTaskTail
-rom:0x03DAA8 reloc:MIPS_HI16                           symbol:"@1378_0x002A9A30"
-rom:0x03DAAC reloc:MIPS_LO16                           symbol:"@1378_0x002A9A30"
+rom:0x03DAA8 reloc:MIPS_HI16                           symbol:"ef_common_giftag_0"
+rom:0x03DAAC reloc:MIPS_LO16                           symbol:"ef_common_giftag_0"
 rom:0x03DAC4 reloc:MIPS_26                             symbol:EFCTGetGiftag
 rom:0x03DAD8 reloc:MIPS_26                             symbol:sceVif1PkOpenGifTag
 rom:0x03DAE8 reloc:MIPS_26                             symbol:sceVif1PkAddGsData
@@ -10850,8 +10850,8 @@ rom:0x03DAF4 reloc:MIPS_26                             symbol:sceVif1PkCloseGifT
 rom:0x03DB08 reloc:MIPS_26                             symbol:sceVif1PkOpenGifTag
 rom:0x03DB1C reloc:MIPS_26                             symbol:SetVertexPkData
 rom:0x03DB28 reloc:MIPS_26                             symbol:sceVif1PkCloseGifTag
-rom:0x03DB30 reloc:MIPS_HI16                           symbol:"@1379_0x002A9A40"
-rom:0x03DB34 reloc:MIPS_LO16                           symbol:"@1379_0x002A9A40"
+rom:0x03DB30 reloc:MIPS_HI16                           symbol:"ef_common_giftag_1"
+rom:0x03DB34 reloc:MIPS_LO16                           symbol:"ef_common_giftag_1"
 rom:0x03DB4C reloc:MIPS_26                             symbol:sceVif1PkOpenGifTag
 rom:0x03DB64 reloc:MIPS_26                             symbol:sceVif1PkAddGsAD
 rom:0x03DB70 reloc:MIPS_26                             symbol:sceVif1PkCloseGifTag
@@ -10874,8 +10874,8 @@ rom:0x03DDD4 reloc:MIPS_LO16                           symbol:"@1424_0x0038DF70"
 rom:0x03DDD8 reloc:MIPS_HI16                           symbol:"@1104_0x0038DEB0"
 rom:0x03DDDC reloc:MIPS_LO16                           symbol:"@1104_0x0038DEB0"
 rom:0x03DDE0 reloc:MIPS_26                             symbol:printf
-rom:0x03DE28 reloc:MIPS_HI16                           symbol:"@1429"
-rom:0x03DE2C reloc:MIPS_LO16                           symbol:"@1429"
+rom:0x03DE28 reloc:MIPS_HI16                           symbol:"ef_common_giftag_2"
+rom:0x03DE2C reloc:MIPS_LO16                           symbol:"ef_common_giftag_2"
 rom:0x03DE50 reloc:MIPS_HI16                           symbol:jtbl_0038DFE0
 rom:0x03DE54 reloc:MIPS_LO16                           symbol:jtbl_0038DFE0
 rom:0x03DE80 reloc:MIPS_26                             symbol:HH_Effect_Object_Texture_GS_Register_Tex0_Get
@@ -19255,8 +19255,8 @@ rom:0x07DF80 reloc:MIPS_26                             symbol:sceVu0ApplyMatrix
 rom:0x07DF90 reloc:MIPS_26                             symbol:sh2gde_getCameraDir
 rom:0x07DFA4 reloc:MIPS_26                             symbol:sceVu0ApplyMatrix
 rom:0x07DFC0 reloc:MIPS_26                             symbol:sh2gfw_Vu0NormalLightPhongMatrix
-rom:0x07DFC8 reloc:MIPS_HI16                           symbol:"@1018_0x002AB720"
-rom:0x07DFCC reloc:MIPS_LO16                           symbol:"@1018_0x002AB720"
+rom:0x07DFC8 reloc:MIPS_HI16                           symbol:"sh2gfw_LightSet_vector0"
+rom:0x07DFCC reloc:MIPS_LO16                           symbol:"sh2gfw_LightSet_vector0"
 rom:0x07DFDC reloc:MIPS_HI16           addend:+0xD0    symbol:VU1_PARMS
 rom:0x07DFE0 reloc:MIPS_LO16           addend:+0xD0    symbol:VU1_PARMS
 rom:0x07DFFC reloc:MIPS_26                             symbol:sceVu0ScaleVector
@@ -19360,8 +19360,8 @@ rom:0x07E5EC reloc:MIPS_26                             symbol:sceVu0ApplyMatrix
 rom:0x07E5FC reloc:MIPS_26                             symbol:shGetJamesLightPosOriginal
 rom:0x07E61C reloc:MIPS_26                             symbol:sceVu0ApplyMatrix
 rom:0x07E630 reloc:MIPS_26                             symbol:sceVu0ApplyMatrix
-rom:0x07E638 reloc:MIPS_HI16                           symbol:"@1064"
-rom:0x07E63C reloc:MIPS_LO16                           symbol:"@1064"
+rom:0x07E638 reloc:MIPS_HI16                           symbol:"sh2gfw_LightSet_vector1"
+rom:0x07E63C reloc:MIPS_LO16                           symbol:"sh2gfw_LightSet_vector1"
 rom:0x07E688 reloc:MIPS_HI16           addend:+0xD0    symbol:VU1_PARMS
 rom:0x07E68C reloc:MIPS_LO16           addend:+0xD0    symbol:VU1_PARMS
 rom:0x07E6AC reloc:MIPS_26                             symbol:sceVu0ScaleVector
@@ -86678,8 +86678,8 @@ rom:0x18AD08 reloc:MIPS_HI16                           symbol:isCountVblank
 rom:0x18AD0C reloc:MIPS_LO16                           symbol:isCountVblank
 rom:0x18AD10 reloc:MIPS_HI16                           symbol:frd
 rom:0x18AD14 reloc:MIPS_LO16                           symbol:frd
-rom:0x18AD40 reloc:MIPS_HI16                           symbol:"@559_0x0037B4C0"
-rom:0x18AD44 reloc:MIPS_LO16                           symbol:"@559_0x0037B4C0"
+rom:0x18AD40 reloc:MIPS_HI16                           symbol:"pss_disp_giftag_0"
+rom:0x18AD44 reloc:MIPS_LO16                           symbol:"pss_disp_giftag_0"
 rom:0x18AD68 reloc:MIPS_26                             symbol:sceGifPkInit
 rom:0x18AD74 reloc:MIPS_26                             symbol:sceGifPkReset
 rom:0x18AD8C reloc:MIPS_26                             symbol:sceGifPkEnd
@@ -86711,8 +86711,8 @@ rom:0x18B02C reloc:MIPS_26                             symbol:sceGifPkAddGsAD
 rom:0x18B050 reloc:MIPS_26                             symbol:sceGifPkAddGsAD
 rom:0x18B05C reloc:MIPS_26                             symbol:sceGifPkCloseGifTag
 rom:0x18B068 reloc:MIPS_26                             symbol:sceGifPkTerminate
-rom:0x18B0A0 reloc:MIPS_HI16                           symbol:"@579"
-rom:0x18B0A4 reloc:MIPS_LO16                           symbol:"@579"
+rom:0x18B0A0 reloc:MIPS_HI16                           symbol:"pss_disp_giftag_1"
+rom:0x18B0A4 reloc:MIPS_LO16                           symbol:"pss_disp_giftag_1"
 rom:0x18B0C8 reloc:MIPS_26                             symbol:sceGifPkInit
 rom:0x18B0D4 reloc:MIPS_26                             symbol:sceGifPkReset
 rom:0x18B0EC reloc:MIPS_26                             symbol:sceGifPkEnd
@@ -86720,8 +86720,8 @@ rom:0x18B100 reloc:MIPS_26                             symbol:sceGifPkOpenGifTag
 rom:0x18B11C reloc:MIPS_26                             symbol:sceGifPkAddGsAD
 rom:0x18B128 reloc:MIPS_26                             symbol:sceGifPkCloseGifTag
 rom:0x18B134 reloc:MIPS_26                             symbol:sceGifPkTerminate
-rom:0x18B158 reloc:MIPS_HI16                           symbol:"@586_0x0037B4E0"
-rom:0x18B15C reloc:MIPS_LO16                           symbol:"@586_0x0037B4E0"
+rom:0x18B158 reloc:MIPS_HI16                           symbol:"pss_disp_giftag_2"
+rom:0x18B15C reloc:MIPS_LO16                           symbol:"pss_disp_giftag_2"
 rom:0x18B180 reloc:MIPS_26                             symbol:sceGifPkInit
 rom:0x18B18C reloc:MIPS_26                             symbol:sceGifPkReset
 rom:0x18B1A4 reloc:MIPS_26                             symbol:sceGifPkEnd

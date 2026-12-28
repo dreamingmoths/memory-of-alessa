@@ -612,7 +612,7 @@ segments:
       - { start: 0x001a9ef8,    type: data,       name: Chacter_Draw/sh2gfw_model_light                  }
       - { start: 0x001a9f80,    type: .data,      name: Collision/cl_main                                }
       - { start: 0x001aa0b8,    type: .data,      name: Effect/ef_broken_glass                           }
-      - { start: 0x001aa0c0,    type: data,       name: Effect/ef_common                                 }
+      - { start: 0x001aa0c0,    type: .data,      name: Effect/ef_common                                 }
       - { start: 0x001aa160,    type: .data,      name: Enemy/en_bos                                     }
       - { start: 0x001aa230,    type: .data,      name: Enemy/en_common                                  }
       - { start: 0x001aa3e0,    type: .data,      name: Enemy/en_edb                                     }
@@ -634,12 +634,12 @@ segments:
       - { start: 0x001abd10,    type: .data,      name: GFW/sh2_get_drawenv                              }
       - { start: 0x001abd50,    type: data,       name: GFW/sh2_set_drawenv                              }
       - { start: 0x001abd60,    type: .data,      name: GFW/sh2gfw_2d_filters                            }
-      - { start: 0x001abe10,    type: data,       name: GFW/sh2gfw_LightSet                              }
+      - { start: 0x001abe10,    type: .data,      name: GFW/sh2gfw_LightSet                              }
       - { start: 0x001abe40,    type: data,       name: GFW/sh2gfw_Texpacket                             }
       - { start: 0x001abe50,    type: data,       name: GFW/sh2gfw_globaldef                             }
       - { start: 0x001ae290,    type: .data,      name: GFW/sh2gfw_packetVU                              }
       - { start: 0x001ae720,    type: data,       name: GFW/sh2gfw_parse_and_packet                      }
-      - { start: 0x001ae780,    type: data,       name: GFW/sh2gfw_viewclip                              }
+      - { start: 0x001ae780,    type: .data,      name: GFW/sh2gfw_viewclip                              }
       - { start: 0x001ae7c0,    type: .data,      name: Lens/kari_lf_draw                                }
       - { start: 0x001aea10,    type: data,       name: data_0x1aea10                                    }
       - { start: 0x001b6ac0,    type: .data,      name: Lens/lens_flare                                  }
@@ -777,7 +777,7 @@ segments:
       - { start: 0x0026ea00,    type: .data,      name: Effect2/hh_class_blood_03                        }
       - { start: 0x0026eb80,    type: .data,      name: Effect2/hh_class_blood_footmark_00               }
       - { start: 0x0026ed50,    type: .data,      name: Effect2/hh_class_blood_pool_phenomenon_00        }
-      - { start: 0x0026eda0,    type: data,       name: Effect2/hh_class_blood_splash_phenomenon_00      }
+      - { start: 0x0026eda0,    type: .data,      name: Effect2/hh_class_blood_splash_phenomenon_00      }
       - { start: 0x0026edd0,    type: .data,      name: Effect2/hh_class_blood_splash_phenomenon_01      }
       - { start: 0x0026edf0,    type: .data,      name: Effect2/hh_class_blood_stick_00                  }
       - { start: 0x0026ee10,    type: .data,      name: Effect2/hh_class_dust_00                         }
@@ -830,7 +830,7 @@ segments:
       - { start: 0x0027bb30,    type: .data,      name: Effect2/hh_class_plural_phenomenon_01            }
       - { start: 0x0027bba0,    type: data,       name: movie/pss_common                                 }
       - { start: 0x0027bba8,    type: data,       name: movie/pss_cscvu1                                 }
-      - { start: 0x0027bbc0,    type: data,       name: movie/pss_disp                                   }
+      - { start: 0x0027bbc0,    type: .data,      name: movie/pss_disp                                   }
       - { start: 0x0027bbf0,    type: data,       name: movie/pss_main                                   }
       - { start: 0x0027bbf8,    type: .data,      name: movie/pss_strfile                                }
       - { start: 0x0027bc08,    type: .data,      name: movie/pss_videodec                               }
@@ -1197,7 +1197,7 @@ segments:
       - { vram:  0x00e3c250,    type: .bss,       name: GFW/sh2gfw_GSCTL_man                             }
       - { vram:  0x00e40280,    type: bss,        name: bss_0x0e40280                                    }
       - { vram:  0x00e4e6a0,    type: .bss,       name: GFW/sh2gfw_parse_and_packet                      }
-      - { vram:  0x00f8e700,    type: bss,        name: GFW/sh2gfw_viewclip                              }
+      - { vram:  0x00f8e700,    type: .bss,       name: GFW/sh2gfw_viewclip                              }
       - { vram:  0x00f8e708,    type: .bss,       name: Heap/sh2_ch_malloc                               }
       - { vram:  0x0100e750,    type: bss,        name: Lens/kari_lf_draw                                }
       - { vram:  0x01013750,    type: bss,        name: Lens/lens_flare                                  }

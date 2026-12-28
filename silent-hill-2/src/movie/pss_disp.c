@@ -219,7 +219,20 @@ void endDisplay()
     frd = 0;
 }
 
+static u_long pss_disp_giftag_0[2] = {
+    SCE_GIF_SET_TAG(0, SCE_GS_TRUE, SCE_GS_FALSE, 0, SCE_GIF_PACKED, 1),
+    SCE_GIF_PACKED_AD
+};
 
+static u_long pss_disp_giftag_1[2] = {
+    SCE_GIF_SET_TAG(0, SCE_GS_TRUE, SCE_GS_FALSE, 0, SCE_GIF_PACKED, 1),
+    SCE_GIF_PACKED_AD
+};
+
+static u_long pss_disp_giftag_2[2] = {
+    SCE_GIF_SET_TAG(0, SCE_GS_TRUE, SCE_GS_FALSE, 0, SCE_GIF_PACKED, 1),
+    SCE_GIF_PACKED_AD
+};
 
 INCLUDE_ASM("asm/nonmatchings/movie/pss_disp", MovePicture);
 
