@@ -34,9 +34,580 @@ static void Particle_Motion(HH_Object_Flame_03_Particle* pParticle, Flame_Initia
 static void Particle_Calculator(HH_Object_Flame_03_Particle* pParticle, float* Position);
 static u_int Object_Draw(HH_Object_Flame_03* pThis, ImpactQueue_Element* pElement);
 
-UNMIGRATED(/* static */ sceVu0FVECTOR* _square_stq_list_0x0037CC10[64]);
-UNMIGRATED(/* static */ Flame_Initialize_Parameter _flame_init_parm_table_0x0037CD10[8]);
-UNMIGRATED(/* static */ sceVu0FMATRIX _square_00_vertex_0x0037BBD0);
+#define STQ(x) ((x) / 2048.0f)
+
+static sceVu0FMATRIX _square_00_vertex = {
+    {STQ(-2048.0f), STQ(-4096.0f), 0.0f, 1.0f},
+    {STQ(-2048.0f), 0.0f,          0.0f, 1.0f},
+    {1.0f,          STQ(-4096.0f), 0.0f, 1.0f},
+    {1.0f,          0.0f,          0.0f, 1.0f},
+};
+static sceVu0FMATRIX _square_stq_00 = {
+    {0.0f,        0.0f,        1.0f, 0.0f},
+    {0.0f,        STQ(508.0f), 1.0f, 0.0f},
+    {STQ(508.0f), 0.0f,        1.0f, 0.0f},
+    {STQ(508.0f), STQ(508.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_01 = {
+    {0.0f,        STQ(512.0f),  1.0f, 0.0f},
+    {0.0f,        STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(508.0f), STQ(512.0f),  1.0f, 0.0f},
+    {STQ(508.0f), STQ(1020.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_02 = {
+    {0.0f,        STQ(1024.0f), 1.0f, 0.0f},
+    {0.0f,        STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(508.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(508.0f), STQ(1532.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_03 = {
+    {0.0f,        STQ(1536.0f), 1.0f, 0.0f},
+    {0.0f,        STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(508.0f), STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(508.0f), STQ(2044.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_10 = {
+    {STQ(512.0f),  0.0f,        1.0f, 0.0f},
+    {STQ(512.0f),  STQ(508.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), 0.0f,        1.0f, 0.0f},
+    {STQ(1020.0f), STQ(508.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_11 = {
+    {STQ(512.0f),  STQ(512.0f),  1.0f, 0.0f},
+    {STQ(512.0f),  STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), STQ(512.0f),  1.0f, 0.0f},
+    {STQ(1020.0f), STQ(1020.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_12 = {
+    {STQ(512.0f),  STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(512.0f),  STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), STQ(1532.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_13 = {
+    {STQ(512.0f),  STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(512.0f),  STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), STQ(2044.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_20 = {
+    {STQ(1024.0f), 0.0f,        1.0f, 0.0f},
+    {STQ(1024.0f), STQ(508.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), 0.0f,        1.0f, 0.0f},
+    {STQ(1532.0f), STQ(508.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_21 = {
+    {STQ(1024.0f), STQ(512.0f),  1.0f, 0.0f},
+    {STQ(1024.0f), STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), STQ(512.0f),  1.0f, 0.0f},
+    {STQ(1532.0f), STQ(1020.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_22 = {
+    {STQ(1024.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(1024.0f), STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), STQ(1532.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_23 = {
+    {STQ(1024.0f), STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(1024.0f), STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), STQ(2044.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_30 = {
+    {STQ(1536.0f), 0.0f,        1.0f, 0.0f},
+    {STQ(1536.0f), STQ(508.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), 0.0f,        1.0f, 0.0f},
+    {STQ(2044.0f), STQ(508.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_31 = {
+    {STQ(1536.0f), STQ(512.0f),  1.0f, 0.0f},
+    {STQ(1536.0f), STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), STQ(512.0f),  1.0f, 0.0f},
+    {STQ(2044.0f), STQ(1020.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_32 = {
+    {STQ(1536.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(1536.0f), STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), STQ(1532.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_33 = {
+    {STQ(1536.0f), STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(1536.0f), STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), STQ(2044.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_rev_00 = {
+    {0.0f,        STQ(508.0f), 1.0f, 0.0f},
+    {0.0f,        0.0f,        1.0f, 0.0f},
+    {STQ(508.0f), STQ(508.0f), 1.0f, 0.0f},
+    {STQ(508.0f), 0.0f,        1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_rev_01 = {
+    {0.0f,        STQ(1020.0f), 1.0f, 0.0f},
+    {0.0f,        STQ(512.0f),  1.0f, 0.0f},
+    {STQ(508.0f), STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(508.0f), STQ(512.0f),  1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_rev_02 = {
+    {0.0f,        STQ(1532.0f), 1.0f, 0.0f},
+    {0.0f,        STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(508.0f), STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(508.0f), STQ(1024.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_rev_03 = {
+    {0.0f,        STQ(2044.0f), 1.0f, 0.0f},
+    {0.0f,        STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(508.0f), STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(508.0f), STQ(1536.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_rev_10 = {
+    {STQ(512.0f),  STQ(508.0f), 1.0f, 0.0f},
+    {STQ(512.0f),  0.0f,        1.0f, 0.0f},
+    {STQ(1020.0f), STQ(508.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), 0.0f,        1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_rev_11 = {
+    {STQ(512.0f),  STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(512.0f),  STQ(512.0f),  1.0f, 0.0f},
+    {STQ(1020.0f), STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), STQ(512.0f),  1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_rev_12 = {
+    {STQ(512.0f),  STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(512.0f),  STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), STQ(1024.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_rev_13 = {
+    {STQ(512.0f),  STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(512.0f),  STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), STQ(1536.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_rev_20 = {
+    {STQ(1024.0f), STQ(508.0f), 1.0f, 0.0f},
+    {STQ(1024.0f), 0.0f,        1.0f, 0.0f},
+    {STQ(1532.0f), STQ(508.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), 0.0f,        1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_rev_21 = {
+    {STQ(1024.0f), STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(1024.0f), STQ(512.0f),  1.0f, 0.0f},
+    {STQ(1532.0f), STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), STQ(512.0f),  1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_rev_22 = {
+    {STQ(1024.0f), STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(1024.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), STQ(1024.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_rev_23 = {
+    {STQ(1024.0f), STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(1024.0f), STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), STQ(1536.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_rev_30 = {
+    {STQ(1536.0f), STQ(508.0f), 1.0f, 0.0f},
+    {STQ(1536.0f), 0.0f,        1.0f, 0.0f},
+    {STQ(2044.0f), STQ(508.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), 0.0f,        1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_rev_31 = {
+    {STQ(1536.0f), STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(1536.0f), STQ(512.0f),  1.0f, 0.0f},
+    {STQ(2044.0f), STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), STQ(512.0f),  1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_rev_32 = {
+    {STQ(1536.0f), STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(1536.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), STQ(1024.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_rev_33 = {
+    {STQ(1536.0f), STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(1536.0f), STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), STQ(1536.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_l_00 = {
+    {0.0f,        0.0f,        1.0f, 0.0f},
+    {STQ(508.0f), 0.0f,        1.0f, 0.0f},
+    {0.0f,        STQ(508.0f), 1.0f, 0.0f},
+    {STQ(508.0f), STQ(508.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_l_01 = {
+    {0.0f,        STQ(512.0f),  1.0f, 0.0f},
+    {STQ(508.0f), STQ(512.0f),  1.0f, 0.0f},
+    {0.0f,        STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(508.0f), STQ(1020.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_l_02 = {
+    {0.0f,        STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(508.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {0.0f,        STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(508.0f), STQ(1532.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_l_03 = {
+    {0.0f,        STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(508.0f), STQ(1536.0f), 1.0f, 0.0f},
+    {0.0f,        STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(508.0f), STQ(2044.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_l_10 = {
+    {STQ(512.0f),  0.0f,        1.0f, 0.0f},
+    {STQ(1020.0f), 0.0f,        1.0f, 0.0f},
+    {STQ(512.0f),  STQ(508.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), STQ(508.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_l_11 = {
+    {STQ(512.0f),  STQ(512.0f),  1.0f, 0.0f},
+    {STQ(1020.0f), STQ(512.0f),  1.0f, 0.0f},
+    {STQ(512.0f),  STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), STQ(1020.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_l_12 = {
+    {STQ(512.0f),  STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(512.0f),  STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), STQ(1532.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_l_13 = {
+    {STQ(512.0f),  STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(512.0f),  STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), STQ(2044.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_l_20 = {
+    {STQ(1024.0f), 0.0f,        1.0f, 0.0f},
+    {STQ(1532.0f), 0.0f,        1.0f, 0.0f},
+    {STQ(1024.0f), STQ(508.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), STQ(508.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_l_21 = {
+    {STQ(1024.0f), STQ(512.0f),  1.0f, 0.0f},
+    {STQ(1532.0f), STQ(512.0f),  1.0f, 0.0f},
+    {STQ(1024.0f), STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), STQ(1020.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_l_22 = {
+    {STQ(1024.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(1024.0f), STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), STQ(1532.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_l_23 = {
+    {STQ(1024.0f), STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(1024.0f), STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), STQ(2044.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_l_30 = {
+    {STQ(1536.0f), 0.0f,        1.0f, 0.0f},
+    {STQ(2044.0f), 0.0f,        1.0f, 0.0f},
+    {STQ(1536.0f), STQ(508.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), STQ(508.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_l_31 = {
+    {STQ(1536.0f), STQ(512.0f),  1.0f, 0.0f},
+    {STQ(2044.0f), STQ(512.0f),  1.0f, 0.0f},
+    {STQ(1536.0f), STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), STQ(1020.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_l_32 = {
+    {STQ(1536.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(1536.0f), STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), STQ(1532.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_l_33 = {
+    {STQ(1536.0f), STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(1536.0f), STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), STQ(2044.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_r_00 = {
+    {STQ(508.0f), STQ(508.0f), 1.0f, 0.0f},
+    {0.0f,        STQ(508.0f), 1.0f, 0.0f},
+    {STQ(508.0f), 0.0f,        1.0f, 0.0f},
+    {0.0f,        0.0f,        1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_r_01 = {
+    {STQ(508.0f), STQ(1020.0f), 1.0f, 0.0f},
+    {0.0f,        STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(508.0f), STQ(512.0f),  1.0f, 0.0f},
+    {0.0f,        STQ(512.0f),  1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_r_02 = {
+    {STQ(508.0f), STQ(1532.0f), 1.0f, 0.0f},
+    {0.0f,        STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(508.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {0.0f,        STQ(1024.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_r_03 = {
+    {STQ(508.0f), STQ(2044.0f), 1.0f, 0.0f},
+    {0.0f,        STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(508.0f), STQ(1536.0f), 1.0f, 0.0f},
+    {0.0f,        STQ(1536.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_r_10 = {
+    {STQ(1020.0f), STQ(508.0f), 1.0f, 0.0f},
+    {STQ(512.0f),  STQ(508.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), 0.0f,        1.0f, 0.0f},
+    {STQ(512.0f),  0.0f,        1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_r_11 = {
+    {STQ(1020.0f), STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(512.0f),  STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), STQ(512.0f),  1.0f, 0.0f},
+    {STQ(512.0f),  STQ(512.0f),  1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_r_12 = {
+    {STQ(1020.0f), STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(512.0f),  STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(512.0f),  STQ(1024.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_r_13 = {
+    {STQ(1020.0f), STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(512.0f),  STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(1020.0f), STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(512.0f),  STQ(1536.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_r_20 = {
+    {STQ(1532.0f), STQ(508.0f), 1.0f, 0.0f},
+    {STQ(1024.0f), STQ(508.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), 0.0f,        1.0f, 0.0f},
+    {STQ(1024.0f), 0.0f,        1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_r_21 = {
+    {STQ(1532.0f), STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(1024.0f), STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), STQ(512.0f),  1.0f, 0.0f},
+    {STQ(1024.0f), STQ(512.0f),  1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_r_22 = {
+    {STQ(1532.0f), STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(1024.0f), STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(1024.0f), STQ(1024.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_r_23 = {
+    {STQ(1532.0f), STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(1024.0f), STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(1532.0f), STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(1024.0f), STQ(1536.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_r_30 = {
+    {STQ(2044.0f), STQ(508.0f), 1.0f, 0.0f},
+    {STQ(1536.0f), STQ(508.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), 0.0f,        1.0f, 0.0f},
+    {STQ(1536.0f), 0.0f,        1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_r_31 = {
+    {STQ(2044.0f), STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(1536.0f), STQ(1020.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), STQ(512.0f),  1.0f, 0.0f},
+    {STQ(1536.0f), STQ(512.0f),  1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_r_32 = {
+    {STQ(2044.0f), STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(1536.0f), STQ(1532.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(1536.0f), STQ(1024.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_stq_lr_r_33 = {
+    {STQ(2044.0f), STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(1536.0f), STQ(2044.0f), 1.0f, 0.0f},
+    {STQ(2044.0f), STQ(1536.0f), 1.0f, 0.0f},
+    {STQ(1536.0f), STQ(1536.0f), 1.0f, 0.0f},
+};
+
+static float (*_square_stq_list[64])[4] = {
+    _square_stq_00,
+    _square_stq_01,
+    _square_stq_02,
+    _square_stq_03,
+    _square_stq_10,
+    _square_stq_11,
+    _square_stq_12,
+    _square_stq_13,
+    _square_stq_20,
+    _square_stq_21,
+    _square_stq_22,
+    _square_stq_23,
+    _square_stq_30,
+    _square_stq_31,
+    _square_stq_32,
+    _square_stq_33,
+    _square_stq_rev_00,
+    _square_stq_rev_01,
+    _square_stq_rev_02,
+    _square_stq_rev_03,
+    _square_stq_rev_10,
+    _square_stq_rev_11,
+    _square_stq_rev_12,
+    _square_stq_rev_13,
+    _square_stq_rev_20,
+    _square_stq_rev_21,
+    _square_stq_rev_22,
+    _square_stq_rev_23,
+    _square_stq_rev_30,
+    _square_stq_rev_31,
+    _square_stq_rev_32,
+    _square_stq_rev_33,
+    _square_stq_lr_l_00,
+    _square_stq_lr_l_01,
+    _square_stq_lr_l_02,
+    _square_stq_lr_l_03,
+    _square_stq_lr_l_10,
+    _square_stq_lr_l_11,
+    _square_stq_lr_l_12,
+    _square_stq_lr_l_13,
+    _square_stq_lr_l_20,
+    _square_stq_lr_l_21,
+    _square_stq_lr_l_22,
+    _square_stq_lr_l_23,
+    _square_stq_lr_l_30,
+    _square_stq_lr_l_31,
+    _square_stq_lr_l_32,
+    _square_stq_lr_l_33,
+    _square_stq_lr_r_00,
+    _square_stq_lr_r_01,
+    _square_stq_lr_r_02,
+    _square_stq_lr_r_03,
+    _square_stq_lr_r_10,
+    _square_stq_lr_r_11,
+    _square_stq_lr_r_12,
+    _square_stq_lr_r_13,
+    _square_stq_lr_r_20,
+    _square_stq_lr_r_21,
+    _square_stq_lr_r_22,
+    _square_stq_lr_r_23,
+    _square_stq_lr_r_30,
+    _square_stq_lr_r_31,
+    _square_stq_lr_r_32,
+    _square_stq_lr_r_33
+};
+
+static struct Flame_Initialize_Parameter _flame_init_parm_table[8] = {
+    {
+        /* .particleDrawNum     = */ 80,
+        /* .flag                = */ {0, 0, 1},
+        /* .convergenceCoff     = */ 1.0f,
+        /* .convergenceCoffSub  = */ -0.03f,
+        /* .gravitySuppressCoff = */ 0.18f,
+        /* .baseAlpha           = */ 80.0f,
+        /* .baseScale           = */ 190.0f,
+        /* .baseTime            = */ 0.4f,
+        /* .randTimeWidth       = */ 1.8f,
+        /* .verocity0           = */ {700, 100, 700, 0},
+        /* .lengthMax           = */ {10, 250, 500, 0},
+        /* .rgba                = */ {255.0f, 255.0f, 255.0f, 0.0f},
+    },
+    {
+        /* .particleDrawNum     = */ 100,
+        /* .flag                = */ {0, 0, 1},
+        /* .convergenceCoff     = */ 1.0f,
+        /* .convergenceCoffSub  = */ -0.035f,
+        /* .gravitySuppressCoff = */ 0.3f,
+        /* .baseAlpha           = */ 90.0f,
+        /* .baseScale           = */ 210.0f,
+        /* .baseTime            = */ 0.4f,
+        /* .randTimeWidth       = */ 1.8f,
+        /* .verocity0           = */ {100, 100, 700, 0},
+        /* .lengthMax           = */ {10, 350, 700, 0},
+        /* .rgba                = */ {255.0f, 255.0f, 255.0f, 0.0f},
+    },
+    {
+        /* .particleDrawNum     = */ 80,
+        /* .flag                = */ {1, 0, 0},
+        /* .convergenceCoff     = */ 1.0f,
+        /* .convergenceCoffSub  = */ -0.03f,
+        /* .gravitySuppressCoff = */ 0.18f,
+        /* .baseAlpha           = */ 80.0f,
+        /* .baseScale           = */ 190.0f,
+        /* .baseTime            = */ 0.4f,
+        /* .randTimeWidth       = */ 1.8f,
+        /* .verocity0           = */ {700, 100, 700, 0},
+        /* .lengthMax           = */ {500, 250, 10, 0},
+        /* .rgba                = */ {255.0f, 255.0f, 255.0f, 0.0f},
+    },
+    {
+        /* .particleDrawNum     = */ 80,
+        /* .flag                = */ {0, 1, 0},
+        /* .convergenceCoff     = */ 1.0f,
+        /* .convergenceCoffSub  = */ -0.03f,
+        /* .gravitySuppressCoff = */ 0.2f,
+        /* .baseAlpha           = */ 100.0f,
+        /* .baseScale           = */ 170.0f,
+        /* .baseTime            = */ 0.4f,
+        /* .randTimeWidth       = */ 1.8f,
+        /* .verocity0           = */ {700, 100, 700, 0},
+        /* .lengthMax           = */ {10, 600, 100, 0},
+        /* .rgba                = */ {255.0f, 255.0f, 255.0f, 0.0f},
+    },
+    {
+        /* .particleDrawNum     = */ 100,
+        /* .flag                = */ {0, 1, 0},
+        /* .convergenceCoff     = */ 1.0f,
+        /* .convergenceCoffSub  = */ -0.03f,
+        /* .gravitySuppressCoff = */ 0.2f,
+        /* .baseAlpha           = */ 80.0f,
+        /* .baseScale           = */ 180.0f,
+        /* .baseTime            = */ 0.4f,
+        /* .randTimeWidth       = */ 2.0f,
+        /* .verocity0           = */ {700, 100, 700, 0},
+        /* .lengthMax           = */ {10, 700, 100, 0},
+        /* .rgba                = */ {255.0f, 255.0f, 255.0f, 0.0f},
+    },
+    {
+        /* .particleDrawNum     = */ 100,
+        /* .flag                = */ {0, 1, 0},
+        /* .convergenceCoff     = */ 1.0f,
+        /* .convergenceCoffSub  = */ -0.03f,
+        /* .gravitySuppressCoff = */ 0.25f,
+        /* .baseAlpha           = */ 90.0f,
+        /* .baseScale           = */ 190.0f,
+        /* .baseTime            = */ 0.4f,
+        /* .randTimeWidth       = */ 2.0f,
+        /* .verocity0           = */ {100, 100, 700, 0},
+        /* .lengthMax           = */ {10, 600, 200, 0},
+        /* .rgba                = */ {255.0f, 255.0f, 255.0f, 0.0f},
+    },
+    {
+        /* .particleDrawNum     = */ 70,
+        /* .flag                = */ {},
+        /* .convergenceCoff     = */ 1.0f,
+        /* .convergenceCoffSub  = */ -0.03f,
+        /* .gravitySuppressCoff = */ 0.15f,
+        /* .baseAlpha           = */ 128.0f,
+        /* .baseScale           = */ 120.0f,
+        /* .baseTime            = */ 0.4f,
+        /* .randTimeWidth       = */ 1.8f,
+        /* .verocity0           = */ {700, 100, 700, 0},
+        /* .lengthMax           = */ {150, 200, 150, 0},
+        /* .rgba                = */ {255.0f, 255.0f, 255.0f, 0.0f},
+    },
+    {
+        /* .particleDrawNum     = */ 100,
+        /* .flag                = */ {},
+        /* .convergenceCoff     = */ 1.0f,
+        /* .convergenceCoffSub  = */ -0.03f,
+        /* .gravitySuppressCoff = */ 0.3f,
+        /* .baseAlpha           = */ 100.0f,
+        /* .baseScale           = */ 200.0f,
+        /* .baseTime            = */ 0.4f,
+        /* .randTimeWidth       = */ 1.8f,
+        /* .verocity0           = */ {900, 300, 900, 0},
+        /* .lengthMax           = */ {400, 300, 400, 0},
+        /* .rgba                = */ {255.0f, 255.0f, 255.0f, 0.0f},
+    }
+};
 
 #line 802
 static u_int Object_Initialize(HH_Object_Flame_03* pThis, ImpactQueue_Element* pElement) {
@@ -56,7 +627,7 @@ static u_int Object_Initialize(HH_Object_Flame_03* pThis, ImpactQueue_Element* p
     
     
     
-    pParameter = &_flame_init_parm_table_0x0037CD10[pElement->Option.Int_Value[0]];
+    pParameter = &_flame_init_parm_table[pElement->Option.Int_Value[0]];
     
     for (i = 0; i < pParameter->ParticleDraw_Num; i++) {
         pParticle = &pThis->Particle[i];
@@ -172,9 +743,9 @@ static void Particle_Calculator(HH_Object_Flame_03_Particle* pParticle, float* P
 #line 971
 static u_int Object_Draw(HH_Object_Flame_03* pThis, ImpactQueue_Element* pElement) {
     u_int result = false; 
-    Flame_Initialize_Parameter* pParmTable = &_flame_init_parm_table_0x0037CD10[pElement->Option.Int_Value[0]]; // @note not in dwarf!
+    Flame_Initialize_Parameter* pParmTable = &_flame_init_parm_table[pElement->Option.Int_Value[0]]; // @note not in dwarf!
     sceVif1Packet* pPk = HH_Vif1Packet_Current_Get(); 
-    sceVu0FVECTOR* pVertex = _square_00_vertex_0x0037BBD0[0]; 
+    sceVu0FVECTOR* pVertex = _square_00_vertex[0]; 
     sceVu0FMATRIX lwm;
     sceVu0FMATRIX lsm; 
     sceVu0FMATRIX _lsm; 
@@ -220,7 +791,7 @@ static u_int Object_Draw(HH_Object_Flame_03* pThis, ImpactQueue_Element* pElemen
         sceVu0MulMatrix(clip_mat, _clip_mat, lwm);
         
         
-        pStq = _square_stq_list_0x0037CC10[pParticle->Texture_Kind];
+        pStq = _square_stq_list[pParticle->Texture_Kind];
         sceVu0FTOI0Vector(rgba, pParticle->RGBA);
         
         HH_Vif1Packet_GeneralGifTag_Sprite_Open();

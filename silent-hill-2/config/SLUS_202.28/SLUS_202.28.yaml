@@ -827,7 +827,7 @@ segments:
       - { start: 0x0027a060,    type: .data,      name: Effect2/hh_class_water_pool_00                   }
       - { start: 0x0027a5a0,    type: .data,      name: Chacter/m3_play_event                            }
       - { start: 0x0027a630,    type: .data,      name: Chacter/m3_play_efect                            }
-      - { start: 0x0027a6f0,    type: data,       name: Effect2/hh_class_flame_02                        }
+      - { start: 0x0027a6f0,    type: .data,      name: Effect2/hh_class_flame_02                        }
       - { start: 0x0027bb30,    type: .data,      name: Effect2/hh_class_plural_phenomenon_01            }
       - { start: 0x0027bba0,    type: data,       name: movie/pss_common                                 }
       - { start: 0x0027bba8,    type: data,       name: movie/pss_cscvu1                                 }
@@ -841,7 +841,7 @@ segments:
       - { start: 0x0027c210,    type: .data,      name: Effect2/hh_class_blood_pool_phenomenon_01        }
       - { start: 0x0027c230,    type: .data,      name: Effect2/hh_memory_manage                         }
       - { start: 0x0027c240,    type: data,       name: SH2_common/mem_share                             }
-      - { start: 0x0027c2d0,    type: data,       name: Effect2/hh_class_flame_03                        }
+      - { start: 0x0027c2d0,    type: .data,      name: Effect2/hh_class_flame_03                        }
       - { start: 0x0027d710,    type: data,       name: FilesList/fileslist_bg_qt                        }
       - { start: 0x0027d8b0,    type: .data,      name: SH2_common/result                                }
       - { start: 0x0027d8d0,    type: .data,      name: Effect2/hh_class_blood_05                        }
