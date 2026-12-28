@@ -16,9 +16,580 @@ static void Particle_Motion(HH_Object_Flame_00_Particle* pParticle, Flame_Initia
 static void Particle_Calculator(HH_Object_Flame_00_Particle* pParticle, float* Position);
 static u_int Object_Draw(HH_Object_Flame_00* pThis, ImpactQueue_Element* pElement);
 
-UNMIGRATED(/* static */ sceVu0FVECTOR* _square_stq_list_0x00377A50[64]); // size: 0x100, address: 0x377A50
-UNMIGRATED(/* static */ Flame_Initialize_Parameter _flame_init_parm_table_0x00377B50[8]); // size: 0x300, address: 0x377B50
-UNMIGRATED(/* static */ sceVu0FMATRIX _square_00_vertex_0x00376A10); // size: 0x40, address: 0x376A10
+#define STQ(x) ((x) / 2048.0f)
+
+static sceVu0FMATRIX _square_00_vertex_0x00376A10 = {
+    { STQ(-2048.0f), STQ(-4096.0f), 0.0f, 1.0f },
+    { STQ(-2048.0f), 0.0f, 0.0f, 1.0f },
+    { 1.0f, STQ(-4096.0f), 0.0f, 1.0f },
+    { 1.0f, 0.0f, 0.0f, 1.0f },
+};
+static sceVu0FMATRIX _square_stq_00_0x00376A50 = {
+    { 0.0f, 0.0f, 1.0f, 0.0f },
+    { 0.0f, STQ(508.0f), 1.0f, 0.0f },
+    { STQ(508.0f), 0.0f, 1.0f, 0.0f },
+    { STQ(508.0f), STQ(508.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_01_0x00376A90 = {
+    { 0.0f, STQ(512.0f), 1.0f, 0.0f },
+    { 0.0f, STQ(1020.0f), 1.0f, 0.0f },
+    { STQ(508.0f), STQ(512.0f), 1.0f, 0.0f },
+    { STQ(508.0f), STQ(1020.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_02_0x00376AD0 = {
+    { 0.0f, STQ(1024.0f), 1.0f, 0.0f },
+    { 0.0f, STQ(1532.0f), 1.0f, 0.0f },
+    { STQ(508.0f), STQ(1024.0f), 1.0f, 0.0f },
+    { STQ(508.0f), STQ(1532.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_03_0x00376B10 = {
+    { 0.0f, STQ(1536.0f), 1.0f, 0.0f },
+    { 0.0f, STQ(2044.0f), 1.0f, 0.0f },
+    { STQ(508.0f), STQ(1536.0f), 1.0f, 0.0f },
+    { STQ(508.0f), STQ(2044.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_10_0x00376B50 = {
+    { STQ(512.0f), 0.0f, 1.0f, 0.0f },
+    { STQ(512.0f), STQ(508.0f), 1.0f, 0.0f },
+    { STQ(1020.0f), 0.0f, 1.0f, 0.0f },
+    { STQ(1020.0f), STQ(508.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_11_0x00376B90 = {
+    { STQ(512.0f), STQ(512.0f), 1.0f, 0.0f },
+    { STQ(512.0f), STQ(1020.0f), 1.0f, 0.0f },
+    { STQ(1020.0f), STQ(512.0f), 1.0f, 0.0f },
+    { STQ(1020.0f), STQ(1020.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_12_0x00376BD0 = {
+    { STQ(512.0f), STQ(1024.0f), 1.0f, 0.0f },
+    { STQ(512.0f), STQ(1532.0f), 1.0f, 0.0f },
+    { STQ(1020.0f), STQ(1024.0f), 1.0f, 0.0f },
+    { STQ(1020.0f), STQ(1532.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_13_0x00376C10 = {
+    { STQ(512.0f), STQ(1536.0f), 1.0f, 0.0f },
+    { STQ(512.0f), STQ(2044.0f), 1.0f, 0.0f },
+    { STQ(1020.0f), STQ(1536.0f), 1.0f, 0.0f },
+    { STQ(1020.0f), STQ(2044.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_20_0x00376C50 = {
+    { STQ(1024.0f), 0.0f, 1.0f, 0.0f },
+    { STQ(1024.0f), STQ(508.0f), 1.0f, 0.0f },
+    { STQ(1532.0f), 0.0f, 1.0f, 0.0f },
+    { STQ(1532.0f), STQ(508.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_21_0x00376C90 = {
+    { STQ(1024.0f), STQ(512.0f), 1.0f, 0.0f },
+    { STQ(1024.0f), STQ(1020.0f), 1.0f, 0.0f },
+    { STQ(1532.0f), STQ(512.0f), 1.0f, 0.0f },
+    { STQ(1532.0f), STQ(1020.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_22_0x00376CD0 = {
+    { STQ(1024.0f), STQ(1024.0f), 1.0f, 0.0f },
+    { STQ(1024.0f), STQ(1532.0f), 1.0f, 0.0f },
+    { STQ(1532.0f), STQ(1024.0f), 1.0f, 0.0f },
+    { STQ(1532.0f), STQ(1532.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_23_0x00376D10 = {
+    { STQ(1024.0f), STQ(1536.0f), 1.0f, 0.0f },
+    { STQ(1024.0f), STQ(2044.0f), 1.0f, 0.0f },
+    { STQ(1532.0f), STQ(1536.0f), 1.0f, 0.0f },
+    { STQ(1532.0f), STQ(2044.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_30_0x00376D50 = {
+    { STQ(1536.0f), 0.0f, 1.0f, 0.0f },
+    { STQ(1536.0f), STQ(508.0f), 1.0f, 0.0f },
+    { STQ(2044.0f), 0.0f, 1.0f, 0.0f },
+    { STQ(2044.0f), STQ(508.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_31_0x00376D90 = {
+    { STQ(1536.0f), STQ(512.0f), 1.0f, 0.0f },
+    { STQ(1536.0f), STQ(1020.0f), 1.0f, 0.0f },
+    { STQ(2044.0f), STQ(512.0f), 1.0f, 0.0f },
+    { STQ(2044.0f), STQ(1020.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_32_0x00376DD0 = {
+    { STQ(1536.0f), STQ(1024.0f), 1.0f, 0.0f },
+    { STQ(1536.0f), STQ(1532.0f), 1.0f, 0.0f },
+    { STQ(2044.0f), STQ(1024.0f), 1.0f, 0.0f },
+    { STQ(2044.0f), STQ(1532.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_33_0x00376E10 = {
+    { STQ(1536.0f), STQ(1536.0f), 1.0f, 0.0f },
+    { STQ(1536.0f), STQ(2044.0f), 1.0f, 0.0f },
+    { STQ(2044.0f), STQ(1536.0f), 1.0f, 0.0f },
+    { STQ(2044.0f), STQ(2044.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_rev_00_0x00376E50 = {
+    { 0.0f, STQ(508.0f), 1.0f, 0.0f },
+    { 0.0f, 0.0f, 1.0f, 0.0f },
+    { STQ(508.0f), STQ(508.0f), 1.0f, 0.0f },
+    { STQ(508.0f), 0.0f, 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_rev_01_0x00376E90 = {
+    { 0.0f, STQ(1020.0f), 1.0f, 0.0f },
+    { 0.0f, STQ(512.0f), 1.0f, 0.0f },
+    { STQ(508.0f), STQ(1020.0f), 1.0f, 0.0f },
+    { STQ(508.0f), STQ(512.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_rev_02_0x00376ED0 = {
+    { 0.0f, STQ(1532.0f), 1.0f, 0.0f },
+    { 0.0f, STQ(1024.0f), 1.0f, 0.0f },
+    { STQ(508.0f), STQ(1532.0f), 1.0f, 0.0f },
+    { STQ(508.0f), STQ(1024.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_rev_03_0x00376F10 = {
+    { 0.0f, STQ(2044.0f), 1.0f, 0.0f },
+    { 0.0f, STQ(1536.0f), 1.0f, 0.0f },
+    { STQ(508.0f), STQ(2044.0f), 1.0f, 0.0f },
+    { STQ(508.0f), STQ(1536.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_rev_10_0x00376F50 = {
+    { STQ(512.0f), STQ(508.0f), 1.0f, 0.0f },
+    { STQ(512.0f), 0.0f, 1.0f, 0.0f },
+    { STQ(1020.0f), STQ(508.0f), 1.0f, 0.0f },
+    { STQ(1020.0f), 0.0f, 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_rev_11_0x00376F90 = {
+    { STQ(512.0f), STQ(1020.0f), 1.0f, 0.0f },
+    { STQ(512.0f), STQ(512.0f), 1.0f, 0.0f },
+    { STQ(1020.0f), STQ(1020.0f), 1.0f, 0.0f },
+    { STQ(1020.0f), STQ(512.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_rev_12_0x00376FD0 = {
+    { STQ(512.0f), STQ(1532.0f), 1.0f, 0.0f },
+    { STQ(512.0f), STQ(1024.0f), 1.0f, 0.0f },
+    { STQ(1020.0f), STQ(1532.0f), 1.0f, 0.0f },
+    { STQ(1020.0f), STQ(1024.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_rev_13_0x00377010 = {
+    { STQ(512.0f), STQ(2044.0f), 1.0f, 0.0f },
+    { STQ(512.0f), STQ(1536.0f), 1.0f, 0.0f },
+    { STQ(1020.0f), STQ(2044.0f), 1.0f, 0.0f },
+    { STQ(1020.0f), STQ(1536.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_rev_20_0x00377050 = {
+    { STQ(1024.0f), STQ(508.0f), 1.0f, 0.0f },
+    { STQ(1024.0f), 0.0f, 1.0f, 0.0f },
+    { STQ(1532.0f), STQ(508.0f), 1.0f, 0.0f },
+    { STQ(1532.0f), 0.0f, 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_rev_21_0x00377090 = {
+    { STQ(1024.0f), STQ(1020.0f), 1.0f, 0.0f },
+    { STQ(1024.0f), STQ(512.0f), 1.0f, 0.0f },
+    { STQ(1532.0f), STQ(1020.0f), 1.0f, 0.0f },
+    { STQ(1532.0f), STQ(512.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_rev_22_0x003770D0 = {
+    { STQ(1024.0f), STQ(1532.0f), 1.0f, 0.0f },
+    { STQ(1024.0f), STQ(1024.0f), 1.0f, 0.0f },
+    { STQ(1532.0f), STQ(1532.0f), 1.0f, 0.0f },
+    { STQ(1532.0f), STQ(1024.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_rev_23_0x00377110 = {
+    { STQ(1024.0f), STQ(2044.0f), 1.0f, 0.0f },
+    { STQ(1024.0f), STQ(1536.0f), 1.0f, 0.0f },
+    { STQ(1532.0f), STQ(2044.0f), 1.0f, 0.0f },
+    { STQ(1532.0f), STQ(1536.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_rev_30_0x00377150 = {
+    { STQ(1536.0f), STQ(508.0f), 1.0f, 0.0f },
+    { STQ(1536.0f), 0.0f, 1.0f, 0.0f },
+    { STQ(2044.0f), STQ(508.0f), 1.0f, 0.0f },
+    { STQ(2044.0f), 0.0f, 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_rev_31_0x00377190 = {
+    { STQ(1536.0f), STQ(1020.0f), 1.0f, 0.0f },
+    { STQ(1536.0f), STQ(512.0f), 1.0f, 0.0f },
+    { STQ(2044.0f), STQ(1020.0f), 1.0f, 0.0f },
+    { STQ(2044.0f), STQ(512.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_rev_32_0x003771D0 = {
+    { STQ(1536.0f), STQ(1532.0f), 1.0f, 0.0f },
+    { STQ(1536.0f), STQ(1024.0f), 1.0f, 0.0f },
+    { STQ(2044.0f), STQ(1532.0f), 1.0f, 0.0f },
+    { STQ(2044.0f), STQ(1024.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_rev_33_0x00377210 = {
+    { STQ(1536.0f), STQ(2044.0f), 1.0f, 0.0f },
+    { STQ(1536.0f), STQ(1536.0f), 1.0f, 0.0f },
+    { STQ(2044.0f), STQ(2044.0f), 1.0f, 0.0f },
+    { STQ(2044.0f), STQ(1536.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_lr_l_00_0x00377250 = {
+    { 0.0f, 0.0f, 1.0f, 0.0f },
+    { STQ(508.0f), 0.0f, 1.0f, 0.0f },
+    { 0.0f, STQ(508.0f), 1.0f, 0.0f },
+    { STQ(508.0f), STQ(508.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_lr_l_01_0x00377290 = {
+    { 0.0f, STQ(512.0f), 1.0f, 0.0f },
+    { STQ(508.0f), STQ(512.0f), 1.0f, 0.0f },
+    { 0.0f, STQ(1020.0f), 1.0f, 0.0f },
+    { STQ(508.0f), STQ(1020.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_lr_l_02_0x003772D0 = {
+    { 0.0f, STQ(1024.0f), 1.0f, 0.0f },
+    { STQ(508.0f), STQ(1024.0f), 1.0f, 0.0f },
+    { 0.0f, STQ(1532.0f), 1.0f, 0.0f },
+    { STQ(508.0f), STQ(1532.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_lr_l_03_0x00377310 = {
+    { 0.0f, STQ(1536.0f), 1.0f, 0.0f },
+    { STQ(508.0f), STQ(1536.0f), 1.0f, 0.0f },
+    { 0.0f, STQ(2044.0f), 1.0f, 0.0f },
+    { STQ(508.0f), STQ(2044.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_lr_l_10_0x00377350 = {
+    { STQ(512.0f), 0.0f, 1.0f, 0.0f },
+    { STQ(1020.0f), 0.0f, 1.0f, 0.0f },
+    { STQ(512.0f), STQ(508.0f), 1.0f, 0.0f },
+    { STQ(1020.0f), STQ(508.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_lr_l_11_0x00377390 = {
+    { STQ(512.0f), STQ(512.0f), 1.0f, 0.0f },
+    { STQ(1020.0f), STQ(512.0f), 1.0f, 0.0f },
+    { STQ(512.0f), STQ(1020.0f), 1.0f, 0.0f },
+    { STQ(1020.0f), STQ(1020.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_lr_l_12_0x003773D0 = {
+    { STQ(512.0f), STQ(1024.0f), 1.0f, 0.0f },
+    { STQ(1020.0f), STQ(1024.0f), 1.0f, 0.0f },
+    { STQ(512.0f), STQ(1532.0f), 1.0f, 0.0f },
+    { STQ(1020.0f), STQ(1532.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_lr_l_13_0x00377410 = {
+    { STQ(512.0f), STQ(1536.0f), 1.0f, 0.0f },
+    { STQ(1020.0f), STQ(1536.0f), 1.0f, 0.0f },
+    { STQ(512.0f), STQ(2044.0f), 1.0f, 0.0f },
+    { STQ(1020.0f), STQ(2044.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_lr_l_20_0x00377450 = {
+    { STQ(1024.0f), 0.0f, 1.0f, 0.0f },
+    { STQ(1532.0f), 0.0f, 1.0f, 0.0f },
+    { STQ(1024.0f), STQ(508.0f), 1.0f, 0.0f },
+    { STQ(1532.0f), STQ(508.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_lr_l_21_0x00377490 = {
+    { STQ(1024.0f), STQ(512.0f), 1.0f, 0.0f },
+    { STQ(1532.0f), STQ(512.0f), 1.0f, 0.0f },
+    { STQ(1024.0f), STQ(1020.0f), 1.0f, 0.0f },
+    { STQ(1532.0f), STQ(1020.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_lr_l_22_0x003774D0 = {
+    { STQ(1024.0f), STQ(1024.0f), 1.0f, 0.0f },
+    { STQ(1532.0f), STQ(1024.0f), 1.0f, 0.0f },
+    { STQ(1024.0f), STQ(1532.0f), 1.0f, 0.0f },
+    { STQ(1532.0f), STQ(1532.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_lr_l_23_0x00377510 = {
+    { STQ(1024.0f), STQ(1536.0f), 1.0f, 0.0f },
+    { STQ(1532.0f), STQ(1536.0f), 1.0f, 0.0f },
+    { STQ(1024.0f), STQ(2044.0f), 1.0f, 0.0f },
+    { STQ(1532.0f), STQ(2044.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_lr_l_30_0x00377550 = {
+    { STQ(1536.0f), 0.0f, 1.0f, 0.0f },
+    { STQ(2044.0f), 0.0f, 1.0f, 0.0f },
+    { STQ(1536.0f), STQ(508.0f), 1.0f, 0.0f },
+    { STQ(2044.0f), STQ(508.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_lr_l_31_0x00377590 = {
+    { STQ(1536.0f), STQ(512.0f), 1.0f, 0.0f },
+    { STQ(2044.0f), STQ(512.0f), 1.0f, 0.0f },
+    { STQ(1536.0f), STQ(1020.0f), 1.0f, 0.0f },
+    { STQ(2044.0f), STQ(1020.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_lr_l_32_0x003775D0 = {
+    { STQ(1536.0f), STQ(1024.0f), 1.0f, 0.0f },
+    { STQ(2044.0f), STQ(1024.0f), 1.0f, 0.0f },
+    { STQ(1536.0f), STQ(1532.0f), 1.0f, 0.0f },
+    { STQ(2044.0f), STQ(1532.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_lr_l_33_0x00377610 = {
+    { STQ(1536.0f), STQ(1536.0f), 1.0f, 0.0f },
+    { STQ(2044.0f), STQ(1536.0f), 1.0f, 0.0f },
+    { STQ(1536.0f), STQ(2044.0f), 1.0f, 0.0f },
+    { STQ(2044.0f), STQ(2044.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_lr_r_00_0x00377650 = {
+    { STQ(508.0f), STQ(508.0f), 1.0f, 0.0f },
+    { 0.0f, STQ(508.0f), 1.0f, 0.0f },
+    { STQ(508.0f), 0.0f, 1.0f, 0.0f },
+    { 0.0f, 0.0f, 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_lr_r_01_0x00377690 = {
+    { STQ(508.0f), STQ(1020.0f), 1.0f, 0.0f },
+    { 0.0f, STQ(1020.0f), 1.0f, 0.0f },
+    { STQ(508.0f), STQ(512.0f), 1.0f, 0.0f },
+    { 0.0f, STQ(512.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_lr_r_02_0x003776D0 = {
+    { STQ(508.0f), STQ(1532.0f), 1.0f, 0.0f },
+    { 0.0f, STQ(1532.0f), 1.0f, 0.0f },
+    { STQ(508.0f), STQ(1024.0f), 1.0f, 0.0f },
+    { 0.0f, STQ(1024.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_lr_r_03_0x00377710 = {
+    { STQ(508.0f), STQ(2044.0f), 1.0f, 0.0f },
+    { 0.0f, STQ(2044.0f), 1.0f, 0.0f },
+    { STQ(508.0f), STQ(1536.0f), 1.0f, 0.0f },
+    { 0.0f, STQ(1536.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_lr_r_10_0x00377750 = {
+    { STQ(1020.0f), STQ(508.0f), 1.0f, 0.0f },
+    { STQ(512.0f), STQ(508.0f), 1.0f, 0.0f },
+    { STQ(1020.0f), 0.0f, 1.0f, 0.0f },
+    { STQ(512.0f), 0.0f, 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_lr_r_11_0x00377790 = {
+    { STQ(1020.0f), STQ(1020.0f), 1.0f, 0.0f },
+    { STQ(512.0f), STQ(1020.0f), 1.0f, 0.0f },
+    { STQ(1020.0f), STQ(512.0f), 1.0f, 0.0f },
+    { STQ(512.0f), STQ(512.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_lr_r_12_0x003777D0 = {
+    { STQ(1020.0f), STQ(1532.0f), 1.0f, 0.0f },
+    { STQ(512.0f), STQ(1532.0f), 1.0f, 0.0f },
+    { STQ(1020.0f), STQ(1024.0f), 1.0f, 0.0f },
+    { STQ(512.0f), STQ(1024.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_lr_r_13_0x00377810 = {
+    { STQ(1020.0f), STQ(2044.0f), 1.0f, 0.0f },
+    { STQ(512.0f), STQ(2044.0f), 1.0f, 0.0f },
+    { STQ(1020.0f), STQ(1536.0f), 1.0f, 0.0f },
+    { STQ(512.0f), STQ(1536.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_lr_r_20_0x00377850 = {
+    { STQ(1532.0f), STQ(508.0f), 1.0f, 0.0f },
+    { STQ(1024.0f), STQ(508.0f), 1.0f, 0.0f },
+    { STQ(1532.0f), 0.0f, 1.0f, 0.0f },
+    { STQ(1024.0f), 0.0f, 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_lr_r_21_0x00377890 = {
+    { STQ(1532.0f), STQ(1020.0f), 1.0f, 0.0f },
+    { STQ(1024.0f), STQ(1020.0f), 1.0f, 0.0f },
+    { STQ(1532.0f), STQ(512.0f), 1.0f, 0.0f },
+    { STQ(1024.0f), STQ(512.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_lr_r_22_0x003778D0 = {
+    { STQ(1532.0f), STQ(1532.0f), 1.0f, 0.0f },
+    { STQ(1024.0f), STQ(1532.0f), 1.0f, 0.0f },
+    { STQ(1532.0f), STQ(1024.0f), 1.0f, 0.0f },
+    { STQ(1024.0f), STQ(1024.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_lr_r_23_0x00377910 = {
+    { STQ(1532.0f), STQ(2044.0f), 1.0f, 0.0f },
+    { STQ(1024.0f), STQ(2044.0f), 1.0f, 0.0f },
+    { STQ(1532.0f), STQ(1536.0f), 1.0f, 0.0f },
+    { STQ(1024.0f), STQ(1536.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_lr_r_30_0x00377950 = {
+    { STQ(2044.0f), STQ(508.0f), 1.0f, 0.0f },
+    { STQ(1536.0f), STQ(508.0f), 1.0f, 0.0f },
+    { STQ(2044.0f), 0.0f, 1.0f, 0.0f },
+    { STQ(1536.0f), 0.0f, 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_lr_r_31_0x00377990 = {
+    { STQ(2044.0f), STQ(1020.0f), 1.0f, 0.0f },
+    { STQ(1536.0f), STQ(1020.0f), 1.0f, 0.0f },
+    { STQ(2044.0f), STQ(512.0f), 1.0f, 0.0f },
+    { STQ(1536.0f), STQ(512.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_lr_r_32_0x003779D0 = {
+    { STQ(2044.0f), STQ(1532.0f), 1.0f, 0.0f },
+    { STQ(1536.0f), STQ(1532.0f), 1.0f, 0.0f },
+    { STQ(2044.0f), STQ(1024.0f), 1.0f, 0.0f },
+    { STQ(1536.0f), STQ(1024.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_stq_lr_r_33_0x00377A10 = {
+    { STQ(2044.0f), STQ(2044.0f), 1.0f, 0.0f },
+    { STQ(1536.0f), STQ(2044.0f), 1.0f, 0.0f },
+    { STQ(2044.0f), STQ(1536.0f), 1.0f, 0.0f },
+    { STQ(1536.0f), STQ(1536.0f), 1.0f, 0.0f },
+};
+
+static float (*_square_stq_list[64])[4] = {
+    _square_stq_00_0x00376A50,
+    _square_stq_01_0x00376A90,
+    _square_stq_02_0x00376AD0,
+    _square_stq_03_0x00376B10,
+    _square_stq_10_0x00376B50,
+    _square_stq_11_0x00376B90,
+    _square_stq_12_0x00376BD0,
+    _square_stq_13_0x00376C10,
+    _square_stq_20_0x00376C50,
+    _square_stq_21_0x00376C90,
+    _square_stq_22_0x00376CD0,
+    _square_stq_23_0x00376D10,
+    _square_stq_30_0x00376D50,
+    _square_stq_31_0x00376D90,
+    _square_stq_32_0x00376DD0,
+    _square_stq_33_0x00376E10,
+    _square_stq_rev_00_0x00376E50,
+    _square_stq_rev_01_0x00376E90,
+    _square_stq_rev_02_0x00376ED0,
+    _square_stq_rev_03_0x00376F10,
+    _square_stq_rev_10_0x00376F50,
+    _square_stq_rev_11_0x00376F90,
+    _square_stq_rev_12_0x00376FD0,
+    _square_stq_rev_13_0x00377010,
+    _square_stq_rev_20_0x00377050,
+    _square_stq_rev_21_0x00377090,
+    _square_stq_rev_22_0x003770D0,
+    _square_stq_rev_23_0x00377110,
+    _square_stq_rev_30_0x00377150,
+    _square_stq_rev_31_0x00377190,
+    _square_stq_rev_32_0x003771D0,
+    _square_stq_rev_33_0x00377210,
+    _square_stq_lr_l_00_0x00377250,
+    _square_stq_lr_l_01_0x00377290,
+    _square_stq_lr_l_02_0x003772D0,
+    _square_stq_lr_l_03_0x00377310,
+    _square_stq_lr_l_10_0x00377350,
+    _square_stq_lr_l_11_0x00377390,
+    _square_stq_lr_l_12_0x003773D0,
+    _square_stq_lr_l_13_0x00377410,
+    _square_stq_lr_l_20_0x00377450,
+    _square_stq_lr_l_21_0x00377490,
+    _square_stq_lr_l_22_0x003774D0,
+    _square_stq_lr_l_23_0x00377510,
+    _square_stq_lr_l_30_0x00377550,
+    _square_stq_lr_l_31_0x00377590,
+    _square_stq_lr_l_32_0x003775D0,
+    _square_stq_lr_l_33_0x00377610,
+    _square_stq_lr_r_00_0x00377650,
+    _square_stq_lr_r_01_0x00377690,
+    _square_stq_lr_r_02_0x003776D0,
+    _square_stq_lr_r_03_0x00377710,
+    _square_stq_lr_r_10_0x00377750,
+    _square_stq_lr_r_11_0x00377790,
+    _square_stq_lr_r_12_0x003777D0,
+    _square_stq_lr_r_13_0x00377810,
+    _square_stq_lr_r_20_0x00377850,
+    _square_stq_lr_r_21_0x00377890,
+    _square_stq_lr_r_22_0x003778D0,
+    _square_stq_lr_r_23_0x00377910,
+    _square_stq_lr_r_30_0x00377950,
+    _square_stq_lr_r_31_0x00377990,
+    _square_stq_lr_r_32_0x003779D0,
+    _square_stq_lr_r_33_0x00377A10
+};
+
+static Flame_Initialize_Parameter _flame_init_parm_table[8] = {
+    {
+        /* .particleDrawNum     = */ 80,
+        /* .flag                = */ {0, 0, 1},
+        /* .convergenceCoff     = */ 1.0f,
+        /* .convergenceCoffSub  = */ -0.03f,
+        /* .gravitySuppressCoff = */ 0.18f,
+        /* .baseAlpha           = */ 80.0f,
+        /* .baseScale           = */ 190.0f,
+        /* .baseTime            = */ 0.4f,
+        /* .randTimeWidth       = */ 1.8f,
+        /* .verocity0           = */ {700, 100, 700, 0},
+        /* .lengthMax           = */ {10, 250, 500, 0},
+        /* .rgba                = */ {255.0f, 255.0f, 255.0f, 0.0f},
+    },
+    {
+        /* .particleDrawNum     = */ 100,
+        /* .flag                = */ {0, 0, 1},
+        /* .convergenceCoff     = */ 1.0f,
+        /* .convergenceCoffSub  = */ -0.035f,
+        /* .gravitySuppressCoff = */ 0.3f,
+        /* .baseAlpha           = */ 90.0f,
+        /* .baseScale           = */ 210.0f,
+        /* .baseTime            = */ 0.4f,
+        /* .randTimeWidth       = */ 1.8f,
+        /* .verocity0           = */ {100, 100, 700, 0},
+        /* .lengthMax           = */ {10, 350, 700, 0},
+        /* .rgba                = */ {255.0f, 255.0f, 255.0f, 0.0f},
+    },
+    {
+        /* .particleDrawNum     = */ 80,
+        /* .flag                = */ {1, 0, 0},
+        /* .convergenceCoff     = */ 1.0f,
+        /* .convergenceCoffSub  = */ -0.03f,
+        /* .gravitySuppressCoff = */ 0.18f,
+        /* .baseAlpha           = */ 80.0f,
+        /* .baseScale           = */ 190.0f,
+        /* .baseTime            = */ 0.4f,
+        /* .randTimeWidth       = */ 1.8f,
+        /* .verocity0           = */ {700, 100, 700, 0},
+        /* .lengthMax           = */ {500, 250, 10, 0},
+        /* .rgba                = */ {255.0f, 255.0f, 255.0f, 0.0f},
+    },
+    {
+        /* .particleDrawNum     = */ 80,
+        /* .flag                = */ {0, 1, 0},
+        /* .convergenceCoff     = */ 1.0f,
+        /* .convergenceCoffSub  = */ -0.03f,
+        /* .gravitySuppressCoff = */ 0.2f,
+        /* .baseAlpha           = */ 100.0f,
+        /* .baseScale           = */ 170.0f,
+        /* .baseTime            = */ 0.4f,
+        /* .randTimeWidth       = */ 1.8f,
+        /* .verocity0           = */ {700, 100, 700, 0},
+        /* .lengthMax           = */ {10, 600, 100, 0},
+        /* .rgba                = */ {255.0f, 255.0f, 255.0f, 0.0f},
+    },
+    {
+        /* .particleDrawNum     = */ 100,
+        /* .flag                = */ {0, 1, 0},
+        /* .convergenceCoff     = */ 1.0f,
+        /* .convergenceCoffSub  = */ -0.03f,
+        /* .gravitySuppressCoff = */ 0.2f,
+        /* .baseAlpha           = */ 80.0f,
+        /* .baseScale           = */ 180.0f,
+        /* .baseTime            = */ 0.4f,
+        /* .randTimeWidth       = */ 2.0f,
+        /* .verocity0           = */ {700, 100, 700, 0},
+        /* .lengthMax           = */ {10, 700, 100, 0},
+        /* .rgba                = */ {255.0f, 255.0f, 255.0f, 0.0f},
+    },
+    {
+        /* .particleDrawNum     = */ 100,
+        /* .flag                = */ {0, 1, 0},
+        /* .convergenceCoff     = */ 1.0f,
+        /* .convergenceCoffSub  = */ -0.03f,
+        /* .gravitySuppressCoff = */ 0.25f,
+        /* .baseAlpha           = */ 90.0f,
+        /* .baseScale           = */ 190.0f,
+        /* .baseTime            = */ 0.4f,
+        /* .randTimeWidth       = */ 2.0f,
+        /* .verocity0           = */ {100, 100, 700, 0},
+        /* .lengthMax           = */ {10, 600, 200, 0},
+        /* .rgba                = */ {255.0f, 255.0f, 255.0f, 0.0f},
+    },
+    {
+        /* .particleDrawNum     = */ 70,
+        /* .flag                = */ {},
+        /* .convergenceCoff     = */ 1.0f,
+        /* .convergenceCoffSub  = */ -0.03f,
+        /* .gravitySuppressCoff = */ 0.15f,
+        /* .baseAlpha           = */ 128.0f,
+        /* .baseScale           = */ 120.0f,
+        /* .baseTime            = */ 0.4f,
+        /* .randTimeWidth       = */ 1.8f,
+        /* .verocity0           = */ {700, 100, 700, 0},
+        /* .lengthMax           = */ {150, 200, 150, 0},
+        /* .rgba                = */ {255.0f, 255.0f, 255.0f, 0.0f},
+    },
+    {
+        /* .particleDrawNum     = */ 100,
+        /* .flag                = */ {},
+        /* .convergenceCoff     = */ 1.0f,
+        /* .convergenceCoffSub  = */ -0.03f,
+        /* .gravitySuppressCoff = */ 0.3f,
+        /* .baseAlpha           = */ 100.0f,
+        /* .baseScale           = */ 200.0f,
+        /* .baseTime            = */ 0.4f,
+        /* .randTimeWidth       = */ 1.8f,
+        /* .verocity0           = */ {900, 300, 900, 0},
+        /* .lengthMax           = */ {400, 300, 400, 0},
+        /* .rgba                = */ {255.0f, 255.0f, 255.0f, 0.0f},
+    }
+};
 
 #line 799
 static u_int Object_Initialize(HH_Object_Flame_00* pThis, ImpactQueue_Element* pElement) {
@@ -38,7 +609,7 @@ static u_int Object_Initialize(HH_Object_Flame_00* pThis, ImpactQueue_Element* p
     
     
     
-    pParameter = &_flame_init_parm_table_0x00377B50[pElement->Option.Int_Value[0]];
+    pParameter = &_flame_init_parm_table[pElement->Option.Int_Value[0]];
     
     for (i = 0; i < pParameter->ParticleDraw_Num; i++) {
         pParticle = &pThis->Particle[i];
@@ -151,7 +722,7 @@ static void Particle_Calculator(HH_Object_Flame_00_Particle* pParticle, float* P
 #line 964
 static u_int Object_Draw(HH_Object_Flame_00* pThis, ImpactQueue_Element* pElement) {
     u_int result = false; // r2
-    Flame_Initialize_Parameter* pParmTable = &_flame_init_parm_table_0x00377B50[pElement->Option.Int_Value[0]]; // @note not in dwarf!
+    Flame_Initialize_Parameter* pParmTable = &_flame_init_parm_table[pElement->Option.Int_Value[0]]; // @note not in dwarf!
     sceVif1Packet* pPk = HH_Vif1Packet_Current_Get(); // r17
     sceVu0FVECTOR* pVertex = _square_00_vertex_0x00376A10[0]; // r18
     sceVu0FMATRIX lwm; // r29+0x90
@@ -199,7 +770,7 @@ static u_int Object_Draw(HH_Object_Flame_00* pThis, ImpactQueue_Element* pElemen
         sceVu0MulMatrix(clip_mat, _clip_mat, lwm);
         
         
-        pStq = _square_stq_list_0x00377A50[pParticle->Texture_Kind];
+        pStq = _square_stq_list[pParticle->Texture_Kind];
         sceVu0FTOI0Vector(rgba, pParticle->RGBA);
         
         HH_Vif1Packet_GeneralGifTag_Sprite_Open();

@@ -821,8 +821,8 @@ segments:
       - { start: 0x00276260,    type: .data,      name: Enemy/en_insect                                  }
       - { start: 0x002762b0,    type: .data,      name: sh2shd/sh2shd_shadow_env                         }
       - { start: 0x002764e0,    type: .data,      name: Effect2/hh_class_fire_phenomenon_00              }
-      - { start: 0x00277110,    type: data,       name: Effect2/hh_class_flame_00                        }
-      - { start: 0x00278550,    type: data,       name: Effect2/hh_class_flame_01                        }
+      - { start: 0x00277110,    type: .data,      name: Effect2/hh_class_flame_00                        }
+      - { start: 0x00278550,    type: .data,      name: Effect2/hh_class_flame_01                        }
       - { start: 0x00279990,    type: .data,      name: Effect2/hh_class_smoke_00                        }
       - { start: 0x0027a060,    type: .data,      name: Effect2/hh_class_water_pool_00                   }
       - { start: 0x0027a5a0,    type: .data,      name: Chacter/m3_play_event                            }
