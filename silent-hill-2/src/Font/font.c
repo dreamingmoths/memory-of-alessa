@@ -248,6 +248,26 @@ void fontSetColor(int num) {
 INCLUDE_ASM("asm/nonmatchings/Font/font", fontSetColor);
 #endif
 
+static u_int font_color_data[17][2] = {
+    {COLOR_RGBA(128, 128, 128, 0), COLOR_RGBA(128, 128, 128, 0)},
+    {COLOR_RGBA(96,  96,  128, 0), COLOR_RGBA(96,  96,  128, 0)},
+    {COLOR_RGBA(128, 48,  48,  0), COLOR_RGBA(128, 48,  48,  0)},
+    {COLOR_RGBA(96,  128, 96,  0), COLOR_RGBA(96,  128, 96,  0)},
+    {COLOR_RGBA(128, 128, 48,  0), COLOR_RGBA(128, 128, 48,  0)},
+    {COLOR_RGBA(48,  128, 128, 0), COLOR_RGBA(48,  128, 128, 0)},
+    {COLOR_RGBA(128, 48,  128, 0), COLOR_RGBA(128, 48,  128, 0)},
+    {COLOR_RGBA(80,  80,  160, 0), COLOR_RGBA(80,  160, 80,  0)},
+    {COLOR_RGBA(48,  0,   0,   0), COLOR_RGBA(80,  32,  32,  0)},
+    {COLOR_RGBA(0,   0,   0,   0), COLOR_RGBA(0,   0,   0,   0)},
+    {COLOR_RGBA(144, 144, 144, 0), COLOR_RGBA(32,  32,  32,  0)},
+    {COLOR_RGBA(224, 16,  40,  0), COLOR_RGBA(224, 16,  40,  0)},
+    {COLOR_RGBA(112, 88,  160, 0), COLOR_RGBA(112, 88,  160, 0)},
+    {COLOR_RGBA(136, 208, 56,  0), COLOR_RGBA(136, 208, 56,  0)},
+    {COLOR_RGBA(248, 248, 16,  0), COLOR_RGBA(248, 248, 16,  0)},
+    {COLOR_RGBA(32,  184, 168, 0), COLOR_RGBA(32,  184, 168, 0)},
+    {COLOR_RGBA(32,  32,  32,  0), COLOR_RGBA(32,  32,  32,  0)},
+};
+
 void fontSetColorDirect(u_char r, u_char g, u_char b, u_char alp) {
     font.rgb_u = font.rgb_d = COLOR_RGB(r, g, b);
     font.alpha = alp;

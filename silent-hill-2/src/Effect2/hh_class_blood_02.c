@@ -20,17 +20,148 @@ typedef struct Vertex_Infomeation_List {
     u_int Primitive_Type;     // offset 0xC, size 0x4
 } Vertex_Infomeation_List;
 
-extern /* static */ sceVu0FMATRIX _square_00_vertex;
-extern /* static */ sceVu0FVECTOR _circle_00_vertex[10];
-extern /* static */ sceVu0FVECTOR _circle_00_stq[10];
-extern /* static */ sceVu0FVECTOR _circle_01_vertex[10];
-extern /* static */ sceVu0FVECTOR _circle_02_vertex[10];
-extern /* static */ Vertex_Infomeation_List _vertex_info_list_0x0036E170[4];
-extern /* static */ float _rgba_start_list_0x0036E1B0[4][4];
-extern /* static */ float _rgba_end_list_0x0036E1F0[4][4];
-extern /* static */ float _scale_start_list_0x0036E230[5][4];
-extern /* static */ float _scale_end_list_0x0036E280[5][4];
-extern /* static */ Motion_Table_Infomeation _motion_info_0x0036E2D0[4];
+#define COSINE_QUARTER_TURN 0.707107f
+#define SINE_QUARTER_TURN   COSINE_QUARTER_TURN
+
+/* appear to be value from a rotation matrix (45deg, 135deg) in the XZ plane */
+#define CIRCLE_STQ_X 0.853553f // (2 - sqrt(2)) / 4
+#define CIRCLE_STQ_Y 0.146447f // (sqrt(2) - 2)
+
+static sceVu0FMATRIX _square_00_vertex = {
+    {1.0f,  0.0f, 1.0f,  1.0f},
+    {1.0f,  0.0f, -1.0f, 1.0f},
+    {-1.0f, 0.0f, 1.0f,  1.0f},
+    {-1.0f, 0.0f, -1.0f, 1.0f},
+};
+static sceVu0FMATRIX _square_00_stq = {
+    {0.0f, 0.0f, 1.0f, 0.0f},
+    {0.0f, 1.0f, 1.0f, 0.0f},
+    {1.0f, 0.0f, 1.0f, 0.0f},
+    {1.0f, 1.0f, 1.0f, 0.0f},
+};
+static sceVu0FVECTOR _circle_00_vertex[10] = {
+    {0.0f,                 0.0f, 0.0f,                 1.0f},
+    {1.0f,                 0.0f, 0.0f,                 1.0f},
+    {COSINE_QUARTER_TURN,  0.0f, COSINE_QUARTER_TURN,  1.0f},
+    {-0.0f,                0.0f, 1.0f,                 1.0f},
+    {-COSINE_QUARTER_TURN, 0.0f, COSINE_QUARTER_TURN,  1.0f},
+    {-1.0f,                0.0f, -0.0f,                1.0f},
+    {-COSINE_QUARTER_TURN, 0.0f, -COSINE_QUARTER_TURN, 1.0f},
+    {0.0f,                 0.0f, -1.0f,                1.0f},
+    {COSINE_QUARTER_TURN,  0.0f, -COSINE_QUARTER_TURN, 1.0f},
+    {1.0f,                 0.0f, 0.0f,                 1.0f},
+};
+static sceVu0FVECTOR _circle_00_stq[10] = {
+    {0.5f,         0.5f,         1.0f, 0.0f},
+    {1.0f,         0.5f,         1.0f, 0.0f},
+    {CIRCLE_STQ_X, CIRCLE_STQ_X, 1.0f, 0.0f},
+    {0.5f,         1.0f,         1.0f, 0.0f},
+    {CIRCLE_STQ_Y, CIRCLE_STQ_X, 1.0f, 0.0f},
+    {0.0f,         0.5f,         1.0f, 0.0f},
+    {CIRCLE_STQ_Y, CIRCLE_STQ_Y, 1.0f, 0.0f},
+    {0.5f,         0.0f,         1.0f, 0.0f},
+    {0.853554f,    CIRCLE_STQ_Y, 1.0f, 0.0f},
+    {1.0f,         0.5f,         1.0f, 0.0f},
+};
+static sceVu0FVECTOR _circle_01_vertex[10] = {
+    {0.0f,       0.0f, 0.0f,       1.0f},
+    {0.8f,       0.0f, 0.0f,       1.0f},
+    {1.007627f,  0.0f, 1.007627f,  1.0f},
+    {-0.0f,      0.0f, 1.675f,     1.0f},
+    {-1.096016f, 0.0f, 1.096016f,  1.0f},
+    {-0.925f,    0.0f, -0.0f,      1.0f},
+    {-0.919239f, 0.0f, -0.919239f, 1.0f},
+    {0.0f,       0.0f, -1.3f,      1.0f},
+    {0.565686f,  0.0f, -0.565685f, 1.0f},
+    {0.8f,       0.0f, 0.0f,       1.0f},
+};
+static sceVu0FVECTOR _circle_02_vertex[10] = {
+    {0.0f,       0.0f, 0.0f,       1.0f},
+    {0.4f,       0.0f, 0.0f,       1.0f},
+    {0.724784f,  0.0f, 0.724784f,  1.0f},
+    {-0.0f,      0.0f, 1.275f,     1.0f},
+    {-0.813173f, 0.0f, 0.813173f,  1.0f},
+    {-0.525f,    0.0f, -0.0f,      1.0f},
+    {-0.636396f, 0.0f, -0.636396f, 1.0f},
+    {0.0f,       0.0f, -0.9f,      1.0f},
+    {0.282843f,  0.0f, -0.282843f, 1.0f},
+    {0.4f,       0.0f, 0.0f,       1.0f},
+};
+
+static Vertex_Infomeation_List _vertex_info_list[4] = {
+    {
+        /* .pVertexList   = */ _square_00_vertex,
+        /* .pStq_List     = */ _square_00_stq,
+        /* .vertexMax     = */ 4,
+        /* .primitiveType = */ 4,
+    },
+    {
+        /* .pVertexList   = */ _circle_00_vertex,
+        /* .pStq_List     = */ _circle_00_stq,
+        /* .vertexMax     = */ 10,
+        /* .primitiveType = */ 5,
+    },
+    {
+        /* .pVertexList   = */ _circle_01_vertex,
+        /* .pStq_List     = */ _circle_00_stq,
+        /* .vertexMax     = */ 10,
+        /* .primitiveType = */ 5,
+    },
+    {
+        /* .pVertexList   = */ _circle_02_vertex,
+        /* .pStq_List     = */ _circle_00_stq,
+        /* .vertexMax     = */ 10,
+        /* .primitiveType = */ 5,
+    }
+};
+static float _rgba_start_list[4][4] = {
+    { 64.0f, 180.0f, 150.0f, 128.0f },
+    { 64.0f, 180.0f, 150.0f, 128.0f },
+    { 64.0f, 180.0f, 150.0f, 128.0f },
+    { 64.0f, 180.0f, 150.0f, 128.0f },
+};
+static float _rgba_end_list[4][4] = {
+    { 96.0f, 255.0f, 230.0f, 128.0f },
+    { 96.0f, 255.0f, 230.0f, 128.0f },
+    { 96.0f, 255.0f, 230.0f, 128.0f },
+    { 96.0f, 255.0f, 230.0f, 128.0f },
+};
+static float _scale_start_list[5][4] = {
+    { 0.0f, 0.0f, 0.0f, 1.0f },
+    { 0.0f, 0.0f, 0.0f, 1.0f },
+    { 0.0f, 0.0f, 0.0f, 1.0f },
+    { 0.0f, 0.0f, 0.0f, 1.0f },
+    { 0.0f, 0.0f, 0.0f, 1.0f },
+};
+static float _scale_end_list[5][4] = {
+    { 400.0f, 1.0f, 400.0f, 1.0f },
+    { 350.0f, 1.0f, 400.0f, 1.0f },
+    { 400.0f, 1.0f, 350.0f, 1.0f },
+    { 300.0f, 1.0f, 400.0f, 1.0f },
+    { 400.0f, 1.0f, 300.0f, 1.0f },
+};
+static Motion_Table_Infomeation _motion_info[4] = {
+    {
+        /* .diffTime       = */ 0.0f,
+        /* .diffScaleRatio = */ 0.0f,
+        /* .diffRgbaRatio  = */ 0.0f,
+    },
+    {
+        /* .diffTime       = */ 2.0f,
+        /* .diffScaleRatio = */ 0.3f,
+        /* .diffRgbaRatio  = */ 0.0f,
+    },
+    {
+        /* .diffTime       = */ 6.0f,
+        /* .diffScaleRatio = */ 0.5f,
+        /* .diffRgbaRatio  = */ 0.35f,
+    },
+    {
+        /* .diffTime       = */ 8.0f,
+        /* .diffScaleRatio = */ 0.2f,
+        /* .diffRgbaRatio  = */ 0.65f,
+    }
+};
 
 static u_int Object_Initialize(HH_Object_Blood_02* pThis, ImpactQueue_Element* pElement){
     float radian;
@@ -86,15 +217,15 @@ static u_int Object_Motion_00(HH_Object_Blood_02* pThis) {
     float scale_ratio;
     float rgba_ratio;
 
-    pRgba_s = _rgba_start_list_0x0036E1B0[pThis->Rgba_Kind];
-    pRgba_e = _rgba_end_list_0x0036E1F0[pThis->Rgba_Kind];
-    pScale_s = _scale_start_list_0x0036E230[pThis->Scale_Kind];
-    pScale_e = _scale_end_list_0x0036E280[pThis->Scale_Kind];
+    pRgba_s = _rgba_start_list[pThis->Rgba_Kind];
+    pRgba_e = _rgba_end_list[pThis->Rgba_Kind];
+    pScale_s = _scale_start_list[pThis->Scale_Kind];
+    pScale_e = _scale_end_list[pThis->Scale_Kind];
 
     local_time_start = 0.0f;
     local_scale_start = 0.0f;
     local_rgba_start = 0.0f;
-    pMotion_Info = _motion_info_0x0036E2D0;
+    pMotion_Info = _motion_info;
     current_step = pThis->Motion_Step;
     
     if(2 < current_step){
@@ -167,7 +298,7 @@ static u_int Object_Draw(struct HH_Object_Blood_02* pThis, struct ImpactQueue_El
     
     pPk = HH_Vif1Packet_Current_Get();
     
-    pInfo = &_vertex_info_list_0x0036E170[pThis->Vertex_Kind];
+    pInfo = &_vertex_info_list[pThis->Vertex_Kind];
     pVertex = pInfo->pVertex_List;
     pStq = pInfo->pStq_List;
     vertex_num = pInfo->Vertex_Max;
@@ -281,7 +412,7 @@ u_int HH_Class_Blood_02_DesignateLocation_CollisionCheck(void* pBlock, ImpactQue
     float target_volume;
     float inner;
 
-    pInfo = &_vertex_info_list_0x0036E170[pThis->Vertex_Kind];
+    pInfo = &_vertex_info_list[pThis->Vertex_Kind];
     pVertex = pInfo->pVertex_List;
     vertex_num = pInfo->Vertex_Max;
     

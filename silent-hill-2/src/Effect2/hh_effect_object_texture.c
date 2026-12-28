@@ -1,9 +1,8 @@
-#include "effect2/hh_effect_object_texture.h"
+#include "Effect2/hh_effect_object_texture.h"
+
+#include "Effect2/hh_effect_object_texture_data.inc"
 
 #include "common.h"
-
-#define TEXTURE_BUFFER_BLOCK_MAX 5U
-#define TEXTURE_HEADER_MAX       21U
 
 // @todo: deduplicate with shared/lens/kari_lf_draw.h
 #define EFF_VALID_ID 0xEF04
@@ -93,7 +92,7 @@ u_int TextureContext_DesignateEntryLevel_EntryCheck(u_int Entry_Level, HH_Local_
     return result;
 }
 
-static inline void get_disabled_texture_buffer(int* dst) {
+static inline void getDisabledTextureBuffer(int* dst) {
     u_int Buffer_Index;
     *dst = -1;
 
@@ -119,7 +118,7 @@ u_int TextureBinary_DesignateEntryLevel_Load(u_int Entry_Level) {
     for (i = 0; i < TEXTURE_HEADER_MAX; i++) {
         pTex_Info = &_TextureInfomeation_Table[i];
         if (TextureContext_DesignateEntryLevel_EntryCheck(Entry_Level, pTex_Info)) {
-            get_disabled_texture_buffer(&Buffer_Index);
+            getDisabledTextureBuffer(&Buffer_Index);
 
             if (Buffer_Index != -1) {
 

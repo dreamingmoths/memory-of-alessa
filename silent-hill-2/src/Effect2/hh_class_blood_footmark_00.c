@@ -5,8 +5,9 @@
 #include "sce/libvifpk.h"
 #include "sce/libvu0.h"
 
-extern int rand(void);
+#define STQ(x) ((x) / 2048.0f)
 
+extern int rand(void);
 
 typedef struct Vertex_Infomeation_List {
     // Members
@@ -20,15 +21,61 @@ typedef struct Vertex_Infomeation_List {
 static u_int Object_Initialize(HH_Object_Blood_FootMark_00* pThis);
 static u_int Object_Draw(HH_Object_Blood_FootMark_00* pThis, ImpactQueue_Element* pElement);
 
-extern /* static */ sceVu0FMATRIX _square_00_vertex_0x0036E480;
-extern /* static */ sceVu0FMATRIX _square_01_stq_0x0036E500;
-extern /* static */ sceVu0FMATRIX _square_10_stq_0x0036E540;
-extern /* static */ sceVu0FMATRIX _square_11_stq_0x0036E580;
-extern /* static */ float (* _square_0x_stq_list[2])[4];
-extern /* static */ float (* _square_1x_stq_list[2])[4];
-extern /* static */ sceVu0FMATRIX _square_00_rgba;
+static sceVu0FMATRIX _square_00_vertex = {
+    {-110.0f, 0.0f, 120.0f,  1.0f},
+    {-110.0f, 0.0f, -120.0f, 1.0f},
+    {110.0f,  0.0f, 120.0f,  1.0f},
+    {110.0f,  0.0f, -120.0f, 1.0f},
+};
+static sceVu0FMATRIX _square_00_stq = {
+    { STQ(256.0f), STQ(1536.0f), 1.0f, 0.0f },
+    { STQ(256.0f), STQ(1792.0f), 1.0f, 0.0f },
+    { STQ(512.0f), STQ(1536.0f), 1.0f, 0.0f },
+    { STQ(512.0f), STQ(1792.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_01_stq = {
+    { STQ(256.0f), STQ(1792.0f), 1.0f, 0.0f },
+    { STQ(256.0f), 1.0f, 1.0f, 0.0f },
+    { STQ(512.0f), STQ(1792.0f), 1.0f, 0.0f },
+    { STQ(512.0f), 1.0f, 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_10_stq = {
+    { 0.0f, STQ(1536.0f), 1.0f, 0.0f },
+    { 0.0f, STQ(1792.0f), 1.0f, 0.0f },
+    { STQ(256.0f), STQ(1536.0f), 1.0f, 0.0f },
+    { STQ(256.0f), STQ(1792.0f), 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _square_11_stq = {
+    { 0.0f, STQ(1792.0f), 1.0f, 0.0f },
+    { 0.0f, 1.0f, 1.0f, 0.0f },
+    { STQ(256.0f), STQ(1792.0f), 1.0f, 0.0f },
+    { STQ(256.0f), 1.0f, 1.0f, 0.0f },
+};
+static sceVu0FVECTOR* _square_0x_stq_list[2] = { _square_00_stq, _square_01_stq };
+static sceVu0FVECTOR* _square_1x_stq_list[2] = { _square_10_stq, _square_11_stq };
+static sceVu0FMATRIX _square_00_rgba = {
+    {64.0f, 150.0f, 120.0f, 128.0f},
+    {64.0f, 150.0f, 120.0f, 128.0f},
+    {64.0f, 150.0f, 120.0f, 128.0f},
+    {64.0f, 150.0f, 120.0f, 128.0f},
+};
 
-extern /* static */ Vertex_Infomeation_List _vertex_info_list_0x0036E620[2];
+static Vertex_Infomeation_List _vertex_info_list[2] = {
+    {
+        /* .pVertexList   = */ _square_00_vertex,
+        /* .pRgbaList     = */ _square_00_rgba,
+        /* .pStqList      = */ _square_0x_stq_list,
+        /* .vertexMax     = */ 4,
+        /* .primitiveType = */ 4,
+     },
+    {
+        /* .pVertexList   = */ _square_00_vertex,
+        /* .pRgbaList     = */ _square_00_rgba,
+        /* .pStqList      = */ _square_1x_stq_list,
+        /* .vertexMax     = */ 4,
+        /* .primitiveType = */ 4,
+     }
+};
 
 static u_int Object_Initialize(HH_Object_Blood_FootMark_00* pThis) {
     u_int result = 1;
@@ -42,7 +89,7 @@ static u_int Object_Initialize(HH_Object_Blood_FootMark_00* pThis) {
 static u_int Object_Draw(HH_Object_Blood_FootMark_00* pThis, ImpactQueue_Element* pElement) {
     u_int result = 0;
     sceVif1Packet* pPk = HH_Vif1Packet_Current_Get();
-    Vertex_Infomeation_List* pInfo = &_vertex_info_list_0x0036E620[pElement->Option.Int_Value[0]];
+    Vertex_Infomeation_List* pInfo = &_vertex_info_list[pElement->Option.Int_Value[0]];
     float (* pVertex)[4];
     float (* pRgba)[4];
     float (* pStq)[4];

@@ -13,10 +13,10 @@
 static u_int Object_Initialize(HH_Object_Blood_Splash_Phenomenon_02* pThis, ImpactQueue_Element* pElement);
 static void Impact_Parameter_Calculator(HH_Object_Blood_Splash_Phenomenon_02* pThis, float* src_location, float* src_direction, u_int Kind);
 
-UNMIGRATED(/* static */ sceVu0FVECTOR _unit_vector_x_0x0037D510);
-UNMIGRATED(/* static */ sceVu0FVECTOR _unit_vector_z_0x0037D520);
-UNMIGRATED(/* static */ float _discharge_full_number_0x0037D530[2]);
-UNMIGRATED(/* static */ float _discharge_time_0x0037D538[2]);
+sceVu0FVECTOR _unit_vector_x_0x0037D510 = { 1.0f, 0.0f, 0.0f, 1.0f };
+sceVu0FVECTOR _unit_vector_z_0x0037D520 = { 0.0f, 0.0f, 1.0f, 1.0f };
+float _discharge_full_number_0x0037D530[2] = { 15.0f, 10.0f };
+float _discharge_time_0x0037D538[2] = { 1.0f / 300.0f, 0.04f };
 
 #line 159
 static u_int Object_Initialize(HH_Object_Blood_Splash_Phenomenon_02* pThis, ImpactQueue_Element* pElement) {

@@ -1350,6 +1350,64 @@ class Sh2(KaitaiStruct):
 
 
 
+    class CmdServStat(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.CmdServStat, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.qsize = self._io.read_s4le()
+            self.qlen = self._io.read_s4le()
+            self.id = self._io.read_s4le()
+            self.last_id = self._io.read_s4le()
+            self.clen = self._io.read_s4le()
+
+
+        def _fetch_instances(self):
+            pass
+
+
+    class CmdServWork(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.CmdServWork, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.exclusive_sid = self._io.read_s4le()
+            self.kick_sid = self._io.read_s4le()
+            self.sync_sid = self._io.read_s4le()
+            self.cmdexec_tid = self._io.read_s4le()
+            self.qsize = self._io.read_s4le()
+            self.queue = Sh2.Pointer(u"data", self._io, self, self._root)
+            self.next_id = self._io.read_s4le()
+            self.qlen = self._io.read_s4le()
+            self.qhead = self._io.read_s4le()
+            self.qnext = self._io.read_s4le()
+            self.oldest_id = self._io.read_s4le()
+            self.newest_id = self._io.read_s4le()
+            self.last_ret = self._io.read_s4le()
+            self.last_cmd = Sh2.Pointer(u"data", self._io, self, self._root)
+            self.kick_req = self._io.read_s4le()
+            self.sync_req = self._io.read_s4le()
+            self.debug = []
+            for i in range(16):
+                self.debug.append(self._io.read_s4le())
+
+
+
+        def _fetch_instances(self):
+            pass
+            self.queue._fetch_instances()
+            self.last_cmd._fetch_instances()
+            for i in range(len(self.debug)):
+                pass
+
+
+
     class CscVu1(KaitaiStruct):
         def __init__(self, _io, _parent=None, _root=None):
             super(Sh2.CscVu1, self).__init__(_io)
@@ -3570,6 +3628,57 @@ class Sh2(KaitaiStruct):
             self.copy_filter_color._fetch_instances()
 
 
+    class FlameInitializeParameter(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.FlameInitializeParameter, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.particle_draw_num = self._io.read_u4le()
+            self.flag = []
+            for i in range(3):
+                self.flag.append(self._io.read_u4le())
+
+            self.convergence_coff = self._io.read_f4le()
+            self.convergence_coff_sub = self._io.read_f4le()
+            self.gravity_suppress_coff = self._io.read_f4le()
+            self.base_alpha = self._io.read_f4le()
+            self.base_scale = self._io.read_f4le()
+            self.base_time = self._io.read_f4le()
+            self.rand_time_width = self._io.read_f4le()
+            self._unnamed9 = self._io.read_bytes(4)
+            self.verocity_0 = []
+            for i in range(4):
+                self.verocity_0.append(self._io.read_s4le())
+
+            self.length_max = []
+            for i in range(4):
+                self.length_max.append(self._io.read_s4le())
+
+            self.rgba = []
+            for i in range(4):
+                self.rgba.append(self._io.read_f4le())
+
+
+
+        def _fetch_instances(self):
+            pass
+            for i in range(len(self.flag)):
+                pass
+
+            for i in range(len(self.verocity_0)):
+                pass
+
+            for i in range(len(self.length_max)):
+                pass
+
+            for i in range(len(self.rgba)):
+                pass
+
+
+
     class FogAreaData(KaitaiStruct):
         def __init__(self, _io, _parent=None, _root=None):
             super(Sh2.FogAreaData, self).__init__(_io)
@@ -4792,6 +4901,150 @@ class Sh2(KaitaiStruct):
 
 
 
+    class HhLocalTextureContext(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.HhLocalTextureContext, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.enable = self._io.read_u4le()
+            self.buffer_index = self._io.read_s4le()
+            self.entry_level = self._io.read_u4le()
+            self.p_texture_infomeation = Sh2.Pointer(u"hh_local_texture_infomeation", self._io, self, self._root)
+            self.effect_texture_management = Sh2.Sh2gfwEffectMan(self._io, self, self._root)
+
+
+        def _fetch_instances(self):
+            pass
+            self.p_texture_infomeation._fetch_instances()
+            self.effect_texture_management._fetch_instances()
+
+
+    class HhLocalTextureInfomeation(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.HhLocalTextureInfomeation, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.register_texture_id = self._io.read_u4le()
+            self.p_file_id = Sh2.Pointer(u"data", self._io, self, self._root)
+            self.entry_level = self._io.read_u4le()
+            self.transport_priority = self._io.read_u4le()
+            self.link_list_max = self._io.read_u4le()
+            self.p_link_list = Sh2.Pointer(u"data", self._io, self, self._root)
+            self.p_exception_judge = Sh2.Pointer(u"data", self._io, self, self._root)
+            self._unnamed7 = self._io.read_bytes(4)
+
+
+        def _fetch_instances(self):
+            pass
+            self.p_file_id._fetch_instances()
+            self.p_link_list._fetch_instances()
+            self.p_exception_judge._fetch_instances()
+
+
+    class HhObjectBloodPoolPhenomenon00(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.HhObjectBloodPoolPhenomenon00, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.header = Sh2.ObjectDataBlockHeader(self._io, self, self._root)
+            self.step = self._io.read_u4le()
+            self.timer = self._io.read_f4le()
+            self.time_table_index = self._io.read_u2le()
+            self.post_count = self._io.read_u2le()
+            self._unnamed5 = self._io.read_bytes(4)
+
+
+        def _fetch_instances(self):
+            pass
+            self.header._fetch_instances()
+
+
+    class HhObjectFlame00(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.HhObjectFlame00, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.header = Sh2.ObjectDataBlockHeader(self._io, self, self._root)
+            self.step = self._io.read_u1()
+            self._unnamed2 = self._io.read_bytes(3)
+            self.timer = self._io.read_f4le()
+            self.particle_draw_num = self._io.read_u4le()
+            self._unnamed5 = self._io.read_bytes(4)
+            self.wind = []
+            for i in range(4):
+                self.wind.append(self._io.read_f4le())
+
+            self.particle = []
+            for i in range(100):
+                self.particle.append(Sh2.HhObjectFlame00Particle(self._io, self, self._root))
+
+
+
+        def _fetch_instances(self):
+            pass
+            self.header._fetch_instances()
+            for i in range(len(self.wind)):
+                pass
+
+            for i in range(len(self.particle)):
+                pass
+                self.particle[i]._fetch_instances()
+
+
+
+    class HhObjectFlame00Particle(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.HhObjectFlame00Particle, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.location = []
+            for i in range(4):
+                self.location.append(self._io.read_f4le())
+
+            self.verocity_0 = []
+            for i in range(4):
+                self.verocity_0.append(self._io.read_f4le())
+
+            self.rgba = []
+            for i in range(4):
+                self.rgba.append(self._io.read_f4le())
+
+            self.time = self._io.read_f4le()
+            self.scale = self._io.read_f4le()
+            self.convergence_coff = self._io.read_f4le()
+            self.life_time = self._io.read_f4le()
+            self.texture_kind = self._io.read_u4le()
+            self._unnamed8 = self._io.read_bytes(12)
+
+
+        def _fetch_instances(self):
+            pass
+            for i in range(len(self.location)):
+                pass
+
+            for i in range(len(self.verocity_0)):
+                pass
+
+            for i in range(len(self.rgba)):
+                pass
+
+
+
     class HhObjectSmoke00(KaitaiStruct):
         def __init__(self, _io, _parent=None, _root=None):
             super(Sh2.HhObjectSmoke00, self).__init__(_io)
@@ -5036,6 +5289,45 @@ class Sh2(KaitaiStruct):
             pass
 
 
+    class JamesSpotLightMan(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.JamesSpotLightMan, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.gun_flg = self._io.read_s2le()
+            self.spot_light_on_off = self._io.read_s2le()
+            self.micro_code_mode = self._io.read_s2le()
+            self.micro_change = self._io.read_s2le()
+            self.spot_time = self._io.read_s2le()
+            self.max_time = self._io.read_s2le()
+            self.min_time = self._io.read_s2le()
+            self.s_dt = self._io.read_s2le()
+            self.dark_trim_max = self._io.read_s2le()
+            self.dark_dt = self._io.read_s2le()
+            self.now_dark_parm = self._io.read_s2le()
+            self.pads = self._io.read_s2le()
+            self.flicker_ratio = self._io.read_s2le()
+            self.flicker_time = self._io.read_s2le()
+            self.flicker_max_time = self._io.read_s2le()
+            self.flicker_flg = self._io.read_s2le()
+            self.gun_refrection = self._io.read_f4le()
+            self.max_intensity = self._io.read_f4le()
+            self.min_intensity = self._io.read_f4le()
+            self.now_intensity = self._io.read_f4le()
+            self.max_alpha = self._io.read_f4le()
+            self.min_alpha = self._io.read_f4le()
+            self.now_alpha = self._io.read_f4le()
+            self.intensity_factor = self._io.read_f4le()
+            self.dark_factor = self._io.read_f4le()
+
+
+        def _fetch_instances(self):
+            pass
+
+
     class JmsShadowEnv(KaitaiStruct):
         def __init__(self, _io, _parent=None, _root=None):
             super(Sh2.JmsShadowEnv, self).__init__(_io)
@@ -5218,6 +5510,83 @@ class Sh2(KaitaiStruct):
 
 
 
+    class LoadBgCharaData(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.LoadBgCharaData, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.ctrl = Sh2.LoadBgMemLoadCtrl(self._io, self, self._root)
+            self.unit_larray = []
+            for i in range(16):
+                self.unit_larray.append(Sh2.LoadBgMemUnitL(self._io, self, self._root))
+
+            self.unit_rarray = []
+            for i in range(16):
+                self.unit_rarray.append(Sh2.LoadBgMemUnitR(self._io, self, self._root))
+
+            self.cache = Sh2.LoadBgMemCacheCtrl(self._io, self, self._root)
+            self.unit_carray = []
+            for i in range(8):
+                self.unit_carray.append(Sh2.LoadBgMemUnitC(self._io, self, self._root))
+
+            self.sect_list = []
+            for i in range(3):
+                self.sect_list.append(Sh2.Pointer(u"load_bg_mem_sect", self._io, self, self._root))
+
+            self.sect_list_buf = []
+            for i in range(2):
+                self.sect_list_buf.append(Sh2.LoadBgMemSect(self._io, self, self._root))
+
+            self.filelist = []
+            for i in range(2):
+                self.filelist.append(Sh2.LoadBgMemFile(self._io, self, self._root))
+
+            self.check_list = []
+            for i in range(2):
+                self.check_list.append(Sh2.Pointer(u"load_bg_mem_sect", self._io, self, self._root))
+
+            self.memflg = self._io.read_s4le()
+            self.ctrlp = Sh2.Pointer(u"load_bg_mem_load_ctrl", self._io, self, self._root)
+
+
+        def _fetch_instances(self):
+            pass
+            self.ctrl._fetch_instances()
+            for i in range(len(self.unit_larray)):
+                pass
+                self.unit_larray[i]._fetch_instances()
+
+            for i in range(len(self.unit_rarray)):
+                pass
+                self.unit_rarray[i]._fetch_instances()
+
+            self.cache._fetch_instances()
+            for i in range(len(self.unit_carray)):
+                pass
+                self.unit_carray[i]._fetch_instances()
+
+            for i in range(len(self.sect_list)):
+                pass
+                self.sect_list[i]._fetch_instances()
+
+            for i in range(len(self.sect_list_buf)):
+                pass
+                self.sect_list_buf[i]._fetch_instances()
+
+            for i in range(len(self.filelist)):
+                pass
+                self.filelist[i]._fetch_instances()
+
+            for i in range(len(self.check_list)):
+                pass
+                self.check_list[i]._fetch_instances()
+
+            self.ctrlp._fetch_instances()
+
+
     class LoadBgCommonInfoT(KaitaiStruct):
         def __init__(self, _io, _parent=None, _root=None):
             super(Sh2.LoadBgCommonInfoT, self).__init__(_io)
@@ -5262,6 +5631,160 @@ class Sh2(KaitaiStruct):
             for i in range(len(self.around_id)):
                 pass
 
+
+
+    class LoadBgMemCacheCtrl(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.LoadBgMemCacheCtrl, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.unit_size = self._io.read_s4le()
+            self.units = self._io.read_s4le()
+            self.buffer = Sh2.Pointer(u"data", self._io, self, self._root)
+            self.unit_carray = Sh2.Pointer(u"load_bg_mem_unit_c", self._io, self, self._root)
+            self.head_c = Sh2.Pointer(u"load_bg_mem_unit_c", self._io, self, self._root)
+            self.tail_c = Sh2.Pointer(u"load_bg_mem_unit_c", self._io, self, self._root)
+
+
+        def _fetch_instances(self):
+            pass
+            self.buffer._fetch_instances()
+            self.unit_carray._fetch_instances()
+            self.head_c._fetch_instances()
+            self.tail_c._fetch_instances()
+
+
+    class LoadBgMemFile(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.LoadBgMemFile, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.file = Sh2.Pointer(u"fs_file_index", self._io, self, self._root)
+            self.ofs_s = self._io.read_s4le()
+            self.ofs_e = self._io.read_s4le()
+            self.addr = Sh2.Pointer(u"data", self._io, self, self._root)
+
+
+        def _fetch_instances(self):
+            pass
+            self.file._fetch_instances()
+            self.addr._fetch_instances()
+
+
+    class LoadBgMemLoadCtrl(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.LoadBgMemLoadCtrl, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.unit_size = self._io.read_s4le()
+            self.units = self._io.read_s4le()
+            self.buffer = Sh2.Pointer(u"data", self._io, self, self._root)
+            self.unit_larray = Sh2.Pointer(u"load_bg_mem_unit_l", self._io, self, self._root)
+            self.unit_rarray = Sh2.Pointer(u"load_bg_mem_unit_r", self._io, self, self._root)
+            self.head_r = Sh2.Pointer(u"load_bg_mem_unit_r", self._io, self, self._root)
+
+
+        def _fetch_instances(self):
+            pass
+            self.buffer._fetch_instances()
+            self.unit_larray._fetch_instances()
+            self.unit_rarray._fetch_instances()
+            self.head_r._fetch_instances()
+
+
+    class LoadBgMemSect(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.LoadBgMemSect, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.ofs_s = self._io.read_s4le()
+            self.ofs_e = self._io.read_s4le()
+            self.files = self._io.read_s4le()
+            self.filelist = Sh2.Pointer(u"load_bg_mem_file", self._io, self, self._root)
+            self.reduce_rate8 = self._io.read_s1()
+            self.upper = self._io.read_s1()
+            self.overwrite = self._io.read_s1()
+            self.sect_id = self._io.read_s1()
+
+
+        def _fetch_instances(self):
+            pass
+            self.filelist._fetch_instances()
+
+
+    class LoadBgMemUnitC(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.LoadBgMemUnitC, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.file = Sh2.Pointer(u"fs_file_index", self._io, self, self._root)
+            self.unit_id = self._io.read_u2le()
+            self.unit_no = self._io.read_u2le()
+            self.prev_c = Sh2.Pointer(u"load_bg_mem_unit_c", self._io, self, self._root)
+            self.next_c = Sh2.Pointer(u"load_bg_mem_unit_c", self._io, self, self._root)
+
+
+        def _fetch_instances(self):
+            pass
+            self.file._fetch_instances()
+            self.prev_c._fetch_instances()
+            self.next_c._fetch_instances()
+
+
+    class LoadBgMemUnitL(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.LoadBgMemUnitL, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.file = Sh2.Pointer(u"fs_file_index", self._io, self, self._root)
+            self.unit_id = self._io.read_u2le()
+            self.unit_no = self._io.read_u2le()
+            self.fid = self._io.read_s4le()
+            self.pad = self._io.read_s4le()
+
+
+        def _fetch_instances(self):
+            pass
+            self.file._fetch_instances()
+
+
+    class LoadBgMemUnitR(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.LoadBgMemUnitR, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.file = Sh2.Pointer(u"fs_file_index", self._io, self, self._root)
+            self.unit_id = self._io.read_u2le()
+            self.unit_no = self._io.read_u2le()
+            self.sect_id = self._io.read_s4le()
+            self.next_r = Sh2.Pointer(u"load_bg_mem_unit_r", self._io, self, self._root)
+
+
+        def _fetch_instances(self):
+            pass
+            self.file._fetch_instances()
+            self.next_r._fetch_instances()
 
 
     class MariaAppearPoint(KaitaiStruct):
@@ -9779,6 +10302,53 @@ class Sh2(KaitaiStruct):
 
 
 
+    class Sh2gfwAlltexsyncMan(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.Sh2gfwAlltexsyncMan, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.g_bg = self._io.read_s2le()
+            self.st_bg = self._io.read_s2le()
+            self.l_bg = self._io.read_s2le()
+            self.bg_chr = self._io.read_s2le()
+            self.human_chr = self._io.read_s2le()
+            self.en_chr = self._io.read_s2le()
+            self.ura_chr = self._io.read_s2le()
+            self.x_chr = self._io.read_s2le()
+            self.alltex_chr = self._io.read_s2le()
+            self.o_schr = self._io.read_s2le()
+            self.o_achr = self._io.read_s2le()
+            self.wp_chr = self._io.read_s2le()
+            self.alltexnum = self._io.read_s2le()
+            self.alltex_bg = self._io.read_s2le()
+            self.alltex_eff = self._io.read_s2le()
+            self.trans_now_num = self._io.read_u2le()
+            self.empty_head = Sh2.Sh2gfwTexMan(self._io, self, self._root)
+            self.used_head = Sh2.Sh2gfwTexMan(self._io, self, self._root)
+            self.dbg_add = self._io.read_s4le()
+            self.dbg_del = self._io.read_s4le()
+            self.fonttex = self._io.read_u2le()
+            self.pads = self._io.read_u2le()
+            self.pad2 = self._io.read_s4le()
+            self.tex_man = []
+            for i in range(96):
+                self.tex_man.append(Sh2.Sh2gfwTexMan(self._io, self, self._root))
+
+
+
+        def _fetch_instances(self):
+            pass
+            self.empty_head._fetch_instances()
+            self.used_head._fetch_instances()
+            for i in range(len(self.tex_man)):
+                pass
+                self.tex_man[i]._fetch_instances()
+
+
+
     class Sh2gfwAreaDataMan(KaitaiStruct):
         def __init__(self, _io, _parent=None, _root=None):
             super(Sh2.Sh2gfwAreaDataMan, self).__init__(_io)
@@ -10606,6 +11176,170 @@ class Sh2(KaitaiStruct):
         def _fetch_instances(self):
             pass
             self.giftag._fetch_instances()
+
+
+    class Sh2gfwTexMan(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.Sh2gfwTexMan, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.check = self._io.read_u2le()
+            self.mode = self._io.read_u2le()
+            self.kind = self._io.read_u2le()
+            self.mark = self._io.read_u2le()
+            self.attr = self._io.read_u2le()
+            self.delay = self._io.read_u2le()
+            self.commandid = self._io.read_s4le()
+            self.slotid = self._io.read_s4le()
+            self.manage = Sh2.Pointer(u"data", self._io, self, self._root)
+            self.p_prev = Sh2.Pointer(u"sh2gfw_tex_man", self._io, self, self._root)
+            self.p_next = Sh2.Pointer(u"sh2gfw_tex_man", self._io, self, self._root)
+            self.tex_head = Sh2.Pointer(u"data", self._io, self, self._root)
+            self.clut_head = Sh2.Pointer(u"data", self._io, self, self._root)
+            self.tex = Sh2.Pointer(u"data", self._io, self, self._root)
+            self.clut = Sh2.Pointer(u"data", self._io, self, self._root)
+            self._raw_gifa_d_regs = self._io.read_bytes(16)
+            _io__raw_gifa_d_regs = KaitaiStream(BytesIO(self._raw_gifa_d_regs))
+            self.gifa_d_regs = Sh2.QWorddata(_io__raw_gifa_d_regs, self, self._root)
+            self._raw_gs_texflush = self._io.read_bytes(16)
+            _io__raw_gs_texflush = KaitaiStream(BytesIO(self._raw_gs_texflush))
+            self.gs_texflush = Sh2.QWorddata(_io__raw_gs_texflush, self, self._root)
+            self._raw_gs_tex0_1 = self._io.read_bytes(16)
+            _io__raw_gs_tex0_1 = KaitaiStream(BytesIO(self._raw_gs_tex0_1))
+            self.gs_tex0_1 = Sh2.QWorddata(_io__raw_gs_tex0_1, self, self._root)
+            self._raw_gs_tex0_2 = self._io.read_bytes(16)
+            _io__raw_gs_tex0_2 = KaitaiStream(BytesIO(self._raw_gs_tex0_2))
+            self.gs_tex0_2 = Sh2.QWorddata(_io__raw_gs_tex0_2, self, self._root)
+            self._raw_gs_reg0 = self._io.read_bytes(16)
+            _io__raw_gs_reg0 = KaitaiStream(BytesIO(self._raw_gs_reg0))
+            self.gs_reg0 = Sh2.QWorddata(_io__raw_gs_reg0, self, self._root)
+            self._raw_gs_reg1 = self._io.read_bytes(16)
+            _io__raw_gs_reg1 = KaitaiStream(BytesIO(self._raw_gs_reg1))
+            self.gs_reg1 = Sh2.QWorddata(_io__raw_gs_reg1, self, self._root)
+            self._raw_gs_reg2 = self._io.read_bytes(16)
+            _io__raw_gs_reg2 = KaitaiStream(BytesIO(self._raw_gs_reg2))
+            self.gs_reg2 = Sh2.QWorddata(_io__raw_gs_reg2, self, self._root)
+            self._raw_gs_reg3 = self._io.read_bytes(16)
+            _io__raw_gs_reg3 = KaitaiStream(BytesIO(self._raw_gs_reg3))
+            self.gs_reg3 = Sh2.QWorddata(_io__raw_gs_reg3, self, self._root)
+            self._raw_gs_reg4 = self._io.read_bytes(16)
+            _io__raw_gs_reg4 = KaitaiStream(BytesIO(self._raw_gs_reg4))
+            self.gs_reg4 = Sh2.QWorddata(_io__raw_gs_reg4, self, self._root)
+            self.tex0_for_clut = []
+            for i in range(48):
+                self.tex0_for_clut.append(Sh2.QWorddata(self._io, self, self._root))
+
+            self._raw_dmacnt = self._io.read_bytes(16)
+            _io__raw_dmacnt = KaitaiStream(BytesIO(self._raw_dmacnt))
+            self.dmacnt = Sh2.QWorddata(_io__raw_dmacnt, self, self._root)
+            self._raw_gifa_d_tex = self._io.read_bytes(16)
+            _io__raw_gifa_d_tex = KaitaiStream(BytesIO(self._raw_gifa_d_tex))
+            self.gifa_d_tex = Sh2.QWorddata(_io__raw_gifa_d_tex, self, self._root)
+            self._raw_gs_label = self._io.read_bytes(16)
+            _io__raw_gs_label = KaitaiStream(BytesIO(self._raw_gs_label))
+            self.gs_label = Sh2.QWorddata(_io__raw_gs_label, self, self._root)
+            self._raw_gs_tex_bitblt = self._io.read_bytes(16)
+            _io__raw_gs_tex_bitblt = KaitaiStream(BytesIO(self._raw_gs_tex_bitblt))
+            self.gs_tex_bitblt = Sh2.QWorddata(_io__raw_gs_tex_bitblt, self, self._root)
+            self._raw_gs_tex_trxreg = self._io.read_bytes(16)
+            _io__raw_gs_tex_trxreg = KaitaiStream(BytesIO(self._raw_gs_tex_trxreg))
+            self.gs_tex_trxreg = Sh2.QWorddata(_io__raw_gs_tex_trxreg, self, self._root)
+            self._raw_gs_tex_trxpos = self._io.read_bytes(16)
+            _io__raw_gs_tex_trxpos = KaitaiStream(BytesIO(self._raw_gs_tex_trxpos))
+            self.gs_tex_trxpos = Sh2.QWorddata(_io__raw_gs_tex_trxpos, self, self._root)
+            self._raw_gs_tex_trxdir = self._io.read_bytes(16)
+            _io__raw_gs_tex_trxdir = KaitaiStream(BytesIO(self._raw_gs_tex_trxdir))
+            self.gs_tex_trxdir = Sh2.QWorddata(_io__raw_gs_tex_trxdir, self, self._root)
+            self._raw_gifimage_tex = self._io.read_bytes(16)
+            _io__raw_gifimage_tex = KaitaiStream(BytesIO(self._raw_gifimage_tex))
+            self.gifimage_tex = Sh2.QWorddata(_io__raw_gifimage_tex, self, self._root)
+            self._raw_dmaref_textrans = self._io.read_bytes(16)
+            _io__raw_dmaref_textrans = KaitaiStream(BytesIO(self._raw_dmaref_textrans))
+            self.dmaref_textrans = Sh2.QWorddata(_io__raw_dmaref_textrans, self, self._root)
+            self._raw_dmacnt_clut = self._io.read_bytes(16)
+            _io__raw_dmacnt_clut = KaitaiStream(BytesIO(self._raw_dmacnt_clut))
+            self.dmacnt_clut = Sh2.QWorddata(_io__raw_dmacnt_clut, self, self._root)
+            self._raw_gifa_d_clut = self._io.read_bytes(16)
+            _io__raw_gifa_d_clut = KaitaiStream(BytesIO(self._raw_gifa_d_clut))
+            self.gifa_d_clut = Sh2.QWorddata(_io__raw_gifa_d_clut, self, self._root)
+            self._raw_gs_clut_bitblt = self._io.read_bytes(16)
+            _io__raw_gs_clut_bitblt = KaitaiStream(BytesIO(self._raw_gs_clut_bitblt))
+            self.gs_clut_bitblt = Sh2.QWorddata(_io__raw_gs_clut_bitblt, self, self._root)
+            self._raw_gs_clut_trxreg = self._io.read_bytes(16)
+            _io__raw_gs_clut_trxreg = KaitaiStream(BytesIO(self._raw_gs_clut_trxreg))
+            self.gs_clut_trxreg = Sh2.QWorddata(_io__raw_gs_clut_trxreg, self, self._root)
+            self._raw_gs_clut_trxpos = self._io.read_bytes(16)
+            _io__raw_gs_clut_trxpos = KaitaiStream(BytesIO(self._raw_gs_clut_trxpos))
+            self.gs_clut_trxpos = Sh2.QWorddata(_io__raw_gs_clut_trxpos, self, self._root)
+            self._raw_gs_clut_trxdir = self._io.read_bytes(16)
+            _io__raw_gs_clut_trxdir = KaitaiStream(BytesIO(self._raw_gs_clut_trxdir))
+            self.gs_clut_trxdir = Sh2.QWorddata(_io__raw_gs_clut_trxdir, self, self._root)
+            self._raw_gifimage_clut = self._io.read_bytes(16)
+            _io__raw_gifimage_clut = KaitaiStream(BytesIO(self._raw_gifimage_clut))
+            self.gifimage_clut = Sh2.QWorddata(_io__raw_gifimage_clut, self, self._root)
+            self._raw_dmaref_cluttrans = self._io.read_bytes(16)
+            _io__raw_dmaref_cluttrans = KaitaiStream(BytesIO(self._raw_dmaref_cluttrans))
+            self.dmaref_cluttrans = Sh2.QWorddata(_io__raw_dmaref_cluttrans, self, self._root)
+            self._raw_dmaref_dumlbl = self._io.read_bytes(16)
+            _io__raw_dmaref_dumlbl = KaitaiStream(BytesIO(self._raw_dmaref_dumlbl))
+            self.dmaref_dumlbl = Sh2.QWorddata(_io__raw_dmaref_dumlbl, self, self._root)
+            self._raw_dmaend = self._io.read_bytes(16)
+            _io__raw_dmaend = KaitaiStream(BytesIO(self._raw_dmaend))
+            self.dmaend = Sh2.QWorddata(_io__raw_dmaend, self, self._root)
+            self._raw_gifa_d_lblu = self._io.read_bytes(16)
+            _io__raw_gifa_d_lblu = KaitaiStream(BytesIO(self._raw_gifa_d_lblu))
+            self.gifa_d_lblu = Sh2.QWorddata(_io__raw_gifa_d_lblu, self, self._root)
+            self._raw_gs_labelu = self._io.read_bytes(16)
+            _io__raw_gs_labelu = KaitaiStream(BytesIO(self._raw_gs_labelu))
+            self.gs_labelu = Sh2.QWorddata(_io__raw_gs_labelu, self, self._root)
+
+
+        def _fetch_instances(self):
+            pass
+            self.manage._fetch_instances()
+            self.p_prev._fetch_instances()
+            self.p_next._fetch_instances()
+            self.tex_head._fetch_instances()
+            self.clut_head._fetch_instances()
+            self.tex._fetch_instances()
+            self.clut._fetch_instances()
+            self.gifa_d_regs._fetch_instances()
+            self.gs_texflush._fetch_instances()
+            self.gs_tex0_1._fetch_instances()
+            self.gs_tex0_2._fetch_instances()
+            self.gs_reg0._fetch_instances()
+            self.gs_reg1._fetch_instances()
+            self.gs_reg2._fetch_instances()
+            self.gs_reg3._fetch_instances()
+            self.gs_reg4._fetch_instances()
+            for i in range(len(self.tex0_for_clut)):
+                pass
+                self.tex0_for_clut[i]._fetch_instances()
+
+            self.dmacnt._fetch_instances()
+            self.gifa_d_tex._fetch_instances()
+            self.gs_label._fetch_instances()
+            self.gs_tex_bitblt._fetch_instances()
+            self.gs_tex_trxreg._fetch_instances()
+            self.gs_tex_trxpos._fetch_instances()
+            self.gs_tex_trxdir._fetch_instances()
+            self.gifimage_tex._fetch_instances()
+            self.dmaref_textrans._fetch_instances()
+            self.dmacnt_clut._fetch_instances()
+            self.gifa_d_clut._fetch_instances()
+            self.gs_clut_bitblt._fetch_instances()
+            self.gs_clut_trxreg._fetch_instances()
+            self.gs_clut_trxpos._fetch_instances()
+            self.gs_clut_trxdir._fetch_instances()
+            self.gifimage_clut._fetch_instances()
+            self.dmaref_cluttrans._fetch_instances()
+            self.dmaref_dumlbl._fetch_instances()
+            self.dmaend._fetch_instances()
+            self.gifa_d_lblu._fetch_instances()
+            self.gs_labelu._fetch_instances()
 
 
     class Sh2gfwTransMan(KaitaiStruct):
@@ -15269,6 +16003,24 @@ class Sh2(KaitaiStruct):
             pass
 
 
+    class TexSlotCtrlT(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.TexSlotCtrlT, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.init = self._io.read_s4le()
+            self.sid = self._io.read_s4le()
+            self.cur_texid = self._io.read_s4le()
+            self.padding = self._io.read_s4le()
+
+
+        def _fetch_instances(self):
+            pass
+
+
     class TextPos(KaitaiStruct):
         def __init__(self, _io, _parent=None, _root=None):
             super(Sh2.TextPos, self).__init__(_io)
@@ -15330,6 +16082,27 @@ class Sh2(KaitaiStruct):
 
         def _fetch_instances(self):
             pass
+
+
+    class TimeTableInfomeation(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.TimeTableInfomeation, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.time = []
+            for i in range(3):
+                self.time.append(self._io.read_f4le())
+
+
+
+        def _fetch_instances(self):
+            pass
+            for i in range(len(self.time)):
+                pass
+
 
 
     class TitleDataWork(KaitaiStruct):
@@ -16313,6 +17086,26 @@ class Sh2(KaitaiStruct):
 
         def _fetch_instances(self):
             pass
+
+
+    class VertexInfomeationList(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.VertexInfomeationList, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.p_vertex_list = Sh2.Pointer(u"data", self._io, self, self._root)
+            self.p_normal_list = Sh2.Pointer(u"data", self._io, self, self._root)
+            self.vertex_max = self._io.read_u4le()
+            self.primitive_type = self._io.read_u4le()
+
+
+        def _fetch_instances(self):
+            pass
+            self.p_vertex_list._fetch_instances()
+            self.p_normal_list._fetch_instances()
 
 
     class ViBuf(KaitaiStruct):

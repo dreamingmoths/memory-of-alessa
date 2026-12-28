@@ -7,7 +7,13 @@ extern float fmodf(float, float);
 
 static u_int Object_Initialize(HH_Object_Blood_Pool_Phenomenon_00* pThis);
 
-extern /* static */ TimeTable_Infomeation _Time_Table[5];
+static TimeTable_Infomeation _Time_Table[5] = {
+    {{0.0f, 1.0f, 2.0f}},
+    {{0.0f, 2.0f, 4.0f}},
+    {{1.0f, 2.0f, 4.0f}},
+    {{2.0f, 3.0f, 4.0f}},
+    {{1.6f, 3.0f, 5.0f}}
+};
 
 static u_int Object_Initialize(HH_Object_Blood_Pool_Phenomenon_00* pThis) {
     u_int result = 1;

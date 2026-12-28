@@ -7,16 +7,22 @@
 #include "SH2_common/sh2dt.h"
 #include "SH2_common/sh_vu0.h"
 
-extern float angle;
-extern float dtf_0x003C8450;
-extern int dt_0x003C8458;
+static float lstickY_tmp_1026 = 0.0f;
+static float lstickY_tmp_1211 = 0.0f;
+static float lstickY_tmp_1266 = 0.0f;
+static float lstickY_tmp_1337 = 0.0f;
+
+static float angle = 0.0f;
+
+static float dtf = 0.0f;
+static int dt    = 0.0f;
 
 void PlayerChangeAngleToCameraY(SubCharacter* this) {
     float diff;
     float step;
 
     diff = shAngleRegulate(this->rot.y - this->spd_roty);
-    step = (diff / 3.0915927410125734) * (20.0f * dtf_0x003C8450);
+    step = (diff / 3.0915927410125734) * (20.0f * dtf);
 
     if (diff >= 0.0f) {
         if ((diff - step) <= 0.0f) {
@@ -137,8 +143,8 @@ INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", lower_event_2d);
 INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", upper_event_2d);
 
 void PlayerUpdateStatus2D(SubCharacter* this) {
-    dt_0x003C8458 = shGetDF();
-    dtf_0x003C8450 = shGetDT();
+    dt = shGetDF();
+    dtf = shGetDT();
     PlayerSetDT();
     PlayerUpdateStatus(this);
 }
@@ -446,7 +452,7 @@ void PlayerUpdateStatusLower2D(SubCharacter* this) {
         return;
     }
     if (shPadPress(0, key_config.ready) == 0) {
-        w->non_input += dtf_0x003C8450;
+        w->non_input += dtf;
     }
     if (w->non_input >= 10.0f && (PlayerSearchVIewButtonCheck() == 0)) {
         if (w->enemy_around) {
