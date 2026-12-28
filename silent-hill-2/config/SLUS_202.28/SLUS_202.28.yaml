@@ -774,8 +774,8 @@ segments:
       - { start: 0x0026df10,    type: .data,      name: Multi_thr/scf/sh2_scf                            }
       - { start: 0x0026df20,    type: .data,      name: Effect2/hh_class_blood_00                        }
       - { start: 0x0026e240,    type: .data,      name: Effect2/hh_class_blood_01                        }
-      - { start: 0x0026e570,    type: data,       name: data_0x26e570                                    }
-      - { start: 0x0026eb70,    type: .data,      name: Effect2/hh_class_blood_03                        }
+      - { start: 0x0026e570,    type: .data,      name: Effect2/hh_class_blood_02                        }
+      - { start: 0x0026ea00,    type: .data,      name: Effect2/hh_class_blood_03                        }
       - { start: 0x0026eb80,    type: data,       name: data_0x26eb80                                    }
       - { start: 0x0026ed90,    type: .data,      name: Effect2/hh_class_blood_pool_phenomenon_00        }
       - { start: 0x0026eda0,    type: data,       name: Effect2/hh_class_blood_splash_phenomenon_00      }
