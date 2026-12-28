@@ -1,10 +1,17 @@
 #include "sh2_common.h"
+#include "SH2_common/sh_vu0.h"
+
+#include "gs.h"
+#include "vec.h"
+
+#include "sce/libgraph.h"
+
 #include "Event/stg_name.h"
+
 #include "shared/Fog/fog.h"
 #include "Fog/fog.h"
-#include "SH2_common/sh_vu0.h"
+
 #include "Font/fj_man.h"
-#include "vec.h"
 
 #pragma force_active on
 #pragma fast_fptosi on
@@ -13,10 +20,7 @@ extern FOG_WORK fwork; // size: 0x15E90, address: 0x56B6D0
 extern FOG_PACK_WORK pwork; // size: 0x19010, address: 0x5526C0
 extern FOG_WORK2 fwork2; // size: 0x58, address: 0x1202E70
 
-extern /* static */ FOG_ASM_DATA1 fog_asm_data1; // size: 0x70, address: 0x2AB400
-extern /* static */ FOG_ASM_DATA2 fog_asm_data2; // size: 0x70, address: 0x2AB470
-extern /* static */ FOG_ASM_DATA_P fog_asm_data_p; // size: 0x20, address: 0x2AB4E0
-extern /* static */ FOG_ASM_DATA3 fog_asm_data3; // size: 0x10, address: 0x2AB500
+#include "Fog/fog_data.inc"
 
 void fogInit(void) {
     shQzero(&fwork, sizeof fwork);
@@ -27,9 +31,18 @@ void fogInit(void) {
     fog_asm_data_p.packet = UNCACHED(&pwork);
     fogSetAreaEnvironment();
     fogSetCollision();
-    fogSetColor(0x80, 0x80, 0x80, 0x80);
+    fogSetColor(128, 128, 128, 128);
     fogInitScreen();
 }
+
+u_long fog_giftag_data[2]  = {
+    SCE_GIF_SET_TAG(0, SCE_GS_TRUE, SCE_GS_FALSE, 0, SCE_GIF_REGLIST, 15), 
+    GIF_REGLIST(SCE_GS_PRIM, SCE_GS_RGBAQ, SCE_GS_ST, SCE_GS_XYZ3, SCE_GS_RGBAQ, SCE_GS_ST, SCE_GS_XYZ3, SCE_GS_ST, SCE_GS_XYZ2, SCE_GS_ST, SCE_GS_XYZ2, SCE_GS_ST, SCE_GS_XYZ2, SCE_GS_ST, SCE_GS_XYZ2)
+};
+u_long fog_giftag2_data[2] = {
+    SCE_GIF_SET_TAG(0, SCE_GS_TRUE, SCE_GS_FALSE, 0, SCE_GIF_REGLIST, 6),
+    GIF_REGLIST(SCE_GS_PRIM, SCE_GS_RGBAQ, SCE_GS_ST, SCE_GS_XYZ3, SCE_GS_ST, SCE_GS_XYZ2)
+};
 
 INCLUDE_RODATA("asm/nonmatchings/Fog/fog", @966_0x0038E910);
 

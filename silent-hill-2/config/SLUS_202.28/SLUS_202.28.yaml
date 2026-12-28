@@ -626,7 +626,7 @@ segments:
       - { start: 0x001ab998,    type: .data,      name: Enemy/en_tyu                                     }
       - { start: 0x001abac0,    type: .data,      name: Exec_Env/exec_env                                }
       - { start: 0x001abae0,    type: .data,      name: Exec_Env/local_env                               }
-      - { start: 0x001abb00,    type: data,       name: Fog/fog                                          }
+      - { start: 0x001abb00,    type: .data,      name: Fog/fog                                          }
       - { start: 0x001abc30,    type: .data,      name: Fog/fogdata                                      }
       - { start: 0x001abc68,    type: data,       name: SH2_common/sh_vu0                                }
       - { start: 0x001abc70,    type: data,       name: Font/dic                                         }

@@ -580,7 +580,10 @@ SimpleData(name="_msi_00_list", type="<1i", pattern=[1]),
 SimpleData(name="_boatmask_list", type="<1i", pattern=[1]),
 StructData(name="_TextureInfomeation_Table", type=Sh2.HhLocalTextureInfomeation, count=21),
 SimpleData(name="_TextureHeader_Table", type=Pointer, pattern=[21]),
-
+StructData(name="fog_asm_data1", type=Sh2.FogAsmData1, count=1),
+StructData(name="fog_asm_data2", type=Sh2.FogAsmData2, count=1),
+StructData(name="fog_asm_data_p", type=Sh2.FogAsmDataP, count=1),
+StructData(name="fog_asm_data3", type=Sh2.FogAsmData3, count=1),
 
 
 ]

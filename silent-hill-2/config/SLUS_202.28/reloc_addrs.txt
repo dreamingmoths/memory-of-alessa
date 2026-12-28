@@ -15804,10 +15804,10 @@ rom:0x068F34 reloc:MIPS_26                             symbol:fogSetAreaEnvironm
 rom:0x068F3C reloc:MIPS_26                             symbol:fogSetCollision
 rom:0x068F54 reloc:MIPS_26                             symbol:fogSetColor
 rom:0x068F5C reloc:MIPS_26                             symbol:fogInitScreen
-rom:0x068F90 reloc:MIPS_HI16                           symbol:"@930_0x002AB510"
-rom:0x068F94 reloc:MIPS_LO16                           symbol:"@930_0x002AB510"
-rom:0x068FA4 reloc:MIPS_HI16                           symbol:"@931_0x002AB520"
-rom:0x068FA8 reloc:MIPS_LO16                           symbol:"@931_0x002AB520"
+rom:0x068F90 reloc:MIPS_HI16                           symbol:"fog_giftag_data"
+rom:0x068F94 reloc:MIPS_LO16                           symbol:"fog_giftag_data"
+rom:0x068FA4 reloc:MIPS_HI16                           symbol:"fog_giftag2_data"
+rom:0x068FA8 reloc:MIPS_LO16                           symbol:"fog_giftag2_data"
 rom:0x068FB8 reloc:MIPS_HI16                           symbol:pwork
 rom:0x068FBC reloc:MIPS_LO16                           symbol:pwork
 rom:0x068FC8 reloc:MIPS_HI16                           symbol:pwork
