@@ -5268,6 +5268,45 @@ class Sh2(KaitaiStruct):
             pass
 
 
+    class JamesSpotLightMan(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.JamesSpotLightMan, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.gun_flg = self._io.read_s2le()
+            self.spot_light_on_off = self._io.read_s2le()
+            self.micro_code_mode = self._io.read_s2le()
+            self.micro_change = self._io.read_s2le()
+            self.spot_time = self._io.read_s2le()
+            self.max_time = self._io.read_s2le()
+            self.min_time = self._io.read_s2le()
+            self.s_dt = self._io.read_s2le()
+            self.dark_trim_max = self._io.read_s2le()
+            self.dark_dt = self._io.read_s2le()
+            self.now_dark_parm = self._io.read_s2le()
+            self.pads = self._io.read_s2le()
+            self.flicker_ratio = self._io.read_s2le()
+            self.flicker_time = self._io.read_s2le()
+            self.flicker_max_time = self._io.read_s2le()
+            self.flicker_flg = self._io.read_s2le()
+            self.gun_refrection = self._io.read_f4le()
+            self.max_intensity = self._io.read_f4le()
+            self.min_intensity = self._io.read_f4le()
+            self.now_intensity = self._io.read_f4le()
+            self.max_alpha = self._io.read_f4le()
+            self.min_alpha = self._io.read_f4le()
+            self.now_alpha = self._io.read_f4le()
+            self.intensity_factor = self._io.read_f4le()
+            self.dark_factor = self._io.read_f4le()
+
+
+        def _fetch_instances(self):
+            pass
+
+
     class JmsShadowEnv(KaitaiStruct):
         def __init__(self, _io, _parent=None, _root=None):
             super(Sh2.JmsShadowEnv, self).__init__(_io)

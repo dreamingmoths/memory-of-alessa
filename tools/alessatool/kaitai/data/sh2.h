@@ -76,6 +76,8 @@ NOTE: currently two lines in `sh2.py` need fixups after this last step as they u
 #include "Chacter/bg_obj_stay.h"
 
 #include "Chacter_Draw/sh2gfw_model_light.h"
+#include "Chacter_Draw/sh2_JmsSpot_Man.h"
+
 #include "Collision/cl_main.h"
 
 #include "DBG/dbflow.h"

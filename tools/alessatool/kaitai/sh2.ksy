@@ -2866,6 +2866,83 @@ types:
       - id: trans
         type: vector4
 
+  james_spot_light_man:
+    seq:
+      - id: gun_flg
+        type: s2
+
+      - id: spot_light_on_off
+        type: s2
+
+      - id: micro_code_mode
+        type: s2
+
+      - id: micro_change
+        type: s2
+
+      - id: spot_time
+        type: s2
+
+      - id: max_time
+        type: s2
+
+      - id: min_time
+        type: s2
+
+      - id: s_dt
+        type: s2
+
+      - id: dark_trim_max
+        type: s2
+
+      - id: dark_dt
+        type: s2
+
+      - id: now_dark_parm
+        type: s2
+
+      - id: pads
+        type: s2
+
+      - id: flicker_ratio
+        type: s2
+
+      - id: flicker_time
+        type: s2
+
+      - id: flicker_max_time
+        type: s2
+
+      - id: flicker_flg
+        type: s2
+
+      - id: gun_refrection
+        type: f4
+
+      - id: max_intensity
+        type: f4
+
+      - id: min_intensity
+        type: f4
+
+      - id: now_intensity
+        type: f4
+
+      - id: max_alpha
+        type: f4
+
+      - id: min_alpha
+        type: f4
+
+      - id: now_alpha
+        type: f4
+
+      - id: intensity_factor
+        type: f4
+
+      - id: dark_factor
+        type: f4
+
   cl_chara_list:
     seq:
       - id: col

@@ -584,6 +584,20 @@ StructData(name="fog_asm_data1", type=Sh2.FogAsmData1, count=1),
 StructData(name="fog_asm_data2", type=Sh2.FogAsmData2, count=1),
 StructData(name="fog_asm_data_p", type=Sh2.FogAsmDataP, count=1),
 StructData(name="fog_asm_data3", type=Sh2.FogAsmData3, count=1),
+SimpleData(name="font_color_data", type="<136c", pattern=[17,2,4]),
+
+SimpleData(name="_unit_vector_x_0x0037D510", type="<4f", pattern=[4]),
+SimpleData(name="_unit_vector_z_0x0037D520", type="<4f", pattern=[4]),
+SimpleData(name="_discharge_full_number_0x0037D530", type="<2f", pattern=[2]),
+SimpleData(name="_discharge_time_0x0037D538", type="<2f", pattern=[2]),
+
+
+StructData(name="d_0x0037B5C0", type=Sh2.LoadBgCharaData, count=1),
+
+StructData(name="JmsSpotMan", type=Sh2.JamesSpotLightMan, count=1),
+SimpleData(name="colvec", type="<4f", pattern=[4]),
+SimpleData(name="colref", type="<4f", pattern=[4]),
+StructData(name="DynamicLW", type=Sh2.DynamicLight, count=1),
 
 
 ]
