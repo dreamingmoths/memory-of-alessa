@@ -1708,8 +1708,8 @@ static int djames_anime_adr_list[188] = { 0, 0, 0, 0, 0, 299364, 307368, 334764,
 
 static int djames_clani_adr_list[188] = { 0, 0, 0, 0, 0, 88, 192, 560, 664, 0, 208, 2136, 2596, 0, 0, 96, 416, 8484, 10564, 16160, 0, 0, 224, 0, 0, 1048, 0, 0, 5144, 7236, 8892, 0, 0, 224, 3892, 6824, 11504, 0, 172, 268, 1000, 4036, 7292, 7388, 7484, 10784, 12316, 0, 0, 0, 0, 572, 1620, 8276, 10304, 0, 6820, 12828, 17768, 19120, 19784, 19784, 0, 216, 0, 9712, 9924, 16976, 17188, 0, 488, 592, 0, 0, 0, 0, 0, 0, 0, 96, 0, 0, 0, 2528, 4856, 5480, 10052, 15820, 18564, 20904, 21256, 21588, 0, 920, 0, 0, 0, 0, 0, 0, 0, 904, 1000, 5360, 5456, 11600, 0, 2056, 2704, 2916, 8848, 17264, 0, 0, 0, 4408, 0, 0, 468, 11120, 0, 0, 0, 0, 88, 0, 176, 272, 376, 940, 0, 576, 1324, 2104, 1776, 2640, 4088, 0, 180, 820, 1768, 2272, 0, 96, 2856, 7140, 0, 180, 600, 5300, 10800, 0, 384, 1196, 3720, 9848, 0, 96, 1384, 8196, 0, 0, 400, 0, 0, 0, 0, 240, 0, 0, 0, 0, 0, 560, 0, 0, 0, 0, 0, 0, 0, 0, 224, 320, 0, 112, 216, 912 };
 
-static float wall_pos_0x003C7EC8;
-static int mirror_mode_0x003C7EC0;
+static float wall_pos;
+static int mirror_mode;
 
 static void DemoJamesCheckModelParts(SubCharacter* this);
 static int HumanDJMSInit(SubCharacter* scp);
@@ -1875,12 +1875,12 @@ static int HumanRDJMSInit(SubCharacter* scp) {
     
     switch (sh2jms.room_name_now) {
         case 1:
-            mirror_mode_0x003C7EC0 = 0;
-            wall_pos_0x003C7EC8 = -20000.0f;
+            mirror_mode = 0;
+            wall_pos = -20000.0f;
             break;
         case 36:
-            mirror_mode_0x003C7EC0 = 2;
-            wall_pos_0x003C7EC8 = -99995.0f;
+            mirror_mode = 2;
+            wall_pos = -99995.0f;
             break;
     }
     return 0;
@@ -1900,10 +1900,10 @@ static void HumanRDJMSFunction(SubCharacter* this) {
             if (scp != NULL) {
                 
                 
-                switch (mirror_mode_0x003C7EC0) {
+                switch (mirror_mode) {
                     
                     case 0:                        
-                        this->pos.x = wall_pos_0x003C7EC8 + (wall_pos_0x003C7EC8 - scp->pos.x);
+                        this->pos.x = wall_pos + (wall_pos - scp->pos.x);
                         this->pos.y = scp->pos.y;
                         this->pos.z = scp->pos.z;
                         this->rot.y = -scp->rot.y;
@@ -1916,7 +1916,7 @@ static void HumanRDJMSFunction(SubCharacter* this) {
                         
                         
                         
-                        this->pos.y = wall_pos_0x003C7EC8 + (wall_pos_0x003C7EC8 - scp->pos.y);
+                        this->pos.y = wall_pos + (wall_pos - scp->pos.y);
                         
                         this->pos.z = scp->pos.z;
                         this->rot.y = scp->rot.y;
@@ -1926,7 +1926,7 @@ static void HumanRDJMSFunction(SubCharacter* this) {
                     case 2:
                         this->pos.x = scp->pos.x;
                         this->pos.y = scp->pos.y;
-                        this->pos.z = wall_pos_0x003C7EC8 + (wall_pos_0x003C7EC8 - scp->pos.z);
+                        this->pos.z = wall_pos + (wall_pos - scp->pos.z);
                         if (scp->rot.y >= 0.0f) {
                             this->rot.y = PI - scp->rot.y;
                         } else
