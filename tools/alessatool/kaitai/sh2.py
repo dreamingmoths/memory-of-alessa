@@ -4947,6 +4947,27 @@ class Sh2(KaitaiStruct):
             self.p_exception_judge._fetch_instances()
 
 
+    class HhObjectBloodPoolPhenomenon00(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.HhObjectBloodPoolPhenomenon00, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.header = Sh2.ObjectDataBlockHeader(self._io, self, self._root)
+            self.step = self._io.read_u4le()
+            self.timer = self._io.read_f4le()
+            self.time_table_index = self._io.read_u2le()
+            self.post_count = self._io.read_u2le()
+            self._unnamed5 = self._io.read_bytes(4)
+
+
+        def _fetch_instances(self):
+            pass
+            self.header._fetch_instances()
+
+
     class HhObjectFlame00(KaitaiStruct):
         def __init__(self, _io, _parent=None, _root=None):
             super(Sh2.HhObjectFlame00, self).__init__(_io)
@@ -16061,6 +16082,27 @@ class Sh2(KaitaiStruct):
 
         def _fetch_instances(self):
             pass
+
+
+    class TimeTableInfomeation(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(Sh2.TimeTableInfomeation, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.time = []
+            for i in range(3):
+                self.time.append(self._io.read_f4le())
+
+
+
+        def _fetch_instances(self):
+            pass
+            for i in range(len(self.time)):
+                pass
+
 
 
     class TitleDataWork(KaitaiStruct):

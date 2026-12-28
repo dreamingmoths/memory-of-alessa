@@ -6325,6 +6325,32 @@ types:
       - id: effect_texture_management
         type: sh2gfw_effect_man
 
+  hh_object_blood_pool_phenomenon_00:
+    seq:
+      - id: header
+        type: object_data_block_header
+
+      - id: step
+        type: u4
+
+      - id: timer
+        type: f4
+
+      - id: time_table_index
+        type: u2
+
+      - id: post_count
+        type: u2
+
+      - size: 4
+
+  time_table_infomeation:
+    seq:
+      - id: time
+        type: f4
+        repeat: expr
+        repeat-expr: 3
+
   en_sound_queue:
     seq:
       - id: scp

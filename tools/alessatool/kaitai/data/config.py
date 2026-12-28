@@ -599,6 +599,17 @@ SimpleData(name="colvec", type="<4f", pattern=[4]),
 SimpleData(name="colref", type="<4f", pattern=[4]),
 StructData(name="DynamicLW", type=Sh2.DynamicLight, count=1),
 
+SimpleData(name="_square_00_vertex_0x0036E480", type="<16f", pattern=[4, 4]),
+SimpleData(name="_square_00_stq_0x0036E4C0", type="<16f", pattern=[4, 4]),
+SimpleData(name="_square_01_stq_0x0036E500", type="<16f", pattern=[4, 4]),
+SimpleData(name="_square_10_stq_0x0036E540", type="<16f", pattern=[4, 4]),
+SimpleData(name="_square_11_stq_0x0036E580", type="<16f", pattern=[4, 4]),
+SimpleData(name="_square_0x_stq_list_0x0036E5C0", type=Pointer, pattern=[2]),
+SimpleData(name="_square_1x_stq_list", type=Pointer, pattern=[2]),
+SimpleData(name="_square_00_rgba", type="<16f", pattern=[4, 4]),
+StructData(name="_vertex_info_list_0x0036E620", type=Sh2.VertexInfomeationList, count=2),
+StructData(name="_Time_Table", type=Sh2.TimeTableInfomeation, count=5),
+
 
 ]
 
