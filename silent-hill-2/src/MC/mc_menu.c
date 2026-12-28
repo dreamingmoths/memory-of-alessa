@@ -8,6 +8,7 @@
 #include "MC/mc_menu.h"
 #include "Fog/spack.h"
 #include "Font/font.h"
+#include "Font/dic.h"
 #include "Font/fj_man.h"
 #include "Effect/screen_effect.h"
 #include "sound/sh_sound.h"
@@ -425,7 +426,19 @@ RODATA_PAD_TO(0x003999D0);
 
 INCLUDE_ASM("asm/nonmatchings/MC/mc_menu", mcLoadMenu);
 
-INCLUDE_ASM("asm/nonmatchings/MC/mc_menu", mcAfterLoadMenu);
+#line 800
+int mcAfterLoadMenu(void) {
+    if (!(mc.status & (1 << MC_STATUS_09)))
+        return TRUE;
+    if (ScreenEffectFadeCheck() != 0) {
+        mc.status &= ~(1 << MC_STATUS_09);
+        mcStepInit();
+        fontClear();
+        Sh2sys.soft_reset = TRUE;
+        return TRUE;
+    }
+    return FALSE;
+}
 
 static int mcCheckTimer(void) {
     if (((mcw->menu_timer -= shGetDF()) <= 0) ||
@@ -437,7 +450,42 @@ static int mcCheckTimer(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/MC/mc_menu", mcMenuControl);
+#line 830
+int mcMenuControl(void) {
+    if (mcw->menu_scroll < 0.0f) {
+        if ((mcw->menu_scroll += 5.0f * shGetDT()) > 0.0f) {
+            mcw->menu_scroll = 0.0f;
+        }
+    } else if (mcw->menu_scroll > 0.0f) {
+        if ((mcw->menu_scroll -= 5.0f * shGetDT()) < 0.0f) {
+            mcw->menu_scroll = 0.0f;
+        }
+    }
+    mcw->menu_count += shGetDT();
+    if (mcw->menu_count > 1.0f) {
+        if (mc.status & (1 << 8)) {
+            mcw->menu_count = 1.0f;
+        } else {
+            mcw->menu_count -= 1.0f;
+        }
+    }
+    if (mcw->menu_step == -2) {
+        if (ScreenEffectFadeCheck()) {
+            return TRUE;
+        }
+    } else if (mcw->menu_step < 0) {
+        mc.status &= ~(1 << MC_STATUS_03);
+        if (mcw->menu_step == -3) {
+            ScreenEffectFadeStart(1, 3.0f);
+        } else {
+            ScreenEffectFadeStart(2, 2.0f);
+            if (mcw->menu_step == -1) {
+                mcw->menu_step = -2;
+            }
+        }
+    }
+    return FALSE;
+}
 
 static int mcTellYesNo(void) {
     int n; // r16        
@@ -465,7 +513,14 @@ static int mcTellYesNo(void) {
 
 INCLUDE_ASM("asm/nonmatchings/MC/mc_menu", mcSelectData);
 
-INCLUDE_ASM("asm/nonmatchings/MC/mc_menu", mcGetBlinkAlpha);
+#line 1077
+int mcGetBlinkAlpha(void) {
+    if (mcw->menu_count > 0.5f) {
+        return shFloatToInt(32.0f * ((1.0f - mcw->menu_count) / 0.5f));
+    }
+    
+    return shFloatToInt(32.0f * (mcw->menu_count / 0.5f));
+}
 
 static int mcPutMes(short n, short x, short y, short align, short align2) {
     if (mc.status & (1 << MC_STATUS_05)) {
@@ -491,23 +546,115 @@ static void mcPutBigFont(short n, short y) {
     if (mc.status & (1 << MC_STATUS_05)) {
         bak = font.flag;
         font.flag = 0x100;
-        fontPrintStrWide(fontGetMesAdr(msg_buffer, n), 0x100, y, 0xB4, 0xB4);
+        fontPrintStrWide(fontGetMesAdr(msg_buffer, n), 256, y, 180, 180);
         
         font.flag = bak;
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/MC/mc_menu", mcDrawMenu);
+#line 1135
+void mcDrawMenu(void) {
+    fontClear();
+    if (!(mc.status & (1 << MC_STATUS_06))) return;
+    fontShadowOff();
+    
+    mcDrawBG();
+    
+    if (playing.language == 0) {
+        fontCrushOn();
+        mcDrawBGWord();
+        fontCrushOff();
+    }
+    mcDrawBGWord();
+    
+    mcDmaKick();
+    fontShadowOff();
+    
+    
+    
+    
+    
+    
+    mcDrawFrame();
+    
+    mcDrawSlot();
+    
+    mcDrawStatus();
+    d1cSend(spkDmaKick());
+}
 
 INCLUDE_ASM("asm/nonmatchings/MC/mc_menu", mcDrawFrame);
 
 INCLUDE_ASM("asm/nonmatchings/MC/mc_menu", mcDrawSlot);
 
-INCLUDE_ASM("asm/nonmatchings/MC/mc_menu", mcDrawPlace);
+#include "gs.h"
+#define MC_X_COORD(x) COORD((2048 - (512  / 2) + (x)))
+#define MC_Y_COORD(y) COORD((2048 - (512  / 2) + (y)))
 
-INCLUDE_ASM("asm/nonmatchings/MC/mc_menu", mcDrawAddInfo);
+#line 1437
+static void mcDrawPlace(short num, short y) {
+    
+    spkOpenDGiftag(SCE_GIF_SET_TAG(0, SCE_GS_TRUE, SCE_GS_FALSE, 0, SCE_GIF_REGLIST, 7), 
+                   GIF_REGLIST(SCE_GS_PRIM, SCE_GS_RGBAQ, SCE_GS_XYZ3, SCE_GS_XYZ2, SCE_GS_XYZ2, SCE_GS_XYZ2, SCE_GS_XYZ2), -65533, 0);
+    (*spack.pos++) = SCE_GS_PRIM_LINESTRIP;
+    (*spack.pos++) = SCE_GS_SET_RGBAQ(0, 0, 0, 64, 0);
+    (*spack.pos++) = MC_X_COORD(36)  | ((u_long) (0x700 + y) << 20);
+    (*spack.pos++) = MC_X_COORD(476) | ((u_long) (0x700 + y) << 20);
+    (*spack.pos++) = MC_X_COORD(476) | ((u_long) (0x727 + y) << 20); // y=39
+    (*spack.pos++) = MC_X_COORD(36)  | ((u_long) (0x727 + y) << 20); // y=39
+    (*spack.pos++) = MC_X_COORD(36)  | ((u_long) (0x700 + y) << 20);
+    
+    spkCloseGiftag();
+    mcPutMes(num, 44, y + 4, 0, 0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/MC/mc_menu", mcDrawWarning);
+#line 1456
+static void mcDrawAddInfo(MC_FILEINFO* fi, short y) {
+    switch (mcw->menu_infotype) {
+        case 0: {
+            char buf[9]; // r29+0x30
+            u_int itime; // r3
+            itime = shFloatToInt(fi->time) / 60;
+            if (itime > 600000 - 1) itime = 600000 - 1;
+            sprintf(buf, "%4d:%02d", itime / 60, itime % 60);
+            fontPrintStr(dicSetStr(buf), 316, y + 4);
+            return;
+        }
+
+        case 1: {
+            char buf[9]; // r29+0x40
+            u_int itime; // r3
+            itime = shFloatToInt(fi->total_time) / 60;
+            if (itime > 600000 - 1) itime = 600000 - 1;
+            sprintf(buf, "%4d:%02d", itime / 60, itime % 60);
+            fontSetColorDirect(80, 80, 16, 128);
+            fontPrintStr(dicSetStr(buf), 316, y + 4);
+            return;
+        }
+
+        case 2: {
+            u_short buf[8]; // r29+0x20
+            u_short data[7] = { 313, 320, 285, 318, 311, 316, 231 }; // r29+0x50
+            int i; // r6
+            int n; // r7
+            for (i = n = 0; i < 7; i++) {
+                if (fi->status & (1 << i)) {
+                    buf[n] = data[i];
+                    n++;
+                }
+            }
+            if (n) {
+                buf[n] = 0xFFFF;
+                fontPrintStr(buf, 468 - n * 22, y + 4);
+            }
+        }
+    }
+}
+
+void mcDrawWarning(short num) {
+    fontSetColorDirect(128, 128, 32, 128);
+    mcPutMes(num, 256, 235, 1, 1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/MC/mc_menu", mcDrawStatus);
 
