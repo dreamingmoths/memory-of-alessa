@@ -834,7 +834,7 @@ segments:
       - { start: 0x0027bbf0,    type: data,       name: movie/pss_main                                   }
       - { start: 0x0027bbf8,    type: .data,      name: movie/pss_strfile                                }
       - { start: 0x0027bc08,    type: .data,      name: movie/pss_videodec                               }
-      - { start: 0x0027bc10,    type: data,       name: Chacter_Draw/sh2_JmsSpot_Man                     }
+      - { start: 0x0027bc10,    type: .data,      name: Chacter_Draw/sh2_JmsSpot_Man                     }
       - { start: 0x0027bcc0,    type: .data,      name: LoadBg/loadbg_chara                              }
       - { start: 0x0027bfd8,    type: .data,      name: sound/sh_sd_call                                 }
       - { start: 0x0027bfe0,    type: .data,      name: Effect2/hh_class_blood_04                        }
