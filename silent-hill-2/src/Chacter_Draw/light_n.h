@@ -122,5 +122,6 @@ int LightNValidExtras(void);
 
 Light* LightNthValidExtra(int n);
 
+extern LightWork light_work; // size: 0x9E0, address: 0x419380
 
 #endif
