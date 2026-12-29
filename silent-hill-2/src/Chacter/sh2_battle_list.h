@@ -6,6 +6,9 @@
 #define SH2_BATTLE_LEVEL_NORMAL       2
 #define SH2_BATTLE_LEVEL_HARD         3
 
+/* @see PlayerCheckHuggingAttack */
+#define NOW_ACTION_LEVEL_NUM          5
+
 #define SH2_RIDDLE_LEVEL_EASY         0
 #define SH2_RIDDLE_LEVEL_NORMAL       1
 #define SH2_RIDDLE_LEVEL_HARD         2
