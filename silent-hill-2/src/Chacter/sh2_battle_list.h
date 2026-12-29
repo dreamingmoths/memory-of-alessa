@@ -21,4 +21,8 @@
 #define BTL_ID_ENEMY_TO_MARIA_END     16
 #define BTL_ID_ENEMY_TO_MARIA_START   0
 
+/* @todo these are likely incorrect, but they are 30 apart */
+#define BTL_ID_ENEMY_START            0
+#define BTL_ID_ENEMY_END              30
+
 #endif // SH2_BATTLE_LIST_H
