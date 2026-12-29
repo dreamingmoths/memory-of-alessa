@@ -786,7 +786,7 @@ static int stg_apart_w2f_EvProgWalletInToilet(void) {
             EvSubPictureStart();
             if (fontGetStatus() != -1) {
                 fontClear();
-                game_flag.flag[3] |= 0x40;
+                SET_GAME_FLAG(102);
                 vcReturnPreAutoCamWork(1);
                 ScreenEffectFadeStart(3, 0.0f);
                 ScreenEffectFadeStart(4, 0.0f);
