@@ -957,7 +957,7 @@ static int stg_apart_w2f_EvProgOpenSafe(void) {
             break;
         case 13:
             if (GET_GAME_FLAG(108)) {
-                SeCallPos(0x3E88, 1.0f, (sceVu0FVECTOR) { 20878.2f, -410.0f, -19711.13f, 0.0f }, 0);
+                SeCallPos(16008, 1.0f, (sceVu0FVECTOR) { 20878.2f, -410.0f, -19711.13f, 0.0f }, 0);
             }
             SCNowPlayableEventSwitch(sh2jms.player, 0);
             ScreenEffectFadeStart(4, 0.0f);
