@@ -62,6 +62,9 @@ static void mcSoundCancel(void);
 static void mcSoundError(void);
 static void mcSoundStart(void);
 
+/**
+ * Plot for the curve of the memory card slot tabs.
+ */
 static s_char tag_curve1[5][2] = {
     { 3,  18 },
     { 5,  10 },
