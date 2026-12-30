@@ -13,15 +13,22 @@ static float lstickY_tmp_1211 = 0.0f;
 static float lstickY_tmp_1266 = 0.0f;
 static float lstickY_tmp_1337 = 0.0f;
 
-static float angle = 0.0f;
+static int dt;
+static float dtf;
 
-static float dtf = 0.0f;
-static int dt    = 0.0f;
+static float angle;
 
 static void (*func_list_upper[32])(SubCharacter*);
 static void (*func_list_lower[32])(SubCharacter*);
 
 #define GET_REFLEX_ANGLE2(x) (((x) > PI) ? (x) - TAU : ((x) < -PI) ? (x) + TAU : (x))
+
+static inline void shCharacterLowerAnimeSpeedAdd(SubCharacter* p, short speed) {
+    shCharacterAnimeSpeedAdd_(p, 2, speed);
+}
+static inline void shCharacterUpperAnimeSpeedAdd(SubCharacter* p, short speed) {
+    shCharacterAnimeSpeedAdd_(p, 1, speed);
+}
 
 void PlayerChangeAngleToCameraY(SubCharacter* this) {
     float diff;
@@ -518,8 +525,7 @@ static void lower_lswalk_2d(SubCharacter* p) {
         break;
     case 1:                                         /* switch 1 */
         p->spd = 1.3f * sh2jms.lstick_p;
-        ana_spd = (s64) ((short)(1001.0f * -(1.0f - sh2jms.lstick_p)));
-        shCharacterAnimeSpeedAdd_(p, 2U, ana_spd);
+        shCharacterLowerAnimeSpeedAdd(p,  ana_spd = (short) (1001.0f * -(1.0f - sh2jms.lstick_p)));
         break;
     }
     p->spd_org = p->spd;
@@ -530,7 +536,7 @@ static void lower_lswalk_2d(SubCharacter* p) {
             shCharacterAnimeSpeedAdd_(p, 2U, 0x200);
             break;
         case 1:                                     /* switch 2 */
-            shCharacterAnimeSpeedAdd_(p, 2U, (short)((f32) ana_spd + (512.0f * sh2jms.lstick_p)));
+            shCharacterAnimeSpeedAdd_(p, 2U, (short)(ana_spd + (512.0f * sh2jms.lstick_p)));
             break;
         }
         p->spd_org = MIN(p->spd_org, 1.9499999f);
@@ -567,8 +573,7 @@ static void lower_rswalk_2d(SubCharacter* p) {
         break;
     case 1:                                         /* switch 1 */
         p->spd = 1.3f * sh2jms.lstick_p;
-        ana_spd = (s64) ((short)(1024.0f * -(1.0f - sh2jms.lstick_p)));
-        shCharacterAnimeSpeedAdd_(p, 2U, ana_spd);
+        shCharacterAnimeSpeedAdd_(p, 2U, ana_spd = ((short)(1024.0f * -(1.0f - sh2jms.lstick_p))));
         break;
     }
     p->spd_org = p->spd;
