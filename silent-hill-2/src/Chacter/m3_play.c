@@ -12,6 +12,7 @@
 #include "Chacter/m3_play.h"
 #include "Chacter/m3_rpjames.h"
 #include "Chacter/m3_sc.h"
+#include "Chacter/m3_play_common.h"
 #include "Chacter/sh_character_status.h"
 #include "Chacter/sh2_battle_list.h"
 #include "Chacter/player_result.h"
@@ -3802,7 +3803,7 @@ void close_to_angle_target(float* now, float tgt, float min, float max, float sp
     if (tgt_tmp < min) tgt_tmp = min;
     
     rot_tmp = shAngleRegulate(*now - tgt_tmp);
-    mov_angle = (rot_tmp / 3.0915927410125734) * (spd * shGetDT()); // forgor a f?
+    mov_angle = (rot_tmp / PLAYER_ANGLE_STEP) * (spd * shGetDT()); // forgor a f?
 
     if (rot_tmp >= 0.0f) {
         if ((rot_tmp - mov_angle) <= 0.0f) 

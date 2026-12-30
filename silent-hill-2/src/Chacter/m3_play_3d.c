@@ -1520,7 +1520,7 @@ static void lower_guard_3d(SubCharacter* p) {
     if (sh2jms.anime_pause & 1) {
         sh2jms.no_damage = 0;
         player_flg_on(&sh2jms.lower_st_flg, 1);
-        player_flg_off(&sh2jms.lower_st_flg, JMS_ST_L_GUARD);
+        player_flg_off(&sh2jms.lower_st_flg, 1 << JMS_ST_L_GUARD);
         player_flg_off(&sh2jms.l_anime_st_flg, 1);
     }
     
@@ -1529,7 +1529,7 @@ static void lower_guard_3d(SubCharacter* p) {
 static void upper_guard_3d(void) {
     if (sh2jms.anime_pause & 2) {
         player_flg_on(&sh2jms.upper_st_flg, 1);
-        player_flg_off(&sh2jms.upper_st_flg, JMS_ST_L_GUARD);
+        player_flg_off(&sh2jms.upper_st_flg, 1 << JMS_ST_L_GUARD);
         player_flg_off(&sh2jms.u_anime_st_flg, 1);
     }
 }

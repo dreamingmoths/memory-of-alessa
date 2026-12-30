@@ -1,11 +1,14 @@
-#include "common.h"
-#include "Chacter/character.h"
-#include "Chacter/m3_sc.h"
-#include "Chacter/m3_play.h"
+#include "sh2_common.h"
 #include "SH2_common/playing_info.h"
 #include "SH2_common/pad.h"
 #include "SH2_common/sh2dt.h"
 #include "SH2_common/sh_vu0.h"
+
+#include "Chacter/character.h"
+#include "Chacter/m3_sc.h"
+#include "Chacter/m3_play.h"
+#include "Chacter/m3_play_common.h"
+
 #include "Event/item.h"
 
 static int dt;
@@ -21,7 +24,7 @@ void PlayerChangeAngleToCameraY(SubCharacter* this) {
     float step;
 
     diff = shAngleRegulate(this->rot.y - this->spd_roty);
-    step = (diff / 3.0915927410125734) * (20.0f * dtf);
+    step = (diff / PLAYER_ANGLE_STEP) * (20.0f * dtf);
 
     if (diff >= 0.0f) {
         if ((diff - step) <= 0.0f) {
@@ -259,7 +262,7 @@ static void lower_back_2d(SubCharacter* p) {
                 shCharacterAnimeSpeedAdd_(p, BodyType_Lower, 512);
                 break;
             case 1:
-                shCharacterAnimeSpeedAdd_(p, BodyType_Lower, sh2jms.pad[0].pad2d.pow * 0xA);
+                shCharacterAnimeSpeedAdd_(p, BodyType_Lower, sh2jms.pad[0].pad2d.pow * 10);
                 break;
         }
         p->spd_org = MIN(p->spd_org, 1.8000001f);
