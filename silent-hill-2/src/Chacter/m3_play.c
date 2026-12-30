@@ -1296,12 +1296,12 @@ void PlayerCheckAnimeUpper(void) {
                 if (sh2jms.upper_prev == 0x1C) {
                     switch (sh2jms.weapon) {
                         case 1:
-                            if ((sh2jms.lock_on == 0) && (sh2jms.reload == 0)) {
+                            if ((!sh2jms.lock_on) && (!sh2jms.reload)) {
                                 comp_type = 4;
                                 sh2jms.hold_type = 0;
                                 aip = (AnimeInfo*) &pjames_hg_anim[6];
                             } else {
-                                if (sh2jms.reload == 0) {
+                                if (!sh2jms.reload) {
                                     sh2jms.hold_type = 1;
                                 } else {
                                     sh2jms.hold_type = 0;
@@ -1658,7 +1658,7 @@ void PlayerCheckAnimeUpper(void) {
 
                 switch (sh2jms.weapon) {
                     case 1:
-                        if ((sh2jms.lock_on != 0) || ((sh2jms.upper_prev == 0x1C) && (sh2jms.reload == 0))) {
+                        if ((sh2jms.lock_on != 0) || ((sh2jms.upper_prev == 0x1C) && (!sh2jms.reload))) {
                             anim = 0xCC;
                             sh2jms.reload = 0;
                         } else {
@@ -2369,7 +2369,7 @@ void PlayerCheckAnimeLower(void) {
                 if (sh2jms.lower_prev == 0x1C) {
                     switch (sh2jms.weapon) {
                         case 1: {
-                            if ((sh2jms.lock_on == 0) && (sh2jms.reload == 0)) {
+                            if ((!sh2jms.lock_on) && (!sh2jms.reload)) {
                                 comp_type = 4;
                                 aip = (AnimeInfo*) &pjames_hg_anim[6];
                             } else {
@@ -2785,7 +2785,7 @@ void PlayerCheckAnimeLower(void) {
                 int comp_type;
                 switch (sh2jms.weapon) {
                     case 1: {
-                        if ((sh2jms.lock_on != 0) || ((sh2jms.lower_prev == 0x1C) && (sh2jms.reload == 0))) {
+                        if ((sh2jms.lock_on != 0) || ((sh2jms.lower_prev == 0x1C) && (!sh2jms.reload))) {
                             anime = 0xCC;
                         } else {
                             anime = 0xCA;

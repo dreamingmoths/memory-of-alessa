@@ -173,6 +173,10 @@ static float dtf;
 static void (*func_list_upper[32])(SubCharacter*);
 static void (*func_list_lower[32])(SubCharacter*);
 
+/**
+ * @note forward-declared here to avoid conflict with `m3_boat`, see
+ * `m3_play`.
+ */
 extern void close_to_value(float* now, float tgt, float mov);
 
 static inline float pad3dRoundWay(float x) {
@@ -759,7 +763,7 @@ static void lower_walk_3d(SubCharacter* p) {
     
     
     
-    if (sh2jms.lock_on == 0) {
+    if (!sh2jms.lock_on) {
         if (sh2jms.weapon == WEAPON_ID(WEAPON_NATA_CHARA_KIND)) {
             if (p->spd > 0.5f) {
                 rot_tmp = sh2jms.pad[0].pad3d.round_way * (0.875f * dtf);
@@ -893,7 +897,7 @@ static void lower_back_3d(SubCharacter* p) {
     }
     
     
-    if (sh2jms.lock_on == 0) {
+    if (!sh2jms.lock_on) {
         if (playing.retreat_turn == 0) {
             turn_way = sh2jms.pad[0].pad3d.round_way;
         } else {
@@ -951,10 +955,9 @@ static void upper_back_3d(SubCharacter* p) {
                 }
                 break;
 
-            case 1:
-                ana_spd = ((int) (1024.0f * -(1.0f - shFloatAbs(sh2jms.lstick_y))));
-                shCharacterUpperAnimeSpeedAdd(p, (int) ana_spd);
-                shCharacterUpperAnimeSpeedAdd(p, (short) ((512.0f * shFloatAbs(sh2jms.lstick_y)) * sh2jms.pad[0].dash) + ana_spd);
+            case 1:;
+                shCharacterUpperAnimeSpeedAdd(p, ana_spd = (short) (1024.0f * -(1.0f - shFloatAbs(sh2jms.lstick_y))));
+                shCharacterUpperAnimeSpeedAdd(p, ana_spd = (short) ((512.0f * shFloatAbs(sh2jms.lstick_y)) * sh2jms.pad[0].dash) + ana_spd);
                 break;
         }
     }
@@ -1001,7 +1004,7 @@ void lower_lswalk_3d(SubCharacter* p) {
                 p->spd_roty = -QUARTER_TURN;
         }
     }
-    if (sh2jms.lock_on == 0) {
+    if (!sh2jms.lock_on) {
         if (sh2jms.weapon == 8) {
             if (!(p->spd <= 0.5f)) {
                 p->rot.y = GET_REFLEX_ANGLE(p->rot.y + (sh2jms.pad[0].pad3d.round_way * (0.875f * dtf)));
@@ -1065,7 +1068,7 @@ void lower_rswalk_3d(SubCharacter* p) {
             p->spd_roty = QUARTER_TURN;
         }
     }
-    if (sh2jms.lock_on == 0) {
+    if (!sh2jms.lock_on) {
         if (sh2jms.weapon == 8) {
             if (!(p->spd <= 0.5f)) {
                 p->rot.y = GET_REFLEX_ANGLE(p->rot.y + (sh2jms.pad[0].pad3d.round_way * (0.875f * dtf)));
@@ -1122,7 +1125,7 @@ void lower_run1_3d(SubCharacter* p) {
             p->spd = MAX(p->spd, 2.0f);
             p->spd = MIN(p->spd, target_speed);
 
-            if (sh2jms.lock_on == 0) {
+            if (!sh2jms.lock_on) {
                 p->rot.y = GET_REFLEX_ANGLE(p->rot.y + (pad3dRoundWay(dtf * (1.7f * shFloatAbs(sh2jms.lstick_x)))));
             }
             break;
@@ -1198,7 +1201,7 @@ static void lower_run2_3d(SubCharacter* p) {
                 p->spd = MAX(p->spd, target_speed);
             }
 
-            if (sh2jms.lock_on == 0) {
+            if (!sh2jms.lock_on) {
                 p->rot.y = GET_REFLEX_ANGLE(p->rot.y + (pad3dRoundWay(dtf * (1.7f * shFloatAbs(sh2jms.lstick_x)))));
             }
 
@@ -1286,7 +1289,7 @@ static void lower_run3_3d(SubCharacter* p) {
 
             p->spd = MIN(p->spd, target_speed);
 
-            if (sh2jms.lock_on == 0) {
+            if (!sh2jms.lock_on) {
                 p->rot.y = GET_REFLEX_ANGLE(p->rot.y + (pad3dRoundWay(dtf * (1.7f * shFloatAbs(sh2jms.lstick_x)))));
             }
 
