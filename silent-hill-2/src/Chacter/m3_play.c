@@ -495,7 +495,7 @@ void PlayerCheckKeyInput(void) {
     pad[0].action = shPadTrigger(0, key_config.action);
     pad[0].attack0 = key.f.ACTION;
 
-    if (sh2jms.weapon == 8) {
+    if (sh2jms.weapon == WEAPON_ID(WEAPON_NATA_CHARA_KIND)) {
         pad[0].dash = 0;
     } else {
         pad[0].dash = PlayerCheckKeyInputDash((key.f.DASH != 0) ? 1 : 0);

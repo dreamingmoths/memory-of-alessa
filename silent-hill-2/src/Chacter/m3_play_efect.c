@@ -845,7 +845,7 @@ static void PlayerCheckSoundUpper(void) {
             case JMS_ST_U_WALK:
             case JMS_ST_U_RSWALK:
             case JMS_ST_U_LSWALK:    
-                if (sh2jms.weapon == 8) {
+                if (sh2jms.weapon == WEAPON_ID(WEAPON_NATA_CHARA_KIND)) {
                     se_info[0].frame = 5;
                     se_info[1].frame = 18;
                     se_info[0].vol = 0.3f;

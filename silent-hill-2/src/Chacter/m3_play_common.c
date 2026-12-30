@@ -543,7 +543,7 @@ void lower_relax(SubCharacter* p) {
     if (sh2jms.anime_pause & 1) {
         player_flg_on(&sh2jms.lower_st_flg, 1 << JMS_ST_L_STAND);
     }
-    if (sh2jms.weapon == 8) {
+    if (sh2jms.weapon == WEAPON_ID(WEAPON_NATA_CHARA_KIND)) {
         shCharacterAnimeSpeedAdd_(p, 2, -192);
         shCharacterAnimeSpeedAdd_(p, 1, -192);
     }
