@@ -203,7 +203,7 @@ static void lower_walk_2d(SubCharacter* p) {
         p->spd_org = 1.5f * p->spd;
         switch (sh2jms.ctrl_unit) {
             case 0:
-                shCharacterAnimeSpeedAdd_(p, 2U, 0x200);
+                shCharacterAnimeSpeedAdd_(p, 2U, 512);
                 break;
             case 1:
                 shCharacterAnimeSpeedAdd_(p, 2U, (short) ((f32) ana_spd + (512.0f * sh2jms.lstick_p)));
@@ -274,7 +274,7 @@ static void lower_back_2d(SubCharacter* p) {
         p->spd_org = 1.5f * p->spd;
         switch (sh2jms.ctrl_unit) {
             case 0:
-                shCharacterAnimeSpeedAdd_(p, 2U, 0x200);
+                shCharacterAnimeSpeedAdd_(p, 2U, 512);
                 break;
             case 1:
                 shCharacterAnimeSpeedAdd_(p, 2U, sh2jms.pad[0].pad2d.pow * 0xA);
@@ -315,7 +315,7 @@ static void lower_lswalk_2d(SubCharacter* p) {
         p->spd_org = 1.5f * p->spd;
         switch (sh2jms.ctrl_unit) {
             case 0:
-                shCharacterAnimeSpeedAdd_(p, 2U, 0x200);
+                shCharacterAnimeSpeedAdd_(p, 2U, 512);
                 break;
             case 1:
                 shCharacterAnimeSpeedAdd_(p, 2U, (short) (ana_spd + (512.0f * sh2jms.lstick_p)));
@@ -354,7 +354,7 @@ static void lower_rswalk_2d(SubCharacter* p) {
         p->spd_org = 1.5f * p->spd;
         switch (sh2jms.ctrl_unit) {
             case 0:
-                shCharacterAnimeSpeedAdd_(p, 2U, 0x200);
+                shCharacterAnimeSpeedAdd_(p, 2U, 512);
                 break;
             case 1:
                 shCharacterAnimeSpeedAdd_(p, 2U, (short) ((f32) ana_spd + (512.0f * sh2jms.lstick_p)));
@@ -450,7 +450,7 @@ static void lower_run2_2d(SubCharacter* p) {
     p->spd_org = p->spd;
     PlayerSetAttackWithRunIsOk();
     if (sh2jms.cannot_run == 0) {
-        player_flg_on(&sh2jms.lower_st_flg, 0x20000U);
+        player_flg_on(&sh2jms.lower_st_flg, 1 << JMS_ST_L_WALL_F);
     }
 }
 
@@ -471,12 +471,12 @@ static void lower_run3_2d(SubCharacter* p) {
             p->spd += 3.0f * dtf;
             p->spd = MIN(p->spd, 4.8f);
             if ((sh2jms.tired >= sh2jms.tired_max) && (sh2jms.l_anime_st_flg == 0)) {
-                player_flg_on(&sh2jms.lower_st_flg, 0x2000U);
-                player_flg_off(&sh2jms.lower_st_flg, 0x4000U);
+                player_flg_on(&sh2jms.lower_st_flg, 1 << JMS_ST_L_RUN2);
+                player_flg_off(&sh2jms.lower_st_flg, 1 << JMS_ST_L_RUN3);
             }
             break;
         case 1:
-            target_speed = 4.8f * (sh2jms.lstick_p);
+            target_speed = 4.8f * sh2jms.lstick_p;
 
             if (sh2jms.lower_prev == 4) {
                 p->spd       = 4.0f;
@@ -500,7 +500,7 @@ static void lower_run3_2d(SubCharacter* p) {
     p->spd_org = p->spd;
     PlayerSetAttackWithRunIsOk();
     if (sh2jms.cannot_run == 0) {
-        player_flg_on(&sh2jms.lower_st_flg, 0x20000U);
+        player_flg_on(&sh2jms.lower_st_flg, 1 << JMS_ST_L_WALL_F);
     }
 }
 
@@ -535,7 +535,7 @@ static void lower_lsrun_2d(SubCharacter* p) {
     p->spd_org = p->spd;
     PlayerSetAttackWithRunIsOk();
     if (sh2jms.cannot_run == 0) {
-        player_flg_on(&sh2jms.lower_st_flg, 0x20000U);
+        player_flg_on(&sh2jms.lower_st_flg, 1 << JMS_ST_L_WALL_F);
     }
 }
 
@@ -567,7 +567,7 @@ static void lower_rsrun_2d(SubCharacter* p) {
     p->spd_org = p->spd;
     PlayerSetAttackWithRunIsOk();
     if (sh2jms.cannot_run == 0) {
-        player_flg_on(&sh2jms.lower_st_flg, 0x20000U);
+        player_flg_on(&sh2jms.lower_st_flg, 1 << JMS_ST_L_WALL_F);
     }
 }
 
@@ -586,8 +586,8 @@ static void lower_guard_2d(SubCharacter* p) {
         p->spd_y          = 0.0f;
         p->spd            = 0.0f;
         p->spd_roty       = -PI;
-        player_flg_off(&sh2jms.lower_st_flg, 0x400000U);
-        player_flg_off(&sh2jms.lower_st_flg, 0x800000U);
+        player_flg_off(&sh2jms.lower_st_flg, 1 << JMS_ST_L_LSTEP);
+        player_flg_off(&sh2jms.lower_st_flg, 1 << JMS_ST_L_RSTEP);
         return;
     }
     if ((frame) < 8) {
@@ -597,16 +597,16 @@ static void lower_guard_2d(SubCharacter* p) {
     }
     if (sh2jms.anime_pause & 1) {
         sh2jms.no_damage = 0;
-        player_flg_on(&sh2jms.lower_st_flg, 1U);
-        player_flg_on(&sh2jms.lower_st_flg, 0x100000U);
-        player_flg_off(&sh2jms.l_anime_st_flg, 1U);
+        player_flg_on(&sh2jms.lower_st_flg, 1 << JMS_ST_L_STAND);
+        player_flg_on(&sh2jms.lower_st_flg, 1 << JMS_ST_L_JUMP);
+        player_flg_off(&sh2jms.l_anime_st_flg, 1 << JMS_ST_L_STAND);
     }
 }
 
 static void upper_guard_2d(void) {
     if (sh2jms.anime_pause & 2) {
-        player_flg_on(&sh2jms.upper_st_flg, 1U);
-        player_flg_off(&sh2jms.u_anime_st_flg, 1U);
+        player_flg_on(&sh2jms.upper_st_flg, 1 << JMS_ST_U_STAND);
+        player_flg_off(&sh2jms.u_anime_st_flg, 1 << JMS_ST_U_STAND);
     }
 }
 
@@ -690,7 +690,7 @@ static void lower_wall_f_2d(SubCharacter* p) {
     }
     p->spd_org = p->spd;
     if (sh2jms.anime_pause & 1) {
-        player_flg_on(&sh2jms.lower_st_flg, 1U);
+        player_flg_on(&sh2jms.lower_st_flg, 1 << JMS_ST_L_STAND);
     }
 }
 
@@ -1172,7 +1172,7 @@ void PlayerUpdateStatusUpper2D(SubCharacter* this) {
                 upper_st_set(JMS_ST_U_READYOFF, w);
                 upper_flg_set(JMS_ST_U_READYOFF, w);
                 player_flg_on(&w->u_anime_st_flg, 1 << JMS_ST_U_RELAX);
-                player_flg_off(&w->upper_st_flg, 0x4000);
+                player_flg_off(&w->upper_st_flg, 1 << JMS_ST_U_RUN3);
                 break;
             }
             break;
@@ -1247,7 +1247,7 @@ void PlayerUpdateStatusLower2nd2D(SubCharacter* this) {
             if ((lower_flg_on(1 << JMS_ST_L_RELEASE) != 0) && (w->lower_now != JMS_ST_L_RELEASE)) {
                 lower_st_set(JMS_ST_L_RELEASE, w);
                 lower_flg_set(JMS_ST_L_RELEASE, w);
-                player_flg_on(&w->l_anime_st_flg, 0x40);
+                player_flg_on(&w->l_anime_st_flg, 1 << JMS_ST_L_LROUND);
             }
             break;
         case JMS_ST_U_ATTACK:
@@ -1256,18 +1256,18 @@ void PlayerUpdateStatusLower2nd2D(SubCharacter* this) {
                     lower_st_set(JMS_ST_L_ATTACK, w);
                     lower_flg_set(JMS_ST_L_ATTACK, w);
                 }
-            } else if ((lower_flg_on(1 << JMS_ST_U_HOLD) != 0) && (w->lower_now != JMS_ST_L_HOLD)) {
+            } else if ((lower_flg_on(1 << JMS_ST_L_HOLD) != 0) && (w->lower_now != JMS_ST_L_HOLD)) {
                 lower_st_set(JMS_ST_L_HOLD, w);
                 lower_flg_set(JMS_ST_L_HOLD, w);
-                player_flg_off(&w->lower_st_flg, 0x1000);
-                player_flg_off(&w->lower_st_flg, 0x2000);
-                player_flg_off(&w->lower_st_flg, 0x4000);
-                player_flg_off(&w->lower_st_flg, 0x10000);
-                player_flg_off(&w->lower_st_flg, 0x8000);
-                player_flg_off(&w->lower_st_flg, 0x100);
-                player_flg_off(&w->lower_st_flg, 0x200);
-                player_flg_off(&w->lower_st_flg, 0x800);
-                player_flg_off(&w->lower_st_flg, 0x400);
+                player_flg_off(&w->lower_st_flg, 1 << JMS_ST_L_RUN1);
+                player_flg_off(&w->lower_st_flg, 1 << JMS_ST_L_RUN2);
+                player_flg_off(&w->lower_st_flg, 1 << JMS_ST_L_RUN3);
+                player_flg_off(&w->lower_st_flg, 1 << JMS_ST_L_RSRUN);
+                player_flg_off(&w->lower_st_flg, 1 << JMS_ST_L_LSRUN);
+                player_flg_off(&w->lower_st_flg, 1 << JMS_ST_L_BACK);
+                player_flg_off(&w->lower_st_flg, 1 << JMS_ST_L_WALK);
+                player_flg_off(&w->lower_st_flg, 1 << JMS_ST_L_RSWALK);
+                player_flg_off(&w->lower_st_flg, 1 << JMS_ST_L_LSWALK);
             }
             break;
         case JMS_ST_U_KICK:
