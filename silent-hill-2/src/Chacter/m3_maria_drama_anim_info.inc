@@ -1,0 +1,67 @@
+#include "Chacter/character.h"
+
+const static AnimeInfo d_mar_anim[] = {
+    {
+        /* .name  = */ 0,
+        /* .frame = */ 0,
+        /* .speed = */ 0,
+        /* .start = */ 0,
+        /* .end   = */ 0,
+        /* .loop  = */ 0,
+        /* .pad   = */ 0,
+    },
+    {
+        /* .name  = */ 41,
+        /* .frame = */ 10,
+        /* .speed = */ 2048,
+        /* .start = */ 0,
+        /* .end   = */ 9,
+        /* .loop  = */ 1,
+        /* .pad   = */ 0,
+    },
+    {
+        /* .name  = */ 42,
+        /* .frame = */ 261,
+        /* .speed = */ 2048,
+        /* .start = */ 0,
+        /* .end   = */ 260,
+        /* .loop  = */ 0,
+        /* .pad   = */ 0,
+    },
+    {
+        /* .name  = */ 43,
+        /* .frame = */ 311,
+        /* .speed = */ 2048,
+        /* .start = */ 0,
+        /* .end   = */ 310,
+        /* .loop  = */ 0,
+        /* .pad   = */ 0,
+    },
+    {
+        /* .name  = */ 44,
+        /* .frame = */ 320,
+        /* .speed = */ 2048,
+        /* .start = */ 0,
+        /* .end   = */ 319,
+        /* .loop  = */ 0,
+        /* .pad   = */ 0,
+    },
+    {
+        /* .name  = */ 45,
+        /* .frame = */ 191,
+        /* .speed = */ 2048,
+        /* .start = */ 0,
+        /* .end   = */ 190,
+        /* .loop  = */ 0,
+        /* .pad   = */ 0,
+    },
+    {
+        /* .name  = */ 45,
+        /* .frame = */ 186,
+        /* .speed = */ 2048,
+        /* .start = */ 0,
+        /* .end   = */ 185,
+        /* .loop  = */ 0,
+        /* .pad   = */ 0,
+    }
+};

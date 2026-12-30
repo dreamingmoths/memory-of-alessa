@@ -63,7 +63,7 @@ static void Init_Vu0TrMan(void* pk) {
 
 #line 155
 static void Vu0Kick(void* tag) {
-    BLOCK_WHILE(*D0_CHCR & VIF0_STAT_VSS_M);
+    BLOCK_WHILE(*D0_CHCR & D_CHCR_STR_M);
     
     *D0_TADR = (int) MAIN_RAM_POINTER(tag);
     *D0_QWC = D_QWC_QWC_O;
@@ -172,7 +172,7 @@ static int Kick_Vu0TransCalcPacket(void) {
 
 
     
-    BLOCK_WHILE(*D0_CHCR & VIF0_STAT_VSS_M);
+    BLOCK_WHILE(*D0_CHCR & D_CHCR_STR_M);
 
     BLOCK_WHILE(*VIF0_STAT & (VIF0_STAT_VPS_M | VIF0_STAT_FQC_M));
     
@@ -188,7 +188,7 @@ static int Kick_Vu0TransCalcPacket(void) {
 
     
     
-    BLOCK_WHILE(*D9_CHCR & VIF0_STAT_VSS_M);
+    BLOCK_WHILE(*D9_CHCR & D_CHCR_STR_M);
     *D0_CHCR = (1 << D_CHCR_STR_O) | (1 << D_CHCR_TTE_O) | (1 << D_CHCR_MOD_O) | (1 << D_CHCR_DIR_O);
     
     
@@ -296,7 +296,7 @@ static void TrimSet_Packet_SprtoMemBuff(void) {
             
             
             do {
-            } while (*D8_CHCR & VIF0_STAT_VSS_M);
+            } while (*D8_CHCR & D_CHCR_STR_M);
 
             *D8_SADR = (int) top2 & 0x7FFF;
             *D8_QWC = 9;
@@ -347,18 +347,18 @@ static void Transfer_Vu0toSpr(void) {
 
     
     
-    BLOCK_WHILE(*D0_CHCR & VIF0_STAT_VSS_M);
+    BLOCK_WHILE(*D0_CHCR & D_CHCR_STR_M);
     
     BLOCK_WHILE(*VIF0_STAT & (VIF0_STAT_FQC_M | VIF0_STAT_VPS_M));
     
     
     
     
-    BLOCK_WHILE(*D9_CHCR & VIF0_STAT_VSS_M);
+    BLOCK_WHILE(*D9_CHCR & D_CHCR_STR_M);
     
     *D9_SADR = work_sadr;
-    *D9_MADR = 0x11004920;
-    *D9_QWC = 0x6E;
+    *D9_MADR = (u_long) VU0_MEM + 0x920;
+    *D9_QWC = 110;
     
     *D9_CHCR = D_CHCR_STR_M | D_CHCR_DIR_M;
 
@@ -407,24 +407,24 @@ static int Change_Vu0CalcMode(void) {
             
             
             
-            pK->ui32[3] = SCE_VIF1_SET_MSCAL(6, 0);
+            pK->ui32[3] = SCE_VIF0_SET_MSCAL(6, 0);
             Vu0ModeBuffer = 8;
             break;
         case 9:
-            pK->ui32[3] = SCE_VIF1_SET_MSCAL(8, 0);
+            pK->ui32[3] = SCE_VIF0_SET_MSCAL(8, 0);
             Vu0ModeBuffer = 9;
             break;
         default:
         case 0:
             
-            pK->ui32[3] = SCE_VIF1_SET_MSCAL(2, 0);
+            pK->ui32[3] = SCE_VIF0_SET_MSCAL(2, 0);
             Vu0ModeBuffer = 0;
             break;
     }
     
     
     
-    BLOCK_WHILE(*D0_CHCR & VIF0_STAT_VSS_M);
+    BLOCK_WHILE(*D0_CHCR & D_CHCR_STR_M);
     
     BLOCK_WHILE(*VIF0_STAT & (VIF0_STAT_FQC_M | VIF0_STAT_VPS_M));
     
@@ -531,14 +531,14 @@ static void Exec_Calc_Sort(void* pTexMAN) {
     vu0tospr_page ^= 1;
     
     
-    BLOCK_WHILE(*D9_CHCR & VIF0_STAT_VSS_M);
+    BLOCK_WHILE(*D9_CHCR & D_CHCR_STR_M);
     
     TrimSet_Packet_SprtoMemBuff();
     
     
     
     
-    BLOCK_WHILE(*D8_CHCR & VIF0_STAT_VSS_M);
+    BLOCK_WHILE(*D8_CHCR & D_CHCR_STR_M);
 }
 
 #line 1005

@@ -18,65 +18,65 @@ static float _suppress_coff_0 = 0.28f; // size: 0x4, address: 0x37B8F8
 static float _suppress_coff_1 = 0.05f; // size: 0x4, address: 0x37B900
 static float _suppress_coff_xy = 0.4f; // size: 0x4, address: 0x37B908
 
-static sceVu0FMATRIX _square_00_vertex_0x0037B910 = { // size: 0x40, address: 0x37B910
+static sceVu0FMATRIX _square_00_vertex = { // size: 0x40, address: 0x37B910
     { -200.0f, -200.0f, 0.0f, 1.0f },
     { -200.0f,  200.0f, 0.0f, 1.0f },
     {  200.0f, -200.0f, 0.0f, 1.0f },
     {  200.0f,  200.0f, 0.0f, 1.0f }
 };
 
-static sceVu0FMATRIX _square_00_normal_0x0037B950 = { // size: 0x40, address: 0x37B950
+static sceVu0FMATRIX _square_00_normal = { // size: 0x40, address: 0x37B950
     { 0.0f, 0.0f, -1.0f, 1.0f },
     { 0.0f, 0.0f, -1.0f, 1.0f },
     { 0.0f, 0.0f, -1.0f, 1.0f },
     { 0.0f, 0.0f, -1.0f, 1.0f }
 };
 
-static sceVu0FMATRIX _square_00_stq_0x0037B990 = { // size: 0x40, address: 0x37B990
+static sceVu0FMATRIX _square_00_stq = { // size: 0x40, address: 0x37B990
     { 0.5f,        0.5f,        1.0f, 0.0f },
     { 0.5f,        0.74804688f, 1.0f, 0.0f },
     { 0.74804688f, 0.5f,        1.0f, 0.0f },
     { 0.74804688f, 0.74804688f, 1.0f, 0.0f }
 };
 
-static sceVu0FMATRIX _square_01_stq_0x0037B9D0 = { // size: 0x40, address: 0x37B9D0
+static sceVu0FMATRIX _square_01_stq = { // size: 0x40, address: 0x37B9D0
     { 0.75f,       0.5f,        1.0f, 0.0f },
     { 0.75f,       0.74804688f, 1.0f, 0.0f },
     { 0.99804688f, 0.5f,        1.0f, 0.0f },
     { 0.99804688f, 0.74804688f, 1.0f, 0.0f }
 };
 
-static sceVu0FMATRIX _square_10_stq_0x0037BA10 = { // size: 0x40, address: 0x37BA10
+static sceVu0FMATRIX _square_10_stq = { // size: 0x40, address: 0x37BA10
     { 0.5f,        0.75f,       1.0f, 0.0f },
     { 0.5f,        0.99804688f, 1.0f, 0.0f },
     { 0.74804688f, 0.75f,       1.0f, 0.0f },
     { 0.74804688f, 0.99804688f, 1.0f, 0.0f }
 };
 
-static sceVu0FMATRIX _square_11_stq_0x0037BA50 = { // size: 0x40, address: 0x37BA50
+static sceVu0FMATRIX _square_11_stq = { // size: 0x40, address: 0x37BA50
     { 0.75f,       0.75f,       1.0f, 0.0f },
     { 0.75f,       0.99804688f, 1.0f, 0.0f },
     { 0.99804688f, 0.75f,       1.0f, 0.0f },
     { 0.99804688f, 0.99804688f, 1.0f, 0.0f }
 };
 
-static float (* _square_0x_stq_list_0x0037BA90[4])[4] = { // size: 0x10, address: 0x37BA90
-    _square_00_stq_0x0037B990,
-    _square_01_stq_0x0037B9D0,
-    _square_10_stq_0x0037BA10,
-    _square_11_stq_0x0037BA50
+static float (* _square_0x_stq_list[4])[4] = { // size: 0x10, address: 0x37BA90
+    _square_00_stq,
+    _square_01_stq,
+    _square_10_stq,
+    _square_11_stq
 };
 
-static Vertex_Infomeation_List _vertex_info_list_0x0037BAA0[1] = { // size: 0x10, address: 0x37BAA0
-    { _square_00_vertex_0x0037B910, _square_00_normal_0x0037B950, 4, 4 }
+static Vertex_Infomeation_List _vertex_info_list[1] = { // size: 0x10, address: 0x37BAA0
+    { _square_00_vertex, _square_00_normal, 4, 4 }
 };
 
-static float _rgba_start_list_0x0037BAB0[1] = { 0.0f }; // size: 0x4, address: 0x37BAB0
-static float _rgba_end_list_0x0037BAB8[1] = { 120.0f }; // size: 0x4, address: 0x37BAB8
-static float _scale_start_list_0x0037BAC0[1] = { 0.1f }; // size: 0x4, address: 0x37BAC0
-static float _scale_end_list_0x0037BAC8[1] = { 1.0f }; // size: 0x4, address: 0x37BAC8
+static float _rgba_start_list[1] = { 0.0f }; // size: 0x4, address: 0x37BAB0
+static float _rgba_end_list[1] = { 120.0f }; // size: 0x4, address: 0x37BAB8
+static float _scale_start_list[1] = { 0.1f }; // size: 0x4, address: 0x37BAC0
+static float _scale_end_list[1] = { 1.0f }; // size: 0x4, address: 0x37BAC8
 
-static Motion_Table_Infomeation _motion_info_0x0037BAD0[3] = { // size: 0x24, address: 0x37BAD0
+static Motion_Table_Infomeation _motion_info[3] = { // size: 0x24, address: 0x37BAD0
     { 0.0f, 0.0f,  0.0f },
     { 3.0f, 0.7f,  1.0f },
     { 5.0f, 0.5f, -1.0f }
@@ -156,10 +156,10 @@ static u_int Object_Motion_00(HH_Object_Blood_04* pThis, ImpactQueue_Element* pE
 
 
 
-    Rgba_s = _rgba_start_list_0x0037BAB0[0];
-    Rgba_e = _rgba_end_list_0x0037BAB8[0];
-    Scale_s = _scale_start_list_0x0037BAC0[0];
-    Scale_e = _scale_end_list_0x0037BAC8[0];
+    Rgba_s = _rgba_start_list[0];
+    Rgba_e = _rgba_end_list[0];
+    Scale_s = _scale_start_list[0];
+    Scale_e = _scale_end_list[0];
     
     local_time_start = 0.0f;
     
@@ -170,7 +170,7 @@ static u_int Object_Motion_00(HH_Object_Blood_04* pThis, ImpactQueue_Element* pE
     local_rgba_start = 0.0f;
     
     
-    pMotion_Info = _motion_info_0x0037BAD0;
+    pMotion_Info = _motion_info;
     
     current_step = kind = pThis->Motion_Step;
     motion_num = 2;
@@ -233,9 +233,9 @@ static u_int Object_Motion_00(HH_Object_Blood_04* pThis, ImpactQueue_Element* pE
 u_int Object_Draw(HH_Object_Blood_04* pThis, ImpactQueue_Element* pElement, float* Current_Position) {
     u_int result = 0;
     sceVif1Packet* pPk = HH_Vif1Packet_Current_Get();
-    Vertex_Infomeation_List* pInfo = _vertex_info_list_0x0037BAA0;
+    Vertex_Infomeation_List* pInfo = _vertex_info_list;
     float (* pVertex)[4] = pInfo->pVertex_List;
-    float (* pStq)[4] = pStq = _square_0x_stq_list_0x0037BA90[pThis->Vertex_Kind];
+    float (* pStq)[4] = pStq = _square_0x_stq_list[pThis->Vertex_Kind];
     sceVu0FMATRIX lwm; sceVu0FMATRIX lsm; sceVu0FMATRIX clip_mat;    
     sceVu0IVECTOR xyzf;
     sceVu0IVECTOR rgba; 

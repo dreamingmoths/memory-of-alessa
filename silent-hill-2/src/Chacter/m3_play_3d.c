@@ -80,8 +80,14 @@ static void lower_rround_3d_nata(SubCharacter* p, float* spd);
 /* static */ void PlayerUpdateStatusLower2nd3D(SubCharacter* this);
 /* static */ void PlayerCheckAttack3D(SubCharacter* this);
 
-extern float dtf_0x003C8488;
-extern int dt_0x003C8490;
+static float lstickY_tmp_1122 = 0.0f;
+static float lstickY_tmp_1215 = 0.0f;
+static float lstickY_tmp_1481 = 0.0f;
+static float lstickY_tmp_1562 = 0.0f;
+static float lstickY_tmp_1659 = 0.0f;
+
+static float dtf = 0.0f;
+static int dt    = 0.0f;
 
 static int PlayerCheckLturn180(void) {
     PAD_INFO* pad = &sh2jms.pad[0]; // r2
@@ -333,7 +339,7 @@ INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_3d", lower_rturn180_3d);
         return;
     }
     if (frame < 10) {
-        p->spd_org = p->spd = sh2jms.shock * dtf_0x003C8488;
+        p->spd_org = p->spd = sh2jms.shock * dtf;
     } else {        
         p->spd_org = p->spd = 0.0f;
     }
@@ -446,7 +452,7 @@ INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_3d", lower_release_3d);
                 break;
         }
         
-        p->spd += (5.0f * dtf_0x003C8488);
+        p->spd += (5.0f * dtf);
         p->spd = (p->spd > 1.2f) ? 1.2f : p->spd;
     }
     p->spd_org = p->spd;
@@ -469,8 +475,8 @@ INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_3d", lower_release_3d);
 }
 
 /* static */ void PlayerUpdateStatus3D(SubCharacter* this) {
-    dt_0x003C8490 = shGetDF();
-    dtf_0x003C8488 = shGetDT();
+    dt = shGetDF();
+    dtf = shGetDT();
     
     PlayerSetDT();
     
@@ -1004,7 +1010,7 @@ void PlayerUpdateStatusLower3D(SubCharacter* this) {
         return;
     }
     if (shPadPress(0, key_config.ready) == 0) {
-        w->non_input += dtf_0x003C8488;
+        w->non_input += dtf;
     }
     if (!(w->non_input < 10.0f) && (PlayerSearchVIewButtonCheck() == 0)) {
         if (w->enemy_around) {

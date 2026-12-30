@@ -260,7 +260,7 @@ static void SetFlameRotParam(u_char kind /* r2 */, float* rot /* r2 */) {
     }
 }
 
-static const char ZERO_STR[] = "0";
+const static char ZERO_STR[] = "0";
 // @hack: rodata is out of order? 0x00398550 has the string "0", and the file/line strings follow it.
 // it's usually the opposite order?
 // i'm guessing it's something with ASSERT(0) / the fact that their ASSERT seems to expand macros...

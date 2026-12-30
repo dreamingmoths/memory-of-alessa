@@ -69,7 +69,7 @@ u_int HH_Class_Plural_Phenomenon_01(void* pBlock, ImpactQueue_Element* pElement)
                         
                         if (hit_result.hobj.wall.pd == NULL) break;
                         
-                        if (hit_result.hobj.wall.pd->material != Sh2Material_6) {
+                        if (hit_result.hobj.wall.pd->material != Sh2Material_Water) {
                             check0 = 0;
                         }
 
@@ -161,7 +161,7 @@ u_int HH_Class_Plural_Phenomenon_01(void* pBlock, ImpactQueue_Element* pElement)
                                 
                                 if (hit_result.hobj.wall.pd == NULL) break;
                                 
-                                if (hit_result.hobj.wall.pd->material != Sh2Material_6) {
+                                if (hit_result.hobj.wall.pd->material != Sh2Material_Water) {
                                     check0_1 = 0;
                                 }
                             }

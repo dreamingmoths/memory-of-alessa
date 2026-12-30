@@ -6,6 +6,7 @@
 
 #include "sce/libgraph.h"
 #include "gs.h"
+#include "candles.h"
 
 #include "Event/item.h"
 #include "Event/event.h"
@@ -40,7 +41,7 @@ static struct /* @anon8 */ {
     float command_move; // offset 0xC, size 0x4
     short gosa; // offset 0x10, size 0x2
     short cur_max; // offset 0x12, size 0x2
-    u_char command_volume; // offset 0x14, size 0x1
+    u_char command_volume; // offset 0x14, cpsize 0x1
     u_char command_light; // offset 0x15, size 0x1
     u_char prs_btn; // offset 0x16, size 0x1
     u_char prs_btn2; // offset 0x17, size 0x1
@@ -84,8 +85,8 @@ static struct /* @anon8 */ {
 } t; // size: 0x2A0, address: 0x116E3D0
 
 extern u_short msg_buffer[32768]; // size: 0x10000, address: 0x11B7040
-extern int lcolor;
-
+UNMIGRATED(/* static */ int lcolor);
+UNMIGRATED(/* static */ int scolor);
 
 #define ITEM_SELECT_COUNT 75
 
@@ -2142,7 +2143,31 @@ void item_allay(void) {
 
 }
 
-INCLUDE_ASM("asm/nonmatchings/Item/otn_itemmain", sprite);
+CANDLE(sprite, CANDLE_TYPE_GPR, *);
+
+#line 2443
+void sprite(void) {
+    int i, j, k, rgb;
+    for (i = -1; i < 2; i += 2) for (j = 0; j < 3; j++) for (k = 0; k < 6; k++) {
+        rgb = scolor - k * (scolor / 6.0f);
+        spkOpenDGiftag(SCE_GIF_SET_TAG(0, SCE_GS_TRUE, SCE_GS_FALSE, 0, SCE_GIF_PACKED, 1), SCE_GIF_PACKED_AD, -65534, 0);
+        spkAddressData(SCE_GS_SET_TEST(SCE_GS_FALSE, SCE_GS_ALPHA_NEVER, 0, SCE_GS_AFAIL_KEEP, SCE_GS_FALSE, 0, SCE_GS_TRUE, SCE_GS_ZALWAYS), SCE_GS_TEST_1);
+        spkCloseOpenDGiftag(SCE_GIF_SET_TAG(0, SCE_GS_TRUE, SCE_GS_FALSE, 0, SCE_GIF_REGLIST, 6), GIF_REGLIST(SCE_GS_PRIM, SCE_GS_RGBAQ, SCE_GS_XYZF2, SCE_GS_XYZF2, SCE_GS_XYZF2, SCE_GS_XYZF2));
+        (*spack.pos++) = SCE_GS_PRIM_SPRITE;
+        if ((t.step == 5 && i == -1 && j == 1) || (t.step == 6 && i == -1 && j == 2) || (t.step == 7 && i == -1 && j == 2) ||
+            (t.step == 2 && i ==  1 && j == 0) || (t.step == 4 && i ==  1 && j == 1) || (t.step == 3 && i ==  1 && j == 2)) {
+            if (t.sprite_time < 1.0f) (*spack.pos++) = SCE_GS_SET_RGBAQ(t.sprite_time * (rgb * 4), rgb + t.sprite_time * (rgb * 3), rgb * 3 + rgb * t.sprite_time, 32, 0);
+            else (*spack.pos++) = SCE_GS_SET_RGBAQ((2.0f - t.sprite_time) * (rgb * 4), rgb + (2.0f - t.sprite_time) * (rgb * 3), rgb * 3 + rgb * (2.0f - t.sprite_time), 32, 0);
+        } 
+
+        else (*spack.pos++) = SCE_GS_SET_RGBAQ(0, rgb, rgb * 3, 32, 0);
+        (*spack.pos++) = SCE_GS_SET_XYZF(zs((float) (j * 160 - 230) + (float) ((k * k) / 10)), zs(i * 189 + k), zs(0), 255);
+        (*spack.pos++) = SCE_GS_SET_XYZF(zs((float) (j * 160 - 90 - (float) ((k * k) / 10))), zs(i * 189 + k + 1), zs(0), 255);
+        (*spack.pos++) = SCE_GS_SET_XYZF(zs((float) (j * 160 - 230) + (float) ((k * k) / 10)), zs(i * 189 - k), zs(0), 255);
+        (*spack.pos++) = SCE_GS_SET_XYZF(zs((float) (j * 160 - 90 - (float) ((k * k) / 10))), zs(i * 189 - k - 1), zs(0), 255);
+        spkCloseGiftag();
+    }
+}
 
 void look_command(int gosa) {
     int k;

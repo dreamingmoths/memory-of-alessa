@@ -27,7 +27,7 @@ segments:
     bss_size: 0x1b3a080
     subsegments:
       # ------------------------------------------    text   ------------------------------------------- #
-      - { start: 0x00000700,    type: asm,        name: crt0                                             }
+      - { start: 0x00000700,    type: asmtu,      name: crt0                                             }
       - { start: 0x000007c0,    type: c,          name: Chacter/anime                                    }
       - { start: 0x00003580,    type: c,          name: Chacter/bg_obj_stay                              }
       - { start: 0x00003670,    type: c,          name: Chacter/item_screen_obj                          }
@@ -60,7 +60,7 @@ segments:
       - { start: 0x00025fc0,    type: c,          name: Chacter_Draw/clani                               }
       - { start: 0x00026760,    type: c,          name: Chacter_Draw/light_n                             }
       - { start: 0x00027f80,    type: c,          name: Chacter_Draw/model3_cluster_n                    }
-      - { start: 0x00028730,    type: asm,        name: Chacter_Draw/model3_equip_n                      }
+      - { start: 0x00028730,    type: c,          name: Chacter_Draw/model3_equip_n                      }
       - { start: 0x000287e0,    type: c,          name: Chacter_Draw/model3_n                            }
       - { start: 0x00029000,    type: c,          name: Chacter_Draw/model3_sub_n                        }
       - { start: 0x000295f0,    type: c,          name: Chacter_Draw/model3_vu0_n                        }
@@ -69,11 +69,11 @@ segments:
       - { start: 0x0002e540,    type: c,          name: Chacter_Draw/model_n                             }
       - { start: 0x0002e580,    type: c,          name: Chacter_Draw/sh2gfw_CharacterOT                  }
       - { start: 0x0002e8d0,    type: c,          name: Chacter_Draw/sh2gfw_Draw_Character               }
-      - { start: 0x0002f7a0,    type: asm,        name: Chacter_Draw/sh2gfw_md_spclmapping               }
+      - { start: 0x0002f7a0,    type: c,          name: Chacter_Draw/sh2gfw_md_spclmapping               }
       - { start: 0x0002fad0,    type: c,          name: Chacter_Draw/sh2gfw_model_light                  }
       - { start: 0x00031c10,    type: c,          name: Chacter_Draw/sh_kt_vu0                           }
       - { start: 0x00031c90,    type: c,          name: Collision/cl_calc                                }
-      - { start: 0x00031ce0,    type: asm,        name: Collision/cl_calc2                               }
+      - { start: 0x00031ce0,    type: c,          name: Collision/cl_calc2                               }
       - { start: 0x000327b0,    type: c,          name: Collision/cl_main                                }
       - { start: 0x0003ae80,    type: c,          name: Collision/kari_atari_allinit                     }
       - { start: 0x0003aed0,    type: c,          name: DBG/sh2gfw_SyncDBG                               }
@@ -97,8 +97,8 @@ segments:
       - { start: auto,          type: c,          name: Exec_Env/exec_env                                }
       - { start: auto,          type: c,          name: Exec_Env/local_env                               }
       - { start: 0x00068ed0,    type: c,          name: Fog/fog                                          }
-      - { start: 0x0006cfa0,    type: asm,        name: Fog/fogdata                                      }
-      - { start: 0x0006ee60,    type: asm,        name: Fog/sh2gfw_fogtest_main                          }
+      - { start: 0x0006cfa0,    type: c,          name: Fog/fogdata                                      }
+      - { start: 0x0006ee60,    type: c,          name: Fog/sh2gfw_fogtest_main                          }
       - { start: 0x0006f070,    type: c,          name: SH2_common/sh_vu0                                }
       - { start: 0x0006fc40,    type: c,          name: Fog/spack                                        }
       - { start: 0x00071920,    type: c,          name: Font/dic                                         }
@@ -108,19 +108,19 @@ segments:
       - { start: 0x000748b0,    type: c,          name: GFW/gfw_test/sh2gfw_shcamtest                    }
       - { start: 0x00074ac0,    type: c,          name: GFW/gfw_test/sh2gfw_util                         }
       - { start: 0x000758d0,    type: c,          name: GFW/sh2_get_drawenv                              }
-      - { start: 0x00075eb0,    type: asm,        name: GFW/sh2_set_drawenv                              }
-      - { start: 0x00076690,    type: asm,        name: GFW/sh2_shadow_filters                           }
+      - { start: 0x00075eb0,    type: c,          name: GFW/sh2_set_drawenv                              }
+      - { start: 0x00076690,    type: c,          name: GFW/sh2_shadow_filters                           }
       - { start: 0x000771c0,    type: c,          name: GFW/sh2_shadow_main                              }
       - { start: 0x000773e0,    type: c,          name: GFW/sh2gfw_2d_filters                            }
       - { start: 0x0007bde0,    type: c,          name: GFW/sh2gfw_GSCTL_man                             }
       - { start: 0x0007bfa0,    type: c,          name: GFW/sh2gfw_Init_ModelDrawData                    }
       - { start: 0x0007d9a0,    type: c,          name: GFW/sh2gfw_LightSet                              }
       - { start: 0x0007eb80,    type: c,          name: GFW/sh2gfw_Texpacket                             }
-      - { start: 0x0007ff40,    type: asm,        name: GFW/sh2gfw_Vertexpacket                          }
+      - { start: 0x0007ff40,    type: c,          name: GFW/sh2gfw_Vertexpacket                          }
       - { start: 0x00080830,    type: c,          name: GFW/sh2gfw_alltexman                             }
       - { start: 0x00080840,    type: c,          name: GFW/sh2gfw_packetVU                              }
-      - { start: 0x00080df0,    type: asm,        name: GFW/sh2gfw_parse_and_packet                      }
-      - { start: 0x00082650,    type: asm,        name: GFW/sh2gfw_read_process                          }
+      - { start: 0x00080df0,    type: c,          name: GFW/sh2gfw_parse_and_packet                      }
+      - { start: 0x00082650,    type: c,          name: GFW/sh2gfw_read_process                          }
       - { start: 0x00082f60,    type: c,          name: GFW/sh2gfw_viewclip                              }
       - { start: 0x000848f0,    type: c,          name: Heap/sh2_ch_malloc                               }
       - { start: 0x00084b50,    type: c,          name: Heap/utilheap                                    }
@@ -146,7 +146,7 @@ segments:
       - { start: 0x000913c0,    type: c,          name: sound/sd0712/ee/sd_call                          }
       - { start: 0x00092560,    type: c,          name: sound/sh_sound                                   }
       - { start: 0x000955b0,    type: c,          name: taskman/shtskman                                 }
-      - { start: 0x00095930,    type: asm,        name: view/vb_main                                     }
+      - { start: 0x00095930,    type: c,          name: view/vb_main                                     }
       - { start: 0x000960e0,    type: c,          name: view/vc_main                                     }
       - { start: 0x0009e490,    type: c,          name: view/vc_util                                     }
       - { start: 0x0009ed40,    type: c,          name: view/vw_calc                                     }
@@ -156,16 +156,16 @@ segments:
       - { start: 0x000a0280,    type: c,          name: sh2gfw_drawloop_main                             }
       - { start: 0x000a1020,    type: c,          name: sh2shd/sh2shd_outdoor                            }
       - { start: 0x000a2350,    type: c,          name: sh2shd/sh2shd_shadow_model                       }
-      - { start: 0x000a66c0,    type: asm,        name: sh2shd/sh2shd_shadow_vu1_packet                  }
+      - { start: 0x000a66c0,    type: c,          name: sh2shd/sh2shd_shadow_vu1_packet                  }
       - { start: 0x000a6d00,    type: c,          name: sh2shd/sh2shd_stencil_shadow_main                }
-      - { start: 0x000a6ed0,    type: asm,        name: sh2shd/sh2shd_structs                            }
+      - { start: 0x000a6ed0,    type: c,          name: sh2shd/sh2shd_structs                            }
       - { start: 0x000a6ef0,    type: c,          name: view/vc_calc                                     }
       - { start: 0x000a7580,    type: c,          name: Event/event                                      }
       - { start: 0x000ac650,    type: c,          name: Event/event_sub                                  }
       - { start: 0x000adf60,    type: c,          name: Event/item                                       }
       - { start: 0x000aea60,    type: c,          name: Event/picture                                    }
       - { start: 0x000af7a0,    type: c,          name: Event/stg_name                                   }
-      - { start: 0x000b1450,    type: asm,        name: Event/vu0_func                                   }
+      - { start: 0x000b1450,    type: c,          name: Event/vu0_func                                   }
       - { start: 0x000b1480,    type: c,          name: Event/demoview                                   }
       - { start: 0x000b3e30,    type: c,          name: Font/font                                        }
       - { start: 0x000bab70,    type: c,          name: Multi_thr/filesys/filecmd                        }
@@ -188,7 +188,7 @@ segments:
       - { start: 0x000c71a0,    type: c,          name: DBG/verbose                                      }
       - { start: 0x000c7290,    type: c,          name: Event/chizu                                      }
       - { start: 0x000cb1f0,    type: c,          name: Event/chara_admin                                }
-      - { start: 0x000cd7b0,    type: asm,        name: Fog/spkTexMan                                    }
+      - { start: 0x000cd7b0,    type: c,          name: Fog/spkTexMan                                    }
       - { start: 0x000cda60,    type: c,          name: Font/fj_man                                      }
       - { start: 0x000cdf30,    type: c,          name: DBG/dbkernel                                     }
       - { start: 0x000ce0b0,    type: c,          name: DBG/dbflag                                       }
@@ -517,7 +517,7 @@ segments:
       - { start: 0x00172ab0,    type: c,          name: LoadBg/loadbg_kg2                                }
       - { start: 0x00172eb0,    type: c,          name: LoadBg/loadbg_map                                }
       - { start: 0x001736f0,    type: c,          name: LoadBg/loadbg_mem                                }
-      - { start: 0x001753a0,    type: asm,        name: Fog/fog_blow                                     }
+      - { start: 0x001753a0,    type: c,          name: Fog/fog_blow                                     }
       - { start: 0x00175fa0,    type: c,          name: Chacter/chara_bound                              }
       - { start: 0x00176030,    type: c,          name: Chacter/charaboundtbl                            }
       - { start: 0x00176040,    type: c,          name: Effect2/hh_class_water_03                        }
@@ -549,7 +549,7 @@ segments:
       - { start: 0x0018c9f0,    type: c,          name: movie/pss_strfile                                }
       - { start: 0x0018cb80,    type: c,          name: movie/pss_vibuf                                  }
       - { start: 0x0018dc60,    type: c,          name: movie/pss_videodec                               }
-      - { start: 0x0018e590,    type: asm,        name: movie/pss_vobuf                                  }
+      - { start: 0x0018e590,    type: c,          name: movie/pss_vobuf                                  }
       - { start: 0x0018e7b0,    type: c,          name: Chacter_Draw/sh2_JmsSpot_Man                     }
       - { start: 0x0018f7c0,    type: c,          name: LoadBg/loadbg_event                              }
       - { start: 0x0018fe00,    type: c,          name: LoadBg/loadbg_chara                              }
@@ -611,7 +611,7 @@ segments:
       - { start: 0x001a9ef8,    type: data,       name: Chacter_Draw/sh2gfw_model_light                  }
       - { start: 0x001a9f80,    type: .data,      name: Collision/cl_main                                }
       - { start: 0x001aa0b8,    type: .data,      name: Effect/ef_broken_glass                           }
-      - { start: 0x001aa0c0,    type: data,       name: Effect/ef_common                                 }
+      - { start: 0x001aa0c0,    type: .data,      name: Effect/ef_common                                 }
       - { start: 0x001aa160,    type: .data,      name: Enemy/en_bos                                     }
       - { start: 0x001aa230,    type: .data,      name: Enemy/en_common                                  }
       - { start: 0x001aa3e0,    type: .data,      name: Enemy/en_edb                                     }
@@ -625,20 +625,20 @@ segments:
       - { start: 0x001ab998,    type: .data,      name: Enemy/en_tyu                                     }
       - { start: 0x001abac0,    type: .data,      name: Exec_Env/exec_env                                }
       - { start: 0x001abae0,    type: .data,      name: Exec_Env/local_env                               }
-      - { start: 0x001abb00,    type: data,       name: Fog/fog                                          }
-      - { start: 0x001abc30,    type: data,       name: Fog/fogdata                                      }
-      - { start: 0x001abc68,    type: data,       name: SH2_common/sh_vu0                                }
+      - { start: 0x001abb00,    type: .data,      name: Fog/fog                                          }
+      - { start: 0x001abc30,    type: .data,      name: Fog/fogdata                                      }
+      - { start: 0x001abc68,    type: .data,      name: SH2_common/sh_vu0                                }
       - { start: 0x001abc70,    type: data,       name: Font/dic                                         }
       - { start: 0x001abcc0,    type: .data,      name: GFW/gfw_test/kari_probe_draw                     }
       - { start: 0x001abd10,    type: .data,      name: GFW/sh2_get_drawenv                              }
       - { start: 0x001abd50,    type: data,       name: GFW/sh2_set_drawenv                              }
       - { start: 0x001abd60,    type: .data,      name: GFW/sh2gfw_2d_filters                            }
-      - { start: 0x001abe10,    type: data,       name: GFW/sh2gfw_LightSet                              }
+      - { start: 0x001abe10,    type: .data,      name: GFW/sh2gfw_LightSet                              }
       - { start: 0x001abe40,    type: data,       name: GFW/sh2gfw_Texpacket                             }
       - { start: 0x001abe50,    type: data,       name: GFW/sh2gfw_globaldef                             }
       - { start: 0x001ae290,    type: .data,      name: GFW/sh2gfw_packetVU                              }
       - { start: 0x001ae720,    type: data,       name: GFW/sh2gfw_parse_and_packet                      }
-      - { start: 0x001ae780,    type: data,       name: GFW/sh2gfw_viewclip                              }
+      - { start: 0x001ae780,    type: .data,      name: GFW/sh2gfw_viewclip                              }
       - { start: 0x001ae7c0,    type: .data,      name: Lens/kari_lf_draw                                }
       - { start: 0x001aea10,    type: data,       name: data_0x1aea10                                    }
       - { start: 0x001b6ac0,    type: .data,      name: Lens/lens_flare                                  }
@@ -663,7 +663,6 @@ segments:
       - { start: 0x001ba780,    type: .data,      name: Event/demoview                                   }
       - { start: 0x001bb3d8,    type: data,       name: data_0x1bb3d8                                    }
       - { start: 0x001bb580,    type: .data,      name: Font/font                                        }
-      - { start: 0x001bb5c0,    type: data,       name: data_0x1bb5c0                                    }
       - { start: 0x001bb648,    type: data,       name: sdk/lib_002BAF48                                 }
       - { start: 0x0023b920,    type: .data,      name: Multi_thr/filesys/filecmd                        }
       - { start: 0x0023bab8,    type: .data,      name: Multi_thr/filesys/filepath                       }
@@ -770,14 +769,14 @@ segments:
       - { start: 0x00262110,    type: .data,      name: sound/shd_vs_sp                                  }
       - { start: 0x00262210,    type: .data,      name: GFW/sh2_DrawEnvData                              }
       - { start: 0x0026DE50,    type: data,       name: LoadBg/loadbg_common                             }
-      - { start: 0x0026DF10,    type: .data,      name: Multi_thr/scf/sh2_scf                            }
-      - { start: 0x0026DF20,    type: data,       name: Effect2/hh_class_blood_00                        }
-      - { start: 0x0026e560,    type: .data,      name: Effect2/hh_class_blood_01                        }
-      - { start: 0x0026e570,    type: data,       name: data_0x26e570                                    }
-      - { start: 0x0026eb70,    type: .data,      name: Effect2/hh_class_blood_03                        }
-      - { start: 0x0026eb80,    type: data,       name: data_0x26eb80                                    }
-      - { start: 0x0026ed90,    type: .data,      name: Effect2/hh_class_blood_pool_phenomenon_00        }
-      - { start: 0x0026eda0,    type: data,       name: Effect2/hh_class_blood_splash_phenomenon_00      }
+      - { start: 0x0026df10,    type: .data,      name: Multi_thr/scf/sh2_scf                            }
+      - { start: 0x0026df20,    type: .data,      name: Effect2/hh_class_blood_00                        }
+      - { start: 0x0026e240,    type: .data,      name: Effect2/hh_class_blood_01                        }
+      - { start: 0x0026e570,    type: .data,      name: Effect2/hh_class_blood_02                        }
+      - { start: 0x0026ea00,    type: .data,      name: Effect2/hh_class_blood_03                        }
+      - { start: 0x0026eb80,    type: .data,      name: Effect2/hh_class_blood_footmark_00               }
+      - { start: 0x0026ed50,    type: .data,      name: Effect2/hh_class_blood_pool_phenomenon_00        }
+      - { start: 0x0026eda0,    type: .data,      name: Effect2/hh_class_blood_splash_phenomenon_00      }
       - { start: 0x0026edd0,    type: .data,      name: Effect2/hh_class_blood_splash_phenomenon_01      }
       - { start: 0x0026edf0,    type: .data,      name: Effect2/hh_class_blood_stick_00                  }
       - { start: 0x0026ee10,    type: .data,      name: Effect2/hh_class_dust_00                         }
@@ -789,7 +788,7 @@ segments:
       - { start: 0x0026f480,    type: .data,      name: Effect2/hh_class_water_00                        }
       - { start: 0x0026f530,    type: .data,      name: Effect2/hh_class_water_01                        }
       - { start: 0x0026fa30,    type: .data,      name: Effect2/hh_class_water_02                        }
-      - { start: 0x0026fc10,    type: .data,      name: Effect2/hh_class_water_10                        }
+      - { start: 0x0026fc00,    type: .data,      name: Effect2/hh_class_water_10                        }
       - { start: 0x0026fd98,    type: .data,      name: Effect2/hh_class_water_11                        }
       - { start: 0x0026ff58,    type: .data,      name: Effect2/hh_class_water_12                        }
       - { start: 0x00270118,    type: .data,      name: Effect2/hh_class_water_13                        }
@@ -800,7 +799,7 @@ segments:
       - { start: 0x00270c30,    type: .data,      name: Effect2/hh_class_water_splash_phenomenon_00      }
       - { start: 0x00270c50,    type: data,       name: data_0x270c50                                    }
       - { start: 0x00270c60,    type: .data,      name: Effect2/hh_effect_object_def                     }
-      - { start: 0x00271a70,    type: data,       name: Effect2/hh_effect_object_texture                 }
+      - { start: 0x00271a70,    type: .data,      name: Effect2/hh_effect_object_texture                 }
       - { start: 0x00271e20,    type: data,       name: Effect2/hh_packet                                }
       - { start: 0x00271E90,    type: .data,      name: Chacter/m3_boat                                  }
       - { start: 0x002722A0,    type: data,       name: Chacter/m3_inu                                   }
@@ -820,31 +819,32 @@ segments:
       - { start: 0x00276260,    type: .data,      name: Enemy/en_insect                                  }
       - { start: 0x002762b0,    type: .data,      name: sh2shd/sh2shd_shadow_env                         }
       - { start: 0x002764e0,    type: .data,      name: Effect2/hh_class_fire_phenomenon_00              }
-      - { start: 0x00277110,    type: data,       name: Effect2/hh_class_flame_00                        }
-      - { start: 0x00278550,    type: data,       name: Effect2/hh_class_flame_01                        }
+      - { start: 0x00277110,    type: .data,      name: Effect2/hh_class_flame_00                        }
+      - { start: 0x00278550,    type: .data,      name: Effect2/hh_class_flame_01                        }
       - { start: 0x00279990,    type: .data,      name: Effect2/hh_class_smoke_00                        }
       - { start: 0x0027a060,    type: .data,      name: Effect2/hh_class_water_pool_00                   }
       - { start: 0x0027a5a0,    type: .data,      name: Chacter/m3_play_event                            }
       - { start: 0x0027a630,    type: .data,      name: Chacter/m3_play_efect                            }
-      - { start: 0x0027a6f0,    type: data,       name: Effect2/hh_class_flame_02                        }
+      - { start: 0x0027a6f0,    type: .data,      name: Effect2/hh_class_flame_02                        }
       - { start: 0x0027bb30,    type: .data,      name: Effect2/hh_class_plural_phenomenon_01            }
       - { start: 0x0027bba0,    type: data,       name: movie/pss_common                                 }
       - { start: 0x0027bba8,    type: data,       name: movie/pss_cscvu1                                 }
-      - { start: 0x0027bbc0,    type: data,       name: movie/pss_disp                                   }
+      - { start: 0x0027bbc0,    type: .data,      name: movie/pss_disp                                   }
       - { start: 0x0027bbf0,    type: data,       name: movie/pss_main                                   }
-      - { start: 0x0027bbf8,    type: data,       name: movie/pss_strfile                                }
+      - { start: 0x0027bbf8,    type: .data,      name: movie/pss_strfile                                }
       - { start: 0x0027bc08,    type: .data,      name: movie/pss_videodec                               }
-      - { start: 0x0027bc10,    type: data,       name: data_0x27bc10                                    }
+      - { start: 0x0027bc10,    type: .data,      name: Chacter_Draw/sh2_JmsSpot_Man                     }
+      - { start: 0x0027bcc0,    type: .data,      name: LoadBg/loadbg_chara                              }
       - { start: 0x0027bfd8,    type: .data,      name: sound/sh_sd_call                                 }
       - { start: 0x0027bfe0,    type: .data,      name: Effect2/hh_class_blood_04                        }
       - { start: 0x0027c210,    type: .data,      name: Effect2/hh_class_blood_pool_phenomenon_01        }
       - { start: 0x0027c230,    type: .data,      name: Effect2/hh_memory_manage                         }
       - { start: 0x0027c240,    type: data,       name: SH2_common/mem_share                             }
-      - { start: 0x0027c2d0,    type: data,       name: Effect2/hh_class_flame_03                        }
+      - { start: 0x0027c2d0,    type: .data,      name: Effect2/hh_class_flame_03                        }
       - { start: 0x0027d710,    type: data,       name: FilesList/fileslist_bg_qt                        }
       - { start: 0x0027d8b0,    type: .data,      name: SH2_common/result                                }
       - { start: 0x0027d8d0,    type: .data,      name: Effect2/hh_class_blood_05                        }
-      - { start: 0x0027dc10,    type: data,       name: Effect2/hh_class_blood_splash_phenomenon_02      }
+      - { start: 0x0027dc10,    type: .data,      name: Effect2/hh_class_blood_splash_phenomenon_02      }
       - { start: 0x0027dc40,    type: .data,      name: Effect2/hh_class_water_80                        }
       - { start: 0x0027dea8,    type: .data,      name: Effect2/hh_class_water_90                        }
       - { start: 0x0027e040,    type: .data,      name: Effect2/hh_class_boatmask                        }
@@ -882,8 +882,7 @@ segments:
       - { start: 0x0028b350,    type: rodata,     name: Chacter/m3_laura_rodata                          }
       - { start: 0x0028b570,    type: .rodata,    name: Chacter/m3_mkn                                   }
       - { start: 0x0028b780,    type: .rodata,    name: Chacter/m3_pap                                   }
-      - { start: 0x0028b940,    type: rodata,     name: Chacter/m3_play_anim_info                        }
-      - { start: 0x0028c3d0,    type: .rodata,    name: Chacter/m3_play                                  }
+      - { start: 0x0028b940,    type: .rodata,    name: Chacter/m3_play                                  }
       - { start: 0x0028c9d0,    type: .rodata,    name: Chacter/m3_play_2d                               }
       - { start: 0x0028cab0,    type: .rodata,    name: Chacter/m3_play_3d                               }
       - { start: 0x0028ccf0,    type: rodata,     name: Chacter/m3_red_rodata                            }
@@ -894,7 +893,7 @@ segments:
       - { start: 0x0028ddd0,    type: .rodata,    name: Chacter/skelton                                  }
       - { start: 0x0028de10,    type: .rodata,    name: Chacter_Draw/clani                               }
       - { start: 0x0028dee0,    type: .rodata,    name: Chacter_Draw/light_n                             }
-      - { start: 0x0028dfd0,    type: rodata,     name: Chacter_Draw/model3_vu0_n_0x28dfd0               }
+      - { start: 0x0028dfd0,    type: .rodata,    name: Chacter_Draw/model3_vu0_n                        }
       - { start: 0x0028e0b0,    type: .rodata,    name: Chacter_Draw/model3_vu1_n                        }
       - { start: 0x0028e2c0,    type: .rodata,    name: Chacter_Draw/sh2gfw_CharacterOT                  }
       - { start: 0x0028e2e0,    type: .rodata,    name: Chacter_Draw/sh2gfw_model_light                  }
@@ -905,7 +904,6 @@ segments:
       - { start: 0x0028e768,    type: .rodata,    name: Effect/ef_stage                                  }
       - { start: 0x0028e860,    type: .rodata,    name: Enemy/en_bos                                     }
       - { start: 0x0028e8b0,    type: .rodata,    name: Enemy/en_common                                  }
-      - { start: 0x0028e8d0,    type: rodata,     name: rodata_0x28e8d0                                  }
       - { start: 0x0028e9D0,    type: .rodata,    name: Enemy/en_draw                                    }
       - { start: 0x0028ea10,    type: .rodata,    name: Enemy/en_edb                                     }
       - { start: 0x0028ec10,    type: .rodata,    name: Enemy/en_ike                                     }
@@ -918,16 +916,16 @@ segments:
       - { start: 0x0028eff0,    type: .rodata,    name: Exec_Env/exec_env                                }
       - { start: 0x0028eff8,    type: .rodata,    name: Exec_Env/local_env                               }
       - { start: 0x0028f010,    type: .rodata,    name: Fog/fog                                          }
-      - { start: 0x0028f0d0,    type: rodata,     name: Fog/spack_rodata                                 }
+      - { start: 0x0028f0d0,    type: .rodata,    name: Fog/spack                                        }
       - { start: 0x0028f328,    type: .rodata,    name: GFW/gfw_test/kari_probe_draw                     }
       - { start: 0x0028f720,    type: .rodata,    name: GFW/sh2_get_drawenv                              }
-      - { start: 0x0028f760,    type: rodata,     name: GFW/sh2_set_drawenv                              }
+      - { start: 0x0028f760,    type: .rodata,    name: GFW/sh2_set_drawenv                              }
       - { start: 0x0028f7c0,    type: .rodata,    name: GFW/sh2gfw_2d_filters                            }
       - { start: 0x0028f820,    type: .rodata,    name: GFW/sh2gfw_Init_ModelDrawData                    }
-      - { start: 0x0028fc70,    type: rodata,     name: GFW/sh2gfw_Texpacket_rodata                      }
+      - { start: 0x0028fc70,    type: .rodata,    name: GFW/sh2gfw_Texpacket                             }
       - { start: 0x0028fcc0,    type: .rodata,    name: GFW/sh2gfw_packetVU                              }
-      - { start: 0x0028fcf0,    type: rodata,     name: GFW/sh2gfw_parse_and_packet                      }
-      - { start: 0x0028ff00,    type: rodata,     name: GFW/sh2gfw_read_process                          }
+      - { start: 0x0028fcf0,    type: .rodata,    name: GFW/sh2gfw_parse_and_packet                      }
+      - { start: 0x0028ff00,    type: .rodata,    name: GFW/sh2gfw_read_process                          }
       - { start: 0x0028ffd0,    type: .rodata,    name: Heap/sh2_ch_malloc                               }
       - { start: 0x00290080,    type: .rodata,    name: Heap/utilheap                                    }
       - { start: 0x00290100,    type: .rodata,    name: Lens/kari_lf_draw                                }
@@ -945,6 +943,7 @@ segments:
       - { start: 0x002910a0,    type: .rodata,    name: main                                             }
       - { start: 0x00291180,    type: .rodata,    name: sh2shd/sh2shd_outdoor                            }
       - { start: 0x00291290,    type: .rodata,    name: sh2shd/sh2shd_shadow_model                       }
+      - { start: 0x00291520,    type: .rodata,    name: sh2shd/sh2shd_shadow_vu1_packet                  }
       - { start: 0x002915c0,    type: .rodata,    name: Event/event                                      }
       - { start: 0x002917d0,    type: .rodata,    name: Event/event_sub                                  }
       - { start: 0x00291810,    type: .rodata,    name: Event/item                                       }
@@ -968,7 +967,7 @@ segments:
       - { start: 0x00292e40,    type: .rodata,    name: DBG/verbose                                      }
       - { start: 0x00292ea0,    type: .rodata,    name: Event/chizu                                      }
       - { start: 0x00293250,    type: .rodata,    name: Event/chara_admin                                }
-      - { start: 0x002933f0,    type: rodata,     name: Fog/spkTexMan                                    }
+      - { start: 0x002933f0,    type: .rodata,    name: Fog/spkTexMan                                    }
       - { start: 0x00293430,    type: .rodata,    name: Font/fj_man                                      }
       - { start: 0x00293460,    type: .rodata,    name: DBG/dbkernel                                     }
       - { start: 0x00293470,    type: .rodata,    name: DBG/dbflag                                       }
@@ -1046,18 +1045,16 @@ segments:
       - { start: 0x00296e00,    type: .rodata,    name: Effect/screen_effect                             }
       - { start: 0x00296e80,    type: .rodata,    name: GFW/sh2gfw_SemiTrans_FrameWork                   }
       - { start: 0x00296ef0,    type: .rodata,    name: DBG/dbflow                                       }
-      - { start: 0x00296f50,    type: rodata,     name: Item/otn_option_rodata                           }
-      - { start: 0x00296f70,    type: .rodata,    name: Item/otn_option                                  }
+      - { start: 0x00296f50,    type: .rodata,    name: Item/otn_option                                  }
       - { start: 0x00297020,    type: .rodata,    name: Chacter/m3_play_common                           }
-      - { start: 0x002971b0,    type: rodata,     name: Chacter/m3_maria_rodata                          }
+      - { start: 0x002971b0,    type: .rodata,    name: Chacter/m3_maria                                 }
       - { start: 0x002973f0,    type: rodata,     name: Chacter/m3_tyu_rodata                            }
       - { start: 0x00297420,    type: .rodata,    name: Chacter/m3_bos                                   }
       - { start: 0x002975a0,    type: .rodata,    name: Chacter/m3_oni                                   }
       - { start: 0x002976e0,    type: .rodata,    name: sound/snd_select                                 }
       - { start: 0x00297720,    type: .rodata,    name: Chacter/m3_nik                                   }
       - { start: 0x00297760,    type: .rodata,    name: DBG/dbswitch                                     }
-      - { start: 0x00297790,    type: rodata,     name: Chacter/m3_maria_sub_rodata                      }
-      - { start: 0x00298500,    type: .rodata,    name: Chacter/m3_maria_sub                             }
+      - { start: 0x00297790,    type: .rodata,    name: Chacter/m3_maria_sub                             }
       - { start: 0x002988d0,    type: .rodata,    name: Event/stg_overlay                                }
       - { start: 0x00298ac8,    type: .rodata,    name: Enemy/en_oni                                     }
       - { start: 0x00298b40,    type: .rodata,    name: DBG/dbfreeze                                     }
@@ -1082,7 +1079,7 @@ segments:
       - { start: 0x0029a310,    type: .rodata,    name: LoadBg/loadbg_camdata                            }
       - { start: 0x0029a360,    type: .rodata,    name: LoadBg/loadbg_common                             }
       - { start: 0x0029a3a0,    type: .rodata,    name: DBG/dbsw_map                                     }
-      - { start: 0x0029a640,    type: rodata,     name: view/vc_newest_rodata                            }
+      - { start: 0x0029a640,    type: .rodata,    name: view/vc_newest                                   }
       - { start: 0x0029a650,    type: .rodata,    name: Multi_thr/scf/sh2_scf                            }
       - { start: 0x0029a6c0,    type: .rodata,    name: DBG/dbalocate                                    }
       - { start: 0x0029a700,    type: .rodata,    name: Chacter/bg_chara                                 }
@@ -1107,16 +1104,15 @@ segments:
       - { start: 0x0029b3a0,    type: .rodata,    name: LoadBg/loadbg_map                                }
       - { start: 0x0029b720,    type: .rodata,    name: LoadBg/loadbg_mem                                }
       - { start: 0x0029bf50,    type: .rodata,    name: sh2shd/sh2shd_shadow_env                         }
-      - { start: 0x0029bfd0,    type: rodata,     name: rodata_0x29bfd0                                  }
-      - { start: 0x0029c140,    type: .rodata,    name: Chacter/m3_play_event                            }
+      - { start: 0x0029bfd0,    type: .rodata,    name: Chacter/m3_play_event                            }
       - { start: 0x0029c170,    type: .rodata,    name: Chacter/m3_play_efect                            }
       - { start: 0x0029c350,    type: .rodata,    name: movie/movie_main                                 }
       - { start: 0x0029c3c0,    type: .rodata,    name: movie/pss_audiodec                               }
       - { start: 0x0029c420,    type: .rodata,    name: movie/pss_common                                 }
       - { start: 0x0029c450,    type: .rodata,    name: movie/pss_main                                   }
       - { start: 0x0029c5b0,    type: .rodata,    name: movie/pss_read                                   }
-      - { start: 0x0029c5d0,    type: rodata,     name: movie/pss_readbuf_rodata                         }
-      - { start: 0x0029c610,    type: rodata,     name: movie/pss_strfile_rodata                         }
+      - { start: 0x0029c5d0,    type: .rodata,    name: movie/pss_readbuf                                }
+      - { start: 0x0029c610,    type: .rodata,    name: movie/pss_strfile                                }
       - { start: 0x0029c640,    type: .rodata,    name: movie/pss_vibuf                                  }
       - { start: 0x0029c660,    type: .rodata,    name: movie/pss_videodec                               }
       - { start: 0x0029c760,    type: .rodata,    name: LoadBg/loadbg_event                              }
@@ -1142,12 +1138,12 @@ segments:
       - { vram:  0x003c7d88,    type: bss,        name: bss_0x03c7d88                                    }
       - { vram:  0x003c7e00,    type: .bss,       name: Chacter/anime                                    }
 #     - { vram:  0x003c7e60,    type: bss,        name: Chacter/kt                                       }
-      - { vram:  0x003c7ea0,    type: bss,        name: Chacter/m3_angela                                }
+      - { vram:  0x003c7ea0,    type: .bss,       name: Chacter/m3_angela                                }
       - { vram:  0x003c7eb0,    type: .bss,       name: Chacter/m3_bgobj                                 }
       - { vram:  0x003c7ec0,    type: .bss,       name: Chacter/m3_djames                                }
       - { vram:  0x003c7ed0,    type: bss,        name: Chacter/m3_play                                  }
-      - { vram:  0x003c8428,    type: bss,        name: Chacter/m3_play_2d                               }
-      - { vram:  0x003c8460,    type: bss,        name: Chacter/m3_play_3d                               }
+      - { vram:  0x003c8428,    type: .bss,       name: Chacter/m3_play_2d                               }
+      - { vram:  0x003c8460,    type: .bss,       name: Chacter/m3_play_3d                               }
       - { vram:  0x003c84a0,    type: .bss,       name: Chacter/m3_sc                                    }
       - { vram:  0x003c84d0,    type: bss,        name: bss_0x03c84d0                                    }
       - { vram:  0x003cece0,    type: .bss,       name: Chacter/sh_character_battle                      }
@@ -1163,9 +1159,7 @@ segments:
       - { vram:  0x00419d60,    type: .bss,       name: Chacter_Draw/model3_cluster_n                    }
       - { vram:  0x00419dc0,    type: bss,        name: Chacter_Draw/model3_junk                         }
       - { vram:  0x00419f80,    type: .bss,       name: Chacter_Draw/model3_sub_n                        }
-      - { vram:  0x00419f88,    type: bss,        name: Chacter_Draw/model3_vu0_n_bss                    }
-      - { vram:  0x00419fa0,    type: .bss,       name: Chacter_Draw/model3_vu0_n                        }
-      - { vram:  0x00419fa8,    type: bss,        name: bss_0x0419fa8                                    }
+      - { vram:  0x00419f88,    type: .bss,       name: Chacter_Draw/model3_vu0_n                        }
       - { vram:  0x0041ac68,    type: .bss,       name: Chacter_Draw/model3_vu1_n                        }
       - { vram:  0x0041bf10,    type: .bss,       name: Chacter_Draw/model_common                        }
       - { vram:  0x00438588,    type: .bss,       name: Chacter_Draw/sh2gfw_CharacterOT                  }
@@ -1185,7 +1179,7 @@ segments:
       - { vram:  0x00552650,    type: .bss,       name: Exec_Env/exec_env                                }
       - { vram:  0x005526a8,    type: .bss,       name: Exec_Env/local_env                               }
       - { vram:  0x005526c0,    type: bss,        name: Fog/fog                                          }
-      - { vram:  0x00581580,    type: bss,        name: Fog/fogdata                                      }
+      - { vram:  0x00581580,    type: .bss,       name: Fog/fogdata                                      }
       - { vram:  0x00584580,    type: bss,        name: SH2_common/sh_vu0                                }
       - { vram:  0x005845c0,    type: bss,        name: Fog/spack                                        }
       - { vram:  0x00614980,    type: bss,        name: Font/dic                                         }
@@ -1201,8 +1195,8 @@ segments:
       - { vram:  0x00e1d1a0,    type: bss,        name: GFW/sh2gfw_globaldef                             }
       - { vram:  0x00e3c250,    type: .bss,       name: GFW/sh2gfw_GSCTL_man                             }
       - { vram:  0x00e40280,    type: bss,        name: bss_0x0e40280                                    }
-      - { vram:  0x00e4e6a0,    type: bss,        name: GFW/sh2gfw_parse_and_packet                      }
-      - { vram:  0x00f8e700,    type: bss,        name: GFW/sh2gfw_viewclip                              }
+      - { vram:  0x00e4e6a0,    type: .bss,       name: GFW/sh2gfw_parse_and_packet                      }
+      - { vram:  0x00f8e700,    type: .bss,       name: GFW/sh2gfw_viewclip                              }
       - { vram:  0x00f8e708,    type: .bss,       name: Heap/sh2_ch_malloc                               }
       - { vram:  0x0100e750,    type: bss,        name: Lens/kari_lf_draw                                }
       - { vram:  0x01013750,    type: bss,        name: Lens/lens_flare                                  }
@@ -1247,7 +1241,7 @@ segments:
       - { vram:  0x0116dd48,    type: .bss,       name: Item/otn_itemmain                                }
       - { vram:  0x0116e670,    type: .bss,       name: Enemy/en_fly                                     }
       - { vram:  0x0116e940,    type: .bss,       name: lib/wprtfsrc                                     }
-      - { vram:  0x0116E980,    type: bss,        name: crt0                                             } # GCC data
+      - { vram:  0x0116E980,    type: .bss,       name: crt0                                             } # GCC data
       - { vram:  0x0116EB00,    type: .bss,       name: sdk/lib_001E7928                                 } # GCC data
       - { vram:  0x0116EDD8,    type: .bss,       name: sdk/lib_001EBB18                                 } # GCC data
       - { vram:  0x0116EDF0,    type: .bss,       name: sdk/lib_001EC810                                 } # GCC data
@@ -1277,12 +1271,11 @@ segments:
       - { vram:  0x011B67D0,    type: .bss,       name: GFW/sh2gfw_SemiTrans_FrameWork                   }
       - { vram:  0x011b6990,    type: .bss,       name: jump_menu                                        }
       - { vram:  0x011b69a0,    type: .bss,       name: DBG/dbflow                                       }
-      - { vram:  0x011b69e8,    type: bss,        name: bss_0x11b69e8                                    }
-      - { vram:  0x011b6a70,    type: .bss,       name: Item/otn_option                                  }
+      - { vram:  0x011b69e8,    type: .bss,       name: Item/otn_option                                  }
       - { vram:  0x011b6af0,    type: .bss,       name: Chacter/m3_play_common                           }
       - { vram:  0x011b6b00,    type: bss,        name: bss_0x11b6b00                                    }
       - { vram:  0x011b6e48,    type: .bss,       name: DBG/dbswitch                                     }
-      - { vram:  0x011b6e60,    type: bss,        name: bss_0x11b6e60                                    }
+      - { vram:  0x011b6e60,    type: .bss,       name: Effect/ef_cartridge                              }
       - { vram:  0x011b6f00,    type: .bss,       name: Chacter/m3_maria_sub                             }
       - { vram:  0x011b6f40,    type: bss,        name: bss_0x11b6f40                                    }
       - { vram:  0x011b6f48,    type: .bss,       name: DBG/dbfreeze                                     }
@@ -1303,7 +1296,7 @@ segments:
       - { vram: 0x011EACC0,     type: .bss,       name: GFW/sh2_DrawEnvData                              }
       - { vram: 0x011EACE0,     type: bss,        name: LoadBg/loadbg_camdata                            }
       - { vram: 0x011EB500,     type: bss,        name: LoadBg/loadbg_common                             }
-      - { vram: 0x011EB510,     type: bss,        name: Chacter/bg_chara                                 }
+      - { vram: 0x011EB510,     type: .bss,       name: Chacter/bg_chara                                 }
       - { vram: 0x011EB540,     type: .bss,       name: Effect2/hh_class_glass_piece_00                  }
       - { vram:  0x011eb550,    type: .bss,       name: Effect2/hh_class_water_01                        }
       - { vram:  0x011eb570,    type: .bss,       name: Effect2/hh_class_water_02                        }
@@ -1312,7 +1305,7 @@ segments:
       - { vram:  0x011eb690,    type: .bss,       name: Effect2/hh_class_water_12                        }
       - { vram:  0x011eb710,    type: .bss,       name: Effect2/hh_class_water_13                        }
       - { vram:  0x011eb730,    type: .bss,       name: Effect2/hh_class_water_14                        }
-      - { vram:  0x011eb760,    type: bss,        name: Effect2/hh_class_water_15_0x11eb760              }
+      - { vram:  0x011eb760,    type: .bss,       name: Effect2/hh_class_water_15                        }
       - { vram:  0x011eb7d0,    type: .bss,       name: Effect2/hh_class_water_30                        }
       - { vram:  0x011eb830,    type: bss,        name: Effect2/hh_class_wrapper                         }
       - { vram:  0x011eb8f0,    type: .bss,       name: Effect2/hh_dbg_wrapper                           }
@@ -1340,7 +1333,7 @@ segments:
       - { vram:  0x01217b00,    type: bss,        name: movie/pss_common                                 }
       - { vram:  0x01217b88,    type: bss,        name: movie/pss_disp                                   }
       - { vram:  0x01217fc0,    type: bss,        name: movie/pss_main                                   }
-      - { vram:  0x01219310,    type: bss,        name: LoadBg/loadbg_event                              }
+      - { vram:  0x01219310,    type: .bss,       name: LoadBg/loadbg_event                              }
       - { vram:  0x0122a330,    type: bss,        name: LoadBg/mem/loadbg_buf                            }
       - { vram:  0x0122b2f0,    type: .bss,       name: LoadBg/loadbg_chara                              }
       - { vram:  0x0122b308,    type: bss,        name: sound/sh_sd_call                                 }
@@ -1350,4 +1343,5 @@ segments:
       - { vram:  0x01f01bf0,    type: .bss,       name: Effect2/hh_class_water_90                        }
       - { vram:  0x01f01c28,    type: .bss,       name: pause                                            }
       - { vram:  0x01f01dd0,    type: bss,        name: now_loading                                      }
+      - { vram:  0x01f01df0,    type: bss,        name: data/gcc/common                                  }
   - [0x2c8480]

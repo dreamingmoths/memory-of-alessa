@@ -4,7 +4,7 @@
 #include "sce/libvu0.h"
 #include "vec.h"
 
-static const AnimeInfo ike_anim[21] = {
+const static AnimeInfo ike_anim[21] = {
     {
         NULL
     },
@@ -190,7 +190,7 @@ static const AnimeInfo ike_anim[21] = {
     }
 };
 
-static const AnimeInfo d_ike_anim[12] = {
+const static AnimeInfo d_ike_anim[12] = {
     {
         NULL
     },

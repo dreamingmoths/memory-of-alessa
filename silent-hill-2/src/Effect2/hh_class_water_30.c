@@ -14,12 +14,12 @@
 
 #pragma divbyzerocheck off
 
-static u_int _area00_view_list_0x00370388[1] = {0};
-static WaveArea_Infomeation _Area_Info_List_0x00370390[1] = {
+static u_int _area00_view_list[1] = {0};
+static WaveArea_Infomeation _Area_Info_List[1] = {
     {/* .World_Location = */ {98750.0f, -1450.0f, -100850.0f, 1.0f},
      /* .Grid_WH = */ {3000.0f, 0.0f, 2400.0f, 150.0f},
      /* .Grid_Index = */ {20, 16},
-     /* .pViewArea_List = */ &_area00_view_list_0x00370388,
+     /* .pViewArea_List = */ &_area00_view_list,
      /* .ViewArea_List_Max = */ 1,
      /* .pGrid_Y_Value = */ NULL,
      /* .Specular_BaseRGBA = */ {0.0f, 0.0f, 0.0f, 0.0f},
@@ -47,7 +47,7 @@ static u_int Object_Initialize(HH_Object_Water_30* pThis /* r16 */, ImpactQueue_
     sceVu0CopyVector(pThis->Location_Defference, (sceVu0FVECTOR){0});
     pThis->Area_WavePostTime[0] = 0.0f;
     pThis->pArea_Grid_Y_Value_Table[0] = pThis->Area00_Grid_Y_Value;
-    _Area_Info_List_0x00370390->pGrid_Y_Value = pThis->Area00_Grid_Y_Value;
+    _Area_Info_List->pGrid_Y_Value = pThis->Area00_Grid_Y_Value;
     return result;
 }
 
@@ -375,20 +375,20 @@ u_int HH_Class_Water_30(void* pBlock /* r2 */, ImpactQueue_Element* pElement /* 
             pThis->ST_Defference[0] = add_move_187 + ((center_188 + (base_move_186 * HH_MathWrapper_Cosf(rad))) / 512.0f);
             pThis->ST_Defference[1] = add_move_187 + ((center_188 + (base_move_186 * HH_MathWrapper_Sinf(rad))) / 512.0f);
 
-            area = HH_Class_WaterCommon_WaveArea_CurrentArea_Search(pElement->Option.Vector[0], _Area_Info_List_0x00370390, HH_WATER_30_TABLE_MAX);
+            area = HH_Class_WaterCommon_WaveArea_CurrentArea_Search(pElement->Option.Vector[0], _Area_Info_List, HH_WATER_30_TABLE_MAX);
             HH_Class_WaterCommon_Area_Enable_Table_Clear(pThis->Area_Enable_Table, HH_WATER_30_TABLE_MAX);
             if (area != -1) {
-                HH_Class_WaterCommon_Area_Enable_Manager(pThis->Area_Enable_Table, _Area_Info_List_0x00370390, HH_WATER_30_TABLE_MAX, area);
+                HH_Class_WaterCommon_Area_Enable_Manager(pThis->Area_Enable_Table, _Area_Info_List, HH_WATER_30_TABLE_MAX, area);
             } else {
                 pThis->Area_Enable_Table[0] = 1;
             }
             if (pElement->Option.Int_Value[0] != 0) {
-                int area = HH_Class_WaterCommon_WaveArea_CurrentArea_Search(pElement->Option.Vector[0], _Area_Info_List_0x00370390, HH_WATER_30_TABLE_MAX);
+                int area = HH_Class_WaterCommon_WaveArea_CurrentArea_Search(pElement->Option.Vector[0], _Area_Info_List, HH_WATER_30_TABLE_MAX);
                 if (area != -1) {
                     Wave_Element wave_element;
                     u_int x;
                     u_int z;
-                    CurrentPosition_AreaIndex_Calculator(pElement, &_Area_Info_List_0x00370390[area], &x, &z);
+                    CurrentPosition_AreaIndex_Calculator(pElement, &_Area_Info_List[area], &x, &z);
                     wave_element.Enable = 1;
                     wave_element.Area = area;
                     wave_element.Impact_Grid_Index[0] = x;
@@ -408,7 +408,7 @@ u_int HH_Class_Water_30(void* pBlock /* r2 */, ImpactQueue_Element* pElement /* 
                 for (i = 0; i < HH_WATER_30_TABLE_MAX; i++) {
                     if (pThis->Area_Enable_Table[i])
                         if ((pThis->Timer - pThis->Area_WavePostTime[i] > _interval_201)) {
-                            WaveArea_Infomeation* pInfo = &_Area_Info_List_0x00370390[i];
+                            WaveArea_Infomeation* pInfo = &_Area_Info_List[i];
                             Wave_Element wave_element;
                             u_int x = rand() % pInfo->Grid_Index[0];
                             u_int z = rand() % pInfo->Grid_Index[1];
@@ -442,7 +442,7 @@ u_int HH_Class_Water_30(void* pBlock /* r2 */, ImpactQueue_Element* pElement /* 
                 u_int i;
                 for (i = 0; i < HH_WATER_30_TABLE_MAX; i++) {
                     if (pThis->Area_Enable_Table[i] != 0) {
-                        WaveArea_Infomeation* pInfo = _Area_Info_List_0x00370390;
+                        WaveArea_Infomeation* pInfo = _Area_Info_List;
                         WaveArea_Infomeation* pArea_Info = &pInfo[i];
                         float world_location[4];
                         sceVu0AddVector(world_location, pArea_Info->World_Location, pThis->Location_Defference);

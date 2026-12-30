@@ -8,7 +8,7 @@ static loadBgMem_Sect* setsect(void* adr, int size);
 static void addsectlist(loadBgMem_Sect* sect);
 
 // total size: 0x1101C
-extern struct {
+static struct {
     // Members
     loadBgMem_LoadCtrl ctrl; // offset 0x0, size 0x18
     loadBgMem_UnitL UnitLArray[1024]; // offset 0x18, size 0x4000

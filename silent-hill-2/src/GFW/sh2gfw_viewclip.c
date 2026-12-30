@@ -19,6 +19,10 @@ static int sh2_ClipHitCheckSquare(sceVu0FMATRIX mat, float* box, float* view_tri
 static void kari_set_vu0cal(void);
 static void sh2gfw_setVCTAG_DrawSys(sh2gfw_BLOCK_MAN* pB_man);
 
+static float inclip = { 1.02f };
+
+void* pGlobalMan;
+
 INCLUDE_ASM("asm/nonmatchings/GFW/sh2gfw_viewclip", sh2gfw_viewclip_block);
 
 INCLUDE_ASM("asm/nonmatchings/GFW/sh2gfw_viewclip", sh2gfw_ClipDraw_BG);
@@ -165,10 +169,9 @@ void sh2gfw_get_viewTriangle(sceVu0FMATRIX view_triangle) {
     }
 }
 
-extern Q_WORDDATA cleardata_002AE090;
 void sh2gfw_init_vctagbuf(void* vc) {
     Q_WORDDATA* VcBuf = vc;
-    Q_WORDDATA cleardata = cleardata_002AE090; /* = { 0x10101010, 0x10101010, 0x10101010, 0x10101010 } */;
+    Q_WORDDATA cleardata = { 0x10101010, 0x10101010, 0x10101010, 0x10101010 };
 
     
     VcBuf[0] = cleardata;
@@ -329,6 +332,9 @@ INCLUDE_ASM("asm/nonmatchings/GFW/sh2gfw_viewclip", kari_set_vu0cal);
 
 INCLUDE_ASM("asm/nonmatchings/GFW/sh2gfw_viewclip", sh2gfw_setVCTAG_DrawSys);
 
+static sceVu0FVECTOR y_dirvec = { 0.0f, 1.0f, 0.0f, 0.0f };
+static int ChrClip_FLG = 1;
+
 void sh2gfw_set_objclip_matrix(void) {
     float gsx; // r29+0x70
     float gsy; // r20
@@ -345,7 +351,7 @@ void sh2gfw_set_objclip_matrix(void) {
     
     
     extern float clip_volume[4];
-    extern float y_dirvec[4];
+
     
     
     

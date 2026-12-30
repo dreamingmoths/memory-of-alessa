@@ -4,8 +4,10 @@
 #include "Chacter/m3_scu.h"
 #include "Chacter/sh2_battle_list.h"
 
-#include "Event/event.c"
-#include "Event/stg_name.c"
+#include "Event/event.h"
+#include "Event/stg_name.h"
+
+#include "Font/fj_man.h"
 
 #include "SH2_common/sh_vu0.h"
 
@@ -1225,9 +1227,39 @@ static int enSCUCheckUpper(EnLOCAL_DATA* dp) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/Enemy/en_scu", enSCUAnimeSet);
+static void enSCUAnimeSet(EnLOCAL_DATA* dp, int anim) {
+    if (anim == dp->anim) {
+        if (anim == 26) return;
+        enAnimeRestart(dp);
+        dp->anim_s = 4096;
+        dp->anim_loop = 0;
+        if (anim == 2) {
+            enSCUSetMoveCount(dp);
+        }        
+        return;
+    } 
+   
+    FJ_ASSERT_ON_LINE(anim >= 0 && anim < sizeof(EnSCUAnime) / sizeof(EnANIME_DATA), 1580);
+    if (anim == 28) {
+        dp->flag |= (1 << 15);
+    }
+    enAnimeSet(dp, anim, EnSCUAnime[anim].Anime);
+    if (anim == 28) {
+        dp->flag &= ~(1 << 15);
+    }
+    if (anim == 2) {
+        enSCUSetMoveCount(dp);
+    }    
+}
 
-INCLUDE_ASM("asm/nonmatchings/Enemy/en_scu", enSCUAnimeReset);
+static void enSCUAnimeReset(EnLOCAL_DATA* dp, int anim) {    
+    
+    FJ_ASSERT_ON_LINE(anim >= 0 && anim < sizeof(EnSCUAnime) / sizeof(EnANIME_DATA), 1597);
+    enAnimeSet(dp, anim, EnSCUAnime[anim].Anime);
+    if (anim == 2) {
+        enSCUSetMoveCount(dp);
+    }
+}
 
 static void enSCUAnimeExec(EnLOCAL_DATA* dp) {
     int of = dp->anim_n; sceVu0FVECTOR pos; sceVu0FVECTOR vec;
@@ -1381,8 +1413,21 @@ static void enSCUSoundCrawlInit(EnLOCAL_DATA* dp) {
     dp->scu.count = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/Enemy/en_scu", enSCUSoundCrawl);
-
-INCLUDE_RODATA("asm/nonmatchings/Enemy/en_scu", @2006);
-
-INCLUDE_RODATA("asm/nonmatchings/Enemy/en_scu", @2007);
+static void enSCUSoundCrawl(EnLOCAL_DATA* dp) {
+    if ((dp->scu.count -= shGetDF()) <= 0) {
+        dp->scu.count = enCalcTimer(20);
+        
+        if (dp->flag & (1 << 12)) {
+            s_char r = shFloatToInt(8.0f * shRandF()); // r3
+            if (r >= 6) {
+                enSoundCall3D(0, 1.0f, &dp->scp->pos);
+            } else {
+                enSoundCall(r + 12009, 1.0f, &dp->scp->pos);
+            }
+        } else {
+            
+            enSoundCall(shFloatToInt(6.0f * shRandF()) + 12009, 1.0f, &dp->scp->pos);
+        }
+        
+    }
+}

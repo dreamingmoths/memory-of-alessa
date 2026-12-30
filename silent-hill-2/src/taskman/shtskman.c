@@ -82,7 +82,7 @@ void shTSKInitTaskList(u_char* buffer, u_int size) {
 
 
 
-shTskTASK* shTSKSetTask(void (* func)(void *), u_char num) {
+shTskTASK* shTSKSetTask(TaskFunction* func, u_char num) {
     return shTSKSetTaskPrev(shTskTaskListTop[num], func);
 }
 
@@ -152,7 +152,7 @@ shTskTASK* shTSKSetTask(void (* func)(void *), u_char num) {
 
 
 
-shTskTASK* shTSKSetTaskPrev(shTskTASK* task, void (* func)(void *)) {
+shTskTASK* shTSKSetTaskPrev(shTskTASK* task, TaskFunction* func) {
     shTskTASK* a;
     shTskTASK* b;
 

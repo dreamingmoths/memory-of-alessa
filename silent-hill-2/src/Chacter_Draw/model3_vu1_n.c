@@ -108,7 +108,7 @@ static void InitAllDataOne(AllData* p /* r16 */) {
         data->envtag.u64[1] = GIF_REGLIST(SCE_GIF_PACKED_AD, SCE_GIF_PACKED_AD, SCE_GIF_PACKED_AD, SCE_GIF_PACKED_AD, SCE_GIF_PACKED_AD);
         data->tex0.u64[0] = 0;
         data->tex0.u64[1] = SCE_GS_TEX0_1;
-        data->tex1.u64[0] = SCE_GS_SET_TEX1(/* lcm */ 1, /* mxl */ 0, /* mmag */ 1, /* mmin */ 1, /* mtba */ 0, /* l */ 0, /* k */ 0);
+        data->tex1.u64[0] = SCE_GS_SET_TEX1(/* lcm */ 1, /* mxl */ 0, /* mmag */ SCE_GS_LINEAR, /* mmin */ SCE_GS_LINEAR, /* mtba */ 0, /* l */ 0, /* k */ 0);
         data->tex1.u64[1] = SCE_GS_TEX1_1;
         data->clamp.u64[0] = SCE_GS_SET_CLAMP(0, /* wmt */ 1, 0, 0, 0, 0);
         data->clamp.u64[1] = SCE_GS_CLAMP_1;
@@ -136,7 +136,7 @@ static void InitAllDataOne(AllData* p /* r16 */) {
         data->envtag.u64[1] = GIF_REGLIST(SCE_GIF_PACKED_AD, SCE_GIF_PACKED_AD, SCE_GIF_PACKED_AD, SCE_GIF_PACKED_AD, SCE_GIF_PACKED_AD);
         data->tex0.u64[0] = 0;
         data->tex0.u64[1] = SCE_GS_TEX0_1;
-        data->tex1.u64[0] = SCE_GS_SET_TEX1(/* lcm */ 1, /* mxl */ 0, /* mmag */ 1, /* mmin */ 1, /* mtba */ 0, /* l */ 0, /* k */ 0);
+        data->tex1.u64[0] = SCE_GS_SET_TEX1(/* lcm */ 1, /* mxl */ 0, /* mmag */ SCE_GS_LINEAR, /* mmin */ SCE_GS_LINEAR, /* mtba */ 0, /* l */ 0, /* k */ 0);
         data->tex1.u64[1] = SCE_GS_TEX1_1;
         data->clamp.u64[0] = SCE_GS_SET_CLAMP(/* wms */ 1, /* wmt */ 1, 0, 0, 0, 0);
         data->clamp.u64[1] = SCE_GS_CLAMP_1;
@@ -185,7 +185,7 @@ static void InitAllDataOne(AllData* p /* r16 */) {
         data->envtag.u64[1] = GIF_REGLIST(SCE_GIF_PACKED_AD, SCE_GIF_PACKED_AD, SCE_GIF_PACKED_AD, SCE_GIF_PACKED_AD, SCE_GIF_PACKED_AD);
         data->tex0.u64[0] = 0;
         data->tex0.u64[1] = SCE_GS_TEX0_1;
-        data->tex1.u64[0] = SCE_GS_SET_TEX1(/* lcm */ 1, /* mxl */ 0, /* mmag */ 1, /* mmin */ 1, /* mtba */ 0, /* l */ 0, /* k */ 0);
+        data->tex1.u64[0] = SCE_GS_SET_TEX1(/* lcm */ 1, /* mxl */ 0, /* mmag */ SCE_GS_LINEAR, /* mmin */ SCE_GS_LINEAR, /* mtba */ 0, /* l */ 0, /* k */ 0);
         data->tex1.u64[1] = SCE_GS_TEX1_1;
         data->clamp.u64[0] = SCE_GS_SET_CLAMP(/* wms */ 1, /* wmt */ 1, 0, 0, 0, 0);
         data->clamp.u64[1] = SCE_GS_CLAMP_1;

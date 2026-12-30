@@ -121,7 +121,7 @@ void HH_Vif1PacketBuffer_Prefix_GifTag_Open(void) {
     
     
     sceVif1PkAddGsAD(pPacket, SCE_GS_CLAMP_1, SCE_GS_SET_CLAMP_1(1, 1, 0, 0, 0, 0));
-    sceVif1PkAddGsAD(pPacket, SCE_GS_TEX1_1, SCE_GS_SET_TEX1_1(0, 0, 1, 5, 0, 3, 16));
+    sceVif1PkAddGsAD(pPacket, SCE_GS_TEX1_1, SCE_GS_SET_TEX1_1(0, 0, SCE_GS_LINEAR, SCE_GS_LINEAR_MIPMAP_LINEAR, 0, 3, 16));
 }
 
 void HH_Vif1PacketBuffer_Suffix_GifTag_Open(void) {

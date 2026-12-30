@@ -70,3 +70,8 @@ int readBufEndGet(ReadBuf *b, int size)
     return size_ok;
 }
 
+RODATA_PAD_TO(0x39BED0);
+
+INCLUDE_RODATA("asm/nonmatchings/movie/pss_readbuf", @479_0x0039BED0);
+
+INCLUDE_RODATA("asm/nonmatchings/movie/pss_readbuf", @480_0x0039BEF0);

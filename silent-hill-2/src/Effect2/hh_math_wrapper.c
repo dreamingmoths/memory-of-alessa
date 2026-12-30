@@ -10,14 +10,14 @@ float HH_MathWrapper_Sqrtf(float Value) {
     return Value;
 }
 
-static const float fact9 = 1*2*3*4*5*6*7*8*9;
-static const float fact8 = 1*2*3*4*5*6*7*8;
-static const float fact7 = 1*2*3*4*5*6*7;
-static const float fact6 = 1*2*3*4*5*6;
-static const float fact5 = 1*2*3*4*5;
-static const float fact4 = 1*2*3*4;
-static const float fact3 = 1*2*3;
-static const float fact2 = 1*2;
+const static float fact9 = 1*2*3*4*5*6*7*8*9;
+const static float fact8 = 1*2*3*4*5*6*7*8;
+const static float fact7 = 1*2*3*4*5*6*7;
+const static float fact6 = 1*2*3*4*5*6;
+const static float fact5 = 1*2*3*4*5;
+const static float fact4 = 1*2*3*4;
+const static float fact3 = 1*2*3;
+const static float fact2 = 1*2;
 
 float HH_MathWrapper_Sinf(float x) {
     float x2 = x * x;

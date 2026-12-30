@@ -21,10 +21,43 @@ static void _shNormalize(float* v0, float* v1);
 static void _shOuterProduct(float* v0, float* v1, float* v2);
 static float _shInnerProduct(float* v0, float* v1);
 
-UNMIGRATED(James_SpotLight_Man JmsSpotMan);
-UNMIGRATED(/* static */ DynamicLight DynamicLW);
-UNMIGRATED(/* static */ sceVu0FVECTOR colvec); // size: 0x10, address: 0x37B560
-UNMIGRATED(/* static */ sceVu0FVECTOR colref); // size: 0x10, address: 0x37B570
+
+
+James_SpotLight_Man JmsSpotMan = {
+    /* .gunFlg          = */ 0,
+    /* .spotLightOnOff  = */ 0,
+    /* .microCodeMode   = */ 0,
+    /* .microChange     = */ 0,
+    /* .spotTime        = */ 60,
+    /* .maxTime         = */ 0,
+    /* .minTime         = */ 1,
+    /* .sDt             = */ 0,
+    /* .darkTrimMax     = */ 450,
+    /* .darkDt          = */ 0,
+    /* .nowDarkParm     = */ 0,
+    /* .pads            = */ 0,
+    /* .flickerRatio    = */ 3,
+    /* .flickerTime     = */ 0,
+    /* .flickerMaxTime  = */ 100,
+    /* .flickerFlg      = */ 0,
+    /* .gunRefrection   = */ 0.0f,
+    /* .maxIntensity    = */ 7.0f,
+    /* .minIntensity    = */ 0.001f,
+    /* .nowIntensity    = */ 0.0f,
+    /* .maxAlpha        = */ 1500.0f,
+    /* .minAlpha        = */ 0.001f,
+    /* .nowAlpha        = */ 0.0f,
+    /* .intensityFactor = */ 1.0f,
+    /* .darkFactor      = */ 1.0f,
+};
+static sceVu0FVECTOR colvec = { 0.3f, 0.3f, 0.3f, 0.0f }; // size: 0x10, address: 0x37B560
+static sceVu0FVECTOR colref = { 1.0f, 1.0f, 1.0f, 0.0f }; // size: 0x10, address: 0x37B570
+static DynamicLight DynamicLW =     {
+    /* .nowCamDir    = */ {0.0f, 0.0f, 0.0f, 0.0f},
+    /* .beforeCamDir = */ {0.0f, 0.0f, 0.0f, 0.0f},
+    /* .nowDir       = */ {1.0f, 0.0f, 0.0f, 0.0f},
+    /* .beforeDir    = */ {1.0f, 0.0f, 0.0f, 0.0f},
+};
 
 #line 92
 void sh2gfw_ALLInit_SpotMan(void) {

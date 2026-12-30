@@ -13,9 +13,8 @@
 #include "GFW/sh2gfw_structs.h"
 #include "GFW/sh2gfw_Init_ModelDrawData.h"
 
-extern sh2gfw_Model_Header* model[2]; // size: 0x8, address: 0x11EB538
-extern BgCharaManData d_0x011EB510; // size: 0x24, address: 0x11EB510
-#define d d_0x011EB510
+static sh2gfw_Model_Header* model[2]; // size: 0x8, address: 0x11EB538
+static BgCharaManData d; // size: 0x24, address: 0x11EB510
 
 static int get_block_num(fsFileIndex* id);
 static int BgCharaRelocateItemSet(int glb_crd, int mapno, int chara_id);

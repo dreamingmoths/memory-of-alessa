@@ -13,67 +13,67 @@ static void ParabolaMotion_Calculator(HH_Object_Water_20* pThis, ImpactQueue_Ele
 static u_int Object_Motion_00(HH_Object_Water_20* pThis, ImpactQueue_Element* pElement);
 static u_int Object_Draw(HH_Object_Water_20* pThis, ImpactQueue_Element* pElement, float* Current_Position );
 
-static sceVu0FMATRIX _square_00_vertex_0x00370200 = {
+static sceVu0FMATRIX _square_00_vertex = {
     { -50.0f, -50.0f, 0.0f, 1.0f },
     { -50.0f,  50.0f, 0.0f, 1.0f },
     {  50.0f, -50.0f, 0.0f, 1.0f },
     {  50.0f,  50.0f, 0.0f, 1.0f }
 };
 
-static sceVu0FMATRIX _square_00_normal_0x00370240 = {
+static sceVu0FMATRIX _square_00_normal = {
     { 0.0f, 0.0f, -1.0f, 1.0f },
     { 0.0f, 0.0f, -1.0f, 1.0f },
     { 0.0f, 0.0f, -1.0f, 1.0f },
     { 0.0f, 0.0f, -1.0f, 1.0f }
 };
 
-static sceVu0FMATRIX _square_00_stq_0x00370280 = {
+static sceVu0FMATRIX _square_00_stq = {
     { 1.0f,       0.0f,        1.0f, 0.0f },
     { 1.0f,       0.99609375f, 1.0f, 0.0f },
     { 1.9960938f, 0.0f,        1.0f, 0.0f },
     { 1.9960938f, 0.99609375f, 1.0f, 0.0f }
 };
 
-static sceVu0FMATRIX _square_01_stq_0x003702C0 = {
+static sceVu0FMATRIX _square_01_stq = {
     { 1.0f,       0.0f,        1.0f, 0.0f },
     { 1.9960938f, 0.0f,        1.0f, 0.0f },
     { 1.0f,       0.99609375f, 1.0f, 0.0f },
     { 1.9960938f, 0.99609375f, 1.0f, 0.0f }
 };
 
-static float (*_square_0x_stq_list_0x00370300[2])[4] = {
-    _square_00_stq_0x00370280,
-    _square_01_stq_0x003702C0
+static float (*_square_0x_stq_list[2])[4] = {
+    _square_00_stq,
+    _square_01_stq
 };
 
-static Vertex_Infomeation_List _vertex_info_list_0x00370310[1] = {
+static Vertex_Infomeation_List _vertex_info_list[1] = {
     {
-        _square_00_vertex_0x00370200,  /* pVertex_List */
-        _square_00_normal_0x00370240,  /* pNormal_List */
+        _square_00_vertex,  /* pVertex_List */
+        _square_00_normal,  /* pNormal_List */
         4,                             /* Vertex_Max */
         4                              /* Primitive_Type */
     }
 };
 
-static float _rgba_start_list_0x00370320[2] = {
+static float _rgba_start_list[2] = {
     102.0f, 102.0f
 };
 
 /* 0x370328 */
-static float _rgba_end_list_0x00370328[2] = {
+static float _rgba_end_list[2] = {
     10.0f, 10.0f
 };
 
 
-static float _scale_start_list_0x00370330[2] = {
+static float _scale_start_list[2] = {
     0.1f, 0.1f
 };
 
-static float _scale_end_list_0x00370338[2] = {
+static float _scale_end_list[2] = {
     3.5f, 4.0f
 };
 
-static Motion_Table_Infomeation _motion_info_0x00370340[3] = {
+static Motion_Table_Infomeation _motion_info[3] = {
     { 0.0f,  0.0f, 0.0f },
     { 0.05f, 0.5f, 0.89999998f },
     { 0.4f,  0.5f, 0.1f }
@@ -137,10 +137,10 @@ u_int Object_Motion_00(HH_Object_Water_20* pThis, ImpactQueue_Element* pElement)
     u_int motion_num; 
 
     kind = pElement->Option.Int_Value[0];
-    Rgba_s = _rgba_start_list_0x00370320[kind];
-    Rgba_e = _rgba_end_list_0x00370328[kind];
-    Scale_s = _scale_start_list_0x00370330[kind];
-    Scale_e = _scale_end_list_0x00370338[kind];
+    Rgba_s = _rgba_start_list[kind];
+    Rgba_e = _rgba_end_list[kind];
+    Scale_s = _scale_start_list[kind];
+    Scale_e = _scale_end_list[kind];
     
     local_time_start = 0.0f;
     
@@ -151,7 +151,7 @@ u_int Object_Motion_00(HH_Object_Water_20* pThis, ImpactQueue_Element* pElement)
     local_rgba_start = 0.0f;
     
     
-    pMotion_Info = _motion_info_0x00370340;
+    pMotion_Info = _motion_info;
 
     current_step = pThis->Motion_Step;
     motion_num = 2;
@@ -215,8 +215,8 @@ u_int Object_Draw(HH_Object_Water_20* pThis, ImpactQueue_Element* pElement, floa
     u_int result = 0;
     sceVif1Packet* pPk = HH_Vif1Packet_Current_Get();
     Vertex_Infomeation_List* pInfo;
-    sceVu0FVECTOR *pVertex = _vertex_info_list_0x00370310->pVertex_List;
-    sceVu0FVECTOR *pStq = _square_0x_stq_list_0x00370300[pThis->Vertex_Kind];
+    sceVu0FVECTOR *pVertex = _vertex_info_list->pVertex_List;
+    sceVu0FVECTOR *pStq = _square_0x_stq_list[pThis->Vertex_Kind];
     sceVu0FMATRIX lwm;
     sceVu0FMATRIX lsm;
     sceVu0FMATRIX clip_mat;
