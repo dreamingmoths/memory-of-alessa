@@ -12,12 +12,9 @@ do {                                              \
     (qwd)->ui32[0] = DMAcnt;                      \
 } while (0)
 
-#define SET_QWORD_INVERTED(qwd, i0, i1, i2, i3) do {       \
-    (qwd)->ui32[3] = i0;                          \
-    (qwd)->ui32[2] = i1;                          \
-    (qwd)->ui32[1] = i2;                          \
-    (qwd)->ui32[0] = i3;                          \
-} while (0)
+static inline void  SET_QW(Q_WORDDATA* qwd, u_int three, u_int two, u_int one, u_int zero) {
+    qwd->ui32[3]=three; qwd->ui32[2]=two; qwd->ui32[1]=one; qwd->ui32[0]=zero;
+}
 
 static inline void shDMAcnt(Q_WORDDATA* qwd) {
     SET_DMA_CNT(qwd);
