@@ -174,7 +174,7 @@ static void (*func_list_upper[32])(SubCharacter*);
 static void (*func_list_lower[32])(SubCharacter*);
 
 extern void close_to_value(float* now, float tgt, float mov);
-#define GET_REFLEX_ANGLE2(x) (((x) > PI) ? (x) - TAU : ((x) < -PI) ? (x) + TAU : (x))
+#define GET_REFLEX_ANGLE(x) (((x) > PI) ? (x) - TAU : ((x) < -PI) ? (x) + TAU : (x))
 static inline float pad3dRoundWay(float x) {
     return sh2jms.pad[0].pad3d.round_way * x;
 }
@@ -622,7 +622,7 @@ void lower_lround_3d(SubCharacter* p) {
     }
     
     PlayerSpeedDownToStand(p);
-    p->rot.y = GET_REFLEX_ANGLE2(p->rot.y + spd * dtf);
+    p->rot.y = GET_REFLEX_ANGLE(p->rot.y + spd * dtf);
 }
 
 static void upper_lround_3d(void) {
@@ -651,7 +651,7 @@ static void lower_rround_3d(SubCharacter* p) {
     }
     
     PlayerSpeedDownToStand(p);
-    p->rot.y = GET_REFLEX_ANGLE2(p->rot.y + spd * dtf);
+    p->rot.y = GET_REFLEX_ANGLE(p->rot.y + spd * dtf);
 }
 
 static void upper_rround_3d(void) {
@@ -792,7 +792,7 @@ static void lower_walk_3d(SubCharacter* p) {
             rot_tmp *= 1.3f;
         }
         
-        p->rot.y = GET_REFLEX_ANGLE2(p->rot.y + rot_tmp);
+        p->rot.y = GET_REFLEX_ANGLE(p->rot.y + rot_tmp);
     }
     
     
@@ -931,7 +931,7 @@ static void lower_back_3d(SubCharacter* p) {
             rot_tmp *= 1.3f;
         }
         
-        p->rot.y = GET_REFLEX_ANGLE2(p->rot.y + rot_tmp);
+        p->rot.y = GET_REFLEX_ANGLE(p->rot.y + rot_tmp);
     }
     
     
@@ -1009,15 +1009,15 @@ void lower_lswalk_3d(SubCharacter* p) {
     if (sh2jms.lock_on == 0) {
         if (sh2jms.weapon == 8) {
             if (!(p->spd <= 0.5f)) {
-                p->rot.y = GET_REFLEX_ANGLE2(p->rot.y + (sh2jms.pad[0].pad3d.round_way * (0.875f * dtf)));
+                p->rot.y = GET_REFLEX_ANGLE(p->rot.y + (sh2jms.pad[0].pad3d.round_way * (0.875f * dtf)));
             }
         } else {
             switch (sh2jms.ctrl_unit) {
                 case 0:
-                    p->rot.y = GET_REFLEX_ANGLE2(p->rot.y + (sh2jms.pad[0].pad3d.round_way * (1.9f * dtf)));
+                    p->rot.y = GET_REFLEX_ANGLE(p->rot.y + (sh2jms.pad[0].pad3d.round_way * (1.9f * dtf)));
                     break;
                 case 1:
-                    p->rot.y = GET_REFLEX_ANGLE2(p->rot.y + (pad3dRoundWay(dtf * (1.9f * shFloatAbs(sh2jms.lstick_x)))));
+                    p->rot.y = GET_REFLEX_ANGLE(p->rot.y + (pad3dRoundWay(dtf * (1.9f * shFloatAbs(sh2jms.lstick_x)))));
                     break;
             }
         }
@@ -1073,15 +1073,15 @@ void lower_rswalk_3d(SubCharacter* p) {
     if (sh2jms.lock_on == 0) {
         if (sh2jms.weapon == 8) {
             if (!(p->spd <= 0.5f)) {
-                p->rot.y = GET_REFLEX_ANGLE2(p->rot.y + (sh2jms.pad[0].pad3d.round_way * (0.875f * dtf)));
+                p->rot.y = GET_REFLEX_ANGLE(p->rot.y + (sh2jms.pad[0].pad3d.round_way * (0.875f * dtf)));
             }
         } else {
             switch (sh2jms.ctrl_unit) {
                 case 0:
-                    p->rot.y = GET_REFLEX_ANGLE2(p->rot.y + (sh2jms.pad[0].pad3d.round_way * (1.9f * dtf)));
+                    p->rot.y = GET_REFLEX_ANGLE(p->rot.y + (sh2jms.pad[0].pad3d.round_way * (1.9f * dtf)));
                     break;
                 case 1:
-                    p->rot.y = GET_REFLEX_ANGLE2(p->rot.y + (pad3dRoundWay(dtf * (1.9f * shFloatAbs(sh2jms.lstick_x)))));
+                    p->rot.y = GET_REFLEX_ANGLE(p->rot.y + (pad3dRoundWay(dtf * (1.9f * shFloatAbs(sh2jms.lstick_x)))));
                     break;
             }
         }
@@ -1112,7 +1112,7 @@ void lower_run1_3d(SubCharacter* p) {
                 p->spd = MIN(p->spd, 3.5f);
             }
             if (!sh2jms.lock_on) {
-                p->rot.y = GET_REFLEX_ANGLE2(p->rot.y + (sh2jms.pad[0].pad3d.round_way * (1.7f * dtf)));
+                p->rot.y = GET_REFLEX_ANGLE(p->rot.y + (sh2jms.pad[0].pad3d.round_way * (1.7f * dtf)));
             }
             break;
 
@@ -1128,7 +1128,7 @@ void lower_run1_3d(SubCharacter* p) {
             p->spd = MIN(p->spd, target_speed);
 
             if (sh2jms.lock_on == 0) {
-                p->rot.y = GET_REFLEX_ANGLE2(p->rot.y + (pad3dRoundWay(dtf * (1.7f * shFloatAbs(sh2jms.lstick_x)))));
+                p->rot.y = GET_REFLEX_ANGLE(p->rot.y + (pad3dRoundWay(dtf * (1.7f * shFloatAbs(sh2jms.lstick_x)))));
             }
             break;
     }
@@ -1185,7 +1185,7 @@ static void lower_run2_3d(SubCharacter* p) {
                 p->spd = MIN(p->spd, 4.0f);
             }
             if (!sh2jms.lock_on) {
-                p->rot.y = GET_REFLEX_ANGLE2(p->rot.y + (sh2jms.pad[0].pad3d.round_way * (1.7f * dtf)));
+                p->rot.y = GET_REFLEX_ANGLE(p->rot.y + (sh2jms.pad[0].pad3d.round_way * (1.7f * dtf)));
             }
             if ((p->spd == 4.0f) && (sh2jms.l_anime_st_flg == 0) && (sh2jms.tired < sh2jms.tired_max) && (sh2jms.map_mode == 0)) {
                 player_flg_on(&sh2jms.lower_st_flg, 1 << JMS_ST_L_RUN3);
@@ -1204,7 +1204,7 @@ static void lower_run2_3d(SubCharacter* p) {
             }
 
             if (sh2jms.lock_on == 0) {
-                p->rot.y = GET_REFLEX_ANGLE2(p->rot.y + (pad3dRoundWay(dtf * (1.7f * shFloatAbs(sh2jms.lstick_x)))));
+                p->rot.y = GET_REFLEX_ANGLE(p->rot.y + (pad3dRoundWay(dtf * (1.7f * shFloatAbs(sh2jms.lstick_x)))));
             }
 
             if ((p->spd <= 3.5f) && (sh2jms.l_anime_st_flg == 0)) {
@@ -1266,7 +1266,7 @@ static void lower_run3_3d(SubCharacter* p) {
             p->spd = MIN(p->spd, 4.8f);
 
             if (!sh2jms.lock_on) {
-                p->rot.y = GET_REFLEX_ANGLE2(p->rot.y + (sh2jms.pad[0].pad3d.round_way * (1.7f * dtf)));
+                p->rot.y = GET_REFLEX_ANGLE(p->rot.y + (sh2jms.pad[0].pad3d.round_way * (1.7f * dtf)));
             }
 
             if ((sh2jms.tired >= sh2jms.tired_max) && (sh2jms.l_anime_st_flg == 0)) {
@@ -1292,7 +1292,7 @@ static void lower_run3_3d(SubCharacter* p) {
             p->spd = MIN(p->spd, target_speed);
 
             if (sh2jms.lock_on == 0) {
-                p->rot.y = GET_REFLEX_ANGLE2(p->rot.y + (pad3dRoundWay(dtf * (1.7f * shFloatAbs(sh2jms.lstick_x)))));
+                p->rot.y = GET_REFLEX_ANGLE(p->rot.y + (pad3dRoundWay(dtf * (1.7f * shFloatAbs(sh2jms.lstick_x)))));
             }
 
             if (((p->spd <= 4.0f) || (sh2jms.tired >= sh2jms.tired_max)) && (sh2jms.l_anime_st_flg == 0)) {
@@ -1363,10 +1363,10 @@ void lower_lsrun_3d(SubCharacter* p) {
     if (!sh2jms.lock_on) {
         switch (sh2jms.ctrl_unit) {
             case 0:
-                p->rot.y = GET_REFLEX_ANGLE2(p->rot.y + (sh2jms.pad[0].pad3d.round_way * (1.7f * dtf)));
+                p->rot.y = GET_REFLEX_ANGLE(p->rot.y + (sh2jms.pad[0].pad3d.round_way * (1.7f * dtf)));
                 break;
             case 1:
-                p->rot.y = GET_REFLEX_ANGLE2(p->rot.y + (pad3dRoundWay(dtf * (1.7f * shFloatAbs(sh2jms.lstick_x)))));
+                p->rot.y = GET_REFLEX_ANGLE(p->rot.y + (pad3dRoundWay(dtf * (1.7f * shFloatAbs(sh2jms.lstick_x)))));
                 break;
         }
     }
@@ -1411,10 +1411,10 @@ void lower_rsrun_3d(SubCharacter* p) {
     if (!sh2jms.lock_on) {
         switch (sh2jms.ctrl_unit) {
             case 0:
-                p->rot.y = GET_REFLEX_ANGLE2(p->rot.y + (sh2jms.pad[0].pad3d.round_way * (1.7f * dtf)));
+                p->rot.y = GET_REFLEX_ANGLE(p->rot.y + (sh2jms.pad[0].pad3d.round_way * (1.7f * dtf)));
                 break;
             case 1:
-                p->rot.y = GET_REFLEX_ANGLE2(p->rot.y + (pad3dRoundWay(dtf * (1.7f * shFloatAbs(sh2jms.lstick_x)))));
+                p->rot.y = GET_REFLEX_ANGLE(p->rot.y + (pad3dRoundWay(dtf * (1.7f * shFloatAbs(sh2jms.lstick_x)))));
                 break;
         }
     }
@@ -1452,7 +1452,7 @@ static void lower_lturn180_3d(SubCharacter* p) {
         p->rot.y = sh2jms.dist_rot.y;
     }
 
-    p->rot.y = GET_REFLEX_ANGLE2(p->rot.y);
+    p->rot.y = GET_REFLEX_ANGLE(p->rot.y);
 }
 
 
@@ -1483,7 +1483,7 @@ static void lower_rturn180_3d(SubCharacter* p) {
         p->rot.y = sh2jms.dist_rot.y;
     }
 
-    p->rot.y = GET_REFLEX_ANGLE2(p->rot.y);
+    p->rot.y = GET_REFLEX_ANGLE(p->rot.y);
 }
 
 static void upper_rturn180_3d(void) {
@@ -1571,7 +1571,7 @@ void lower_hold_3d(SubCharacter* p) {
                 }
                 break;
         }
-        p->rot.y = GET_REFLEX_ANGLE2(p->rot.y + (spd * dtf));
+        p->rot.y = GET_REFLEX_ANGLE(p->rot.y + (spd * dtf));
     }
 }
 
@@ -1601,7 +1601,7 @@ static void lower_release_3d(SubCharacter* p) {
             break;
     }
 
-    p->rot.y = GET_REFLEX_ANGLE2(p->rot.y + (spd * dtf));
+    p->rot.y = GET_REFLEX_ANGLE(p->rot.y + (spd * dtf));
 }
 
 static void upper_release_3d(SubCharacter* p) {
@@ -2547,8 +2547,8 @@ void PlayerUpdatePosition3D(SubCharacter* this) {
         this->spd_org *= 0.65f;
     }
 
-    this->pos_spd.x = this->spd_org * dtf * shSinF(GET_REFLEX_ANGLE2(this->rot.y + this->spd_roty));
-    this->pos_spd.z = this->spd_org * dtf * shCosF(GET_REFLEX_ANGLE2(this->rot.y + this->spd_roty));
+    this->pos_spd.x = this->spd_org * dtf * shSinF(GET_REFLEX_ANGLE(this->rot.y + this->spd_roty));
+    this->pos_spd.z = this->spd_org * dtf * shCosF(GET_REFLEX_ANGLE(this->rot.y + this->spd_roty));
     this->pos_spd.y = this->spd_y;
     
     cos_x = shCosF(sh2jms.r_foot.hobj.wall.nl[0]);

@@ -21,8 +21,6 @@ static float angle;
 static void (*func_list_upper[32])(SubCharacter*);
 static void (*func_list_lower[32])(SubCharacter*);
 
-#define GET_REFLEX_ANGLE2(x) (((x) > PI) ? (x) - TAU : ((x) < -PI) ? (x) + TAU : (x))
-
 static inline void shCharacterLowerAnimeSpeedAdd(SubCharacter* p, short speed) {
     shCharacterAnimeSpeedAdd_(p, 2, speed);
 }
@@ -1676,18 +1674,18 @@ void PlayerUpdatePosition2D(SubCharacter* this) {
     switch (sh2jms.upper_now) {
         case JMS_ST_L_DAMAGE:
         case JMS_ST_L_FALL:
-            this->pos_spd.x = this->spd_org * dtf * shSinF(GET_REFLEX_ANGLE2(this->rot.y + this->spd_roty));
-            this->pos_spd.z = this->spd_org * dtf * shCosF(GET_REFLEX_ANGLE2(this->rot.y + this->spd_roty));
+            this->pos_spd.x = this->spd_org * dtf * shSinF(GET_REFLEX_ANGLE(this->rot.y + this->spd_roty));
+            this->pos_spd.z = this->spd_org * dtf * shCosF(GET_REFLEX_ANGLE(this->rot.y + this->spd_roty));
             break;
 
         default:
             if (sh2jms.lock_on != 0) {
-                this->pos_spd.x = this->spd_org * dtf * shSinF(GET_REFLEX_ANGLE2(this->spd_roty));
-                this->pos_spd.z = this->spd_org * dtf * shCosF(GET_REFLEX_ANGLE2(this->spd_roty));
+                this->pos_spd.x = this->spd_org * dtf * shSinF(GET_REFLEX_ANGLE(this->spd_roty));
+                this->pos_spd.z = this->spd_org * dtf * shCosF(GET_REFLEX_ANGLE(this->spd_roty));
             } else {
                 PlayerChangeAngleToCameraY(this);
-                this->pos_spd.x = this->spd_org * dtf * shSinF(GET_REFLEX_ANGLE2(this->rot.y));
-                this->pos_spd.z = this->spd_org * dtf * shCosF(GET_REFLEX_ANGLE2(this->rot.y));
+                this->pos_spd.x = this->spd_org * dtf * shSinF(GET_REFLEX_ANGLE(this->rot.y));
+                this->pos_spd.z = this->spd_org * dtf * shCosF(GET_REFLEX_ANGLE(this->rot.y));
             }
     }
 

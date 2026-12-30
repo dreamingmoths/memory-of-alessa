@@ -18,18 +18,24 @@
 #define TIME_STEP_60FPS (1.0f / 60.0f)
 #define RADIANS_PER_DEGREE (PI / 180.0f)
 #define TO_RAD(x) (RADIANS_PER_DEGREE * (x))
+
 #define SQUARE(_x) ((_x) * (_x))
+
 #define MIN(a, b) ((a) > (b) ? (b) : (a))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
+
 #define CLAMP(x, min, max) \
     (((x) < (min)) ? (min) : (((x) > (max)) ? (max) : (x)))
 #define CLAMP_MAX(_val, _max) do { (_val) = (_val) > (_max) ? (_val) : (_max); } while (0)
 #define CLAMP_MIN(_val, _min) do { (_val) = (_val) > (_min) ? (_min) : (_val); } while (0)
+
 #define IS_IN_RANGE(x, min, max) (((x) >= (min) && (x) < max) ? 1 : 0)
 #define ABS_WITHIN_TOLERANCE(x, range) IS_IN_RANGE(x, -range, range)
+
 #define COLOR_RGBA(r, g, b, a) (((a) << 24) | ((((b) << 16) | ((r) | ((g) << 8)))))
 #define COLOR_RGB(r, g, b) ((((b) << 16) | ((r) | ((g) << 8))))
 #define Q4(x) (int)((x) * 16)
+
 
 // Convert a reflex angle (> 180deg, or < -180deg) to the range [-PI, PI].
 #define REFLEX_ANGLE(out, value) do { \
@@ -39,8 +45,16 @@
     else ret = value; \
     out = ret; \
 } while (0)
-#define GET_REFLEX_ANGLE(x) (((x) > PI) != 0 ? (x) - TAU : ((x) < -PI) ? (x) + TAU : (x))
 
+/**
+ * Alternate reflex angle form, used by model3 code.
+ */
+#define GET_REFLEX_ANGLE(x) (((x) > PI) ? (x) - TAU : ((x) < -PI) ? (x) + TAU : (x))
+
+/**
+ * Reflex angle for the general case of an angle that may have wrapped over tau
+ * many times.
+ */
 static inline float shReflexAngle(float x) {
     float result;
     if (x > 0.0f) {
