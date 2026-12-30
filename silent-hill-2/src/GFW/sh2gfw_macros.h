@@ -67,6 +67,11 @@ do {                                              \
     (qwd)->ul128 = 0;                             \
     (qwd)->ui32[0] = DMAend;                      \
 } while (0)
+#define SET_DMA_CNT(qwd)                          \
+do {                                              \
+    (qwd)->ul128 = 0;                             \
+    (qwd)->ui32[0] = DMAcnt;                      \
+} while (0)
 
 #define REF_ADDR(x) ((u_int) (x) & 0x7fffffff)
 /**
@@ -78,6 +83,17 @@ static inline void shDmaRef(Q_WORDDATA* curr, u_int src_addr ,u_int size) {
     curr->ui32[1] = src_addr; 
     curr->ui32[2] = SCE_VIF1_SET_NOP(0); 
     curr->ui32[3] = SCE_VIF1_SET_NOP(0);
+}
+
+static inline void shDMAcnt(Q_WORDDATA* qwd) {
+    SET_DMA_CNT(qwd);
+    qwd->ui32[3] = SCE_VIF1_SET_FLUSH(0);
+}
+
+static inline void shDmaEnd(Q_WORDDATA* qwd) {
+    qwd->ui32[0] = DMAend; 
+    qwd->ui32[1] = SCE_VIF1_SET_NOP(0);
+    qwd->ul64[1] = SCE_VIF1_SET_NOP(0);
 }
 
 static inline void shAddStcycl(Q_WORDDATA* curr, u_int field, u_int wl, u_int cl) {
