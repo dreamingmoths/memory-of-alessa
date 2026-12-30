@@ -4758,6 +4758,8 @@ INCLUDE_RODATA("asm/nonmatchings/Chacter/m3_play", @3351);
 
 INCLUDE_RODATA("asm/nonmatchings/Chacter/m3_play", @3495);
 
+const static float attack_sound_volume = 0.5f;
+
 #line 7483
 void PlayerRequestAttack(shPlayerWork* w, int num) {
     u_char attack; // r2
@@ -4765,7 +4767,7 @@ void PlayerRequestAttack(shPlayerWork* w, int num) {
     u_char atk1; // r3
     atk2 = w->pad[0].attack2;
     atk1 = w->pad[0].attack1;
-    if (atk2) attack = atk2; else attack = atk1;
+    attack = (atk2) ? atk2 : atk1;
     
     if (w->atk_reserve[num]) return; 
     if (!attack) return;
@@ -4781,7 +4783,7 @@ void PlayerRequestAttack(shPlayerWork* w, int num) {
                     
                     
                 #line 7505
-                SeCallPos(11030, 0.5f, (float*) &w->player->pos, 0);
+                SeCallPos(11030, attack_sound_volume, (float*) &w->player->pos, 0);
                 
             } else {
                 w->atk_reserve[num] = w->lock_on ? 2 : 1;
@@ -4799,7 +4801,7 @@ void PlayerRequestAttack(shPlayerWork* w, int num) {
 
 
                 
-                SeCallPos(w->weapon == WEAPON_ID(WEAPON_SHOTGUN_CHARA_KIND) ? 11052 : 11049, 0.25f, (float*) &w->player->pos, 0);
+                SeCallPos(w->weapon == WEAPON_ID(WEAPON_SHOTGUN_CHARA_KIND) ? 11052 : 11049, attack_sound_volume, (float*) &w->player->pos, 0);
                 
                 
             } else {            
