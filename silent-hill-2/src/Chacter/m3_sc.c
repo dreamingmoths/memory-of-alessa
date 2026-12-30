@@ -1589,7 +1589,7 @@ void shCharacterSetPosAfterDemo(SubCharacter* scp, float* pos, float roty) {
     scp->spd = scp->spd_org = 0.0f;
 }
 
-void shCharacterGetPartsMatrixForShadow(float (*mat)[4], u_short kind, u_short id, u_int parts_name) {
+void shCharacterGetPartsMatrixForShadow(sceVu0FMATRIX mat, u_short kind, u_short id, u_int parts_name) {
     int i1; // r4
     SubCharacter* p; // r2
     shSkelton* sk; // r6

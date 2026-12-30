@@ -48,7 +48,7 @@ static void EigenVector(Matrix4* m, Vector4* t);
 static void EigenVec2Mat(Vector4* ev, Matrix4* smat);
 static void shCharacterAnimeCalcComplement(shAnime3d* ap);
 
-static void _sceVu0ApplyMatrix_1(float* dest /* r2 */, float (*mat)[4] /* r2 */, float* src /* r2 */);
+static void _sceVu0ApplyMatrix_1(sceVu0FVECTOR dest /* r2 */, sceVu0FMATRIX mat /* r2 */, sceVu0FVECTOR src /* r2 */);
 static void _sceVu0Normalize(sceVu0FVECTOR v0 /* r2 */, sceVu0FVECTOR v1 /* r2 */);
 
 typedef struct _Gte {
@@ -523,7 +523,7 @@ static void shCharacterAnimeReconstruct(shAnime3d* ap, int inter_type, int type,
 INCLUDE_ASM("asm/nonmatchings/Chacter/anime", shCharacterAnimeReconstruct);
 #endif
 
-static void _sceVu0ApplyMatrix_1(float* dest /* r2 */, float (*mat)[4] /* r2 */, float* src /* r2 */) {
+static void _sceVu0ApplyMatrix_1(float* dest /* r2 */, sceVu0FMATRIX mat /* r2 */, float* src /* r2 */) {
     asm("\
         lqc2 vf4, 0x0(a1);\
         lqc2 vf5, 0x10(a1);\

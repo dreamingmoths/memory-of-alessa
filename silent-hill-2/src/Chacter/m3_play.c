@@ -3381,7 +3381,7 @@ void shGetJamesLightPos_Calc(void) {
 
 }
 
-void GetPlayerPartsMatrixForCameraCtrl(float (*mat)[4], u_int parts_name) {
+void GetPlayerPartsMatrixForCameraCtrl(sceVu0FMATRIX mat, u_int parts_name) {
     int i1; // r3
     shSkelton* sk; // r6
 
@@ -3396,7 +3396,7 @@ void GetPlayerPartsMatrixForCameraCtrl(float (*mat)[4], u_int parts_name) {
 
 }
 
-void GetPlayerPartsWorldMatrix(float (*mat)[4], u_int parts_name) {
+void GetPlayerPartsWorldMatrix(sceVu0FMATRIX mat, u_int parts_name) {
     GetPlayerPartsMatrixForCameraCtrl(mat, parts_name);
 }
 

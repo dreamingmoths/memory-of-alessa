@@ -243,7 +243,7 @@ int enSetPath(EnLOCAL_DATA* dp /* r19 */, float* target /* r17 */, float* pos /*
 
 int enCheckFloor(float* pos);
 void enGetSkeletonVector(float* vec, EnLOCAL_DATA* dp, int n);
-void enGetSkeletonMatrix(float (*mat)[4], EnLOCAL_DATA* dp, int n);
+void enGetSkeletonMatrix(sceVu0FMATRIX mat, EnLOCAL_DATA* dp, int n);
 int enGetDamageMotion(EnLOCAL_DATA* dp);
 int enGetDownMotion(EnLOCAL_DATA* dp /* r18 */);
 int enGetLieDirection(int dm);

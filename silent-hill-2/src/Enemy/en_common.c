@@ -1755,7 +1755,7 @@ void enGetSkeletonVector(float* vec, EnLOCAL_DATA* dp, int n) {
 }
 
 
-void enGetSkeletonMatrix(float (*mat)[4], EnLOCAL_DATA* dp, int n) {
+void enGetSkeletonMatrix(sceVu0FMATRIX mat, EnLOCAL_DATA* dp, int n) {
     shSkelton* sp; // r5
     int i; // r7
 

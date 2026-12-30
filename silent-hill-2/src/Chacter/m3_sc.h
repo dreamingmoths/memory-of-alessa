@@ -111,7 +111,7 @@ void shCharacterPlayerModelToPlayable(void);
 void shCharacterMariaModelToDrama(void);
 void shCharacterMariaModelToPlayable(void);
 void shCharacterSetPosAfterDemo(SubCharacter* scp, float* pos, float roty);
-void shCharacterGetPartsMatrixForShadow(float (*mat)[4], u_short kind, u_short id, u_int parts_name);
+void shCharacterGetPartsMatrixForShadow(sceVu0FMATRIX mat, u_short kind, u_short id, u_int parts_name);
 void shCharacterGetGroundInfoForShadow(float* pos, float* normal, float* height, u_short kind, u_short id);
 
 static inline void shCharacterLowerAnimeSpeedAdd(SubCharacter* p, short speed) {

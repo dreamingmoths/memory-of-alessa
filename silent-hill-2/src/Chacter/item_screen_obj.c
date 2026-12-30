@@ -731,7 +731,7 @@ static inline _sceVu0TransposeMatrix(sceVu0FMATRIX m0, sceVu0FMATRIX m1) {
 	" : : "r"(m0), "r"(m1) : "memory");
 }
 
-static void getRmat(float (*mat)[4]) {
+static void getRmat(sceVu0FMATRIX mat) {
     sceVu0FMATRIX rot = {
         { 0.0f, PI,   0.0f, 0.0f },
         { 0.0f, 0.0f, 0.0f, 0.0f },
