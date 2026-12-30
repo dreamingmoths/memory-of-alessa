@@ -7,23 +7,6 @@
 
 extern u_int SH2GFW_MF_LOAD_HEAD __attribute__((section(".vutext"))); // size: 0x4, address: 0x299410
 
-#define SET_DMA_CNT(qwd) \
-do {                                              \
-    (qwd)->ul128 = 0;                             \
-    (qwd)->ui32[0] = DMAcnt;                      \
-} while (0)
-
-static inline void shDMAcnt(Q_WORDDATA* qwd) {
-    SET_DMA_CNT(qwd);
-    qwd->ui32[3] = SCE_VIF1_SET_FLUSH(0);
-}
-
-static inline void shScratchpad(Q_WORDDATA* qwd, u_int scratch) {
-    qwd->ui32[0] = scratch; 
-    qwd->ui32[1] = SCE_VIF1_SET_NOP(0);
-    qwd->ul64[1] = SCE_VIF1_SET_NOP(0);
-}
-
 #line 41
 void sh2gfw_registDrawTag(Q_WORDDATA** ppqwd, u_int addr, u_int tagtail, u_int itnum) {
     Q_WORDDATA* qwd = *ppqwd;
@@ -43,7 +26,7 @@ void sh2gfw_registDrawTag(Q_WORDDATA** ppqwd, u_int addr, u_int tagtail, u_int i
     
     
     
-    shScratchpad(qwd, SCRATCHPAD_START);
+    shDmaEnd(qwd);
 
 
 }
@@ -52,7 +35,7 @@ void sh2gfw_registDrawTag(Q_WORDDATA** ppqwd, u_int addr, u_int tagtail, u_int i
 void sh2gfw_setEND_chain(Q_WORDDATA** ppqwd) {
     Q_WORDDATA* qwd = *ppqwd;
     
-    qwd->ui32[0] = SCRATCHPAD_START; 
+    qwd->ui32[0] = DMAend; 
     qwd->ui32[1] = 0; 
     qwd->ul64[1] = 0; 
 
