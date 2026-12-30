@@ -8,19 +8,101 @@
 extern int rand(void);
 extern float fmodf(float, float);
 
-// ToDo Migrate data
-extern /* static */ float _square_00_vertex[4][4];
-extern /* static */ float _square_01_vertex[4][4];
-extern /* static */ float _square_02_vertex[4][4];
-extern /* static */ float _square_03_vertex[4][4];
-extern /* static */ float _square_04_vertex[4][4];
-extern /* static */ float (*_square_vertex_list[5])[4];
-extern /* static */ float _square_00_stq_0x0036D980[4][4];
-extern /* static */ float _rgba_start_list_0x0036D9C0[4][4];
-extern /* static */ float _rgba_end_list_0x0036DA00[4][4];
-extern /* static */ float _scale_start_list_0x0036DA40[5][4];
-extern /* static */ float _scale_end_list_0x0036DA90[8][4];
-extern /* static */ Motion_Table_Infomeation _motion_info_0x0036DB10[4];
+static sceVu0FMATRIX _square_00_vertex = {
+    { 1.0f, 0.0f, 1.0f, 1.0f },
+    { 1.0f, 0.0f, -1.0f, 1.0f },
+    { -1.0f, 0.0f, 1.0f, 1.0f },
+    { -1.0f, 0.0f, -1.0f, 1.0f },
+};
+;
+static sceVu0FMATRIX _square_01_vertex = {
+    { 1.5f, 0.0f, 1.5f, 1.0f },
+    { 1.0f, 0.0f, -1.0f, 1.0f },
+    { -1.0f, 0.0f, 1.0f, 1.0f },
+    { -1.0f, 0.0f, -1.0f, 1.0f },
+};
+static sceVu0FMATRIX _square_02_vertex = {
+    { 1.0f, 0.0f, 1.0f, 1.0f },
+    { 1.5f, 0.0f, -1.5f, 1.0f },
+    { -1.0f, 0.0f, 1.0f, 1.0f },
+    { -1.0f, 0.0f, -1.0f, 1.0f },
+};
+static sceVu0FMATRIX _square_03_vertex = {
+    { 1.0f, 0.0f, 1.0f, 1.0f },
+    { 1.0f, 0.0f, -1.0f, 1.0f },
+    { -1.5f, 0.0f, 1.5f, 1.0f },
+    { -1.0f, 0.0f, -1.0f, 1.0f },
+};;
+static sceVu0FMATRIX _square_04_vertex = {
+    { 1.0f, 0.0f, 1.0f, 1.0f },
+    { 1.0f, 0.0f, -1.0f, 1.0f },
+    { -1.0f, 0.0f, 1.0f, 1.0f },
+    { -1.5f, 0.0f, -1.5f, 1.0f },
+};;
+static float (*_square_vertex_list[5])[4] =  {
+    _square_00_vertex,
+    _square_01_vertex,
+    _square_02_vertex,
+    _square_03_vertex,
+    _square_04_vertex
+};
+static sceVu0FMATRIX _square_00_stq = {
+    { 0.0f, 0.0f, 1.0f, 0.0f },
+    { 0.0f, 1.0f, 1.0f, 0.0f },
+    { 1.0f, 0.0f, 1.0f, 0.0f },
+    { 1.0f, 1.0f, 1.0f, 0.0f },
+};
+static sceVu0FMATRIX _rgba_start_list = {
+    { 64.0f, 180.0f, 150.0f, 128.0f },
+    { 64.0f, 180.0f, 150.0f, 128.0f },
+    { 64.0f, 180.0f, 150.0f, 128.0f },
+    { 64.0f, 180.0f, 150.0f, 128.0f },
+};
+static sceVu0FMATRIX _rgba_end_list = {
+    { 96.0f, 255.0f, 230.0f, 128.0f },
+    { 96.0f, 255.0f, 230.0f, 128.0f },
+    { 96.0f, 255.0f, 230.0f, 128.0f },
+    { 96.0f, 255.0f, 230.0f, 128.0f },
+};
+static float _scale_start_list[5][4] = {
+    { 0.0f, 0.0f, 0.0f, 0.0f },
+    { 0.0f, 0.0f, 0.0f, 0.0f },
+    { 0.0f, 0.0f, 0.0f, 0.0f },
+    { 0.0f, 0.0f, 0.0f, 0.0f },
+    { 0.0f, 0.0f, 0.0f, 0.0f },
+};
+static float _scale_end_list[8][4] = {
+    { 40.0f, 1.0f, 40.0f, 0.0f },
+    { 30.0f, 1.0f, 35.0f, 0.0f },
+    { 35.0f, 1.0f, 30.0f, 0.0f },
+    { 35.0f, 1.0f, 32.0f, 0.0f },
+    { 30.0f, 1.0f, 30.0f, 0.0f },
+    { 20.0f, 1.0f, 25.0f, 0.0f },
+    { 25.0f, 1.0f, 20.0f, 0.0f },
+    { 20.0f, 1.0f, 20.0f, 0.0f },
+};
+static Motion_Table_Infomeation _motion_info[4] = {
+    {
+        /* .diffTime       = */ 0.0f,
+        /* .diffScaleRatio = */ 0.7f,
+        /* .diffRgbaRatio  = */ 0.0f,
+    },
+    {
+        /* .diffTime       = */ 1.0f,
+        /* .diffScaleRatio = */ 0.15f,
+        /* .diffRgbaRatio  = */ 0.0f,
+    },
+    {
+        /* .diffTime       = */ 2.0f,
+        /* .diffScaleRatio = */ 0.1f,
+        /* .diffRgbaRatio  = */ 0.35f,
+    },
+    {
+        /* .diffTime       = */ 4.0f,
+        /* .diffScaleRatio = */ 0.05f,
+        /* .diffRgbaRatio  = */ 0.65f,
+    }
+};
 
 static u_int Object_Initialize(HH_Object_Blood_00* pThis) {
     float radian;
@@ -73,15 +155,15 @@ static u_int Object_Motion_00(HH_Object_Blood_00* pThis) {
     float scale_ratio;
     float rgba_ratio;
 
-    pRgba_s = _rgba_start_list_0x0036D9C0[pThis->Rgba_Kind];
-    pRgba_e = _rgba_end_list_0x0036DA00[pThis->Rgba_Kind];
-    pScale_s = _scale_start_list_0x0036DA40[pThis->Scale_Kind];
-    pScale_e = _scale_end_list_0x0036DA90[pThis->Scale_Kind];
+    pRgba_s = _rgba_start_list[pThis->Rgba_Kind];
+    pRgba_e = _rgba_end_list[pThis->Rgba_Kind];
+    pScale_s = _scale_start_list[pThis->Scale_Kind];
+    pScale_e = _scale_end_list[pThis->Scale_Kind];
     
     local_time_start = 0.0f;
     local_scale_start = 0.0f;
     local_rgba_start = 0.0f;
-    pMotion_Info = _motion_info_0x0036DB10;
+    pMotion_Info = _motion_info;
     current_step = pThis->Motion_Step;
     motion_num = 2;
     
@@ -154,7 +236,7 @@ static u_int Object_Draw(HH_Object_Blood_00* pThis, ImpactQueue_Element* pElemen
     
     pPk = HH_Vif1Packet_Current_Get();
     pVertex = _square_vertex_list[pThis->Vertex_Kind];
-    pStq = _square_00_stq_0x0036D980;
+    pStq = _square_00_stq;
     HH_ClassWrapper_WorldScreenMatrix_Get(lsm);    
     sceVu0UnitMatrix(lwm);
     lwm[0][0] *= pThis->Scale[0];

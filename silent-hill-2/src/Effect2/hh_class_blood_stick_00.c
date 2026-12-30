@@ -7,8 +7,8 @@ static u_int Object_Initialize(HH_Object_Blood_Stick_00* pThis /* r2 */, ImpactQ
 static u_int Object_Monitor(HH_Object_Blood_Stick_00* pThis /* r17 */, ImpactQueue_Element* pElement /* r16 */);
 static u_int Object_Manager(HH_Object_Blood_Stick_00* pThis /* r17 */, ImpactQueue_Element* pElement /* r19 */);
 
-static float _unit_vector_x_0x0036E6F0[4] = { 1.0f, 0.0f, 0.0f, 1.0f }; // size: 0x10, address: 0x36E6F0
-static float _unit_vector_z_0x0036E700[4] = { 0.0f, 0.0f, 1.0f, 1.0f }; // size: 0x10, address: 0x36E700
+static float _unit_vector_x[4] = { 1.0f, 0.0f, 0.0f, 1.0f }; // size: 0x10, address: 0x36E6F0
+static float _unit_vector_z[4] = { 0.0f, 0.0f, 1.0f, 1.0f }; // size: 0x10, address: 0x36E700
 
 static u_int Object_Initialize(HH_Object_Blood_Stick_00* pThis, ImpactQueue_Element* pElement) {
     u_int result = 1; // r2
@@ -74,8 +74,8 @@ static u_int Object_Manager(HH_Object_Blood_Stick_00* pThis, ImpactQueue_Element
 
             sceVu0SubVector(toe_dir, toe_location, heel_location);
             sceVu0Normalize(toe_dir, toe_dir);
-            cos_theta = sceVu0InnerProduct(toe_dir, _unit_vector_z_0x0036E700);
-            cos_phai  = sceVu0InnerProduct(toe_dir, _unit_vector_x_0x0036E6F0);
+            cos_theta = sceVu0InnerProduct(toe_dir, _unit_vector_z);
+            cos_phai  = sceVu0InnerProduct(toe_dir, _unit_vector_x);
 
             rot_y = acosf(cos_theta);
             if (cos_phai < 0.0f) {

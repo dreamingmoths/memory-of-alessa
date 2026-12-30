@@ -72,16 +72,9 @@ void close_to_value(float* now, float tgt, float mov);
 
 extern /* static */ int anime_change_check_upper; // @ 0x002A8DD0
 extern /* static */ int anime_change_check_lower; // @ 0x002A8DD8
-extern /* static */ AnimeInfo pjames_anim[34]; // size: 0x198, address: 0x0
-extern /* static */ AnimeInfo pjames_hg_anim[11]; // size: 0x84, address: 0x0
-extern /* static */ AnimeInfo pjames_sg_anim[17]; // size: 0xCC, address: 0x0
-extern /* static */ AnimeInfo pjames_rg_anim[5]; // size: 0x3C, address: 0x0
-extern /* static */ AnimeInfo pjames_sp_anim[17]; // size: 0xCC, address: 0x0
-extern /* static */ AnimeInfo pjames_ka_anim[33]; // size: 0x18C, address: 0x0
-extern /* static */ AnimeInfo pjames_pi_anim[33]; // size: 0x18C, address: 0x0
-extern /* static */ AnimeInfo pjames_na_anim[17]; // size: 0xCC, address: 0x0
-extern /* static */ AnimeInfo pjames_cs_anim[24]; // size: 0x120, address: 0x0
-extern /* static */ AnimeInfo pjames_demo_anim[30]; // size: 0x168, address: 0x0
+
+#include "Chacter/m3_play_anim_info.inc"
+#include "Chacter/pjames_demo_anim_info.inc"
 
 const static u_int pjames_act_with_wep_flag[9] = {
     0xFF, 0x55, 0x05, 0x00, 
@@ -1107,32 +1100,32 @@ void PlayerCheckAnimeUpper(void) {
     if (!u_anime_flg_on(2) && (sh2jms.upper_now != anime_change_check_upper || u_anime_flg_on(0x40))) {
         switch (sh2jms.upper_now) {
             case JMS_ST_U_STAND: {
-                aip = &pjames_anim[1];
+                aip = (AnimeInfo*) &pjames_anim[1];
                 james_anim_set(aip, 1, 8);
                 player_flg_on(&sh2jms.u_anime_st_flg, 2);
                 break;
             }
             
             case JMS_ST_U_LTURN:
-                aip = &pjames_anim[10];
+                aip = (AnimeInfo*) &pjames_anim[10];
                 james_anim_set(aip, 1, 2);
                 player_flg_on(&sh2jms.u_anime_st_flg, 2);
                 break;
             
             case JMS_ST_U_RTURN:
-                aip = &pjames_anim[9];
+                aip = (AnimeInfo*) &pjames_anim[9];
                 james_anim_set(aip, 1, 2);
                 player_flg_on(&sh2jms.u_anime_st_flg, 2);
                 break;
             
             case JMS_ST_U_LROUND:
-                aip = &pjames_anim[3];
+                aip = (AnimeInfo*) &pjames_anim[3];
                 james_anim_set(aip, 1, 4);
                 player_flg_on(&sh2jms.u_anime_st_flg, 2);
                 break;
             
             case JMS_ST_U_RROUND:
-                aip = &pjames_anim[2];
+                aip = (AnimeInfo*) &pjames_anim[2];
                 james_anim_set(aip, 1, 4);
                 player_flg_on(&sh2jms.u_anime_st_flg, 2);
                 break;
@@ -1146,7 +1139,7 @@ void PlayerCheckAnimeUpper(void) {
                     comp_type = 8;
                     player_flg_on(&sh2jms.u_anime_st_flg, 2);
                 }
-                aip = &pjames_anim[4];
+                aip = (AnimeInfo*) &pjames_anim[4];
                 james_anim_set(aip, 1, comp_type);
                 break;
             }
@@ -1160,7 +1153,7 @@ void PlayerCheckAnimeUpper(void) {
                     comp_type = 8;
                     player_flg_on(&sh2jms.u_anime_st_flg, 2);
                 }
-                aip = &pjames_anim[0x19];
+                aip = (AnimeInfo*) &pjames_anim[0x19];
                 james_anim_set(aip, 1, comp_type);
                 break;
             }
@@ -1174,19 +1167,19 @@ void PlayerCheckAnimeUpper(void) {
                     comp_type = 8;
                     player_flg_on(&sh2jms.u_anime_st_flg, 2);
                 }
-                aip = &pjames_anim[0x18];
+                aip = (AnimeInfo*) &pjames_anim[0x18];
                 james_anim_set(aip, 1, comp_type);
                 break;
             }
             
             case JMS_ST_U_BACK:
-                aip = &pjames_anim[5];
+                aip = (AnimeInfo*) &pjames_anim[5];
                 james_anim_set(aip, 1, 8);
                 player_flg_on(&sh2jms.u_anime_st_flg, 2);
                 break;
             
             case JMS_ST_U_JUMP:
-                aip = &pjames_anim[0x15];
+                aip = (AnimeInfo*) &pjames_anim[0x15];
                 james_anim_set(aip, 1, 4);
                 player_flg_on(&sh2jms.u_anime_st_flg, 2);
                 break;
@@ -1200,7 +1193,7 @@ void PlayerCheckAnimeUpper(void) {
                     comp_type = 8;
                     player_flg_on(&sh2jms.u_anime_st_flg, 2);
                 }
-                aip = &pjames_anim[6];
+                aip = (AnimeInfo*) &pjames_anim[6];
                 james_anim_set(aip, 1, comp_type);
                 break;
             }
@@ -1214,7 +1207,7 @@ void PlayerCheckAnimeUpper(void) {
                     comp_type = 8;
                     player_flg_on(&sh2jms.u_anime_st_flg, 2);
                 }
-                aip = &pjames_anim[7];
+                aip = (AnimeInfo*) &pjames_anim[7];
                 james_anim_set(aip, 1, comp_type);
                 break;
             }
@@ -1228,7 +1221,7 @@ void PlayerCheckAnimeUpper(void) {
                     comp_type = 8;
                     player_flg_on(&sh2jms.u_anime_st_flg, 2);
                 }
-                aip = &pjames_anim[8];
+                aip = (AnimeInfo*) &pjames_anim[8];
                 james_anim_set(aip, 1, comp_type);
                 break;
             }
@@ -1242,7 +1235,7 @@ void PlayerCheckAnimeUpper(void) {
                     comp_type = 8;
                     player_flg_on(&sh2jms.u_anime_st_flg, 2);
                 }
-                aip = &pjames_anim[0x1B];
+                aip = (AnimeInfo*) &pjames_anim[0x1B];
                 james_anim_set(aip, 1, comp_type);
                 break;
             }
@@ -1256,24 +1249,24 @@ void PlayerCheckAnimeUpper(void) {
                     comp_type = 8;
                     player_flg_on(&sh2jms.u_anime_st_flg, 2);
                 }
-                aip = &pjames_anim[0x1A];
+                aip = (AnimeInfo*) &pjames_anim[0x1A];
                 james_anim_set(aip, 1, comp_type);
                 break;
             }
             
             case JMS_ST_U_GUARD:
-                aip = &pjames_anim[23];
+                aip = (AnimeInfo*) &pjames_anim[23];
                 james_anim_set(aip, 1, 2);
                 break;
             
             case JMS_ST_U_READY:
-                aip = &pjames_anim[19];
+                aip = (AnimeInfo*) &pjames_anim[19];
                 james_anim_set(aip, 1, 4);
                 player_flg_on(&sh2jms.u_anime_st_flg, 2);
                 break;
             
             case JMS_ST_U_READYOFF:
-                aip = &pjames_anim[20];
+                aip = (AnimeInfo*) &pjames_anim[20];
                 james_anim_set(aip, 1, 4);
                 player_flg_on(&sh2jms.u_anime_st_flg, 2);
                 break;
@@ -1281,9 +1274,9 @@ void PlayerCheckAnimeUpper(void) {
             case JMS_ST_U_ALERT: {
                 int anime;
                 if (sh2jms.weapon == 7) {
-                    aip = &pjames_cs_anim[23];
+                    aip = (AnimeInfo*) &pjames_cs_anim[23];
                 } else {
-                    aip = &pjames_anim[18];
+                    aip = (AnimeInfo*) &pjames_anim[18];
                 }
                 james_anim_set(aip, 1, 4);
                 player_flg_on(&sh2jms.u_anime_st_flg, 2);
@@ -1291,7 +1284,7 @@ void PlayerCheckAnimeUpper(void) {
             }
             
             case JMS_ST_U_RELAX:
-                aip = &pjames_anim[shCharacterAnimeGetInfo_(sh2jms.player, 2)->name - 0x64];
+                aip = (AnimeInfo*) &pjames_anim[shCharacterAnimeGetInfo_(sh2jms.player, 2)->name - 0x64];
                 james_anim_set(aip, 1, 4);
                 player_flg_on(&sh2jms.u_anime_st_flg, 2);
                 break;
@@ -1306,7 +1299,7 @@ void PlayerCheckAnimeUpper(void) {
                             if ((sh2jms.lock_on == 0) && (sh2jms.reload == 0)) {
                                 comp_type = 4;
                                 sh2jms.hold_type = 0;
-                                aip = &pjames_hg_anim[6];
+                                aip = (AnimeInfo*) &pjames_hg_anim[6];
                             } else {
                                 if (sh2jms.reload == 0) {
                                     sh2jms.hold_type = 1;
@@ -1345,7 +1338,7 @@ void PlayerCheckAnimeUpper(void) {
                                 comp_type = 4;
                                 sh2jms.shotgun_prev = sh2jms.shotgun_dir;
                                 sh2jms.hold_type = 1;
-                                aip = &pjames_sg_anim[anime - 0xFA];
+                                aip = (AnimeInfo*) &pjames_sg_anim[anime - 0xFA];
                             } else {
                                 anime_on = 0;
                             }
@@ -1357,7 +1350,7 @@ void PlayerCheckAnimeUpper(void) {
                             shSdSeStop(0x2B27);
                             sh2jms.csaw_se_vol = 0.0f;
                             comp_type = 4;
-                            aip = &pjames_sp_anim[(sh2jms.hold_loop[0] ? 0x1F9 : 0x1FB) - 0x1F4];
+                            aip = (AnimeInfo*) &pjames_sp_anim[(sh2jms.hold_loop[0] ? 0x1F9 : 0x1FB) - 0x1F4];
                             break;
                         case 5:
                             if (sh2jms.hold_chg[0] != 0) {
@@ -1387,7 +1380,7 @@ void PlayerCheckAnimeUpper(void) {
                                 anime = 0;
                                 anime_on = 0;
                             }
-                            aip = &pjames_ka_anim[anime - 0x15E];
+                            aip = (AnimeInfo*) &pjames_ka_anim[anime - 0x15E];
                             break;
                         case 6:
                             if (sh2jms.hold_chg[0] != 0) {
@@ -1417,7 +1410,7 @@ void PlayerCheckAnimeUpper(void) {
                                 anime = 0;
                                 anime_on = 0;
                             }
-                            aip = &pjames_pi_anim[anime - 0x190];
+                            aip = (AnimeInfo*) &pjames_pi_anim[anime - 0x190];
                             break;
                         case 8:
                             if (sh2jms.hold_chg[0] != 0) {
@@ -1440,7 +1433,7 @@ void PlayerCheckAnimeUpper(void) {
                                 anime = 0;
                                 anime_on = 0;
                             }
-                            aip = &pjames_na_anim[anime - 0x1C2];
+                            aip = (AnimeInfo*) &pjames_na_anim[anime - 0x1C2];
                             break;
                         case 7:
                             shSdSeStop(0x2B25);
@@ -1465,7 +1458,7 @@ void PlayerCheckAnimeUpper(void) {
                                 anime = 0;
                                 anime_on = 0;
                             }
-                            aip = &pjames_cs_anim[anime - 0x226];
+                            aip = (AnimeInfo*) &pjames_cs_anim[anime - 0x226];
                             break;
                     }
                     if (anime_on != 0) {
@@ -1490,7 +1483,7 @@ void PlayerCheckAnimeUpper(void) {
                                 anime = 0xC9;
                                 sh2jms.hold_type = 0;
                             }
-                            aip = &pjames_hg_anim[anime - 0xC8];
+                            aip = (AnimeInfo*) &pjames_hg_anim[anime - 0xC8];
                             break;
                         case 2:
                             if ((sh2jms.hold_chg[0] != 0) && (sh2jms.shotgun_dir != sh2jms.shotgun_prev)) {
@@ -1532,11 +1525,11 @@ void PlayerCheckAnimeUpper(void) {
                             }
                             sh2jms.shotgun_prev = sh2jms.shotgun_dir;
                             sh2jms.hold_type = 1;
-                            aip = &pjames_sg_anim[anime - 0xFA];
+                            aip = (AnimeInfo*) &pjames_sg_anim[anime - 0xFA];
                             break;
                         case 3:
                             sh2jms.hold_type = 1;
-                            aip = &pjames_rg_anim[1];
+                            aip = (AnimeInfo*) &pjames_rg_anim[1];
                             break;
                         case 4:
                             if (sh2jms.hold_loop[0] != 0) {
@@ -1545,7 +1538,7 @@ void PlayerCheckAnimeUpper(void) {
                                 anime = 0x1F5;
                                 sh2jms.hold_type = 1;
                             }
-                            aip = &pjames_sp_anim[anime - 0x1F4];
+                            aip = (AnimeInfo*) &pjames_sp_anim[anime - 0x1F4];
                             break;
                         case 5:
                             if (sh2jms.hold_chg[0] != 0) {
@@ -1570,7 +1563,7 @@ void PlayerCheckAnimeUpper(void) {
                                 anime = 0x161;
                                 sh2jms.hold_type = 0;
                             }
-                            aip = &pjames_ka_anim[anime - 0x15E];
+                            aip = (AnimeInfo*) &pjames_ka_anim[anime - 0x15E];
                             break;
                         case 6:
                             if (sh2jms.hold_chg[0] != 0) {
@@ -1595,7 +1588,7 @@ void PlayerCheckAnimeUpper(void) {
                                 anime = 0x193;
                                 sh2jms.hold_type = 0;
                             }
-                            aip = &pjames_pi_anim[anime - 0x190];
+                            aip = (AnimeInfo*) &pjames_pi_anim[anime - 0x190];
                             break;
                         case 8:
                             if (sh2jms.hold_chg[0] != 0) {
@@ -1620,7 +1613,7 @@ void PlayerCheckAnimeUpper(void) {
                                 anime = 0x1C5;
                                 sh2jms.hold_type = 0;
                             }
-                            aip = &pjames_na_anim[anime - 0x1C2];
+                            aip = (AnimeInfo*) &pjames_na_anim[anime - 0x1C2];
                             break;
                         case 7:
                             if (sh2jms.hold_chg[0] != 0) {
@@ -1649,7 +1642,7 @@ void PlayerCheckAnimeUpper(void) {
                                     sh2jms.hold_type = 0;
                                 }
                             }
-                            aip = &pjames_cs_anim[anime - 0x226];
+                            aip = (AnimeInfo*) &pjames_cs_anim[anime - 0x226];
                             break;
                     }
                     james_anim_set(aip, 1, comp_type);
@@ -1671,7 +1664,7 @@ void PlayerCheckAnimeUpper(void) {
                         } else {
                             anim = 0xCA;
                         }
-                        aip = &pjames_hg_anim[anim - 0xC8];
+                        aip = (AnimeInfo*) &pjames_hg_anim[anim - 0xC8];
                         break;
                     case 2:
                         switch (sh2jms.shotgun_dir) {
@@ -1685,17 +1678,17 @@ void PlayerCheckAnimeUpper(void) {
                                 anim = 0xFF;
                                 break;
                         }
-                        aip = &pjames_sg_anim[anim - 0xFA];
+                        aip = (AnimeInfo*) &pjames_sg_anim[anim - 0xFA];
                         break;
                     case 3:
                         anim = 0x12E;
-                        aip = &pjames_rg_anim[2];
+                        aip = (AnimeInfo*) &pjames_rg_anim[2];
                         break;
                     case 4:
                         shSdSeStop(0x2B27);
                         sh2jms.csaw_se_vol = 0.0f;
                         anim = 0x1F6;
-                        aip = &pjames_sp_anim[2];
+                        aip = (AnimeInfo*) &pjames_sp_anim[2];
                         break;
                     case 5:
                         if (sh2jms.hold_type == 0) {
@@ -1703,7 +1696,7 @@ void PlayerCheckAnimeUpper(void) {
                         } else {
                             anim = 0x160;
                         }
-                        aip = &pjames_ka_anim[anim - 0x15E];
+                        aip = (AnimeInfo*) &pjames_ka_anim[anim - 0x15E];
                         break;
                     case 6:
                         if (sh2jms.hold_type == 0) {
@@ -1711,7 +1704,7 @@ void PlayerCheckAnimeUpper(void) {
                         } else {
                             anim = 0x192;
                         }
-                        aip = &pjames_pi_anim[anim - 0x190];
+                        aip = (AnimeInfo*) &pjames_pi_anim[anim - 0x190];
                         break;
                     case 8:
                         if (sh2jms.hold_type == 0) {
@@ -1719,7 +1712,7 @@ void PlayerCheckAnimeUpper(void) {
                         } else {
                             anim = 0x1C4;
                         }
-                        aip = &pjames_na_anim[anim - 0x1C2];
+                        aip = (AnimeInfo*) &pjames_na_anim[anim - 0x1C2];
                         break;
                     case 7:
                         shSdSeStop(0x2B25);
@@ -1729,7 +1722,7 @@ void PlayerCheckAnimeUpper(void) {
                         } else {
                             anim = 0x22A;
                         }
-                        aip = &pjames_cs_anim[anim - 0x226];
+                        aip = (AnimeInfo*) &pjames_cs_anim[anim - 0x226];
                         break;
                 }
 
@@ -1769,7 +1762,7 @@ void PlayerCheckAnimeUpper(void) {
                         } else {
                             anime = 0xD0;
                         }
-                        aip = &pjames_hg_anim[anime - 0xC8];
+                        aip = (AnimeInfo*) &pjames_hg_anim[anime - 0xC8];
                         break;
                     case 2:
                         if ((sh2jms.shoot_val == 0) && (sh2jms.reload_val != 0)) {
@@ -1787,7 +1780,7 @@ void PlayerCheckAnimeUpper(void) {
                                     break;
                             }
                         }
-                        aip = &pjames_sg_anim[anime - 0xFA];
+                        aip = (AnimeInfo*) &pjames_sg_anim[anime - 0xFA];
                         break;
                     case 3: {
                         if ((sh2jms.shoot_val == 0) && (sh2jms.reload_val != 0)) {
@@ -1795,7 +1788,7 @@ void PlayerCheckAnimeUpper(void) {
                         } else {
                             anime = 0x12F;
                         }
-                        aip = &pjames_rg_anim[anime - 0x12C];
+                        aip = (AnimeInfo*) &pjames_rg_anim[anime - 0x12C];
                         break;
                     }
                     case 4:
@@ -1810,7 +1803,7 @@ void PlayerCheckAnimeUpper(void) {
                         } else {
                             anime = 0x1FC;
                         }
-                        aip = &pjames_sp_anim[anime - 0x1F4];
+                        aip = (AnimeInfo*) &pjames_sp_anim[anime - 0x1F4];
                         break;
                     case 5:
                         if (sh2jms.hold_type != 0) {
@@ -1860,7 +1853,7 @@ void PlayerCheckAnimeUpper(void) {
                                     break;
                             }
                         }
-                        aip = &pjames_ka_anim[anime - 0x15E];
+                        aip = (AnimeInfo*) &pjames_ka_anim[anime - 0x15E];
                         break;
                     case 6:
                         if (sh2jms.hold_type != 0) {
@@ -1918,7 +1911,7 @@ void PlayerCheckAnimeUpper(void) {
                                     break;
                             }
                         }
-                        aip = &pjames_pi_anim[anime - 0x190];
+                        aip = (AnimeInfo*) &pjames_pi_anim[anime - 0x190];
                         break;
                     case 8:
                         if (sh2jms.hold_type != 0) {
@@ -1944,7 +1937,7 @@ void PlayerCheckAnimeUpper(void) {
                             comp_type = 6;
                             anime++;
                         }
-                        aip = &pjames_na_anim[anime - 0x1c2];
+                        aip = (AnimeInfo*) &pjames_na_anim[anime - 0x1c2];
                         break;
                     case 7:
                         if (sh2jms.hold_type != 0) {
@@ -1972,7 +1965,7 @@ void PlayerCheckAnimeUpper(void) {
                         } else {
                             SeCallPos(0x2B25, sh2jms.csaw_se_vol, &sh2jms.player->pos, 0);
                         }
-                        aip = &pjames_cs_anim[anime - 0x226];
+                        aip = (AnimeInfo*) &pjames_cs_anim[anime - 0x226];
                         break;
                 }
                 sh2jms.strike_splash_flg = 0;
@@ -1995,7 +1988,7 @@ void PlayerCheckAnimeUpper(void) {
                     }
                     player_flg_on(&sh2jms.u_anime_st_flg, 4);
                 }
-                aip = &pjames_anim[anime - 0x64];
+                aip = (AnimeInfo*) &pjames_anim[anime - 0x64];
                 james_anim_set(aip, 1, comp_type);
                 break;
             }
@@ -2008,7 +2001,7 @@ void PlayerCheckAnimeUpper(void) {
                     anime = 0x84;
                 }
                 player_flg_on(&sh2jms.u_anime_st_flg, 2);
-                aip = &pjames_anim[anime - 0x64];
+                aip = (AnimeInfo*) &pjames_anim[anime - 0x64];
                 james_anim_set(aip, 1, 4);
                 break;
                 case JMS_ST_U_WALL_F:
@@ -2035,12 +2028,12 @@ void PlayerCheckAnimeUpper(void) {
                             /* ASSERT_ON_LINE(0, 3888); */
                     }
                     player_flg_on(&sh2jms.u_anime_st_flg, 2);
-                    aip = &pjames_anim[anime - 0x64];
+                    aip = (AnimeInfo*) &pjames_anim[anime - 0x64];
                     james_anim_set(aip, 1, 4);
                     break;
             }
             case JMS_ST_U_FALL:
-                aip = &pjames_anim[sh2jms.fall_type + 0xB];
+                aip = (AnimeInfo*) &pjames_anim[sh2jms.fall_type + 0xB];
                 james_anim_set(aip, 1, 4);
                 player_flg_on(&sh2jms.u_anime_st_flg, 2);
                 break;
@@ -2144,7 +2137,7 @@ void PlayerCheckAnimeUpper(void) {
                     } else {
                         player_flg_on(&sh2jms.u_anime_st_flg, 4);
                     }
-                    aip = &pjames_anim[anime - 0x64];
+                    aip = (AnimeInfo*) &pjames_anim[anime - 0x64];
                 } else {
                     anime = (u_long)sh2jms.event_anime & 0x7FFFFFFF;
 
@@ -2155,7 +2148,7 @@ void PlayerCheckAnimeUpper(void) {
                         comp_type = 4;
                     }
                     if (anime == 0x65) {
-                        aip = &pjames_anim[anime - 0x64];
+                        aip = (AnimeInfo*) &pjames_anim[anime - 0x64];
                     } else {
                         aip = PlayerGetStageAnime(anime);
                         ASSERT_ON_LINE(aip, 4038);
@@ -2192,29 +2185,29 @@ void PlayerCheckAnimeLower(void) {
     if ((l_anime_flg_on(2) == 0) && ((sh2jms.lower_now != anime_change_check_lower) || (l_anime_flg_on(0x40) != 0))) {
         switch (sh2jms.lower_now) {
             case JMS_ST_L_STAND: {
-                aip = &pjames_anim[1];
+                aip = (AnimeInfo*) &pjames_anim[1];
                 james_anim_set(aip, 2, 4);
                 player_flg_on(&sh2jms.l_anime_st_flg, 2);
                 break;
             }
             case JMS_ST_L_LTURN: {
-                aip = &pjames_anim[10];
+                aip = (AnimeInfo*) &pjames_anim[10];
                 james_anim_set(aip, 2, 2);
                 break;
             }
             case JMS_ST_L_RTURN: {
-                aip = &pjames_anim[9];
+                aip = (AnimeInfo*) &pjames_anim[9];
                 james_anim_set(aip, 2, 2);
                 break;
             }
             case JMS_ST_L_LROUND: {
-                aip = &pjames_anim[3];
+                aip = (AnimeInfo*) &pjames_anim[3];
                 james_anim_set(aip, 2, 4);
                 player_flg_on(&sh2jms.l_anime_st_flg, 2);
                 break;
             }
             case JMS_ST_L_RROUND: {
-                aip = &pjames_anim[2];
+                aip = (AnimeInfo*) &pjames_anim[2];
                 james_anim_set(aip, 2, 4);
                 player_flg_on(&sh2jms.l_anime_st_flg, 2);
                 break;
@@ -2228,7 +2221,7 @@ void PlayerCheckAnimeLower(void) {
                     comp_type = 4;
                     player_flg_on(&sh2jms.l_anime_st_flg, 2);
                 }
-                aip = &pjames_anim[4];
+                aip = (AnimeInfo*) &pjames_anim[4];
                 james_anim_set(aip, 2, comp_type);
                 break;
             }
@@ -2241,7 +2234,7 @@ void PlayerCheckAnimeLower(void) {
                     comp_type = 4;
                     player_flg_on(&sh2jms.l_anime_st_flg, 2);
                 }
-                aip = &pjames_anim[0x19];
+                aip = (AnimeInfo*) &pjames_anim[0x19];
                 james_anim_set(aip, 2, comp_type);
                 break;
             }
@@ -2254,18 +2247,18 @@ void PlayerCheckAnimeLower(void) {
                     comp_type = 4;
                     player_flg_on(&sh2jms.l_anime_st_flg, 2);
                 }
-                aip = &pjames_anim[0x18];
+                aip = (AnimeInfo*) &pjames_anim[0x18];
                 james_anim_set(aip, 2, comp_type);
                 break;
             }
             case JMS_ST_L_BACK: {
-                aip = &pjames_anim[5];
+                aip = (AnimeInfo*) &pjames_anim[5];
                 james_anim_set(aip, 2, 4);
                 player_flg_on(&sh2jms.l_anime_st_flg, 2);
                 break;
             }
             case JMS_ST_L_JUMP: {
-                aip = &pjames_anim[0x15];
+                aip = (AnimeInfo*) &pjames_anim[0x15];
                 james_anim_set(aip, 2, 4);
                 player_flg_on(&sh2jms.l_anime_st_flg, 2);
                 break;
@@ -2279,7 +2272,7 @@ void PlayerCheckAnimeLower(void) {
                     comp_type = 4;
                     player_flg_on(&sh2jms.l_anime_st_flg, 2);
                 }
-                aip = &pjames_anim[6];
+                aip = (AnimeInfo*) &pjames_anim[6];
                 james_anim_set(aip, 2, comp_type);
                 break;
             }
@@ -2292,7 +2285,7 @@ void PlayerCheckAnimeLower(void) {
                     comp_type = 4;
                     player_flg_on(&sh2jms.l_anime_st_flg, 2);
                 }
-                aip = &pjames_anim[7];
+                aip = (AnimeInfo*) &pjames_anim[7];
                 james_anim_set(aip, 2, comp_type);
                 break;
             }
@@ -2305,7 +2298,7 @@ void PlayerCheckAnimeLower(void) {
                     comp_type = 4;
                     player_flg_on(&sh2jms.l_anime_st_flg, 2);
                 }
-                aip = &pjames_anim[8];
+                aip = (AnimeInfo*) &pjames_anim[8];
                 james_anim_set(aip, 2, comp_type);
                 break;
             }
@@ -2318,7 +2311,7 @@ void PlayerCheckAnimeLower(void) {
                     comp_type = 4;
                     player_flg_on(&sh2jms.l_anime_st_flg, 2);
                 }
-                aip = &pjames_anim[0x1B];
+                aip = (AnimeInfo*) &pjames_anim[0x1B];
                 james_anim_set(aip, 2, comp_type);
                 break;
             }
@@ -2331,32 +2324,32 @@ void PlayerCheckAnimeLower(void) {
                     comp_type = 4;
                     player_flg_on(&sh2jms.l_anime_st_flg, 2);
                 }
-                aip = &pjames_anim[0x1A];
+                aip = (AnimeInfo*) &pjames_anim[0x1A];
                 james_anim_set(aip, 2, comp_type);
                 break;
             }
             case JMS_ST_L_GUARD: {
-                aip = &pjames_anim[0x17];
+                aip = (AnimeInfo*) &pjames_anim[0x17];
                 james_anim_set(aip, 2, 2);
                 break;
             }
             case JMS_ST_L_READY: {
-                aip = &pjames_anim[0x13];
+                aip = (AnimeInfo*) &pjames_anim[0x13];
                 james_anim_set(aip, 2, 4);
                 player_flg_on(&sh2jms.l_anime_st_flg, 2);
                 break;
             }
             case JMS_ST_L_READYOFF: {
-                aip = &pjames_anim[0x14];
+                aip = (AnimeInfo*) &pjames_anim[0x14];
                 james_anim_set(aip, 2, 4);
                 player_flg_on(&sh2jms.l_anime_st_flg, 2);
                 break;
             }
             case JMS_ST_L_ALERT: {
                 if (sh2jms.weapon == 7) {
-                    aip = &pjames_cs_anim[0x17];
+                    aip = (AnimeInfo*) &pjames_cs_anim[0x17];
                 } else {
-                    aip = &pjames_anim[0x12];
+                    aip = (AnimeInfo*) &pjames_anim[0x12];
                 }
                 james_anim_set(aip, 2, 4);
                 player_flg_on(&sh2jms.l_anime_st_flg, 2);
@@ -2364,7 +2357,7 @@ void PlayerCheckAnimeLower(void) {
             }
             case JMS_ST_L_RELAX: {
                 int anime = (shRandI() % 3) + 0x73;
-                aip = &pjames_anim[anime - 0x64];
+                aip = (AnimeInfo*) &pjames_anim[anime - 0x64];
                 james_anim_set(aip, 2, 4);
                 player_flg_on(&sh2jms.l_anime_st_flg, 2);
                 break;
@@ -2378,7 +2371,7 @@ void PlayerCheckAnimeLower(void) {
                         case 1: {
                             if ((sh2jms.lock_on == 0) && (sh2jms.reload == 0)) {
                                 comp_type = 4;
-                                aip = &pjames_hg_anim[6];
+                                aip = (AnimeInfo*) &pjames_hg_anim[6];
                             } else {
                                 anime_on = 0;
                             }
@@ -2414,7 +2407,7 @@ void PlayerCheckAnimeLower(void) {
                                 }
                                 comp_type = 4;
                                 sh2jms.hold_type = 1;
-                                aip = &pjames_sg_anim[anime - 0xFA];
+                                aip = (AnimeInfo*) &pjames_sg_anim[anime - 0xFA];
                             } else {
                                 anime_on = 0;
                             }
@@ -2431,7 +2424,7 @@ void PlayerCheckAnimeLower(void) {
                             } else {
                                 anime = 0x1FB;
                             }
-                            aip = &pjames_sp_anim[anime - 0x1F4];
+                            aip = (AnimeInfo*) &pjames_sp_anim[anime - 0x1F4];
                             break;
                         }
                         case 5: {
@@ -2460,7 +2453,7 @@ void PlayerCheckAnimeLower(void) {
                                 anime = 0;
                                 anime_on = 0;
                             }
-                            aip = &pjames_ka_anim[anime - 0x15E];
+                            aip = (AnimeInfo*) &pjames_ka_anim[anime - 0x15E];
                             break;
                         }
                         case 6: {
@@ -2489,7 +2482,7 @@ void PlayerCheckAnimeLower(void) {
                                 anime = 0;
                                 anime_on = 0;
                             }
-                            aip = &pjames_pi_anim[anime - 0x190];
+                            aip = (AnimeInfo*) &pjames_pi_anim[anime - 0x190];
                             break;
                         }
                         case 8: {
@@ -2511,7 +2504,7 @@ void PlayerCheckAnimeLower(void) {
                                 anime = 0;
                                 anime_on = 0;
                             }
-                            aip = &pjames_na_anim[anime - 0x1C2];
+                            aip = (AnimeInfo*) &pjames_na_anim[anime - 0x1C2];
                             break;
                         }
                         case 7: {
@@ -2533,7 +2526,7 @@ void PlayerCheckAnimeLower(void) {
                                 anime = 0;
                                 anime_on = 0;
                             }
-                            aip = &pjames_cs_anim[anime - 0x226];
+                            aip = (AnimeInfo*) &pjames_cs_anim[anime - 0x226];
                             break;
                         }
                     }
@@ -2557,7 +2550,7 @@ void PlayerCheckAnimeLower(void) {
                             } else {
                                 anime = 0xC9;
                             }
-                            aip = &pjames_hg_anim[anime - 0xC8];
+                            aip = (AnimeInfo*) &pjames_hg_anim[anime - 0xC8];
                             break;
 
                         case 2:
@@ -2604,11 +2597,11 @@ void PlayerCheckAnimeLower(void) {
                                     }
                                 }
                             }
-                            aip = &pjames_sg_anim[anime - 0xFA];
+                            aip = (AnimeInfo*) &pjames_sg_anim[anime - 0xFA];
                             break;
 
                         case 3: {
-                            aip = &pjames_rg_anim[1];
+                            aip = (AnimeInfo*) &pjames_rg_anim[1];
                             break;
                         }
                         case 4: {
@@ -2617,7 +2610,7 @@ void PlayerCheckAnimeLower(void) {
                             } else {
                                 anime = 0x1F5;
                             }
-                            aip = &pjames_sp_anim[anime - 0x1F4];
+                            aip = (AnimeInfo*) &pjames_sp_anim[anime - 0x1F4];
                             break;
                         }
                         case 5: {
@@ -2648,7 +2641,7 @@ void PlayerCheckAnimeLower(void) {
                                     }
                                 }
                             }
-                            aip = &pjames_ka_anim[anime - 0x15E];
+                            aip = (AnimeInfo*) &pjames_ka_anim[anime - 0x15E];
                             break;
                         }
                         case 6: {
@@ -2679,7 +2672,7 @@ void PlayerCheckAnimeLower(void) {
                                     }
                                 }
                             }
-                            aip = &pjames_pi_anim[anime - 0x190];
+                            aip = (AnimeInfo*) &pjames_pi_anim[anime - 0x190];
                             break;
                         }
                         case 8: {
@@ -2710,7 +2703,7 @@ void PlayerCheckAnimeLower(void) {
                                     }
                                 }
                             }
-                            aip = &pjames_na_anim[anime - 0x1C2];
+                            aip = (AnimeInfo*) &pjames_na_anim[anime - 0x1C2];
                             break;
                         }
                         case 7: {
@@ -2775,7 +2768,7 @@ void PlayerCheckAnimeLower(void) {
                                         break;
                                 }
                             }
-                            aip = &pjames_cs_anim[anime - 0x226];
+                            aip = (AnimeInfo*) &pjames_cs_anim[anime - 0x226];
                             break;
                         }
 
@@ -2797,7 +2790,7 @@ void PlayerCheckAnimeLower(void) {
                         } else {
                             anime = 0xCA;
                         }
-                        aip = &pjames_hg_anim[anime - 0xC8];
+                        aip = (AnimeInfo*) &pjames_hg_anim[anime - 0xC8];
                         break;
                     }
                     case 2: {
@@ -2815,17 +2808,17 @@ void PlayerCheckAnimeLower(void) {
                                 break;
                             }
                         }
-                        aip = &pjames_sg_anim[anime - 0xFA];
+                        aip = (AnimeInfo*) &pjames_sg_anim[anime - 0xFA];
                         break;
                     }
                     case 3: {
                         anime = 0x12E;
-                        aip = &pjames_rg_anim[2];
+                        aip = (AnimeInfo*) &pjames_rg_anim[2];
                         break;
                     }
                     case 4: {
                         anime = 0x1F6;
-                        aip = &pjames_sp_anim[2];
+                        aip = (AnimeInfo*) &pjames_sp_anim[2];
                         break;
                     }
                     case 5: {
@@ -2834,7 +2827,7 @@ void PlayerCheckAnimeLower(void) {
                         } else {
                             anime = 0x160;
                         }
-                        aip = &pjames_ka_anim[anime - 0x15E];
+                        aip = (AnimeInfo*) &pjames_ka_anim[anime - 0x15E];
                         break;
                     }
                     case 6: {
@@ -2843,7 +2836,7 @@ void PlayerCheckAnimeLower(void) {
                         } else {
                             anime = 0x192;
                         }
-                        aip = &pjames_pi_anim[anime - 0x190];
+                        aip = (AnimeInfo*) &pjames_pi_anim[anime - 0x190];
                         break;
                     }
                     case 8: {
@@ -2852,7 +2845,7 @@ void PlayerCheckAnimeLower(void) {
                         } else {
                             anime = 0x1C4;
                         }
-                        aip = &pjames_na_anim[anime - 0x1C2];
+                        aip = (AnimeInfo*) &pjames_na_anim[anime - 0x1C2];
                         break;
                     }
                     case 7: {
@@ -2861,7 +2854,7 @@ void PlayerCheckAnimeLower(void) {
                         } else {
                             anime = 0x22A;
                         }
-                        aip = &pjames_cs_anim[anime - 0x226];
+                        aip = (AnimeInfo*) &pjames_cs_anim[anime - 0x226];
                         break;
                     }
                 }
@@ -2894,7 +2887,7 @@ void PlayerCheckAnimeLower(void) {
                         } else {
                             anime = 0xD0;
                         }
-                        aip = &pjames_hg_anim[anime - 0xC8];
+                        aip = (AnimeInfo*) &pjames_hg_anim[anime - 0xC8];
                         break;
                     }
                     case 2: {
@@ -2916,7 +2909,7 @@ void PlayerCheckAnimeLower(void) {
                                 }
                             }
                         }
-                        aip = &pjames_sg_anim[anime - 0xFA];
+                        aip = (AnimeInfo*) &pjames_sg_anim[anime - 0xFA];
                         break;
                     }
                     case 3: {
@@ -2925,7 +2918,7 @@ void PlayerCheckAnimeLower(void) {
                         } else {
                             anime = 0x12F;
                         }
-                        aip = &pjames_rg_anim[anime - 0x12C];
+                        aip = (AnimeInfo*) &pjames_rg_anim[anime - 0x12C];
                         break;
                     }
                     case 4: {
@@ -2940,7 +2933,7 @@ void PlayerCheckAnimeLower(void) {
                         } else {
                             anime = 0x1FC;
                         }
-                        aip = &pjames_sp_anim[anime - 0x1F4];
+                        aip = (AnimeInfo*) &pjames_sp_anim[anime - 0x1F4];
                         break;
                     }
                     case 5: {
@@ -2997,7 +2990,7 @@ void PlayerCheckAnimeLower(void) {
                                 }
                             }
                         }
-                        aip = &pjames_ka_anim[anime - 0x15E];
+                        aip = (AnimeInfo*) &pjames_ka_anim[anime - 0x15E];
                         break;
                     }
                     case 6: {
@@ -3064,7 +3057,7 @@ void PlayerCheckAnimeLower(void) {
                                 }
                             }
                         }
-                        aip = &pjames_pi_anim[anime - 0x190];
+                        aip = (AnimeInfo*) &pjames_pi_anim[anime - 0x190];
                         break;
                     }
                     case 8: {
@@ -3095,7 +3088,7 @@ void PlayerCheckAnimeLower(void) {
                             comp_type = 6;
                             anime++;
                         }
-                        aip = &pjames_na_anim[anime - 0x1C2];
+                        aip = (AnimeInfo*) &pjames_na_anim[anime - 0x1C2];
                         break;
                     }
                     case 7: {
@@ -3126,7 +3119,7 @@ void PlayerCheckAnimeLower(void) {
                             comp_type = 6;
                             anime++;
                         }
-                        aip = &pjames_cs_anim[anime - 0x226];
+                        aip = (AnimeInfo*) &pjames_cs_anim[anime - 0x226];
                         break;
                     }
                 }
@@ -3149,7 +3142,7 @@ void PlayerCheckAnimeLower(void) {
                     }
                     player_flg_on(&sh2jms.l_anime_st_flg, 4);
                 }
-                aip = &pjames_anim[anime - 0x64];
+                aip = (AnimeInfo*) &pjames_anim[anime - 0x64];
                 james_anim_set(aip, 2, comp_type);
                 break;
             }
@@ -3161,7 +3154,7 @@ void PlayerCheckAnimeLower(void) {
                     anime = 0x84;
                 }
                 player_flg_on(&sh2jms.l_anime_st_flg, 2);
-                aip = &pjames_anim[anime - 0x64];
+                aip = (AnimeInfo*) &pjames_anim[anime - 0x64];
                 james_anim_set(aip, 2, 4);
                 break;
             }
@@ -3192,12 +3185,12 @@ void PlayerCheckAnimeLower(void) {
                     }
                 }
                 player_flg_on(&sh2jms.l_anime_st_flg, 2);
-                aip = &pjames_anim[anime - 0x64];
+                aip = (AnimeInfo*) &pjames_anim[anime - 0x64];
                 james_anim_set(aip, 2, 4);
                 break;
             }
             case JMS_ST_L_FALL: {
-                aip = &pjames_anim[sh2jms.fall_type + 0xB];
+                aip = (AnimeInfo*) &pjames_anim[sh2jms.fall_type + 0xB];
                 james_anim_set(aip, 2, 4);
                 player_flg_on(&sh2jms.l_anime_st_flg, 2);
                 break;
@@ -3315,7 +3308,7 @@ void PlayerCheckAnimeLower(void) {
                     } else {
                         player_flg_on(&sh2jms.l_anime_st_flg, 4);
                     }
-                    aip = &pjames_anim[anime - 0x64];
+                    aip = (AnimeInfo*) &pjames_anim[anime - 0x64];
                     sh2jms.event_anime = anime;
                 } else {
                     anime = (u_long)sh2jms.event_anime & 0x7FFFFFFF;
@@ -3327,7 +3320,7 @@ void PlayerCheckAnimeLower(void) {
                         player_flg_on(&sh2jms.l_anime_st_flg, 2);
                     }
                     if (anime == 0x65) {
-                        aip = &pjames_anim[anime - 0x64];
+                        aip = (AnimeInfo*) &pjames_anim[anime - 0x64];
                     } else {
                         aip = PlayerGetStageAnime(anime);
                         ASSERT_ON_LINE(aip, 5390);

@@ -3,6 +3,8 @@
 #include "SH2_common/sh_vu0.h"
 #include "sce/libvu0.h"
 
+const float far_tgt_watch_cir_r[4] = {1600.0f, 2800.0f, 5000.0f, 6000.0f};
+
 #line 25
 void vcEndProcessingVC_WORK(void) {
     vcWork.flags &= ~VC_SWITCH_NEAR_RD_DATA_F;
@@ -108,9 +110,6 @@ void vcWarpForFixAngCam(VC_WORK* v_p) {
     }
 }
 
-// @todo: Likely a static in vcRetCirRadiusReduction (vc_main.c also seems to have a separate `far_tgt_watch_cir_r_0x003905C0` var.)
-extern float far_tgt_watch_cir_r_0x00399F40[];
-
 #line 210
 float vcRetCirRadiusReduction(VC_WORK* w_p) {
     float real_r;
@@ -127,7 +126,7 @@ float vcRetCirRadiusReduction(VC_WORK* w_p) {
 
 
 
-    deflt_r = far_tgt_watch_cir_r_0x00399F40[w_p->cur_near_road.road_p->area_size_type];
+    deflt_r = far_tgt_watch_cir_r[w_p->cur_near_road.road_p->area_size_type];
 
 
 

@@ -13,10 +13,10 @@
 static u_int Object_Initialize(HH_Object_Blood_Splash_Phenomenon_00* pThis, ImpactQueue_Element* pElement);
 static void Impact_Parameter_Calculator(HH_Object_Blood_Splash_Phenomenon_00* pThis, sceVu0FVECTOR src_location, sceVu0FVECTOR src_direction, u_int Kind);
 
-UNMIGRATED(/* static */ sceVu0FVECTOR _unit_vector_x_0x0036E6A0); // size: 0x10, address: 0x36E6A0
-UNMIGRATED(/* static */ sceVu0FVECTOR _unit_vector_z_0x0036E6B0); // size: 0x10, address: 0x36E6B0
-UNMIGRATED(/* static */ float _discharge_full_number_0x0036E6C0[2]); // size: 0x8, address: 0x36E6C0
-UNMIGRATED(/* static */ float _discharge_time_0x0036E6C8[2]); // size: 0x8, address: 0x0
+static sceVu0FVECTOR _unit_vector_x = { 1.0f, 0.0f, 0.0f, 1.0f };
+static sceVu0FVECTOR _unit_vector_z = { 0.0f, 0.0f, 1.0f, 1.0f };
+static float _discharge_full_number[2] = { 5.0f, 3.0f };
+static float _discharge_time[2] = { 0.01f, 4.0f / 30.0f };
 
 #line 159
 static u_int Object_Initialize(HH_Object_Blood_Splash_Phenomenon_00* pThis, ImpactQueue_Element* pElement) {
@@ -69,8 +69,8 @@ static u_int Object_Initialize(HH_Object_Blood_Splash_Phenomenon_00* pThis, Impa
         sceVu0CopyVector(p_xz, src_direction);
         p_xz[1] = 0;
         sceVu0Normalize(p_xz, p_xz);
-        lambda_1 = sceVu0InnerProduct(p_xz, _unit_vector_z_0x0036E6B0);
-        lambda_2 = sceVu0InnerProduct(p_xz, _unit_vector_x_0x0036E6A0);
+        lambda_1 = sceVu0InnerProduct(p_xz, _unit_vector_z);
+        lambda_2 = sceVu0InnerProduct(p_xz, _unit_vector_x);
         
         
         
@@ -163,7 +163,7 @@ static void Impact_Parameter_Calculator(HH_Object_Blood_Splash_Phenomenon_00* pT
     descriptor.Class_Descriptor = 11;
     HH_Effect_Object_Impact_Post(&descriptor);
     pThis->Post_Count[Kind]++;
-    pThis->Next_Discharge_Time[Kind] += _discharge_time_0x0036E6C8[Kind];
+    pThis->Next_Discharge_Time[Kind] += _discharge_time[Kind];
 }
 
 #line 331
@@ -204,11 +204,11 @@ u_int HH_Class_Blood_Splash_Phenomenon_00(void* pBlock, ImpactQueue_Element* pEl
             for (j = 0; j < 2; j++) {
                 if (pThis->Timer > pThis->Next_Discharge_Time[j]) {
                     float diff_time = pThis->Timer - pThis->Next_Discharge_Time[j]; // r29+0xD0
-                    float count = diff_time / _discharge_time_0x0036E6C8[j]; // r29+0xD0
+                    float count = diff_time / _discharge_time[j]; // r29+0xD0
                     u_int count_i = count; // r19
                     u_int i; // r16
                     u_int max = 1; // r20
-                    u_int free = (u_int) _discharge_full_number_0x0036E6C0[j] - pThis->Post_Count[j]; // r16
+                    u_int free = (u_int) _discharge_full_number[j] - pThis->Post_Count[j]; // r16
                     sceVu0FVECTOR src_location; // r29+0xB0
                     sceVu0FVECTOR src_direction; // r29+0xC0
                     sceVu0CopyVector(src_location,  pElement->Option.Vector[0]);

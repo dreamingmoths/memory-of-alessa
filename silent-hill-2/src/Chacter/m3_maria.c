@@ -19,10 +19,10 @@
 #define SH2_MARIA_LFSH_TIRED_MAX      600
 #define MARIA_DRAMA_ANIME_ID_START    40
 
+#include "Chacter/m3_maria_play_anim_info.inc"
+#include "Chacter/m3_maria_drama_anim_info.inc"
+
 /* @todo: migrate data */
-extern /* static */ AnimeInfo pmaria_anim_0x00396AB0[40]; // size: 0x1E0, address: 0x396AB0
-extern /* static */ AnimeInfo pmaria_anim[40]; // size: 0x1E0, address: 0x396AB0
-extern /* static */ AnimeInfo d_mar_anim[7]; // size: 0x54, address: 0x396C90
 extern /* static */ int dmar_anime_adr_list[7]; // size: 0x1C, address: 0x34C260
 
 static int HumanMARInit(SubCharacter* scp /* r16 */) {
@@ -47,7 +47,7 @@ static void HumanMARFunction(SubCharacter* this /* r16 */) {
             HumanMARInit(this);
             SCAnimeTypeSwitch(this, 1);
 
-            aip = &pmaria_anim_0x00396AB0[1];
+            aip = (AnimeInfo*) &pmaria_anim[1];
             shCharacterAnimeSet(this, 0, 0, aip, (int) shCharacterGetAnimeAdrForPlay(this));
             shVectorCopy(&this->pos, &pos);
             shVectorCopy(&this->rot, &rot);
@@ -82,7 +82,7 @@ int shCharacterHumanMARAnimeSet(SubCharacter* scp /* r17 */, int anime_id /* r16
 
     if (shCharacterGetModelID(scp) == LLL_MAR_CHARA_KIND) {
         SCAnimeTypeSwitch(scp, 0);
-        aip = &d_mar_anim[anime_id - MARIA_DRAMA_ANIME_ID_START];
+        aip = (AnimeInfo*) &d_mar_anim[anime_id - MARIA_DRAMA_ANIME_ID_START];
         shCharacterAnimeSet(scp, 0, 2, aip, dmar_anime_adr_list[anime_id - MARIA_DRAMA_ANIME_ID_START] + (int) shCharacterGetAnimeAdrForDrama(scp, anime_id - MARIA_DRAMA_ANIME_ID_START));
         return 0;
     }

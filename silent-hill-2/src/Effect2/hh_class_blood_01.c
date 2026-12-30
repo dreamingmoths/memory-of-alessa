@@ -7,6 +7,8 @@
 #include "sce/libvifpk.h"
 #include "sce/libvu0.h"
 
+#define STQ(x) ((x) / 2048.0f)
+
 extern int rand(void);
 
 static u_int Object_Initialize(HH_Object_Blood_01* pThis, ImpactQueue_Element* pElement );
@@ -14,28 +16,105 @@ static void ParabolaMotion_Calculator(HH_Object_Blood_01* pThis, ImpactQueue_Ele
 static u_int Object_Motion_00(HH_Object_Blood_01* pThis, ImpactQueue_Element* pElement);
 static u_int Object_Draw(HH_Object_Blood_01* pThis, ImpactQueue_Element* pElement, float* Current_Position);
 
-// ToDo Migrate data
-extern /* static */ float _mass;
-extern /* static */ float _radius;
-extern /* static */ float _suppress_coff_0x0036DB40;
-extern /* static */ float _square_00_vertex[4][4];
-extern /* static */ float _square_00_normal[4][4];
-extern /* static */ float _square_01_stq[4][4];
-extern /* static */ float _square_02_stq[4][4];
-extern /* static */ float _square_03_stq[4][4];
-extern /* static */ float _square_10_stq[4][4];
-extern /* static */ float _square_11_stq[4][4];
-extern /* static */ float _square_12_stq[4][4]; 
-extern /* static */ float _square_13_stq[4][4];
-extern /* static */ Vertex_Infomeation_List _vertex_info_list_0x0036DDD0[1];
-extern /* static */ float (* _stq_list_0x0036DDE0[8])[4];
-extern /* static */ float _rgba_start_list_0x0036DE00[2];
-extern /* static */ float _rgba_end_list_0x0036DE08[2];
-extern /* static */ float _scale_start_list_0x0036DE10[2];
-extern /* static */ float _scale_end_list_0x0036DE18[2];
-extern /* static */ Motion_Table_Infomeation _motion_info_0[2];
-extern /* static */ Motion_Table_Infomeation _motion_info_1[2];
-extern /* static */ Motion_Table_Infomeation* _motion_info_list_0x0036DE58[2];
+static float _suppress_coff = { 2.0f };
+static sceVu0FMATRIX _square_00_vertex = {
+    { -25.0f, -25.0f, 0.0f, 1.0f },
+    { -25.0f, 25.0f, 0.0f, 1.0f },
+    { 25.0f, -25.0f, 0.0f, 1.0f },
+    { 25.0f, 25.0f, 0.0f, 1.0f },
+};
+static sceVu0FMATRIX _square_00_normal = {
+    { 0.0f, 0.0f, -1.0f, 1.0f },
+    { 0.0f, 0.0f, -1.0f, 1.0f },
+    { 0.0f, 0.0f, -1.0f, 1.0f },
+    { 0.0f, 0.0f, -1.0f, 1.0f },
+};
+static sceVu0FMATRIX _square_00_stq = {
+    {0.0f,         0.0f,         1.0f, 0.0f},
+    {0.0f,         STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(1024.0f), 0.0f,         1.0f, 0.0f},
+    {STQ(1024.0f), STQ(1024.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_01_stq = {
+    {0.0f,         0.0f,         1.0f, 0.0f},
+    {STQ(1024.0f), 0.0f,         1.0f, 0.0f},
+    {0.0f,         STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(1024.0f), STQ(1024.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_02_stq = {
+    {STQ(1024.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(1024.0f), 0.0f,         1.0f, 0.0f},
+    {0.0f,         STQ(1024.0f), 1.0f, 0.0f},
+    {0.0f,         0.0f,         1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_03_stq = {
+    {STQ(1024.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {0.0f,         STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(1024.0f), 0.0f,         1.0f, 0.0f},
+    {0.0f,         0.0f,         1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_10_stq = {
+    {STQ(1024.0f), 0.0f,         1.0f, 0.0f},
+    {STQ(1024.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {1.0f,         0.0f,         1.0f, 0.0f},
+    {1.0f,         STQ(1024.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_11_stq = {
+    {STQ(1024.0f), 0.0f,         1.0f, 0.0f},
+    {1.0f,         0.0f,         1.0f, 0.0f},
+    {STQ(1024.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {1.0f,         STQ(1024.0f), 1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_12_stq = {
+    {1.0f,         STQ(1024.0f), 1.0f, 0.0f},
+    {1.0f,         0.0f,         1.0f, 0.0f},
+    {STQ(1024.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(1024.0f), 0.0f,         1.0f, 0.0f},
+};
+static sceVu0FMATRIX _square_13_stq = {
+    {1.0f,         STQ(1024.0f), 1.0f, 0.0f},
+    {STQ(1024.0f), STQ(1024.0f), 1.0f, 0.0f},
+    {1.0f,         0.0f,         1.0f, 0.0f},
+    {STQ(1024.0f), 0.0f,         1.0f, 0.0f},
+};
+static Vertex_Infomeation_List _vertex_info_list[1] = {
+    {
+        /* .pVertexList   = */ _square_00_vertex,
+        /* .pNormalList   = */ _square_00_normal,
+        /* .vertexMax     = */ 4,
+        /* .primitiveType = */ 4,
+    }
+};
+static float (* _stq_list[8])[4] = { _square_00_stq, _square_01_stq, _square_02_stq, _square_03_stq, _square_10_stq, _square_11_stq, _square_12_stq, _square_13_stq };
+static float _rgba_start_list[2] = { 128.0f, 128.0f };
+static float _rgba_end_list[2] = { 0.0f, 128.0f };
+static float _scale_start_list[2] = { 0.8f, 0.8f };
+static float _scale_end_list[2] = { 7.0f, 2.0f };
+static Motion_Table_Infomeation _motion_info_0[2] = {
+    {
+        /* .diffTime       = */ 0.0f,
+        /* .diffScaleRatio = */ 0.0f,
+        /* .diffRgbaRatio  = */ 0.0f,
+    },
+    {
+        /* .diffTime       = */ 0.6f,
+        /* .diffScaleRatio = */ 1.0f,
+        /* .diffRgbaRatio  = */ 1.0f,
+    }
+};
+static Motion_Table_Infomeation _motion_info_1[2] = {
+    {
+        /* .diffTime       = */ 0.0f,
+        /* .diffScaleRatio = */ 0.0f,
+        /* .diffRgbaRatio  = */ 0.0f,
+    },
+    {
+        /* .diffTime       = */ 1.0f,
+        /* .diffScaleRatio = */ 1.0f,
+        /* .diffRgbaRatio  = */ 1.0f,
+    }
+};
+static Motion_Table_Infomeation* _motion_info_list[2] = { _motion_info_0, _motion_info_1 };
 
 static u_int Object_Initialize(HH_Object_Blood_01* pThis, ImpactQueue_Element* pElement ) {
     u_int result = 0;
@@ -57,7 +136,7 @@ static u_int Object_Initialize(HH_Object_Blood_01* pThis, ImpactQueue_Element* p
     resist_ya = 0.5494505f;
     pThis->Verocity_0[2] = src_direction[2] * resist_ya;
 
-    resist_xz = 2450.0f *  _suppress_coff_0x0036DB40;
+    resist_xz = 2450.0f *  _suppress_coff;
     pThis->Verocity_0[3] = resist_xz * resist_y0;
     
     pElement->Option.Int_Value[1] = rand() % 8U;
@@ -103,16 +182,16 @@ static u_int Object_Motion_00(HH_Object_Blood_01* pThis, ImpactQueue_Element* pE
 
     kind = pElement->Option.Int_Value[0];
     
-    Rgba_s = _rgba_start_list_0x0036DE00[kind];
-    Rgba_e = _rgba_end_list_0x0036DE08[kind];
-    Scale_s = _scale_start_list_0x0036DE10[kind];
-    Scale_e = _scale_end_list_0x0036DE18[kind];
+    Rgba_s = _rgba_start_list[kind];
+    Rgba_e = _rgba_end_list[kind];
+    Scale_s = _scale_start_list[kind];
+    Scale_e = _scale_end_list[kind];
     
     local_time_start = 0.0f;
     local_scale_start = 0.0f;
     local_rgba_start = 0.0f;
     
-    pMotion_Info = _motion_info_list_0x0036DE58[kind];
+    pMotion_Info = _motion_info_list[kind];
     
     current_step = pThis->Motion_Step;
     motion_num = 1;
@@ -165,9 +244,9 @@ static u_int Object_Motion_00(HH_Object_Blood_01* pThis, ImpactQueue_Element* pE
 static u_int Object_Draw(HH_Object_Blood_01* pThis, ImpactQueue_Element* pElement, float* Current_Position) {
     u_int result = 0;
     sceVif1Packet* pPk = HH_Vif1Packet_Current_Get();
-    Vertex_Infomeation_List* pInfo = pInfo = &_vertex_info_list_0x0036DDD0[pThis->Vertex_Kind];
+    Vertex_Infomeation_List* pInfo = pInfo = &_vertex_info_list[pThis->Vertex_Kind];
     float (* pVertex)[4] = pInfo->pVertex_List;
-    float (* pStq)[4] = pStq = _stq_list_0x0036DDE0[pElement->Option.Int_Value[1]];
+    float (* pStq)[4] = pStq = _stq_list[pElement->Option.Int_Value[1]];
     sceVu0FMATRIX lwm;
     sceVu0FMATRIX lsm;
     sceVu0FMATRIX clip_mat;

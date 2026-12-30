@@ -2283,8 +2283,8 @@ static void ObjectFunction(SubCharacter* scp);
 static int RObjectInit(SubCharacter* scp);
 static void RObjectFunction(SubCharacter* this);
 
-static float wall_pos_0x003C7EB8;
-static int mirror_mode_0x003C7EB0;
+static float wall_pos;
+static int mirror_mode;
 
 static int ObjectInit(SubCharacter* scp) {
     SCAnimeTypeSwitch(scp, 0);
@@ -2526,12 +2526,12 @@ static int RObjectInit(SubCharacter* scp) {
     
     switch (RoomNameJms()) { // @todo: add room
         case 1:
-            mirror_mode_0x003C7EB0 = 0;
-            wall_pos_0x003C7EB8 = -20000.0f;
+            mirror_mode = 0;
+            wall_pos = -20000.0f;
             break;
         case 36:
-            mirror_mode_0x003C7EB0 = 2;
-            wall_pos_0x003C7EB8 = -99995.0f;
+            mirror_mode = 2;
+            wall_pos = -99995.0f;
             break;
     }
     return 0;
@@ -2552,9 +2552,9 @@ static void RObjectFunction(SubCharacter* this) {
                 
                 
                 
-                switch (mirror_mode_0x003C7EB0) {
+                switch (mirror_mode) {
                     case 0:
-                        this->pos.x = wall_pos_0x003C7EB8 + (wall_pos_0x003C7EB8 - scp->pos.x);
+                        this->pos.x = wall_pos + (wall_pos - scp->pos.x);
                         this->pos.y = scp->pos.y;
                         this->pos.z = scp->pos.z;
                         this->rot.y = -scp->rot.y;
@@ -2566,7 +2566,7 @@ static void RObjectFunction(SubCharacter* this) {
                         
                         
                         
-                        this->pos.y = wall_pos_0x003C7EB8 + (wall_pos_0x003C7EB8 - scp->pos.y);
+                        this->pos.y = wall_pos + (wall_pos - scp->pos.y);
                         
                         this->pos.z = scp->pos.z;
                         this->rot.y = scp->rot.y;
@@ -2575,7 +2575,7 @@ static void RObjectFunction(SubCharacter* this) {
                     case 2:
                         this->pos.x = scp->pos.x;
                         this->pos.y = scp->pos.y;
-                        this->pos.z = wall_pos_0x003C7EB8 + (wall_pos_0x003C7EB8 - scp->pos.z);
+                        this->pos.z = wall_pos + (wall_pos - scp->pos.z);
                         if (scp->rot.y >= 0.0f) {
                             this->rot.y = PI - scp->rot.y;
                         } else {

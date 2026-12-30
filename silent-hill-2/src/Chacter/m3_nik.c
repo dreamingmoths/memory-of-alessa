@@ -8,7 +8,7 @@
 
 static int ObjectNIKInit(SubCharacter* scp);
 
-static const AnimeInfo nik_anim[] = {
+const static AnimeInfo nik_anim[] = {
     {
         /* .name = */ 0,
         /* .frame = */ 0,

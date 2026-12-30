@@ -9,6 +9,8 @@
 
 #pragma force_active on
 
+#include "Chacter/pjames_demo_anim_info.inc"
+
 // @todo: clean-up and migrate data
 
 static void event_jms_stand(void);
@@ -26,8 +28,6 @@ static int pjames_anime_adr_list[30] = {
 }; // size: 0x78, address: 0x379EB0
 
 static float distance_990 = 0.0f;
-
-extern /* static */ AnimeInfo pjames_demo_anim[30]; // size: 0x168, address: 0x0
 
 int PlayerNowDemoEventMode(void) {
     return sh2jms.player->status & 0x2000 ? 1 : 0;
@@ -264,7 +264,7 @@ int shCharacterHumanPJAMESAnimeSet(SubCharacter* scp, int anime_id) {
     if ((id == LLL_JMS_CHARA_KIND) || (id == HLL_JMS_CHARA_KIND)) {
         
         
-        aip = &pjames_demo_anim[(anime_id - PJAMES_DRAMA_ANIME_ID_START)];
+        aip = (AnimeInfo*) &pjames_demo_anim[(anime_id - PJAMES_DRAMA_ANIME_ID_START)];
                 shCharacterAnimeSet(scp,
                                     0,
                                     2,

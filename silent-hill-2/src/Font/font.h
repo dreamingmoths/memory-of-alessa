@@ -4,7 +4,31 @@
 #include "sh2_common.h"
 #include "shared/Font/font.h"
 
-#define FONT_STREAM_BUFFER_SIZE 0x4000
+/**
+ * Total size of the `font_stream_buf`.
+ * 
+ * Found in a string referenced from `fontSetStreamMax`.
+ */
+#define FONT_STREAM_BUFFER_SIZE   0x4000
+
+/**
+ * Size of the ring buffer on the scratchpad.
+ */
+#define FONT_CIRCULAR_BUFFER_SIZE 0x4000
+
+/**
+ * Used to maintain a double-buffered circular buffer for the font packets on the scratchpad
+ * 
+ * @see the font rendering functions fontFlush, mfontFlush
+ */
+#define FONT_PAGE_SIZE                   ((FONT_STREAM_BUFFER_SIZE) / 2)
+#define FONT_CIRCULAR_BUFFER_START(base) ((u_long*) ((u_int) ((base) & (FONT_STREAM_BUFFER_SIZE - 1)) + SCRATCHPAD_START))
+#define FONT_PAGE_ADDRESS(addr)          ((u_int) (((u_int) (addr)) & (FONT_PAGE_SIZE - 1)))
+
+/**
+ * Gets top of the sprite packet data, aligned to 64.
+ */
+#define SPACK_LAST_ALIGN() ((u_long*) (((u_int) spack.pk_last + 0x3F) & ~0x3F))
 
 typedef struct FONT_DATA {
     // total size: 0x215B0

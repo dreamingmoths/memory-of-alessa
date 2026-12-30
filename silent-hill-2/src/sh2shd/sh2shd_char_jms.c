@@ -432,7 +432,7 @@ void sh2shd_calc_light_position_for_self_spot(sceVu0FVECTOR light_pos, u_short k
     shVectorCopy(light_pos, tmp);
 }
 
-static const char zero_str[] = "0";
+const static char zero_str[] = "0";
  #define ASSERT_ZERO_ON_LINE(line)                                   \
     do {                                                            \
         if (!(0)) {                                                 \

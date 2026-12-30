@@ -8,7 +8,7 @@
 static int EnemyPAPInit(SubCharacter* scp);
 static void EnemyPAPFunction(SubCharacter* this);
 
-static const AnimeInfo pap_anim[] = {
+const static AnimeInfo pap_anim[] = {
     {
         /* .name = */ 0,
         /* .frame = */ 0,
@@ -272,7 +272,7 @@ static const AnimeInfo pap_anim[] = {
     }
 };
 
-static const AnimeInfo d_pap_anim[] = {
+const static AnimeInfo d_pap_anim[] = {
     {
         /* .name = */ 0,
         /* .frame = */ 0,

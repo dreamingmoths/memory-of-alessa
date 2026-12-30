@@ -18,7 +18,7 @@ static int doni_anime_adr_list[10] = {
     48164
 }; // size: 0x28, address: 0x34C300
 
-static const AnimeInfo oni_anim[16] = {
+const static AnimeInfo oni_anim[16] = {
     {
         NULL
     },
@@ -159,7 +159,7 @@ static const AnimeInfo oni_anim[16] = {
     }
 }; // size: 0xC0, address: 0x396EA0
 
-static const AnimeInfo d_oni_anim[10] = {
+const static AnimeInfo d_oni_anim[10] = {
     {
         NULL
     },

@@ -6,6 +6,8 @@
 #define TASK_LIST_SIZE    8
 #define EN_EFFECT_TASK_ID 5
 
+typedef void TaskFunction(void*);
+
 // total size: 0x14
 typedef struct _shTskEXECUTE {
     // Members
@@ -25,9 +27,9 @@ typedef struct _shTskTASK {
 
 void shTSKInitTaskList(u_char* buffer, u_int size);
 
-shTskTASK* shTSKSetTask(void (* func)(void *), u_char num);
+shTskTASK* shTSKSetTask(TaskFunction* func, u_char num);
 
-shTskTASK* shTSKSetTaskPrev(shTskTASK* task, void (* func)(void *));
+shTskTASK* shTSKSetTaskPrev(shTskTASK* task, TaskFunction* func);
 
 void shTSKDelTask(shTskTASK* task);
 

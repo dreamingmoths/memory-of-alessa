@@ -49,6 +49,7 @@ NOTE: currently two lines in `sh2.py` need fixups after this last step as they u
 #include "Chacter/character.h"
 #include "Chacter/item_screen_obj.h"
 #include "Chacter/m3_angela.h"
+#include "Chacter/m3_maria_sub.h"
 #include "Chacter/m3_bgobj.h"
 #include "Chacter/m3_boat.h"
 #include "Chacter/m3_bos.h"
@@ -75,6 +76,8 @@ NOTE: currently two lines in `sh2.py` need fixups after this last step as they u
 #include "Chacter/bg_obj_stay.h"
 
 #include "Chacter_Draw/sh2gfw_model_light.h"
+#include "Chacter_Draw/sh2_JmsSpot_Man.h"
+
 #include "Collision/cl_main.h"
 
 #include "DBG/dbflow.h"
@@ -89,6 +92,10 @@ NOTE: currently two lines in `sh2.py` need fixups after this last step as they u
 #include "Effect2/hh_class_water_common.h"
 #include "Effect2/hh_memory_manage.h"
 #include "Effect2/hh_class_smoke_00.h"
+#include "Effect2/hh_class_flame_00.h"
+#include "Effect2/hh_object_vertex_info.h"
+#include "Effect2/hh_effect_object_texture.h"
+#include "Effect2/hh_class_blood_pool_phenomenon_00.h"
 
 #include "Enemy/en_arm.h"
 #include "Enemy/en_common.h"
@@ -113,8 +120,10 @@ NOTE: currently two lines in `sh2.py` need fixups after this last step as they u
 #include "GFW/sh2gfw_LightSet.h"
 #include "GFW/sh2gfw_structs.h"
 #include "GFW/sh2_DrawEnvData.h"
+#include "GFW/sh2gfw_alltexman.h"
 
 #include "LoadBg/loadbg_common.h"
+#include "LoadBg/loadbg_chara.h"
 
 #include "MC/mc.h"
 #include "MC/mc_menu.h"

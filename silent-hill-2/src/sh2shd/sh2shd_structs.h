@@ -216,5 +216,21 @@ typedef struct DROP_SHADOW_ENV {
     float height_revision; // offset 0xC, size 0x4
     u_int color; // offset 0x10, size 0x4
 } DROP_SHADOW_ENV;
+typedef struct DROP_SHADOW_MICRO_FRAME {
+    // total size: 0x150
+    sceVu0FMATRIX drop_shadow; // offset 0x0, size 0x40
+    sceVu0FMATRIX world_clip; // offset 0x40, size 0x40
+    sceVu0FMATRIX clip_screen; // offset 0x80, size 0x40
+    Q_WORDDATA color; // offset 0xC0, size 0x10
+    Q_WORDDATA giftag_color; // offset 0xD0, size 0x10
+    Q_WORDDATA giftag_dummy; // offset 0xE0, size 0x10
+    Q_WORDDATA giftag_default; // offset 0xF0, size 0x10
+    Q_WORDDATA fog_param; // offset 0x100, size 0x10
+    Q_WORDDATA alpha0; // offset 0x110, size 0x10
+    Q_WORDDATA alpha_range; // offset 0x120, size 0x10
+    Q_WORDDATA alpha_switch; // offset 0x130, size 0x10
+    u_int* pKickAddr; // offset 0x140, size 0x4
+    u_int* pRawData; // offset 0x144, size 0x4
+} DROP_SHADOW_MICRO_FRAME;
 
 #endif // SH2SHD_STRUCTS_H

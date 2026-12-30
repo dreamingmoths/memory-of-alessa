@@ -6,7 +6,12 @@
 #include "vec.h"
 
 #pragma force_active on
-DemoLight_Work DemoLightWork; // size: 0x1B0, address: 0xE1CA80
+
+DemoLight_Work DemoLightWork;
+
+static float DARK_Hosei = 0.5f;
+static sceVu0FVECTOR sh2gfw_LightSet_vector0 = {160.0f, 160.0f, 160.0f, 250.0f};
+static sceVu0FVECTOR sh2gfw_LightSet_vector1 = {160.0f, 160.0f, 160.0f, 250.0f};
 
 void sh2gfw_Init_DemoLight_Work(void) {
     DemoLightWork.Parallel[2] = 0;

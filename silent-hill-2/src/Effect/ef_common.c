@@ -1,16 +1,21 @@
 #include "SH2_common/sh2dt.h"
 
+#include "sce/libgraph.h"
+
 #include "Effect/ef_common.h"
 #include "Effect/ef_packet.h"
 #include "Effect/ef_malloc.h"
 #include "Effect/ef_stage.h"
+#include "Effect/ef_flame.h"
 #include "Effect/ef_broken_glass.h"
 #include "Effect/ef_smoke.h"
+
+#include "GFW/sh2_DrawEnvData.h"
+#include "GFW/sh2gfw_globaldef.h"
 
 #include "Event/item.h"
 #include "Chacter/m3_play_event.h"
 #include "Multi_thr/dma/dma1cmd.h"
-#include "GFW/sh2_DrawEnvData.h"
 
 #pragma force_active on
 
@@ -25,7 +30,17 @@ static EFCTTask* EFCTEntryEffectTask(short Kind /* r17 */);
 static int EFCTAutoNextFrame(EFCTObject* pObj /* r2 */);
 /* static */ void EFCTDoCtrlDummy(void* ptr /* r2 */);
 
-extern /* static */ void (* EFCTControlFunc[9])(void *);
+static void (*EFCTControlFunc[9])(void*) = {
+    EFCTDoCtrlDummy,
+    DrawBloodSpray,
+    DrawBloodDrop,
+    DrawBloodPool,
+    DrawGunFire,
+    DrawGunSmoke,
+    DrawBrokenGlass,
+    DrawFlame,
+    DrawSmoke
+};
 
 void EFCTInit(void) {
     shTSKInitTaskList(EFCTTaskBuf, sizeof(EFCTTaskBuf));
@@ -132,9 +147,13 @@ static void SetGunSmoke(float* Pos /* r20 */, int wep_kind /* r19 */, u_char lig
     InitEffectTexEnv(5);
 }
 
-extern float data_angela_papa_tv_pos[4];
-extern float data_angela_papa_tv_dir[4];
-extern float data_angela_papa_chara_pos[2][4];
+static sceVu0FVECTOR data_angela_papa_tv_pos = { 19799.402f, -290.5385f, 61208.95f, 1.0f };
+static sceVu0FVECTOR data_angela_papa_tv_dir = { 0.491818f, -0.790657f, -0.36466f, 0.0f };
+static sceVu0FVECTOR data_angela_papa_chara_pos[2] = {
+    {0.0f, 0.0f, 0.0f, 1.0f},
+    {0.0f, 0.0f, 0.0f, 0.0f},
+};
+
 INCLUDE_ASM("asm/nonmatchings/Effect/ef_common", EFCTSetDramaDemoAngelaPapa);
 
 void EFCTSetBrokenGlass(float* parent_pos /* r20 */, float* parent_direction /* r19 */, float (* chara_pos)[4] /* r18 */) {   
@@ -311,15 +330,24 @@ INCLUDE_ASM("asm/nonmatchings/Effect/ef_common", EFCTTinyThreeDWork);
 
 INCLUDE_ASM("asm/nonmatchings/Effect/ef_common", DrawPrimitive);
 
+static u_long ef_common_giftag_0[2] = {
+    SCE_GIF_SET_TAG(0, SCE_GS_FALSE, SCE_GS_FALSE, 0, SCE_GIF_REGLIST, 1),
+    SCE_GIF_PACKED
+};
+
+static u_long ef_common_giftag_1[2] = {
+    SCE_GIF_SET_TAG(0, SCE_GS_TRUE, SCE_GS_FALSE, 0, SCE_GIF_PACKED, 1),
+    SCE_GIF_PACKED_AD
+};
+
+static u_long ef_common_giftag_2[2] = {
+    SCE_GIF_SET_TAG(0, SCE_GS_TRUE, SCE_GS_FALSE, 0, SCE_GIF_PACKED, 1),
+    SCE_GIF_PACKED_AD
+};
+
 INCLUDE_ASM("asm/nonmatchings/Effect/ef_common", EFCTMakePacket);
 
-#define FOGPARAM(_i) Env_ctl.fogparm.fl32[_i]
-#define FOGFAR       FOGPARAM(0)
-#define FOGNEAR      FOGPARAM(1)
-#define FOGMAX       FOGPARAM(2)
-#define FOGMIN       FOGPARAM(3)
-
-static inline float calc_fog_coeff(float* q) {
+static inline float shCalcFogCoeff(float* q) {
     float a = FOGFAR * FOGNEAR * (FOGMIN - FOGMAX) / (FOGFAR - FOGNEAR);
     float b = (FOGFAR * FOGMAX - FOGNEAR * FOGMIN) / (FOGFAR - FOGNEAR);
     return *q * a + b;
@@ -339,7 +367,7 @@ void SetVertexPkData(sceVif1Packet* pck, EFCTVertexData* pVertex, u_int nVertexN
             
             
             
-            f = calc_fog_coeff(&pVertex[i].stq[2]);
+            f = shCalcFogCoeff(&pVertex[i].stq[2]);
             sceVif1PkAddGsData(pck, SCE_GS_SET_XYZF(pVertex[i].ScreenPos[0], pVertex[i].ScreenPos[1], pVertex[i].ScreenPos[2], shClamp(f, 0, 255)));
         }
     }

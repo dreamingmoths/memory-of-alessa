@@ -18,6 +18,8 @@ extern float sqrtf(float);
 extern double sin(double);
 extern double cos(double);
 extern double sqrt(double);
+extern double floor(double);
+extern double ceil(double);
 
 extern int abs(int);
 

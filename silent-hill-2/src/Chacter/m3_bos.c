@@ -20,7 +20,7 @@ static int dbos_anime_adr_list[21] = {
     269596, 279456, 291596, 242004, 250568, 268060, 286752
 };
 
-static const AnimeInfo bos_anim[10] = {
+const static AnimeInfo bos_anim[10] = {
     {0},
     {
         /* .name  = */ BOS_PLAY_ANIM(EnBOSPlayAnim_01),
@@ -105,7 +105,7 @@ static const AnimeInfo bos_anim[10] = {
     }
 };
 
-static const AnimeInfo d_bos_anim[21] = {
+const static AnimeInfo d_bos_anim[21] = {
     {0},
     {
         /* .name  = */ BOS_DRAMA_ANIM(EnBOSDramaAnim_01),

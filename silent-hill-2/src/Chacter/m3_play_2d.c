@@ -7,16 +7,22 @@
 #include "SH2_common/sh2dt.h"
 #include "SH2_common/sh_vu0.h"
 
-extern float angle;
-extern float dtf_0x003C8450;
-extern int dt_0x003C8458;
+static float lstickY_tmp_1026 = 0.0f;
+static float lstickY_tmp_1211 = 0.0f;
+static float lstickY_tmp_1266 = 0.0f;
+static float lstickY_tmp_1337 = 0.0f;
+
+static float angle = 0.0f;
+
+static float dtf = 0.0f;
+static int dt    = 0.0f;
 
 void PlayerChangeAngleToCameraY(SubCharacter* this) {
     float diff;
     float step;
 
     diff = shAngleRegulate(this->rot.y - this->spd_roty);
-    step = (diff / 3.0915927410125734) * (20.0f * dtf_0x003C8450);
+    step = (diff / 3.0915927410125734) * (20.0f * dtf);
 
     if (diff >= 0.0f) {
         if ((diff - step) <= 0.0f) {
@@ -137,8 +143,8 @@ INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", lower_event_2d);
 INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", upper_event_2d);
 
 void PlayerUpdateStatus2D(SubCharacter* this) {
-    dt_0x003C8458 = shGetDF();
-    dtf_0x003C8450 = shGetDT();
+    dt = shGetDF();
+    dtf = shGetDT();
     PlayerSetDT();
     PlayerUpdateStatus(this);
 }
@@ -160,13 +166,13 @@ void PlayerUpdateStatusLower2D(SubCharacter* this) {
     }
     sh2jms.cam_rot_y[sh2jms.now_cam_no] = shAtan2(watch_pos.z - cam_pos.z, watch_pos.x - cam_pos.x);
     switch (sh2jms.upper_now) {
-       case (1 << JMS_ST_U_STAND) | (1 << JMS_ST_U_RELAX) | (1 << JMS_ST_U_ALERT) | (1 << JMS_ST_U_TIRED) | (1 << JMS_ST_U_READY):
+       case JMS_ST_U_EVENT:
             angle = this->spd_roty;
             break;
 
-        case (1 << JMS_ST_U_STAND) | (1 << JMS_ST_U_TIRED) | (1 << JMS_ST_U_READY): 
-        case (1 << JMS_ST_U_TIRED) | (1 << JMS_ST_U_READY):
-        case (1 << JMS_ST_U_STAND) | (1 << JMS_ST_U_READY):
+        case JMS_ST_U_DAMAGE: 
+        case JMS_ST_U_FALL:
+        case JMS_ST_U_WALL_F:
             angle = this->spd_roty = this->rot.y;
             break;
 
@@ -245,12 +251,12 @@ void PlayerUpdateStatusLower2D(SubCharacter* this) {
         }
         return;
     }
-    if (w->upper_now == 0x1C) {
+    if (w->upper_now == JMS_ST_U_ATTACK) {
         switch (w->lower_now) {
-            case (1 << JMS_ST_L_STAND) | (1 << JMS_ST_L_TIRED):
-            case (1 << JMS_ST_L_TIRED):
-            case (1 << JMS_ST_L_RELAX) | (1 << JMS_ST_L_TIRED):
-            case (1 << JMS_ST_L_STAND) | (1 << JMS_ST_L_RELAX) | (1 << JMS_ST_L_TIRED):
+            case JMS_ST_U_WALK:
+            case JMS_ST_U_BACK:
+            case JMS_ST_U_LSWALK:
+            case JMS_ST_U_RSWALK:
                 if ((sh2jms.weapon == 1) || (sh2jms.weapon == 4)) {
                     if ((actwithwep_flg_on(0x40)) && (u_anime_flg_on(0x40) == 0)) {
                         return;
@@ -261,11 +267,11 @@ void PlayerUpdateStatusLower2D(SubCharacter* this) {
                     return;
                 }
                 break;
-            case (1 << JMS_ST_L_ALERT) | (1 << JMS_ST_L_TIRED):
-            case (1 << JMS_ST_L_STAND) | (1 << JMS_ST_L_ALERT) | (1 << JMS_ST_L_TIRED):
-            case (1 << JMS_ST_L_RELAX) | (1 << JMS_ST_L_ALERT) | (1 << JMS_ST_L_TIRED):
-            case (1 << JMS_ST_L_STAND) | (1 << JMS_ST_L_RELAX) | (1 << JMS_ST_L_ALERT) | (1 << JMS_ST_L_TIRED):
-            case (1 << JMS_ST_L_READY):
+            case JMS_ST_U_RUN1:
+            case JMS_ST_U_RUN2:
+            case JMS_ST_U_RUN3:
+            case JMS_ST_U_LSRUN:
+            case JMS_ST_U_RSRUN:
                 if ((sh2jms.weapon == 1) || (sh2jms.weapon == 4)) {
                     if ((actwithwep_flg_on(0x80)) && (u_anime_flg_on(0x40) == 0)) {
                         return;
@@ -276,8 +282,8 @@ void PlayerUpdateStatusLower2D(SubCharacter* this) {
                     return;
                 }
                 break;
-            case (1 << JMS_ST_L_RELAX) | (1 << JMS_ST_L_TIRED) | (1 << JMS_ST_L_READY):
-            case (1 << JMS_ST_L_ALERT) | (1 << JMS_ST_L_TIRED) | (1 << JMS_ST_L_READY):
+            case JMS_ST_U_HOLD:
+            case JMS_ST_U_ATTACK:
                 if ((sh2jms.weapon == 1) || (sh2jms.weapon == 4)) {
                     if (l_anime_flg_on(0x40) == 0) {
                         return;
@@ -298,7 +304,7 @@ void PlayerUpdateStatusLower2D(SubCharacter* this) {
     if ((sh2jms.lstick_p) && (p2d->lower_motion < 2)) {
         PlayerCheckStraightLine(this, this->spd_roty);
         if ((p->dash) && (sh2jms.cannot_run == 0)) {
-            if ((lower_flg_on(1 << JMS_ST_L_RUN3)) && !sh2jms.map_mode && ((w->hold_type == -1) || ((w->upper_now != 0x1C) && (actwithwep_flg_on(8))) || ((w->upper_now == 0x1C) && (actwithwep_flg_on(0x80))))) {
+            if ((lower_flg_on(1 << JMS_ST_L_RUN3)) && !sh2jms.map_mode && ((w->hold_type == -1) || ((w->upper_now != 0x1C) && (actwithwep_flg_on(8))) || ((w->upper_now == JMS_ST_U_ATTACK) && (actwithwep_flg_on(0x80))))) {
                 if (((sh2jms.l_anime_st_flg == 0) || (l_anime_flg_on(0x40))) && (w->lower_now != 0xE)) {
                     lower_st_set(JMS_ST_L_RUN3, w);
                     lower_flg_set(JMS_ST_L_RUN3, w);
@@ -308,7 +314,7 @@ void PlayerUpdateStatusLower2D(SubCharacter* this) {
                 }
                 return;
             }
-            if ((lower_flg_on(1 << JMS_ST_L_RUN2)) && ((w->hold_type == -1) || ((w->upper_now != 0x1C) && (actwithwep_flg_on(8))) || ((w->upper_now == 0x1C) && (actwithwep_flg_on(0x80))))) {
+            if ((lower_flg_on(1 << JMS_ST_L_RUN2)) && ((w->hold_type == -1) || ((w->upper_now != 0x1C) && (actwithwep_flg_on(8))) || ((w->upper_now == JMS_ST_U_ATTACK) && (actwithwep_flg_on(0x80))))) {
                 if (((sh2jms.l_anime_st_flg == 0) || (l_anime_flg_on(0x40))) && (w->lower_now != 0xD)) {
                     lower_st_set(JMS_ST_L_RUN2, w);
                     lower_flg_set(JMS_ST_L_RUN2, w);
@@ -318,7 +324,7 @@ void PlayerUpdateStatusLower2D(SubCharacter* this) {
                 }
                 return;
             }
-            if ((lower_flg_on(1 << JMS_ST_L_RUN1)) && ((w->hold_type == -1) || ((w->upper_now != 0x1C) && (actwithwep_flg_on(8))) || ((w->upper_now == 0x1C) && (actwithwep_flg_on(0x80))))) {
+            if ((lower_flg_on(1 << JMS_ST_L_RUN1)) && ((w->hold_type == -1) || ((w->upper_now != 0x1C) && (actwithwep_flg_on(8))) || ((w->upper_now == JMS_ST_U_ATTACK) && (actwithwep_flg_on(0x80))))) {
                 if (((sh2jms.l_anime_st_flg == 0) || (l_anime_flg_on(0x40))) && (w->lower_now != 0xC)) {
                     lower_st_set(JMS_ST_L_RUN1, w);
                     lower_flg_set(JMS_ST_L_RUN1, w);
@@ -329,7 +335,7 @@ void PlayerUpdateStatusLower2D(SubCharacter* this) {
                 return;
             }
         }
-        if (((p->dash == 0) || (w->hold_type != -1) || sh2jms.cannot_run) && (lower_flg_on(1 << JMS_ST_L_WALK)) && (((w->upper_now != 0x1C) && (actwithwep_flg_on(4))) || ((w->upper_now == 0x1C) && (actwithwep_flg_on(0x40))))) {
+        if (((p->dash == 0) || (w->hold_type != -1) || sh2jms.cannot_run) && (lower_flg_on(1 << JMS_ST_L_WALK)) && (((w->upper_now != 0x1C) && (actwithwep_flg_on(4))) || ((w->upper_now == JMS_ST_U_ATTACK) && (actwithwep_flg_on(0x40))))) {
             if (((sh2jms.l_anime_st_flg == 0) || (l_anime_flg_on(0x40))) && (w->lower_now != 9)) {
                 lower_st_set(JMS_ST_L_WALK, w);
                 lower_flg_set(JMS_ST_L_WALK, w);
@@ -340,7 +346,7 @@ void PlayerUpdateStatusLower2D(SubCharacter* this) {
             return;
         }
     }
-    if ((sh2jms.lstick_p) && (p2d->lower_motion == 2) && (lower_flg_on(1 << JMS_ST_L_BACK)) && (((w->upper_now != 0x1C) && (actwithwep_flg_on(4))) || ((w->upper_now == 0x1C) && (actwithwep_flg_on(0x40))))) {
+    if ((sh2jms.lstick_p) && (p2d->lower_motion == 2) && (lower_flg_on(1 << JMS_ST_L_BACK)) && (((w->upper_now != 0x1C) && (actwithwep_flg_on(4))) || ((w->upper_now == JMS_ST_U_ATTACK) && (actwithwep_flg_on(0x40))))) {
         if (((sh2jms.l_anime_st_flg == 0) || (l_anime_flg_on(0x40))) && (w->lower_now != 8)) {
             lower_st_set(JMS_ST_L_BACK, w);
             lower_flg_set(JMS_ST_L_BACK, w);
@@ -361,7 +367,7 @@ void PlayerUpdateStatusLower2D(SubCharacter* this) {
                 roty = -QUARTER_TURN;
         }
         PlayerCheckStraightLine(this, roty);
-        if ((p->dash) && (sh2jms.cannot_run == 0) && (lower_flg_on(1 << JMS_ST_L_LSRUN)) && ((w->hold_type == -1) || ((w->upper_now != 0x1C) && (actwithwep_flg_on(8))) || ((w->upper_now == 0x1C) && (actwithwep_flg_on(0x80))))) {
+        if ((p->dash) && (sh2jms.cannot_run == 0) && (lower_flg_on(1 << JMS_ST_L_LSRUN)) && ((w->hold_type == -1) || ((w->upper_now != 0x1C) && (actwithwep_flg_on(8))) || ((w->upper_now == JMS_ST_U_ATTACK) && (actwithwep_flg_on(0x80))))) {
             if (((sh2jms.l_anime_st_flg == 0) || (l_anime_flg_on(0x40))) && (w->lower_now != 0xF)) {
                 lower_st_set(JMS_ST_L_LSRUN, w);
                 lower_flg_set(JMS_ST_L_LSRUN, w);
@@ -369,7 +375,7 @@ void PlayerUpdateStatusLower2D(SubCharacter* this) {
             }
             return;
         }
-        if (((p->dash == 0) || (w->hold_type != -1) || sh2jms.cannot_run) && (lower_flg_on(1 << JMS_ST_L_LSWALK)) && (((w->upper_now != 0x1C) && (actwithwep_flg_on(4))) || ((w->upper_now == 0x1C) && (actwithwep_flg_on(0x40))))) {
+        if (((p->dash == 0) || (w->hold_type != -1) || sh2jms.cannot_run) && (lower_flg_on(1 << JMS_ST_L_LSWALK)) && (((w->upper_now != 0x1C) && (actwithwep_flg_on(4))) || ((w->upper_now == JMS_ST_U_ATTACK) && (actwithwep_flg_on(0x40))))) {
             if (((sh2jms.l_anime_st_flg == 0) || (l_anime_flg_on(0x40))) && (w->lower_now != 0xA)) {
                 lower_st_set(JMS_ST_L_LSWALK, w);
                 lower_flg_set(JMS_ST_L_LSWALK, w);
@@ -393,7 +399,7 @@ void PlayerUpdateStatusLower2D(SubCharacter* this) {
                 roty = QUARTER_TURN;
         }
         PlayerCheckStraightLine(this, roty);
-        if ((p->dash) && (sh2jms.cannot_run == 0) && (lower_flg_on(1 << JMS_ST_L_RSRUN)) && ((w->hold_type == -1) || ((w->upper_now != 0x1C) && (actwithwep_flg_on(8))) || ((w->upper_now == 0x1C) && (actwithwep_flg_on(0x80))))) {
+        if ((p->dash) && (sh2jms.cannot_run == 0) && (lower_flg_on(1 << JMS_ST_L_RSRUN)) && ((w->hold_type == -1) || ((w->upper_now != 0x1C) && (actwithwep_flg_on(8))) || ((w->upper_now == JMS_ST_U_ATTACK) && (actwithwep_flg_on(0x80))))) {
             if (((sh2jms.l_anime_st_flg == 0) || (l_anime_flg_on(0x40))) && (w->lower_now != 0x10)) {
                 lower_st_set(JMS_ST_L_RSRUN, w);
                 lower_flg_set(JMS_ST_L_RSRUN, w);
@@ -401,7 +407,7 @@ void PlayerUpdateStatusLower2D(SubCharacter* this) {
             }
             return;
         }
-        if (((p->dash == 0) || (w->hold_type != -1) || sh2jms.cannot_run) && (lower_flg_on(1 << JMS_ST_L_RSWALK)) && (((w->upper_now != 0x1C) && (actwithwep_flg_on(4))) || ((w->upper_now == 0x1C) && (actwithwep_flg_on(0x40))))) {
+        if (((p->dash == 0) || (w->hold_type != -1) || sh2jms.cannot_run) && (lower_flg_on(1 << JMS_ST_L_RSWALK)) && (((w->upper_now != 0x1C) && (actwithwep_flg_on(4))) || ((w->upper_now == JMS_ST_U_ATTACK) && (actwithwep_flg_on(0x40))))) {
             if (((sh2jms.l_anime_st_flg == 0) || (l_anime_flg_on(0x40))) && (w->lower_now != 0xB)) {
                 lower_st_set(JMS_ST_L_RSWALK, w);
                 lower_flg_set(JMS_ST_L_RSWALK, w);
@@ -446,7 +452,7 @@ void PlayerUpdateStatusLower2D(SubCharacter* this) {
         return;
     }
     if (shPadPress(0, key_config.ready) == 0) {
-        w->non_input += dtf_0x003C8450;
+        w->non_input += dtf;
     }
     if (w->non_input >= 10.0f && (PlayerSearchVIewButtonCheck() == 0)) {
         if (w->enemy_around) {
@@ -475,34 +481,34 @@ void PlayerUpdateStatusUpper2D(SubCharacter* this) {
     PAD_2D* p2d = &w->pad->pad2d; // r18
     
     switch (w->lower_now) {
-        case (1 << JMS_ST_L_STAND) | (1 << JMS_ST_L_ALERT) | (1 << JMS_ST_L_READY):
+        case JMS_ST_U_GUARD:
             if (w->upper_now != ((1 << JMS_ST_U_STAND) | (1 << JMS_ST_U_ALERT) | (1 << JMS_ST_U_READY))) {
                 upper_st_set(JMS_ST_U_GUARD, w);
                 upper_flg_set(JMS_ST_U_GUARD, w);
                 player_flg_on(&w->u_anime_st_flg, 1 << JMS_ST_U_LROUND);
             }
             return;
-        case (1 << JMS_ST_L_STAND) | (1 << JMS_ST_L_TIRED) | (1 << JMS_ST_L_READY):
+        case JMS_ST_U_DAMAGE:
             if (w->upper_now != ((1 << JMS_ST_U_STAND) | (1 << JMS_ST_U_TIRED) | (1 << JMS_ST_U_READY))) {
                 upper_st_set(JMS_ST_U_DAMAGE, w);
                 upper_flg_set(JMS_ST_U_DAMAGE, w);
                 player_flg_on(&w->u_anime_st_flg, 1 << JMS_ST_U_LROUND);
             }
             return;
-        case (1 << JMS_ST_L_TIRED) | (1 << JMS_ST_L_READY):
+        case JMS_ST_U_FALL:
             if (w->upper_now != ((1 << JMS_ST_U_TIRED) | (1 << JMS_ST_U_READY))) {
                 upper_st_set(JMS_ST_U_FALL, w);
                 upper_flg_set(JMS_ST_U_FALL, w);
                 player_flg_on(&w->u_anime_st_flg, 1 << JMS_ST_U_LROUND);
             }
             return;
-        case (1 << JMS_ST_L_STAND) | (1 << JMS_ST_L_READY):
+        case JMS_ST_U_WALL_F:
             if (w->upper_now != ((1 << JMS_ST_U_STAND) | (1 << JMS_ST_U_READY))) {
                 upper_st_set(JMS_ST_U_WALL_F, w);
                 upper_flg_set(JMS_ST_U_WALL_F, w);
             }
             return;
-        case (1 << JMS_ST_L_STAND) | (1 << JMS_ST_L_RELAX) | (1 << JMS_ST_L_ALERT) | (1 << JMS_ST_L_TIRED) | (1 << JMS_ST_L_READY):
+        case JMS_ST_U_EVENT:
             if (w->upper_now != ((1 << JMS_ST_U_STAND) | (1 << JMS_ST_U_RELAX) | (1 << JMS_ST_U_ALERT) | (1 << JMS_ST_U_TIRED) | (1 << JMS_ST_U_READY))) {
                 upper_st_set(JMS_ST_U_EVENT, w);
                 upper_flg_set(JMS_ST_U_EVENT, w);
@@ -537,7 +543,7 @@ void PlayerUpdateStatusUpper2D(SubCharacter* this) {
                 }
                 if ((w->weapon == 1) && (w->target == NULL) && (w->lock_on != 0)) {
                     player_flg_on(&w->u_anime_st_flg, 1 << JMS_ST_U_LROUND);
-                    if (w->lower_now == 0x1A) {
+                    if (w->lower_now == JMS_ST_L_HOLD) {
                         player_flg_on(&w->l_anime_st_flg, 1 << JMS_ST_L_LROUND);
                     }
                 }
@@ -569,35 +575,35 @@ void PlayerUpdateStatusUpper2D(SubCharacter* this) {
                 break;
             }
             break;
-        case (1 << JMS_ST_L_STAND):
+        case JMS_ST_U_RELAX:
             if ((upper_flg_on(1 << JMS_ST_U_RELAX) != 0) && (w->upper_now != 1)) {
                 upper_st_set(JMS_ST_U_RELAX, w);
                 upper_flg_set(JMS_ST_U_RELAX, w);
                 break;
             }
             break;
-        case (1 << JMS_ST_L_RELAX):
+        case JMS_ST_U_ALERT:
             if ((upper_flg_on(1 << JMS_ST_U_ALERT) != 0) && (w->upper_now != 2)) {
                 upper_st_set(JMS_ST_U_ALERT, w);
                 upper_flg_set(JMS_ST_U_ALERT, w);
                 break;
             }
             break;
-        case (1 << JMS_ST_L_STAND) | (1 << JMS_ST_L_RELAX):
+        case JMS_ST_U_TIRED:
             if ((upper_flg_on(1 << JMS_ST_U_TIRED) != 0) && (w->upper_now != 3)) {
                 upper_st_set(JMS_ST_U_TIRED, w);
                 upper_flg_set(JMS_ST_U_TIRED, w);
                 break;
             }
             break;
-        case (1 << JMS_ST_L_ALERT):
+        case JMS_ST_U_READY:
             if ((w->u_anime_st_flg == 0) && (upper_flg_on(1 << JMS_ST_U_READY) != 0) && (w->upper_now != 4)) {
                 upper_st_set(JMS_ST_U_READY, w);
                 upper_flg_set(JMS_ST_U_READY, w);
                 break;
             }
             break;
-        case (1 << JMS_ST_L_STAND) | (1 << JMS_ST_L_ALERT):
+        case JMS_ST_U_READYOFF:
             if ((upper_flg_on(1 << JMS_ST_U_READYOFF) != 0) && (w->upper_now != 5)) {
                 upper_st_set(JMS_ST_U_READYOFF, w);
                 upper_flg_set(JMS_ST_U_READYOFF, w);
@@ -606,7 +612,7 @@ void PlayerUpdateStatusUpper2D(SubCharacter* this) {
                 break;
             }
             break;
-        case (1 << JMS_ST_L_TIRED):
+        case JMS_ST_U_BACK:
             if ((upper_flg_on(1 << JMS_ST_U_BACK) != 0) && (w->upper_now != 8)) {
                 upper_st_set(JMS_ST_U_BACK, w);
                 upper_flg_set(JMS_ST_U_BACK, w);
@@ -616,7 +622,7 @@ void PlayerUpdateStatusUpper2D(SubCharacter* this) {
                 }
             }
             break;
-        case (1 << JMS_ST_L_STAND) | (1 << JMS_ST_L_TIRED):
+        case JMS_ST_U_WALK:
             if ((upper_flg_on(1 << JMS_ST_U_WALK) != 0) && (w->upper_now != 9)) {
                 upper_st_set(JMS_ST_U_WALK, w);
                 upper_flg_set(JMS_ST_U_WALK, w);
@@ -626,7 +632,7 @@ void PlayerUpdateStatusUpper2D(SubCharacter* this) {
                 }
             }
             break;
-        case (1 << JMS_ST_L_ALERT) | (1 << JMS_ST_L_TIRED):
+        case JMS_ST_U_RUN1:
             if ((upper_flg_on(1 << JMS_ST_U_RUN1) != 0) && (w->upper_now != ((1 << JMS_ST_U_ALERT) | (1 << JMS_ST_U_TIRED)))) {
                 upper_st_set(JMS_ST_U_RUN1, w);
                 upper_flg_set(JMS_ST_U_RUN1, w);
@@ -636,7 +642,7 @@ void PlayerUpdateStatusUpper2D(SubCharacter* this) {
                 }
             }
             break;
-        case (1 << JMS_ST_L_STAND) | (1 << JMS_ST_L_ALERT) | (1 << JMS_ST_L_TIRED):
+        case JMS_ST_U_RUN2:
             if ((upper_flg_on(1 << JMS_ST_U_RUN2) != 0) && (w->upper_now != ((1 << JMS_ST_U_STAND) | (1 << JMS_ST_U_ALERT) | (1 << JMS_ST_U_TIRED)))) {
                 upper_st_set(JMS_ST_U_RUN2, w);
                 upper_flg_set(JMS_ST_U_RUN2, w);
@@ -646,7 +652,7 @@ void PlayerUpdateStatusUpper2D(SubCharacter* this) {
                 }
             }
             break;
-        case (1 << JMS_ST_L_RELAX) | (1 << JMS_ST_L_ALERT) | (1 << JMS_ST_L_TIRED):
+        case JMS_ST_U_RUN3:
             if ((upper_flg_on(1 << JMS_ST_U_RUN3) != 0) && (w->upper_now != ((1 << JMS_ST_U_RELAX) | (1 << JMS_ST_U_ALERT) | (1 << JMS_ST_U_TIRED)))) {
                 upper_st_set(JMS_ST_U_RUN3, w);
                 upper_flg_set(JMS_ST_U_RUN3, w);
@@ -655,10 +661,10 @@ void PlayerUpdateStatusUpper2D(SubCharacter* this) {
                 }
             }
             break;
-        case (1 << JMS_ST_L_ALERT) | (1 << JMS_ST_L_TIRED) | (1 << JMS_ST_L_READY):
-        case (1 << JMS_ST_L_STAND) | (1 << JMS_ST_L_ALERT) | (1 << JMS_ST_L_TIRED) | (1 << JMS_ST_L_READY):
-        case (1 << JMS_ST_L_TIRED) | (1 << JMS_ST_L_READY):
-        case (1 << JMS_ST_L_RELAX) | (1 << JMS_ST_L_ALERT) | (1 << JMS_ST_L_TIRED) | (1 << JMS_ST_L_READY):
+        case JMS_ST_U_ATTACK:
+        case JMS_ST_U_KICK:
+        case JMS_ST_U_FALL:
+        case JMS_ST_U_TO_STAND:
             break;
     }
 }
@@ -686,7 +692,7 @@ void PlayerUpdateStatusLower2nd2D(SubCharacter* this) {
                     lower_st_set(JMS_ST_L_ATTACK, w);
                     lower_flg_set(JMS_ST_L_ATTACK, w);
                 }
-            } else if ((lower_flg_on(0x04000000) != 0) && (w->lower_now != JMS_ST_L_HOLD)) {
+            } else if ((lower_flg_on(1 << JMS_ST_U_HOLD) != 0) && (w->lower_now != JMS_ST_L_HOLD)) {
                 lower_st_set(JMS_ST_L_HOLD, w);
                 lower_flg_set(JMS_ST_L_HOLD, w);
                 player_flg_off(&w->lower_st_flg, 0x1000);
