@@ -688,7 +688,6 @@ static int stg_apart_w2f_EvProgReadDearTim(void) {
 }
 
 static int stg_apart_w2f_EvProgUseLyneKey(void) {
-    // Range: 0x1F02280 -> 0x1F022C8
      return EvSubItemUse0(Sh2Item_LyneHouseKey, 9, 19025, 0, (sceVu0FVECTOR) { 99585.0f, -500.0f, -12452.445f,  0.0f }, 1);
 }
 
@@ -701,7 +700,6 @@ static int stg_apart_w2f_EvProgUseApartStairKey(void) {
 }
 
 static int stg_apart_w2f_EvProgWalletInToilet(void) {
-    // Range: 0x1F02350 -> 0x1F026D0
     static short stg_apart_w2f_dirty_anim[] = { 1170, 10096 };
     static DramaDemo_PlayInfo stg_apart_w2f_dirty = {
         /* .demoNo      = */ 17,
