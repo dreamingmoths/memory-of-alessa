@@ -39,7 +39,7 @@ void PlayerChangeAngleToCameraY(SubCharacter* this) {
 
 #line 122
 static void lower_walk_2d_nata(SubCharacter* p) {
-    short frame; // r3
+    short frame;
     
     float move_spd_tbl[24] = {
         0.9f,
@@ -66,7 +66,7 @@ static void lower_walk_2d_nata(SubCharacter* p) {
         1.2f,
         1.35f,
         1.05f
-    }; // r29+0x30
+    };
 
     #line 177
     short motion_spd_tbl[24] = {
@@ -94,7 +94,7 @@ static void lower_walk_2d_nata(SubCharacter* p) {
         -256,
         -256,
         -256
-    }; // r29+0x90
+    };
 
     #line 231
     frame = shCharacterAnimeFrameGet_(p, BodyType_Lower);
@@ -159,7 +159,7 @@ static void upper_readyoff_2d(SubCharacter* p) {
 
 #line 315
 static void lower_walk_2d(SubCharacter* p) {
-    short ana_spd; // r16
+    short ana_spd;
 
     if (sh2jms.weapon == WEAPON_ID(WEAPON_NATA_CHARA_KIND)) {
         lower_walk_2d_nata(p);
@@ -216,8 +216,8 @@ static void upper_walk_2d(SubCharacter* p) {
 }
 
 static void lower_back_2d(SubCharacter* p) {
-    static float lstickY_tmp = 0.0f; // @ 0x003C8428
-    short ana_spd;                   // r2
+    static float lstickY_tmp = 0.0f;
+    short ana_spd;
 
     if (sh2jms.upper_now != JMS_ST_U_ATTACK) {
 
@@ -270,7 +270,7 @@ static void lower_back_2d(SubCharacter* p) {
 }
 
 static void lower_lswalk_2d(SubCharacter* p) {
-    short ana_spd; // r16
+    short ana_spd;
 
     switch (sh2jms.ctrl_unit) {
         case 0:
@@ -279,7 +279,7 @@ static void lower_lswalk_2d(SubCharacter* p) {
                 p->spd = MAX(p->spd, 0.0f);
             } else {
                 if (p->spd > 1.3f) {
-                    p->spd -= 3.4f * p->spd; // @bug?
+                    p->spd -= 3.4f * p->spd;
                     p->spd = MAX(p->spd, 1.3f);
                 } else {
                     p->spd += 1.7f * dtf;
@@ -309,7 +309,7 @@ static void lower_lswalk_2d(SubCharacter* p) {
 }
 
 static void lower_rswalk_2d(SubCharacter* p) {
-    short ana_spd; // r16
+    short ana_spd;
 
     switch (sh2jms.ctrl_unit) {
         case 0:
@@ -318,7 +318,7 @@ static void lower_rswalk_2d(SubCharacter* p) {
                 p->spd = MAX(p->spd, 0.0f);
             } else {
                 if (p->spd > 1.3f) {
-                    p->spd -= 5.0f * p->spd; // @bug?
+                    p->spd -= 5.0f * p->spd;
                     p->spd = MAX(p->spd, 1.3f);
                 } else {
                     p->spd += 1.7f * dtf;
@@ -348,8 +348,8 @@ static void lower_rswalk_2d(SubCharacter* p) {
 }
 
 static void lower_run1_2d(SubCharacter* p) {
-    static char lstickY_tmp = 0.0f; // @ 0x003C8430
-    float target_speed;             // r3
+    static char lstickY_tmp = 0.0f;
+    float target_speed;
 
     lstickY_tmp = sh2jms.pad[0].lstickY;
     switch (sh2jms.ctrl_unit) {
@@ -388,8 +388,8 @@ static void upper_run1_2d(SubCharacter* p) {
 }
 
 static void lower_run2_2d(SubCharacter* p) {
-    static char lstickY_tmp = 0.0f; // @ 0x003C8438
-    float target_speed;             // r3
+    static char lstickY_tmp = 0.0f;
+    float target_speed;
 
     lstickY_tmp = sh2jms.pad[0].lstickY;
     if (ItemAmpolueEfficacy() == 0.0f) {
@@ -441,8 +441,8 @@ static void upper_run2_2d(SubCharacter* p) {
 }
 
 static void lower_run3_2d(SubCharacter* p) {
-    static char lstickY_tmp = 0.0f; // @ 0x003C8440
-    float target_speed;             // r3
+    static char lstickY_tmp = 0.0f;
+    float target_speed;
 
     lstickY_tmp = sh2jms.pad[0].lstickY;
     if (ItemAmpolueEfficacy() == 0.0f) {
@@ -491,7 +491,7 @@ static void upper_run3_2d(SubCharacter* p) {
 }
 
 static void lower_lsrun_2d(SubCharacter* p) {
-    float target_speed; // r1
+    float target_speed;
 
     if (ItemAmpolueEfficacy() == 0.0f) {
         sh2jms.tired += dt;
@@ -522,7 +522,7 @@ static void lower_lsrun_2d(SubCharacter* p) {
 }
 
 static void lower_rsrun_2d(SubCharacter* p) {
-    float target_speed; // r1
+    float target_speed;
 
     if (ItemAmpolueEfficacy() == 0.0f) {
         sh2jms.tired += dt;
@@ -562,7 +562,7 @@ static void upper_jump_2d(void) {
 }
 
 static void lower_guard_2d(SubCharacter* p) {
-    u_short frame; // r2
+    u_short frame;
 
     frame = shCharacterAnimeFrameGet_(p, BodyType_Lower);
     if (sh2jms.lower_prev != 0x15) {
@@ -663,7 +663,7 @@ static void upper_to_stand_2d(SubCharacter* p) {
 }
 
 static void lower_wall_f_2d(SubCharacter* p) {
-    u_short frame; // r2
+    u_short frame;
 
     frame = shCharacterAnimeFrameGet_(p, BodyType_Lower);
     if ((frame == 4) || (9 < frame)) {
@@ -698,12 +698,12 @@ void PlayerUpdateStatus2D(SubCharacter* this) {
 }
 
 void PlayerUpdateStatusLower2D(SubCharacter* this) {
-    shPlayerWork* w = &sh2jms; // r16
-    PAD_INFO* p = &sh2jms.pad; // r17
-    PAD_2D* p2d = &sh2jms.pad->pad2d; // r18
-    Vector4 cam_pos; // r29+0x50
-    Vector4 watch_pos; // r29+0x60
-    float lower_motion_angle; // r29+0x70
+    shPlayerWork* w = &sh2jms;
+    PAD_INFO* p = &sh2jms.pad;
+    PAD_2D* p2d = &sh2jms.pad->pad2d;
+    Vector4 cam_pos;
+    Vector4 watch_pos;
+    float lower_motion_angle;
     int cam; // not part of dwarf
     
     vcGetNowCamPos(&cam_pos);
@@ -1023,10 +1023,10 @@ void PlayerUpdateStatusLower2D(SubCharacter* this) {
 }
 
 void PlayerUpdateStatusUpper2D(SubCharacter* this) {
-    shPlayerWork* w = &sh2jms; // r16
-    PAD_INFO* p = &w->pad; // r17
-    PAD_INFO* p_pre = &w->pad[1]; // r18
-    PAD_2D* p2d = &w->pad->pad2d; // r18
+    shPlayerWork* w = &sh2jms;
+    PAD_INFO* p = &w->pad;
+    PAD_INFO* p_pre = &w->pad[1];
+    PAD_2D* p2d = &w->pad->pad2d;
     
     switch (w->lower_now) {
         case JMS_ST_U_GUARD:
@@ -1273,11 +1273,11 @@ void PlayerUpdateStatusLower2nd2D(SubCharacter* this) {
 }
 
 void PlayerUpdatePosition2D(SubCharacter* this) {
-    void (*lower_func)(SubCharacter*); // r2
-    void (*upper_func)(SubCharacter*); // r2
+    void (*lower_func)(SubCharacter*);
+    void (*upper_func)(SubCharacter*);
 
-    float cos_x; // r20
-    float cos_z; // r29+0x30
+    float cos_x;
+    float cos_z;
 
     ASSERT_ON_LINE(sh2jms.lower_now >= 0 && sh2jms.lower_now < 32, 2616);
     ASSERT_ON_LINE(sh2jms.upper_now >= 0 && sh2jms.upper_now < 32, 2617);

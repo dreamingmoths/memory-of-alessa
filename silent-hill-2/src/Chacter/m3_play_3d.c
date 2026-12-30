@@ -184,8 +184,8 @@ static inline float pad3dMul(float x, float m) {
 }
 
 static int PlayerCheckLturn180(void) {
-    PAD_INFO* pad = &sh2jms.pad[0]; // r2
-    PAD_3D* p3d = &pad->pad3d; // r4
+    PAD_INFO* pad = &sh2jms.pad[0];
+    PAD_3D* p3d = &pad->pad3d;
     
     if (p3d->lslide != 0) {
         if ((p3d->lturn180 > 0) && (p3d->rturn180 == 2)) {
@@ -198,8 +198,8 @@ static int PlayerCheckLturn180(void) {
 }
 
 static int PlayerCheckRturn180(void) {
-    PAD_INFO* pad = &sh2jms.pad[0]; // r2
-    PAD_3D* p3d = &pad->pad3d; // r4
+    PAD_INFO* pad = &sh2jms.pad[0];
+    PAD_3D* p3d = &pad->pad3d;
    
     if (p3d->rslide != 0) {
         if ((p3d->rturn180 > 0) && (p3d->lturn180 == 2)) {
@@ -212,11 +212,11 @@ static int PlayerCheckRturn180(void) {
 }
 
 static int PlayerCheckTurn180(void) { // not line matched
-    PAD_3D* p3d = &sh2jms.pad[0].pad3d; // r5
+    PAD_3D* p3d = &sh2jms.pad[0].pad3d;
 
     
-    int l = PlayerCheckLturn180(); // r6
-    int r = PlayerCheckRturn180(); // r2
+    int l = PlayerCheckLturn180();
+    int r = PlayerCheckRturn180();
 
     if (l == 0 && r == 0) return 0;
     
@@ -301,7 +301,7 @@ void lower_walk_3d_nata(SubCharacter* p) {
         1.2f,
         1.35f,
         1.05f 
-    }; // r29+0x30
+    };
 
     short motion_spd_tbl[24] = {
         -256,
@@ -328,7 +328,7 @@ void lower_walk_3d_nata(SubCharacter* p) {
         -256,
         -256,
         -256
-    }; // r29+0x90
+    };
 
     frame = shCharacterAnimeFrameGet_(p, BodyType_Lower);
     p->spd = move_spd_tbl[frame];
@@ -373,7 +373,7 @@ void lower_back_3d_nata(SubCharacter* p) {
         1.2f,
         1.35f,
         1.05f
-    }; // r29+0x30
+    };
 
     short motion_spd_tbl[24] = {
         -320,
@@ -400,15 +400,15 @@ void lower_back_3d_nata(SubCharacter* p) {
         -320,
         -320,
         -320
-    }; // r29+0x90
+    };
 
     frame = shCharacterAnimeFrameGet_(p, BodyType_Lower);
     p->spd = move_spd_tbl[frame];
 
     ASSERT_ON_LINE(frame >= 0 && frame <= 23, 423);
 
-    shCharacterAnimeSpeedAdd_(p, 2, motion_spd_tbl[frame]);
-    shCharacterAnimeSpeedAdd_(p, 1, motion_spd_tbl[frame]);
+    shCharacterAnimeSpeedAdd_(p, BodyType_Lower, motion_spd_tbl[frame]);
+    shCharacterAnimeSpeedAdd_(p, BodyType_Upper, motion_spd_tbl[frame]);
 }
 
 #line 431
@@ -441,7 +441,7 @@ void lower_lswalk_3d_nata(SubCharacter* p) {
         1.2f,
         1.35f,
         1.05f
-    }; // r29+0x30
+    };
 
     short motion_spd_tbl[24] = {
         -384,
@@ -468,15 +468,15 @@ void lower_lswalk_3d_nata(SubCharacter* p) {
         -384,
         -384,
         -384
-    }; // r29+0x90
+    };
 
     frame = shCharacterAnimeFrameGet_(p, BodyType_Lower);
     p->spd = move_spd_tbl[frame];
 
     ASSERT_ON_LINE(frame >= 0 && frame <= 23, 530);
 
-    shCharacterAnimeSpeedAdd_(p, 2, motion_spd_tbl[frame]);
-    shCharacterAnimeSpeedAdd_(p, 1, motion_spd_tbl[frame]);
+    shCharacterAnimeSpeedAdd_(p, BodyType_Lower, motion_spd_tbl[frame]);
+    shCharacterAnimeSpeedAdd_(p, BodyType_Upper, motion_spd_tbl[frame]);
 }
 
 #line 541
@@ -509,7 +509,7 @@ void lower_rswalk_3d_nata(SubCharacter* p) {
         1.2f,
         1.35f,
         1.05f
-    }; // r29+0x30
+    };
 
     short motion_spd_tbl[24] = {
         -384,
@@ -536,15 +536,15 @@ void lower_rswalk_3d_nata(SubCharacter* p) {
         -384,
         -384,
         -384
-    }; // r29+0x90
+    };
 
     frame = shCharacterAnimeFrameGet_(p, BodyType_Lower);
     p->spd = move_spd_tbl[frame];
 
     ASSERT_ON_LINE(frame >= 0 && frame <= 23, 665);
 
-    shCharacterAnimeSpeedAdd_(p, 2, motion_spd_tbl[frame]);
-    shCharacterAnimeSpeedAdd_(p, 1, motion_spd_tbl[frame]);
+    shCharacterAnimeSpeedAdd_(p, BodyType_Lower, motion_spd_tbl[frame]);
+    shCharacterAnimeSpeedAdd_(p, BodyType_Upper, motion_spd_tbl[frame]);
 }
 
 static void lower_stand_3d(SubCharacter* p) {
@@ -597,7 +597,7 @@ static void upper_readyoff_3d(SubCharacter* p) {
 
 #line 735
 void lower_lround_3d(SubCharacter* p) {
-    float spd; // r29+0x2C
+    float spd;
 
     if (sh2jms.weapon == WEAPON_ID(WEAPON_NATA_CHARA_KIND)) {
         lower_lround_3d_nata(p, &spd);
@@ -626,7 +626,7 @@ static void upper_lround_3d(void) {
 
 #line 770
 static void lower_rround_3d(SubCharacter* p) {
-    float spd; // r29+0x2C
+    float spd;
 
     if (sh2jms.weapon == WEAPON_ID(WEAPON_NATA_CHARA_KIND)) {
         lower_rround_3d_nata(p, &spd);
@@ -657,9 +657,9 @@ CANDLE(lower_walk_3d, CANDLE_TYPE_GPR, *);
 
 #line 805
 static void lower_walk_3d(SubCharacter* p) {
-    static float lstickY_tmp = 0.0f; // @ 0x003C8460
-    short ana_spd; // r16
-    float rot_tmp; // r20
+    static float lstickY_tmp = 0.0f;
+    short ana_spd;
+    float rot_tmp;
 
     
     ana_spd = 0;
@@ -798,7 +798,7 @@ static void lower_walk_3d(SubCharacter* p) {
 CANDLE(upper_walk_3d, CANDLE_TYPE_GPR, *);
 
 static void upper_walk_3d(SubCharacter* p) {
-    short ana_spd; // r2
+    short ana_spd;
     if (sh2jms.weapon != WEAPON_ID(WEAPON_NATA_CHARA_KIND)) {
         switch (sh2jms.ctrl_unit) {
             default: return;
@@ -810,10 +810,10 @@ static void upper_walk_3d(SubCharacter* p) {
 
 #line 967
 static void lower_back_3d(SubCharacter* p) {
-    static float lstickY_tmp = 0.0f; // @ 0x003C8468
-    short ana_spd; // r16
-    float rot_tmp; // r20
-    int turn_way; // r4
+    static float lstickY_tmp = 0.0f;
+    short ana_spd;
+    float rot_tmp;
+    int turn_way;
 
     
 
@@ -937,7 +937,7 @@ static void lower_back_3d(SubCharacter* p) {
 
 #line 1104
 static void upper_back_3d(SubCharacter* p) {
-    short ana_spd; // r17
+    short ana_spd;
     p->spd_roty = -PI;
 
     if (sh2jms.weapon !=  WEAPON_ID(WEAPON_NATA_CHARA_KIND)) {
@@ -1092,8 +1092,8 @@ static void upper_rswalk_3d(void) {
 
 #line 1343
 void lower_run1_3d(SubCharacter* p) {
-    static float lstickY_tmp = 0.0f; // @ 0x003C8470
-    float target_speed; // r29+0x20
+    static float lstickY_tmp = 0.0f;
+    float target_speed;
     
     lstickY_tmp = sh2jms.lstick_y;
     
@@ -1161,8 +1161,8 @@ static void upper_run1_3d(SubCharacter* p) {
 
 #line 1459
 static void lower_run2_3d(SubCharacter* p) {
-    static float lstickY_tmp = 0.0f; // @ 0x003C8478
-    float target_speed; // r29+0x20
+    static float lstickY_tmp = 0.0f;
+    float target_speed;
     
     lstickY_tmp = sh2jms.lstick_y;
 
@@ -1246,8 +1246,8 @@ static void upper_run2_3d(SubCharacter* p) {
 
 #line 1603
 static void lower_run3_3d(SubCharacter* p) {
-    static float lstickY_tmp = 0.0f; // @ 0x003C8480
-    float target_speed; // r29+0x20
+    static float lstickY_tmp = 0.0f;
+    float target_speed;
     
     lstickY_tmp = sh2jms.lstick_y;
 
@@ -1494,7 +1494,7 @@ static void upper_jump_3d(void) {
 }
 
 static void lower_guard_3d(SubCharacter* p) {
-    u_short frame; // r2
+    u_short frame;
 
     frame = shCharacterAnimeFrameGet_(p, BodyType_Lower);
     if (sh2jms.lower_prev != 21) {
@@ -1546,7 +1546,7 @@ static void upper_rstep_3d(void) {
 
 #line 2000
 void lower_hold_3d(SubCharacter* p) {
-    float spd; // r20
+    float spd;
 
     lower_hold(p);
     if (!sh2jms.lock_on) {
@@ -1576,7 +1576,7 @@ static void upper_hold_3d(SubCharacter* p)  {
 
 #line 2045
 static void lower_release_3d(SubCharacter* p) {
-    float spd; // r20
+    float spd;
 
     lower_release(p);
     switch (sh2jms.ctrl_unit) {
@@ -1644,7 +1644,7 @@ static void upper_to_stand_3d(SubCharacter* p) {
 }
 
 static void lower_wall_f_3d(SubCharacter* p) {
-    u_short frame; // r2
+    u_short frame;
     
     frame = shCharacterAnimeFrameGet_(p, BodyType_Lower);
     
@@ -1698,7 +1698,7 @@ static void PlayerUpdateStatus3D(SubCharacter* this) {
 }
 
 static void PlayerUpdateStatusStand3D(SubCharacter* this) {
-    shPlayerWork* w = &sh2jms;  // r2
+    shPlayerWork* w = &sh2jms;
     
     lower_st_set(0, w);
     lower_flg_set(0, w);
@@ -1711,10 +1711,10 @@ static void PlayerUpdateStatusStand3D(SubCharacter* this) {
 
 void PlayerUpdateStatusLower3D(SubCharacter* this) {
     
-    shPlayerWork* w = &sh2jms;                // r16
-    PAD_INFO* p = &sh2jms.pad;                // r17
-    PAD_3D* p3d = &sh2jms.pad[0].pad3d;       // r18
-    SubCharacterDisp* scp_d = &sh2jms.player; // r2
+    shPlayerWork* w = &sh2jms;
+    PAD_INFO* p = &sh2jms.pad;
+    PAD_3D* p3d = &sh2jms.pad[0].pad3d;
+    SubCharacterDisp* scp_d = &sh2jms.player;
 
     
     
@@ -1781,7 +1781,7 @@ void PlayerUpdateStatusLower3D(SubCharacter* this) {
     
     
     if (w->upper_now == 0x1C) {
-        switch (w->lower_now) { /* switch 1; irregular */
+        switch (w->lower_now) {
             case JMS_ST_L_WALK:
             case JMS_ST_L_BACK:
             case JMS_ST_L_LSWALK:
@@ -1976,7 +1976,7 @@ void PlayerUpdateStatusLower3D(SubCharacter* this) {
     
     
     
-    switch (PlayerCheckTurn180()) { /* switch 2; irregular */
+    switch (PlayerCheckTurn180()) {
         case -1:
             if ((lower_flg_on(1 << JMS_ST_L_LTURN)) && (w->hold_type == -1)) {
                 if (w->lower_now != JMS_ST_L_LTURN) {
@@ -2243,10 +2243,10 @@ void PlayerUpdateStatusLower3D(SubCharacter* this) {
 }
 
 void PlayerUpdateStatusUpper3D(SubCharacter* this) {
-    shPlayerWork* w = &sh2jms;      // r16
-    PAD_INFO* p = &w->pad;          // r17
-    PAD_INFO* p_pre = &w->pad[1];   // r18
-    PAD_3D* p3d = &w->pad[0].pad3d; // r2
+    shPlayerWork* w = &sh2jms;
+    PAD_INFO* p = &w->pad;
+    PAD_INFO* p_pre = &w->pad[1];
+    PAD_3D* p3d = &w->pad[0].pad3d;
 
     switch (w->lower_now) {
         case JMS_ST_L_GUARD:
@@ -2523,11 +2523,11 @@ void PlayerUpdateStatusUpper3D(SubCharacter* this) {
 
 #line 3527
 void PlayerUpdatePosition3D(SubCharacter* this) {
-    void (*lower_func)(SubCharacter*); // r2
-    void (*upper_func)(SubCharacter*); // r2
+    void (*lower_func)(SubCharacter*);
+    void (*upper_func)(SubCharacter*);
 
-    float cos_x; // r20
-    float cos_z; // r29+0x30
+    float cos_x;
+    float cos_z;
 
     ASSERT_ON_LINE(sh2jms.lower_now >= 0 && sh2jms.lower_now < 32, 3579);
     ASSERT_ON_LINE(sh2jms.upper_now >= 0 && sh2jms.upper_now < 32, 3580);
@@ -2562,7 +2562,7 @@ void PlayerUpdatePosition3D(SubCharacter* this) {
 }
 
 static void PlayerUpdateStatusLower2nd3D(SubCharacter* this) { // not line matched
-    shPlayerWork* w = &sh2jms; // r16
+    shPlayerWork* w = &sh2jms;
 
     
     switch (w->upper_now) {
