@@ -631,7 +631,7 @@ segments:
       - { start: 0x001abc70,    type: data,       name: Font/dic                                         }
       - { start: 0x001abcc0,    type: .data,      name: GFW/gfw_test/kari_probe_draw                     }
       - { start: 0x001abd10,    type: .data,      name: GFW/sh2_get_drawenv                              }
-      - { start: 0x001abd50,    type: data,       name: GFW/sh2_set_drawenv                              }
+      - { start: 0x001abd50,    type: .data,      name: GFW/sh2_set_drawenv                              }
       - { start: 0x001abd60,    type: .data,      name: GFW/sh2gfw_2d_filters                            }
       - { start: 0x001abe10,    type: .data,      name: GFW/sh2gfw_LightSet                              }
       - { start: 0x001abe40,    type: data,       name: GFW/sh2gfw_Texpacket                             }
@@ -1185,7 +1185,7 @@ segments:
       - { vram:  0x00614980,    type: bss,        name: Font/dic                                         }
       - { vram:  0x00614d90,    type: .bss,       name: GFW/gfw_test/sh2gfw_util                         }
       - { vram:  0x00614e90,    type: .bss,       name: GFW/sh2_get_drawenv                              }
-      - { vram:  0x00614ec0,    type: bss,        name: GFW/sh2_set_drawenv                              }
+      - { vram:  0x00614ec0,    type: .bss,       name: GFW/sh2_set_drawenv                              }
       - { vram:  0x00614ed0,    type: bss,        name: GFW/sh2_shadow_filters                           }
       - { vram:  0x00615f20,    type: bss,        name: GFW/sh2gfw_2d_filters                            }
       - { vram:  0x00616ac0,    type: bss,        name: bss_0x00616AC0                                   }
