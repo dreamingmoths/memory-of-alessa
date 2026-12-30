@@ -1,4 +1,5 @@
 #include "sh2_common.h"
+#include "sce/libgraph.h"
 #include "GFW/sh2gfw_structs.h"
 #include "GFW/sh2gfw_macros.h"
 #include "GFW/sh2gfw_read_process.h"
@@ -11,10 +12,6 @@ do {                                              \
     (qwd)->ul128 = 0;                             \
     (qwd)->ui32[0] = DMAcnt;                      \
 } while (0)
-
-static inline void SET_QW(Q_WORDDATA* qwd, u_int three, u_int two, u_int one, u_int zero) {
-    qwd->ui32[3]=three; qwd->ui32[2]=two; qwd->ui32[1]=one; qwd->ui32[0]=zero;
-}
 
 static inline void shDMAcnt(Q_WORDDATA* qwd) {
     SET_DMA_CNT(qwd);
@@ -34,8 +31,8 @@ void sh2gfw_registDrawTag(Q_WORDDATA** ppqwd, u_int addr, u_int tagtail, u_int i
     #line 54
     SET_QWORD(qwd, DMAnext, addr, SCE_VIF1_SET_MARK(itnum & 0xFFFF, 0), 0); qwd++;
     SET_QWORD(qwd, DMAcnt | 2, 0, SCE_VIF1_SET_FLUSH(0), DMAcall | 2);      qwd++;
-    SET_QW(qwd, 0, 14, DMAcnt, 0x8001);                                     qwd++;
-    qwd->ul64[1] = 15;
+    SET_GIFTAG_QWD(qwd, SCE_GIF_SET_TAG(1, SCE_GS_TRUE, SCE_GS_FALSE, 0, SCE_GIF_PACKED, 1), SCE_GIF_PACKED_AD); qwd++;
+    qwd->ul64[1] = 0xf /* SCE_GIF_NOP */;
     qwd++;
    
     *ppqwd = qwd;
