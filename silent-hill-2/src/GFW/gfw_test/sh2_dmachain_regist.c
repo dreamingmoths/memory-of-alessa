@@ -12,7 +12,7 @@ do {                                              \
     (qwd)->ui32[0] = DMAcnt;                      \
 } while (0)
 
-static inline void  SET_QW(Q_WORDDATA* qwd, u_int three, u_int two, u_int one, u_int zero) {
+static inline void SET_QW(Q_WORDDATA* qwd, u_int three, u_int two, u_int one, u_int zero) {
     qwd->ui32[3]=three; qwd->ui32[2]=two; qwd->ui32[1]=one; qwd->ui32[0]=zero;
 }
 
@@ -34,7 +34,7 @@ void sh2gfw_registDrawTag(Q_WORDDATA** ppqwd, u_int addr, u_int tagtail, u_int i
     #line 54
     SET_QWORD(qwd, DMAnext, addr, SCE_VIF1_SET_MARK(itnum & 0xFFFF, 0), 0); qwd++;
     SET_QWORD(qwd, DMAcnt | 2, 0, SCE_VIF1_SET_FLUSH(0), DMAcall | 2);      qwd++;
-    SET_QWORD_INVERTED(qwd, 0, 14, DMAcnt, 0x8001);                         qwd++;
+    SET_QW(qwd, 0, 14, DMAcnt, 0x8001);                                     qwd++;
     qwd->ul64[1] = 15;
     qwd++;
    
