@@ -6,6 +6,7 @@
 #include "SH2_common/pad.h"
 #include "SH2_common/sh2dt.h"
 #include "SH2_common/sh_vu0.h"
+#include "Event/item.h"
 
 static float lstickY_tmp_1026 = 0.0f;
 static float lstickY_tmp_1211 = 0.0f;
@@ -16,6 +17,11 @@ static float angle = 0.0f;
 
 static float dtf = 0.0f;
 static int dt    = 0.0f;
+
+static void (*func_list_upper[32])(SubCharacter*);
+static void (*func_list_lower[32])(SubCharacter*);
+
+#define GET_REFLEX_ANGLE2(x) (((x) > PI) ? (x) - TAU : ((x) < -PI) ? (x) + TAU : (x))
 
 void PlayerChangeAngleToCameraY(SubCharacter* this) {
     float diff;
@@ -38,109 +44,1027 @@ void PlayerChangeAngleToCameraY(SubCharacter* this) {
     this->rot.y = shAngleRegulate(this->rot.y);
 }
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", lower_walk_2d_nata);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", lower_stand_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", upper_stand_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", lower_relax_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", upper_relax_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", lower_alert_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", upper_alert_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", lower_tired_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", upper_tired_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", lower_ready_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", upper_ready_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", lower_readyoff_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", upper_readyoff_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", lower_walk_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", upper_walk_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", lower_back_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", lower_lswalk_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", lower_rswalk_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", lower_run1_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", upper_run1_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", lower_run2_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", upper_run2_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", lower_run3_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", upper_run3_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", lower_lsrun_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", lower_rsrun_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", lower_jump_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", upper_jump_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", lower_guard_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", upper_guard_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", lower_lstep_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", upper_lstep_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", lower_rstep_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", upper_rstep_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", lower_hold_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", upper_hold_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", lower_release_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", upper_release_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", lower_attack_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", upper_attack_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", lower_kick_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", upper_kick_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", lower_fall_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", upper_fall_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", lower_damage_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", upper_damage_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", lower_to_stand_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", upper_to_stand_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", lower_wall_f_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", upper_wall_f_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", lower_event_2d);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", upper_event_2d);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
+    Compile unit: E:\work\sh2(CVS全取得)\src\Chacter\m3_play_2d.c
+    Producer: MW MIPS C Compiler
+    Language: C
+    Code range: 0x001114C0 -> 0x001115E0
+*/
+#line 122
+static void lower_walk_2d_nata(SubCharacter* p) {
+    short frame; // r3
+    
+    float move_spd_tbl[24] = {
+        0.9f,
+        1.05f,
+        0.45f,
+        0.045f,
+        0.3f,
+        0.9f,
+        1.05f,
+        1.2f,
+        1.425f,
+        1.5f,
+        1.425f,
+        1.35f,
+        0.975f,
+        0.6f,
+        0.15f,
+        0.045f,
+        0.3f,
+        0.6f,
+        0.9f,
+        0.975f,
+        1.05f,
+        1.2f,
+        1.35f,
+        1.05f
+    }; // r29+0x30
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    #line 177
+    short motion_spd_tbl[24] = {
+        -256,
+        -256,
+        -512,
+        -640,
+        -512,
+        -256,
+        -256,
+        -256,
+        -256,
+        -256,
+        -256,
+        -256,
+        -256,
+        -384,
+        -512,
+        -640,
+        -384,
+        -256,
+        -256,
+        -256,
+        -256,
+        -256,
+        -256,
+        -256
+    }; // r29+0x90
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    #line 231
+    frame = shCharacterAnimeFrameGet_(p, 2);
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    #line 246
+    p->spd = move_spd_tbl[frame];
+    ASSERT_ON_LINE(frame >= 0 && frame <= 23, 247);
+
+    
+    shCharacterAnimeSpeedAdd_(p, 2, motion_spd_tbl[frame]);
+    shCharacterAnimeSpeedAdd_(p, 1, motion_spd_tbl[frame]);
+}
+
+
+static void lower_stand_2d(SubCharacter* p) {
+    lower_stand(p);
+}
+
+static void upper_stand_2d(SubCharacter* p) {
+    upper_stand(p);
+}
+
+static void lower_relax_2d(SubCharacter* p) {
+    lower_relax(p);
+}
+
+static void upper_relax_2d(SubCharacter* p) {
+    upper_relax(p);
+}
+
+static void lower_alert_2d(SubCharacter* p) {
+    lower_alert(p);
+}
+
+static void upper_alert_2d(SubCharacter* p) {
+    upper_alert(p);
+}
+
+static void lower_tired_2d(SubCharacter* p) {
+    lower_tired(p);
+}
+
+static void upper_tired_2d(SubCharacter* p) {
+    upper_tired(p);
+}
+
+static void lower_ready_2d(SubCharacter* p) {
+    lower_ready(p);
+}
+
+static void upper_ready_2d(SubCharacter* p) {
+    upper_ready(p);
+}
+
+static void lower_readyoff_2d(SubCharacter* p) {
+    lower_readyoff(p);
+}
+
+static void upper_readyoff_2d(SubCharacter* p) {
+    upper_readyoff(p);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+#line 315
+static void lower_walk_2d(SubCharacter* p) {
+    short ana_spd; // r16
+
+    if (sh2jms.weapon == WEAPON_ID(WEAPON_NATA_CHARA_KIND)) {
+        lower_walk_2d_nata(p);
+    } else {
+        switch (sh2jms.ctrl_unit) {                 /* switch 1; irregular */
+            case 0:                                     /* switch 1 */
+                if (p->spd > 0.0f && (sh2jms.lower_prev == JMS_ST_L_BACK)) {
+
+                    p->spd -= 7.5f * dtf;
+                    
+                    p->spd = MAX(p->spd, 0.0f);
+                } else if (p->spd > 1.5f) {
+                    
+                    p->spd -= 5.0f * dtf;
+                    p->spd = MAX(p->spd, 1.5f);
+                } else {
+    
+                    p->spd += 2.5f * dtf;
+                    p->spd = MIN(p->spd, 1.5f);
+                }
+                break;
+            case 1:
+                p->spd = 1.5f * sh2jms.lstick_p;
+                shCharacterLowerAnimeSpeedAdd(p, ana_spd = ((int) (896.0f * -(1.0f - (sh2jms.lstick_p)))));
+                break;
+        }
+    }
+    if ((sh2jms.lock_on != 0) && (sh2jms.pad[0].dash != 0)) {
+        p->spd_org = 1.5f * p->spd;
+        switch (sh2jms.ctrl_unit) {                 /* switch 2; irregular */
+            case 0:                                     /* switch 2 */
+                shCharacterAnimeSpeedAdd_(p, 2U, 0x200);
+                break;
+            case 1:                                     /* switch 2 */
+                shCharacterAnimeSpeedAdd_(p, 2U, (short) ((f32) ana_spd + (512.0f * sh2jms.lstick_p)));
+                break;
+        }
+        p->spd_org = MIN(p->spd_org, 2.25f);
+    } else {
+        p->spd_org = p->spd;
+    }
+    PlayerSetAttackWithWalkIsOk();
+}
+
+
+/*
+    Compile unit: E:\work\sh2(CVS全取得)\src\Chacter\m3_play_2d.c
+    Producer: MW MIPS C Compiler
+    Language: C
+    Code range: 0x00111A40 -> 0x00111AD8
+*/
+// Range: 0x111A40 -> 0x111AD8
+static void upper_walk_2d(SubCharacter* p) {
+    if (sh2jms.weapon != WEAPON_ID(WEAPON_NATA_CHARA_KIND)) {
+        switch (sh2jms.ctrl_unit) {
+            default: return;
+            case 1:
+                shCharacterAnimeSpeedAdd_(p, 1U, (short)(896.0f * -(1.0f - sh2jms.lstick_p)));
+        }
+    }
+}
+
+
+/*
+    Compile unit: E:\work\sh2(CVS全取得)\src\Chacter\m3_play_2d.c
+    Producer: MW MIPS C Compiler
+    Language: C
+    Code range: 0x00111AE0 -> 0x00111DE8
+*/
+// Range: 0x111AE0 -> 0x111DE8
+static void lower_back_2d(SubCharacter* p) {
+    static float lstickY_tmp = 0.0f; // @ 0x003C8428
+    short ana_spd; // r2
+
+    f32 temp_f3;
+    f32 var_f0;
+    f32 var_f0_2;
+    f32 var_f1;
+    f32 target_speed;
+
+    if (sh2jms.upper_now != JMS_ST_U_ATTACK) {
+    
+        lstickY_tmp = sh2jms.lstick_y;
+    }
+    switch (sh2jms.ctrl_unit) {                     /* switch 1; irregular */
+    case 0:                                         /* switch 1 */
+        if (p->spd > 0.0f && sh2jms.lower_prev != JMS_ST_L_BACK) {
+
+            p->spd -= 10.0f * dtf;
+            
+            p->spd = MAX(p->spd, 0.0f);
+
+            if (p->spd == 0.0f) {
+                sh2jms.lower_prev = JMS_ST_L_BACK;
+            }
+        } else if (p->spd > 1.2f) {
+            
+            p->spd -= 5.0f * dtf;
+            p->spd = MAX(p->spd, 1.2f);
+        } else {
+
+            p->spd += 5.0f * dtf;
+            p->spd = MIN(p->spd, 1.2f);
+        }
+        break;
+    case 1:                                         /* switch 1 */
+        p->spd = 1.2f * sh2jms.lstick_p;
+        if (sh2jms.pad[0].dash != 0) {
+            p->spd *= 1.5f;
+        }
+        shCharacterAnimeSpeedAdd_(p, 2U, (short) ((int)(512.0f * -(1.0f - sh2jms.lstick_p))));
+        break;
+    }
+    if (sh2jms.pad[0].dash != 0) {
+        p->spd_org = 1.5f * p->spd;
+        switch (sh2jms.ctrl_unit) {                 /* switch 2; irregular */
+        case 0:                                     /* switch 2 */
+            shCharacterAnimeSpeedAdd_(p, 2U, 0x200);
+            break;
+        case 1:                                     /* switch 2 */
+            shCharacterAnimeSpeedAdd_(p, 2U, sh2jms.pad[0].pad2d.pow * 0xA);
+            break;
+        }
+        p->spd_org = MIN(p->spd_org, 1.8000001f);
+    } else {
+        p->spd_org = p->spd;
+    }
+    PlayerSetAttackWithWalkIsOk();
+}
+
+
+/*
+    Compile unit: E:\work\sh2(CVS全取得)\src\Chacter\m3_play_2d.c
+    Producer: MW MIPS C Compiler
+    Language: C
+    Code range: 0x00111DF0 -> 0x001120B0
+*/
+// Range: 0x111DF0 -> 0x1120B0
+static void lower_lswalk_2d(SubCharacter* p) {
+    short ana_spd; // r16
+
+    switch (sh2jms.ctrl_unit) {                     /* switch 1; irregular */
+    case 0:                                         /* switch 1 */
+        if (!( p->spd <= 0.0f) && (sh2jms.lower_prev == 8)) {
+            p->spd -= 5.1000004f * dtf;
+            p->spd = MAX(p->spd, 0.0f);
+        } else {
+            if (p->spd > 1.3f) {
+                p->spd -= 3.4f * p->spd; // @bug?
+                p->spd = MAX(p->spd, 1.3f);
+            } else {
+                p->spd += 1.7f * dtf;
+                p->spd = MIN(p->spd, 1.3f);
+            }
+        }
+        break;
+    case 1:                                         /* switch 1 */
+        p->spd = 1.3f * sh2jms.lstick_p;
+        ana_spd = (s64) ((short)(1001.0f * -(1.0f - sh2jms.lstick_p)));
+        shCharacterAnimeSpeedAdd_(p, 2U, ana_spd);
+        break;
+    }
+    p->spd_org = p->spd;
+    if (sh2jms.pad[0].dash != 0) {
+        p->spd_org = 1.5f * p->spd;
+        switch (sh2jms.ctrl_unit) {                 /* switch 2; irregular */
+        case 0:                                     /* switch 2 */
+            shCharacterAnimeSpeedAdd_(p, 2U, 0x200);
+            break;
+        case 1:                                     /* switch 2 */
+            shCharacterAnimeSpeedAdd_(p, 2U, (short)((f32) ana_spd + (512.0f * sh2jms.lstick_p)));
+            break;
+        }
+        p->spd_org = MIN(p->spd_org, 1.9499999f);
+    }
+    PlayerSetAttackWithWalkIsOk();
+}
+
+
+/*
+    Compile unit: E:\work\sh2(CVS全取得)\src\Chacter\m3_play_2d.c
+    Producer: MW MIPS C Compiler
+    Language: C
+    Code range: 0x001120B0 -> 0x00112368
+*/
+// Range: 0x1120B0 -> 0x112368
+static void lower_rswalk_2d(SubCharacter* p) {
+    short ana_spd; // r16
+
+
+    switch (sh2jms.ctrl_unit) {                     /* switch 1; irregular */
+    case 0:                                         /* switch 1 */
+        if (!( p->spd <= 0.0f) && (sh2jms.lower_prev == 8)) {
+            p->spd -= 5.1000004f * dtf;
+            p->spd = MAX(p->spd, 0.0f);
+        } else {
+            if (p->spd > 1.3f) {
+                p->spd -= 5.0f * p->spd; // @bug?
+                p->spd = MAX(p->spd, 1.3f);
+            } else {
+                p->spd += 1.7f * dtf;
+                p->spd = MIN(p->spd, 1.3f);
+            }
+        }
+        break;
+    case 1:                                         /* switch 1 */
+        p->spd = 1.3f * sh2jms.lstick_p;
+        ana_spd = (s64) ((short)(1024.0f * -(1.0f - sh2jms.lstick_p)));
+        shCharacterAnimeSpeedAdd_(p, 2U, ana_spd);
+        break;
+    }
+    p->spd_org = p->spd;
+    if (sh2jms.pad[0].dash != 0) {
+        p->spd_org = 1.5f * p->spd;
+        switch (sh2jms.ctrl_unit) {                 /* switch 2; irregular */
+        case 0:                                     /* switch 2 */
+            shCharacterAnimeSpeedAdd_(p, 2U, 0x200);
+            break;
+        case 1:                                     /* switch 2 */
+            shCharacterAnimeSpeedAdd_(p, 2U, (short)((f32) ana_spd + (512.0f * sh2jms.lstick_p)));
+            break;
+        }
+        p->spd_org = MIN(p->spd_org, 1.9499999f);
+    }
+    PlayerSetAttackWithWalkIsOk();
+}
+
+
+/*
+    Compile unit: E:\work\sh2(CVS全取得)\src\Chacter\m3_play_2d.c
+    Producer: MW MIPS C Compiler
+    Language: C
+    Code range: 0x00112370 -> 0x0011257C
+*/
+// Range: 0x112370 -> 0x11257C
+static void lower_run1_2d(SubCharacter* p) {
+    static char lstickY_tmp = 0.0f; // @ 0x003C8430
+    float target_speed; // r3
+
+
+    lstickY_tmp = sh2jms.pad[0].lstickY;
+    switch (sh2jms.ctrl_unit) {                     /* irregular */
+    case 0:
+        if (p->spd > 3.5f) {
+            p->spd -= 3.0f * dtf;
+            p->spd = MAX(p->spd, 3.5f);
+        } else {
+            p->spd += 3.0f * dtf;
+            p->spd = MIN(p->spd, 3.5f);
+        }
+        break;
+    case 1:
+        target_speed = 3.5f * sh2jms.lstick_p;
+        if (p->spd < target_speed) {
+            p->spd += (3.0f * dtf);
+        } else {
+            p->spd -= (3.0f * dtf);
+        }
+        p->spd = MAX(p->spd, 2.0f);
+        p->spd = MIN(p->spd, target_speed);
+        break;
+    }
+    p->spd_org = p->spd;
+
+    if (p->spd >= 3.5f && sh2jms.l_anime_st_flg == 0) {
+        player_flg_on(&sh2jms.lower_st_flg, 1 << JMS_ST_L_RUN2);
+        player_flg_off(&sh2jms.lower_st_flg, 1 << JMS_ST_L_RUN1);
+    }
+
+    PlayerSetAttackWithRunIsOk();
+}
+
+
+/*
+    Compile unit: E:\work\sh2(CVS全取得)\src\Chacter\m3_play_2d.c
+    Producer: MW MIPS C Compiler
+    Language: C
+    Code range: 0x00112580 -> 0x001125A0
+*/
+// Range: 0x112580 -> 0x1125A0
+static void upper_run1_2d(SubCharacter* p) {
+    upper_run1(p);
+}
+
+
+/*
+    Compile unit: E:\work\sh2(CVS全取得)\src\Chacter\m3_play_2d.c
+    Producer: MW MIPS C Compiler
+    Language: C
+    Code range: 0x001125A0 -> 0x00112910
+*/
+// Range: 0x1125A0 -> 0x112910
+static void lower_run2_2d(SubCharacter* p) {
+    static char lstickY_tmp = 0.0f; // @ 0x003C8438
+    float target_speed; // r3
+
+    lstickY_tmp = sh2jms.pad[0].lstickY;
+    if (ItemAmpolueEfficacy() == 0.0f) {
+        sh2jms.tired += dt;
+    }
+    switch (sh2jms.ctrl_unit) {                     /* irregular */
+    case 0:
+        if (p->spd > 4.0f) {
+            p->spd -= 3.0f * dtf;
+            p->spd = MAX(p->spd, 4.0f);
+        } else {
+            p->spd += 3.0f * dtf;
+            p->spd = MIN(p->spd, 4.0f);
+        }
+        if ((p->spd == 4.0f) && (sh2jms.l_anime_st_flg == 0) && (sh2jms.tired < sh2jms.tired_max) && (sh2jms.map_mode == 0)) {
+            player_flg_on(&sh2jms.lower_st_flg, 1 << JMS_ST_L_RUN3);
+            player_flg_off(&sh2jms.lower_st_flg, 1 << JMS_ST_L_RUN2);
+        }
+        break;
+    case 1:
+        target_speed = 4.0f * sh2jms.lstick_p;
+        if (p->spd < target_speed) {
+            p->spd += (3.0f * dtf);
+            p->spd = MIN(p->spd, target_speed);
+        } else {
+            p->spd -= (3.0f * dtf);
+            p->spd = MAX(p->spd, target_speed);
+        }
+
+        if ((p->spd <= 3.5f) && (sh2jms.l_anime_st_flg == 0)) {
+            player_flg_on(&sh2jms.lower_st_flg, 1 << JMS_ST_L_RUN1);
+            player_flg_off(&sh2jms.lower_st_flg, 1 << JMS_ST_L_RUN2);
+        }
+        if (!(p->spd < 4.0f) && (sh2jms.l_anime_st_flg == 0) && (sh2jms.tired < sh2jms.tired_max) && (sh2jms.map_mode == 0)) {
+            player_flg_on(&sh2jms.lower_st_flg, 1 << JMS_ST_L_RUN3);
+            player_flg_off(&sh2jms.lower_st_flg, 1 << JMS_ST_L_RUN2);
+        }
+        break;
+    }
+    p->spd_org = p->spd;
+    PlayerSetAttackWithRunIsOk();
+    if (sh2jms.cannot_run == 0) {
+        player_flg_on(&sh2jms.lower_st_flg, 0x20000U);
+    }
+}
+
+
+/*
+    Compile unit: E:\work\sh2(CVS全取得)\src\Chacter\m3_play_2d.c
+    Producer: MW MIPS C Compiler
+    Language: C
+    Code range: 0x00112910 -> 0x00112930
+*/
+// Range: 0x112910 -> 0x112930
+static void upper_run2_2d(SubCharacter* p) {
+    upper_run2(p);
+}
+
+
+/*
+    Compile unit: E:\work\sh2(CVS全取得)\src\Chacter\m3_play_2d.c
+    Producer: MW MIPS C Compiler
+    Language: C
+    Code range: 0x00112930 -> 0x00112BBC
+*/
+// Range: 0x112930 -> 0x112BBC
+static void lower_run3_2d(SubCharacter* p) {
+    static char lstickY_tmp = 0.0f; // @ 0x003C8440
+    float target_speed; // r3
+
+    lstickY_tmp = sh2jms.pad[0].lstickY;
+   if (ItemAmpolueEfficacy() == 0.0f) {
+        sh2jms.tired += dt;
+    }
+    switch (sh2jms.ctrl_unit) {                     /* irregular */
+    case 0:
+            p->spd += 3.0f * dtf;
+            p->spd = MIN(p->spd, 4.8f);
+        if ((sh2jms.tired >= sh2jms.tired_max) && (sh2jms.l_anime_st_flg == 0)) {
+            player_flg_on(&sh2jms.lower_st_flg, 0x2000U);
+            player_flg_off(&sh2jms.lower_st_flg, 0x4000U);
+        }
+        break;
+    case 1:
+            target_speed = 4.8f * (sh2jms.lstick_p);
+
+            if (sh2jms.lower_prev == 4) {
+                p->spd = 4.0f;
+                target_speed = 4.8f;
+            }
+            
+            if (p->spd <= target_speed) {
+                p->spd += (3.0f * dtf);
+            } else {
+                p->spd -= (3.0f * dtf);
+            }
+
+            p->spd = MIN(p->spd, target_speed);
+        
+
+            if (((p->spd <= 4.0f) || (sh2jms.tired >= sh2jms.tired_max)) && (sh2jms.l_anime_st_flg == 0)) {
+                player_flg_on(&sh2jms.lower_st_flg, 1 << JMS_ST_L_RUN2);
+                player_flg_off(&sh2jms.lower_st_flg, 1 << JMS_ST_L_RUN3);
+            }
+        break;
+    }
+    p->spd_org = p->spd;
+    PlayerSetAttackWithRunIsOk();
+    if (sh2jms.cannot_run == 0) {
+        player_flg_on(&sh2jms.lower_st_flg, 0x20000U);
+    }
+}
+
+
+/*
+    Compile unit: E:\work\sh2(CVS全取得)\src\Chacter\m3_play_2d.c
+    Producer: MW MIPS C Compiler
+    Language: C
+    Code range: 0x00112BC0 -> 0x00112BE0
+*/
+// Range: 0x112BC0 -> 0x112BE0
+static void upper_run3_2d(SubCharacter* p) {
+    upper_run3(p);
+}
+
+
+/*
+    Compile unit: E:\work\sh2(CVS全取得)\src\Chacter\m3_play_2d.c
+    Producer: MW MIPS C Compiler
+    Language: C
+    Code range: 0x00112BE0 -> 0x00112D7C
+*/
+// Range: 0x112BE0 -> 0x112D7C
+static void lower_lsrun_2d(SubCharacter* p) {
+    float target_speed; // r1
+
+    if (ItemAmpolueEfficacy() == 0.0f) {
+        sh2jms.tired += dt;
+    }
+    switch (sh2jms.ctrl_unit) {                     /* switch 1; irregular */
+    case 0:              
+    p->spd += 6.0f * dtf;
+    p->spd = MIN(p->spd, 3.8f);
+        break;
+    case 1:                                         /* switch 1 */
+        target_speed = 3.8f * sh2jms.lstick_p;
+        switch (sh2jms.map_mode) {                  /* switch 2; irregular */
+        case 0:                                     /* switch 2 */
+            break;
+        case 1:                                     /* switch 2 */
+            target_speed *= 0.9f;
+            break;
+        }
+        p->spd = target_speed;
+        shCharacterAnimeSpeedAdd_(p, 2U, (short) (1536.0f * -(1.0f - sh2jms.lstick_p)));
+        break;
+    }
+    p->spd_org = p->spd;
+    PlayerSetAttackWithRunIsOk();
+    if (sh2jms.cannot_run == 0) {
+        player_flg_on(&sh2jms.lower_st_flg, 0x20000U);
+    }
+}
+
+
+/*
+    Compile unit: E:\work\sh2(CVS全取得)\src\Chacter\m3_play_2d.c
+    Producer: MW MIPS C Compiler
+    Language: C
+    Code range: 0x00112D80 -> 0x00112F1C
+*/
+// Range: 0x112D80 -> 0x112F1C
+static void lower_rsrun_2d(SubCharacter* p) {
+    float target_speed; // r1
+    f32 var_f1;
+
+    if (ItemAmpolueEfficacy() == 0.0f) {
+        sh2jms.tired += dt;
+    }
+    switch (sh2jms.ctrl_unit) {                     /* switch 1; irregular */
+    case 0:                  
+    p->spd += 6.0f * dtf;
+    p->spd = MIN(p->spd, 3.8f);
+        break;
+    case 1:                                         /* switch 1 */
+        target_speed = 3.8f * sh2jms.lstick_p;
+        switch (sh2jms.map_mode) {                  /* switch 2; irregular */
+        case 0:                                     /* switch 2 */
+            break;
+        case 1:                                     /* switch 2 */
+            target_speed *= 0.9f;
+            break;
+        }
+        p->spd = target_speed;
+        shCharacterAnimeSpeedAdd_(p, 2U, (short) (1536.0f * -(1.0f - sh2jms.lstick_p)));
+        break;
+    }
+    p->spd_org = p->spd;
+    PlayerSetAttackWithRunIsOk();
+    if (sh2jms.cannot_run == 0) {
+        player_flg_on(&sh2jms.lower_st_flg, 0x20000U);
+    }
+}
+
+
+/*
+    Compile unit: E:\work\sh2(CVS全取得)\src\Chacter\m3_play_2d.c
+    Producer: MW MIPS C Compiler
+    Language: C
+    Code range: 0x00112F20 -> 0x00112F28
+*/
+// Range: 0x112F20 -> 0x112F28
+static void lower_jump_2d(void) {
+
+}
+
+
+/*
+    Compile unit: E:\work\sh2(CVS全取得)\src\Chacter\m3_play_2d.c
+    Producer: MW MIPS C Compiler
+    Language: C
+    Code range: 0x00112F30 -> 0x00112F38
+*/
+// Range: 0x112F30 -> 0x112F38
+static void upper_jump_2d(void) {
+
+}
+
+
+/*
+    Compile unit: E:\work\sh2(CVS全取得)\src\Chacter\m3_play_2d.c
+    Producer: MW MIPS C Compiler
+    Language: C
+    Code range: 0x00112F40 -> 0x00113058
+*/
+// Range: 0x112F40 -> 0x113058
+static void lower_guard_2d(SubCharacter* p) {
+    u_short frame; // r2
+
+    frame = shCharacterAnimeFrameGet_(p, 2U);
+    if (sh2jms.lower_prev != 0x15) {
+        sh2jms.lower_prev = 0x15;
+        p->spd_y = 0.0f;
+        p->spd = 0.0f;
+        p->spd_roty = -PI;
+        player_flg_off(&sh2jms.lower_st_flg, 0x400000U);
+        player_flg_off(&sh2jms.lower_st_flg, 0x800000U);
+        return;
+    }
+    if ((frame) < 8) {
+        p->spd = 1.75f;
+    } else {
+        PlayerSpeedDownToStand(p);
+    }
+    if (sh2jms.anime_pause & 1) {
+        sh2jms.no_damage = 0;
+        player_flg_on(&sh2jms.lower_st_flg, 1U);
+        player_flg_on(&sh2jms.lower_st_flg, 0x100000U);
+        player_flg_off(&sh2jms.l_anime_st_flg, 1U);
+    }
+}
+
+
+/*
+    Compile unit: E:\work\sh2(CVS全取得)\src\Chacter\m3_play_2d.c
+    Producer: MW MIPS C Compiler
+    Language: C
+    Code range: 0x00113060 -> 0x001130B4
+*/
+// Range: 0x113060 -> 0x1130B4
+static void upper_guard_2d(void) {
+    if (sh2jms.anime_pause & 2) {
+        player_flg_on(&sh2jms.upper_st_flg, 1U);
+        player_flg_off(&sh2jms.u_anime_st_flg, 1U);
+    }
+}
+
+static void lower_lstep_2d(void) {
+
+}
+
+static void upper_lstep_2d(void) {
+
+}
+
+static void lower_rstep_2d(void) {
+
+}
+
+static void upper_rstep_2d(void) {
+
+}
+
+static void lower_hold_2d(SubCharacter* p) {
+    lower_hold(p);
+}
+
+static void upper_hold_2d(SubCharacter* p) {
+    upper_hold(p);
+}
+
+static void lower_release_2d(SubCharacter* p) {
+    lower_release(p);
+}
+
+static void upper_release_2d(SubCharacter* p) {
+    upper_release(p);
+}
+
+static void lower_attack_2d(SubCharacter* p) {
+    lower_attack(p);
+}
+
+static void upper_attack_2d(SubCharacter* p) {
+    upper_attack(p);
+}
+
+static void lower_kick_2d(SubCharacter* p) {
+    lower_kick(p);
+}
+
+static void upper_kick_2d(SubCharacter* p) {
+    upper_kick(p);
+}
+
+static void lower_fall_2d(SubCharacter* p) {
+    lower_fall(p);
+}
+
+static void upper_fall_2d(SubCharacter* p) {
+    upper_fall(p);
+}
+
+static void lower_damage_2d(SubCharacter* p) {
+    lower_damage(p);
+}
+
+static void upper_damage_2d(SubCharacter* p) {
+    upper_damage(p);
+}
+
+static void lower_to_stand_2d(SubCharacter* p) {
+    lower_to_stand(p);
+}
+
+static void upper_to_stand_2d(SubCharacter* p) {
+    upper_to_stand(p);
+}
+
+/*
+    Compile unit: E:\work\sh2(CVS全取得)\src\Chacter\m3_play_2d.c
+    Producer: MW MIPS C Compiler
+    Language: C
+    Code range: 0x001132C0 -> 0x001133A8
+*/
+// Range: 0x1132C0 -> 0x1133A8
+static void lower_wall_f_2d(SubCharacter* p) {
+    u_short frame; // r2
+
+    frame = shCharacterAnimeFrameGet_(p, 2U);
+    if ((frame == 4) || (9 < frame)) {
+        p->spd = 0.0f;
+    } else if ((4 < frame) && (frame < 10)) {
+        p->spd += (5.0f * dtf);
+        p->spd = (p->spd > 1.2f) ? 1.2f : p->spd;
+    }
+    p->spd_org = p->spd;
+    if (sh2jms.anime_pause & 1) {
+        player_flg_on(&sh2jms.lower_st_flg, 1U);
+    }
+}
+
+
+/*
+    Compile unit: E:\work\sh2(CVS全取得)\src\Chacter\m3_play_2d.c
+    Producer: MW MIPS C Compiler
+    Language: C
+    Code range: 0x001133B0 -> 0x001133D0
+*/
+// Range: 0x1133B0 -> 0x1133D0
+static void upper_wall_f_2d(SubCharacter* p) {
+    upper_wall_f(p);
+}
+
+
+
+
+/*
+    Compile unit: E:\work\sh2(CVS全取得)\src\Chacter\m3_play_2d.c
+    Producer: MW MIPS C Compiler
+    Language: C
+    Code range: 0x001133D0 -> 0x001133F0
+*/
+// Range: 0x1133D0 -> 0x1133F0
+static void lower_event_2d(SubCharacter* p) {
+    lower_event(p);
+}
+
+
+/*
+    Compile unit: E:\work\sh2(CVS全取得)\src\Chacter\m3_play_2d.c
+    Producer: MW MIPS C Compiler
+    Language: C
+    Code range: 0x001133F0 -> 0x00113410
+*/
+// Range: 0x1133F0 -> 0x113410
+static void upper_event_2d(SubCharacter* p) {
+    upper_event(p);
+}
+
 
 void PlayerUpdateStatus2D(SubCharacter* this) {
     dt = shGetDF();
@@ -724,7 +1648,61 @@ void PlayerUpdateStatusLower2nd2D(SubCharacter* this) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play_2d", PlayerUpdatePosition2D);
+void PlayerUpdatePosition2D(SubCharacter* this) {
+    void (*lower_func)(SubCharacter*); // r2
+    void (*upper_func)(SubCharacter*); // r2
+
+    float cos_x; // r20
+    float cos_z; // r29+0x30
+
+    ASSERT_ON_LINE(sh2jms.lower_now >= 0 && sh2jms.lower_now < 32, 2616);
+    ASSERT_ON_LINE(sh2jms.upper_now >= 0 && sh2jms.upper_now < 32, 2617);
+
+    lower_func = func_list_lower[sh2jms.lower_now];
+    lower_func(this);
+
+    upper_func = func_list_upper[sh2jms.upper_now];
+    upper_func(this);
+
+    if (PlayerWaterRoadIsOn()) {
+        this->spd_org *= 0.65f;
+    }
+
+    switch (sh2jms.upper_now) {
+        case JMS_ST_L_DAMAGE:
+        case JMS_ST_L_FALL:
+            this->pos_spd.x = this->spd_org * dtf * shSinF(GET_REFLEX_ANGLE2(this->rot.y + this->spd_roty));
+            this->pos_spd.z = this->spd_org * dtf * shCosF(GET_REFLEX_ANGLE2(this->rot.y + this->spd_roty));
+            break;
+
+        default:
+            if (sh2jms.lock_on != 0) {
+                this->pos_spd.x = this->spd_org * dtf * shSinF(GET_REFLEX_ANGLE2(this->spd_roty));
+                this->pos_spd.z = this->spd_org * dtf * shCosF(GET_REFLEX_ANGLE2(this->spd_roty));
+            } else {
+                PlayerChangeAngleToCameraY(this);
+                this->pos_spd.x = this->spd_org * dtf * shSinF(GET_REFLEX_ANGLE2(this->rot.y));
+                this->pos_spd.z = this->spd_org * dtf * shCosF(GET_REFLEX_ANGLE2(this->rot.y));
+            }
+    }
+
+    this->pos_spd.y = this->spd_y;
+    
+    cos_x = shCosF(sh2jms.r_foot.hobj.wall.nl[0]);
+    cos_z = shCosF(sh2jms.r_foot.hobj.wall.nl[2]);
+    
+    this->pos_spd.x = cos_x * (this->pos_spd.x * cos_x);
+    this->pos_spd.z = cos_z * (this->pos_spd.z * cos_z);
+    
+    sh2jms.pos.x = this->pos_spd.x;
+    sh2jms.pos.y = this->pos_spd.y;
+    sh2jms.pos.z = this->pos_spd.z;
+    
+    sh2jms.pos.x = sh2jms.pos.x * 500.0f;
+    sh2jms.pos.y = sh2jms.pos.y * 500.0f;
+    sh2jms.pos.z = sh2jms.pos.z * 500.0f;
+}
+
 
 void PlayerCheckAttack2D(SubCharacter* this) {
     PlayerCheckAttack(this);
@@ -738,14 +1716,72 @@ void PlayerCheckControl2D(SubCharacter* this) {
     PlayerUpdateStatusLower2nd2D(this);
 }
 
-INCLUDE_RODATA("asm/nonmatchings/Chacter/m3_play_2d", @905_0x0038C2D0);
+static void (*func_list_lower[32])(SubCharacter*) = {
+    lower_stand_2d,
+    lower_relax_2d,
+    lower_alert_2d,
+    lower_tired_2d,
+    lower_ready_2d,
+    lower_readyoff_2d,
+    NULL,
+    NULL,
+    lower_back_2d,
+    lower_walk_2d,
+    lower_lswalk_2d,
+    lower_rswalk_2d,
+    lower_run1_2d,
+    lower_run2_2d,
+    lower_run3_2d,
+    lower_lsrun_2d,
+    lower_rsrun_2d,
+    lower_wall_f_2d,
+    NULL,
+    NULL,
+    lower_jump_2d,
+    lower_guard_2d,
+    lower_lstep_2d,
+    lower_rstep_2d,
+    lower_fall_2d,
+    lower_damage_2d,
+    lower_hold_2d,
+    lower_release_2d,
+    lower_attack_2d,
+    lower_kick_2d,
+    lower_to_stand_2d,
+    lower_event_2d
+};
 
-INCLUDE_RODATA("asm/nonmatchings/Chacter/m3_play_2d", @906_0x0038C2F0);
-
-INCLUDE_RODATA("asm/nonmatchings/Chacter/m3_play_2d", @2145);
-
-INCLUDE_RODATA("asm/nonmatchings/Chacter/m3_play_2d", @2146_0x0038C330);
-
-INCLUDE_RODATA("asm/nonmatchings/Chacter/m3_play_2d", @2147);
-
-INCLUDE_RODATA("asm/nonmatchings/Chacter/m3_play_2d", @2148);
+static void (*func_list_upper[32])(SubCharacter*) = {
+    upper_stand_2d,
+    upper_relax_2d,
+    upper_alert_2d,
+    upper_tired_2d,
+    upper_ready_2d,
+    upper_readyoff_2d,
+    NULL,
+    NULL,
+    NULL,
+    upper_walk_2d,
+    NULL,
+    NULL,
+    upper_run1_2d,
+    upper_run2_2d,
+    upper_run3_2d,
+    NULL,
+    NULL,
+    upper_wall_f_2d,
+    NULL,
+    NULL,
+    upper_jump_2d,
+    upper_guard_2d,
+    upper_lstep_2d,
+    upper_rstep_2d,
+    upper_fall_2d,
+    upper_damage_2d,
+    upper_hold_2d,
+    upper_release_2d,
+    upper_attack_2d,
+    upper_kick_2d,
+    upper_to_stand_2d,
+    upper_event_2d
+};

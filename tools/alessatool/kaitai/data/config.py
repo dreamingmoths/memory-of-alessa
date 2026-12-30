@@ -249,7 +249,9 @@ SH2_DATA: DataTable = [
     SimpleData(name="@1613_0x002A8D70",                     type="<24f",                               pattern=[4, 6]                 ),
     SimpleData(name="@3614",                                type="<9i",                                pattern=[9]                    ),
     SimpleData(name="func_list_lower_0x002A92A0",           type=Pointer,                              pattern=[32],                  ),
+    SimpleData(name="func_list_lower_0x002A8F60",           type=Pointer,                              pattern=[32],                  ),
     SimpleData(name="func_list_upper_0x002A9320",           type=Pointer,                              pattern=[32],                  ),
+    SimpleData(name="func_list_upper_0x002A8FE0",           type=Pointer,                              pattern=[32],                  ),
     SimpleData(name="@931_0x002A9060",                      type="<24f",                               pattern=[24]                   ),
     SimpleData(name="@932_0x002A90C0",                      type="<24h",                               pattern=[24]                   ),
     SimpleData(name="@952_0x002A90F0",                      type="<24f",                               pattern=[24]                   ),
@@ -258,6 +260,8 @@ SH2_DATA: DataTable = [
     SimpleData(name="@973_0x002A91E0",                      type="<24h",                               pattern=[24]                   ),
     SimpleData(name="@992_0x002A9210",                      type="<24f",                               pattern=[24]                   ),
     SimpleData(name="@993_0x002A9270",                      type="<24h",                               pattern=[24]                   ),
+    SimpleData(name="@889_0x002A8ED0",                      type="<24f",                               pattern=[24]                   ),
+    SimpleData(name="@890_0x002A8F30",                      type="<24h",                               pattern=[24]                   ),
 ]
 
 SH3_DATA: DataTable = [
