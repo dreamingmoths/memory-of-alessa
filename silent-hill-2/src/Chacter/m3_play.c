@@ -1274,7 +1274,7 @@ void PlayerCheckAnimeUpper(void) {
             
             case JMS_ST_U_ALERT: {
                 int anime;
-                if (sh2jms.weapon == 7) {
+                if (sh2jms.weapon == WEAPON_ID(WEAPON_CSAW_CHARA_KIND)) {
                     aip = (AnimeInfo*) &pjames_cs_anim[23];
                 } else {
                     aip = (AnimeInfo*) &pjames_anim[18];
@@ -2347,7 +2347,7 @@ void PlayerCheckAnimeLower(void) {
                 break;
             }
             case JMS_ST_L_ALERT: {
-                if (sh2jms.weapon == 7) {
+                if (sh2jms.weapon == WEAPON_ID(WEAPON_CSAW_CHARA_KIND)) {
                     aip = (AnimeInfo*) &pjames_cs_anim[0x17];
                 } else {
                     aip = (AnimeInfo*) &pjames_anim[0x12];

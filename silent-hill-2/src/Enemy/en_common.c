@@ -865,7 +865,7 @@ int enCheckPlayerLight(void) {
 }
 
 int enCheckPlayerSprayNow(void) {
-    if (((u_char)sh2jms.weapon == 4) && (sh2jms.upper_st_flg & 0x10000000) && ((sh2jms.attack_no == 8) || (sh2jms.attack_no == 9))) {
+    if ((sh2jms.weapon == WEAPON_ID(WEAPON_SP_CHARA_KIND)) && (sh2jms.upper_st_flg & 0x10000000) && ((sh2jms.attack_no == 8) || (sh2jms.attack_no == 9))) {
         return 1;
     }
     return 0;

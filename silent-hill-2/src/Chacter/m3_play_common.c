@@ -1148,7 +1148,7 @@ void upper_attack(SubCharacter* p) {
         }
         if (((a_info->name == (name1)) || (a_info->name == (name2))) && ((shCharacterAnimeFrameGet_(p, 1)) >= (frame))) {
             ItemWeaponReload(wep, 1);
-            if (sh2jms.weapon == 4) {
+            if (sh2jms.weapon == WEAPON_ID(WEAPON_SP_CHARA_KIND)) {
                 if (sh2jms.spray_set != 0) {
                     sh2jms.spray_set -= 1;
                 }

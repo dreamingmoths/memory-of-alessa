@@ -1798,7 +1798,7 @@ void PlayerUpdateStatusLower3D(SubCharacter* this) {
                 
                 
                 
-                if ((sh2jms.weapon == 1) || (sh2jms.weapon == 4)) {
+                if ((sh2jms.weapon == WEAPON_ID(WEAPON_HANDGUN_CHARA_KIND)) || (sh2jms.weapon == WEAPON_ID(WEAPON_SP_CHARA_KIND))) {
                     if ((actwithwep_flg_on(1 << JMS_ST_L_LROUND)) && (u_anime_flg_on(1 << JMS_ST_L_LROUND) == 0)) {
                 
                         return;
@@ -1867,7 +1867,7 @@ void PlayerUpdateStatusLower3D(SubCharacter* this) {
             case JMS_ST_L_RUN3:
             case JMS_ST_L_LSRUN:
             case JMS_ST_L_RSRUN:
-                if ((sh2jms.weapon == 1) || (sh2jms.weapon == 4)) {
+                if ((sh2jms.weapon == WEAPON_ID(WEAPON_HANDGUN_CHARA_KIND)) || (sh2jms.weapon == WEAPON_ID(WEAPON_SP_CHARA_KIND))) {
                     if ((actwithwep_flg_on(0x80)) && (u_anime_flg_on(1 << JMS_ST_L_LROUND) == 0)) {
                 
                         return;
@@ -1934,7 +1934,7 @@ void PlayerUpdateStatusLower3D(SubCharacter* this) {
             
             case JMS_ST_L_HOLD:
             case JMS_ST_L_ATTACK:
-                if ((sh2jms.weapon == 1) || (sh2jms.weapon == 4)) {
+                if ((sh2jms.weapon == WEAPON_ID(WEAPON_HANDGUN_CHARA_KIND)) || (sh2jms.weapon == WEAPON_ID(WEAPON_SP_CHARA_KIND))) {
                     if (l_anime_flg_on(1 << JMS_ST_L_LROUND) == 0) {
             
                         return;
@@ -2314,7 +2314,7 @@ void PlayerUpdateStatusUpper3D(SubCharacter* this) {
                             }
                             PlayerCheckBothArmsAngle(this);
                         }
-                        if ((w->weapon == 1) && (w->target == NULL) && (w->lock_on != 0)) {
+                        if ((w->weapon == WEAPON_ID(WEAPON_HANDGUN_CHARA_KIND)) && (w->target == NULL) && (w->lock_on != 0)) {
                             player_flg_on(&w->u_anime_st_flg, 1 << JMS_ST_U_LROUND);
                             if (w->lower_now == 0x1A) {
                                 player_flg_on(&w->l_anime_st_flg, 1 << JMS_ST_U_LROUND);
