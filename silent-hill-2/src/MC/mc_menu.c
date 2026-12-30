@@ -6,6 +6,7 @@
 #include "SH2_common/sh2dt.h"
 
 #include "gs.h"
+#include "candles.h"
 
 #include "MC/mc.h"
 #include "MC/mc_menu.h"
@@ -704,7 +705,180 @@ static int mcTellYesNo(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/MC/mc_menu", mcSelectData);
+#line 898
+int mcSelectData(void) {
+    s_char port = mcw->menu_port; // r16
+    short fmax = mcw->filemax[port] + (mcw->saveload < 2) - 1; // r17
+    short num = mcw->menu_num[port]; // r18
+    short base = mcw->menu_base[port]; /* r19 */ int an;
+    if (mcw->menu_info == 27) {
+        if (shPadTrigger(0, key_config.cancel)) {
+            mcSoundCancel();
+            return 2;
+        } else if (shPadTrigger(0, PAD_KEY_L1) && port != 0) {
+            mcw->menu_port   = 0;
+            mcw->menu_scroll = 0.0f;
+            mcSoundSelect();
+            return 4;
+        }  else if (shPadTrigger(0, PAD_KEY_R1) && port != 1) {
+            mcw->menu_port   = 1;
+            mcw->menu_scroll = 0.0f;
+            mcSoundSelect();
+            return 5;
+        }
+        return 0;
+    }
+    if (num < base) {
+        num = base;
+    }
+    if (fmax >= 4 && num >= fmax - 1 && base != fmax - 4) {
+        base = fmax - 4;
+    }
+    if (((num == 0) && (fmax != 0)) && (shPadTrigger(0, PAD_KEY_DPAD_UP))) {
+        mcSoundCursor();
+        num = fmax;
+        if ((base = (fmax - 4))< 0) {
+            base = 0;
+        }
+        mcw->menu_scroll = -1.0f;
+    } else if (num > 0 && (shPadRepeat(0, PAD_KEY_DPAD_UP))) {
+        mcSoundCursor();
+        if ((--num <= base)) {
+            if (base > 0) 
+                base--;
+        }
+        
+        mcw->menu_scroll = 1.0f;
+    }
+    if (((num == fmax) && (fmax != 0)) && (shPadTrigger(0, PAD_KEY_DPAD_DOWN))) {
+        mcSoundCursor();
+        num            = base            = 0;
+        mcw->menu_scroll = 1.0f;
+    } else if ((num < fmax) && (shPadRepeat(0, PAD_KEY_DPAD_DOWN))) {
+        mcSoundCursor();
+        if ((++num >= base + 4)) {
+            if (base < (fmax - 4))
+                base++;
+        }
+        
+        mcw->menu_scroll = -1.0f;
+    }
+    if ((num > 0) && (shPadRepeat(0, PAD_KEY_DPAD_LEFT))) {
+        mcSoundCursor();
+        if (num == fmax) {
+            if ((num -= 5) <= 0) {
+                num =  base = 0;
+            } else {
+                if ((base =  ((num - 3))) < 0)
+                    base = 0;
+            }
+        
+        } else {
+            base -= 5;    
+            if ((num -= 5) < 0) {
+                num =  base = 0;
+            } else if (((base)) < 0) {
+                base = 0;
+            }
+        } 
+        mcw->menu_scroll = 1.0f;
+    }
+    if ((num < fmax) && (shPadRepeat(0, PAD_KEY_DPAD_RIGHT))) {
+        mcSoundCursor();
+        if (num == 0) {
+            if ((num = fmax) < 5) {
+                num = fmax;
+            } else {
+                base = 2;
+                num = 5;
+            }
+        } else {
+            if ((base += 5) >= fmax - 4) {
+                if ((num = fmax) < 5) {
+                    base = 0;
+                } else {
+                    base = (fmax - 4);
+                }
+            } else {
+                num += 5;
+            }
+        }
+        mcw->menu_scroll = -1.0f;
+    }
+    
+    an = shPadPress(0, PAD_KEY_ANALOG_LEFT_Y);
+    if (an > 0x60 && an < 160) {
+        mcw->menu_an_count = 0.0f;
+    } else if (an < PAD_KEY_ANALOG_LEFT_Y) {
+        if (mcw->menu_an_count == 0.0f) {
+            mcw->menu_an_count = -1.000001f;
+        } else {
+            mcw->menu_an_count -= (shIntToFloat(96 - an) / 9.6f) * shGetDT();
+        }
+    } else {
+        if (mcw->menu_an_count == 0.0f) {
+            mcw->menu_an_count = 1.000001f;
+        } else {
+            mcw->menu_an_count += (shIntToFloat(an - 160) / 9.6f) * shGetDT();
+        }
+    }
+    if (num > 0 && (mcw->menu_an_count < -1.0f)) {
+        mcw->menu_an_count += 1.0f;
+        mcSoundCursor();
+        if (--num <= base) {
+            if (base > 0) {
+                base--;
+            }
+        }
+        mcw->menu_scroll = 1.0f;
+    }
+    if (num < fmax && mcw->menu_an_count > 1.0f) {
+        mcw->menu_an_count -= 1.0f;
+        mcSoundCursor();
+        if (++num >= base + 4) {
+            if (base < fmax - 4)
+                base++;
+        }
+        
+        mcw->menu_scroll = -1.0f;
+    }
+    
+    mcw->menu_num[port]  = num;
+    mcw->menu_base[port] = base;
+    if (shPadRepeat(0, key_config.light)) {
+        if (++mcw->menu_infotype >= ((mc.status & (1 << 4)) ? 3 : 2) ) {
+            mcw->menu_infotype = 0;
+        }
+    }
+    if (shPadTrigger(0, key_config.enter)) {
+        return 1;
+    } else if (shPadTrigger(0, key_config.cancel)) {
+        mcSoundCancel();
+        return 2;
+    } else if (shPadTrigger(0, 8)) {
+        return 3;
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    if ((shPadTrigger(0, PAD_KEY_L1)) && port != 0) {
+        mcw->menu_port   = 0;
+        mcw->menu_scroll = 0.0f;
+        mcSoundSelect();
+        return 4;
+    } else if ((shPadTrigger(0, PAD_KEY_R1)) && port != 1) {
+        mcw->menu_port   = 1;
+        mcw->menu_scroll = 0.0f;
+        mcSoundSelect();
+        return 5;
+    }
+    return 0;
+}
 
 #line 1077
 int mcGetBlinkAlpha(void) {

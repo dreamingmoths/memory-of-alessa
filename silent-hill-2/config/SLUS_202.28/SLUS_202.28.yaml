@@ -762,7 +762,7 @@ segments:
       - { start: 0x0024F010,    type: data,       name: Chacter/m3_mary                                  }
       - { start: 0x0024F0D0,    type: .data,      name: Enemy/en_arm                                     }
       - { start: 0x0024F180,    type: data,       name: MC/mc                                            }
-      - { start: 0x0024F970,    type: data,       name: MC/mc_menu                                       }
+      - { start: 0x0024F970,    type: .data,      name: MC/mc_menu                                       }
       - { start: 0x0024F9A0,    type: data,       name: Event/stage/stg_tgs_trial                        }
       - { start: 0x00256B10,    type: data,       name: unklib_00356410                                  }
       - { start: 0x0025C610,    type: data,       name: unklib_0035BF10                                  }
