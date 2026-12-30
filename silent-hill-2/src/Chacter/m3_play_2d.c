@@ -103,7 +103,7 @@ static void lower_walk_2d_nata(SubCharacter* p) {
     p->spd = move_spd_tbl[frame];
     ASSERT_ON_LINE(frame >= 0 && frame <= 23, 247);
 
-    
+
     shCharacterAnimeSpeedAdd_(p, BodyType_Lower, motion_spd_tbl[frame]);
     shCharacterAnimeSpeedAdd_(p, BodyType_Upper, motion_spd_tbl[frame]);
 }

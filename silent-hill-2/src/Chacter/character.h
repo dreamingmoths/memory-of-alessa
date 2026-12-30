@@ -832,8 +832,9 @@ typedef struct TextPos {
  * @note not in dwarf
  */
 typedef enum {
-    BodyType_Upper = 1,
-    BodyType_Lower = 2,
+    BodyType_UpperAndLower = 0,
+    BodyType_Upper         = 1,
+    BodyType_Lower         = 2,
 } shBodyType;
 
 extern struct shPlayerWork sh2jms; // size: 0x540, address: 0x3C7EE0
