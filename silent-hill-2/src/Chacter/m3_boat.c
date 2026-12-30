@@ -775,7 +775,6 @@ static void BoatCheckStatus(SubCharacter* this) {
     func_list_main[sh2bot.status_now](this);
 }
 
-
 static void BoatCheckControl(SubCharacter* this) {
     f32 var_f12;
     s32 var_v0;
@@ -798,13 +797,10 @@ static void BoatCheckControl(SubCharacter* this) {
     this->rot.w += (rot_aspd * dtf);
     this->rot.w = CLAMP(this->rot.w, -1.5f, 1.5f);
 
-    var_f12 = this->rot.y + this->spd_roty;
-    var_f12 = GET_REFLEX_ANGLE(var_f12);
-    this->pos_spd.x = this->spd * dtf * shSinF(var_f12);
+    this->pos_spd.x = this->spd * dtf * shSinF(GET_REFLEX_ANGLE(this->rot.y + this->spd_roty));
 
-    var_f12 = this->rot.y + this->spd_roty;
-    var_f12 =  GET_REFLEX_ANGLE(var_f12);
-    this->pos_spd.z = this->spd * dtf * shCosF(var_f12);
+    this->pos_spd.z = this->spd * dtf * shCosF(GET_REFLEX_ANGLE(this->rot.y + this->spd_roty));
+
     this->pos_spd.y = this->spd_y * dtf;
 
     rot.y = this->rot.w * dtf;

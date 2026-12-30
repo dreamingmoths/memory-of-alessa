@@ -12,6 +12,7 @@
 #include "Chacter/m3_play.h"
 #include "Chacter/m3_rpjames.h"
 #include "Chacter/m3_sc.h"
+#include "Chacter/m3_play_common.h"
 #include "Chacter/sh_character_status.h"
 #include "Chacter/sh2_battle_list.h"
 #include "Chacter/player_result.h"
@@ -494,7 +495,7 @@ void PlayerCheckKeyInput(void) {
     pad[0].action = shPadTrigger(0, key_config.action);
     pad[0].attack0 = key.f.ACTION;
 
-    if (sh2jms.weapon == 8) {
+    if (sh2jms.weapon == WEAPON_ID(WEAPON_NATA_CHARA_KIND)) {
         pad[0].dash = 0;
     } else {
         pad[0].dash = PlayerCheckKeyInputDash((key.f.DASH != 0) ? 1 : 0);
@@ -1273,7 +1274,7 @@ void PlayerCheckAnimeUpper(void) {
             
             case JMS_ST_U_ALERT: {
                 int anime;
-                if (sh2jms.weapon == 7) {
+                if (sh2jms.weapon == WEAPON_ID(WEAPON_CSAW_CHARA_KIND)) {
                     aip = (AnimeInfo*) &pjames_cs_anim[23];
                 } else {
                     aip = (AnimeInfo*) &pjames_anim[18];
@@ -1296,12 +1297,12 @@ void PlayerCheckAnimeUpper(void) {
                 if (sh2jms.upper_prev == 0x1C) {
                     switch (sh2jms.weapon) {
                         case 1:
-                            if ((sh2jms.lock_on == 0) && (sh2jms.reload == 0)) {
+                            if ((!sh2jms.lock_on) && (!sh2jms.reload)) {
                                 comp_type = 4;
                                 sh2jms.hold_type = 0;
                                 aip = (AnimeInfo*) &pjames_hg_anim[6];
                             } else {
-                                if (sh2jms.reload == 0) {
+                                if (!sh2jms.reload) {
                                     sh2jms.hold_type = 1;
                                 } else {
                                     sh2jms.hold_type = 0;
@@ -1658,7 +1659,7 @@ void PlayerCheckAnimeUpper(void) {
 
                 switch (sh2jms.weapon) {
                     case 1:
-                        if ((sh2jms.lock_on != 0) || ((sh2jms.upper_prev == 0x1C) && (sh2jms.reload == 0))) {
+                        if ((sh2jms.lock_on != 0) || ((sh2jms.upper_prev == 0x1C) && (!sh2jms.reload))) {
                             anim = 0xCC;
                             sh2jms.reload = 0;
                         } else {
@@ -2346,7 +2347,7 @@ void PlayerCheckAnimeLower(void) {
                 break;
             }
             case JMS_ST_L_ALERT: {
-                if (sh2jms.weapon == 7) {
+                if (sh2jms.weapon == WEAPON_ID(WEAPON_CSAW_CHARA_KIND)) {
                     aip = (AnimeInfo*) &pjames_cs_anim[0x17];
                 } else {
                     aip = (AnimeInfo*) &pjames_anim[0x12];
@@ -2369,7 +2370,7 @@ void PlayerCheckAnimeLower(void) {
                 if (sh2jms.lower_prev == 0x1C) {
                     switch (sh2jms.weapon) {
                         case 1: {
-                            if ((sh2jms.lock_on == 0) && (sh2jms.reload == 0)) {
+                            if ((!sh2jms.lock_on) && (!sh2jms.reload)) {
                                 comp_type = 4;
                                 aip = (AnimeInfo*) &pjames_hg_anim[6];
                             } else {
@@ -2785,7 +2786,7 @@ void PlayerCheckAnimeLower(void) {
                 int comp_type;
                 switch (sh2jms.weapon) {
                     case 1: {
-                        if ((sh2jms.lock_on != 0) || ((sh2jms.lower_prev == 0x1C) && (sh2jms.reload == 0))) {
+                        if ((sh2jms.lock_on != 0) || ((sh2jms.lower_prev == 0x1C) && (!sh2jms.reload))) {
                             anime = 0xCC;
                         } else {
                             anime = 0xCA;
@@ -3381,7 +3382,7 @@ void shGetJamesLightPos_Calc(void) {
 
 }
 
-void GetPlayerPartsMatrixForCameraCtrl(float (*mat)[4], u_int parts_name) {
+void GetPlayerPartsMatrixForCameraCtrl(sceVu0FMATRIX mat, u_int parts_name) {
     int i1; // r3
     shSkelton* sk; // r6
 
@@ -3396,7 +3397,7 @@ void GetPlayerPartsMatrixForCameraCtrl(float (*mat)[4], u_int parts_name) {
 
 }
 
-void GetPlayerPartsWorldMatrix(float (*mat)[4], u_int parts_name) {
+void GetPlayerPartsWorldMatrix(sceVu0FMATRIX mat, u_int parts_name) {
     GetPlayerPartsMatrixForCameraCtrl(mat, parts_name);
 }
 
@@ -3802,7 +3803,7 @@ void close_to_angle_target(float* now, float tgt, float min, float max, float sp
     if (tgt_tmp < min) tgt_tmp = min;
     
     rot_tmp = shAngleRegulate(*now - tgt_tmp);
-    mov_angle = (rot_tmp / 3.0915927410125734) * (spd * shGetDT()); // forgor a f?
+    mov_angle = (rot_tmp / PLAYER_ANGLE_STEP) * (spd * shGetDT()); // forgor a f?
 
     if (rot_tmp >= 0.0f) {
         if ((rot_tmp - mov_angle) <= 0.0f) 

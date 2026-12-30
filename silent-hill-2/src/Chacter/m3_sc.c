@@ -991,11 +991,11 @@ void shCharacterAnimeSet(SubCharacter* scp /* r19 */, int ctrl_type /* r2 */, in
     scp_d = scp;
 
     switch (ctrl_type) {
-        case 0:
-        case 2:
+        case BodyType_UpperAndLower:
+        case BodyType_Lower:
             anim = &scp_d->anime;
             break;
-        case 1:
+        case BodyType_Upper:
             anim = &scp_d->anime2;
             break;
     }    
@@ -1227,11 +1227,11 @@ short shCharacterAnimeSpeedGet_(SubCharacter* scp, u_int type) {
     shAnime3d* anime;   
     scp_d = scp;
     switch (type) {
-        case 0:
-        case 2:
+        case BodyType_UpperAndLower:
+        case BodyType_Lower:
             anime = &scp_d->anime;
             break;
-        case 1:
+        case BodyType_Upper:
             anime = &scp_d->anime2;
             break;
 
@@ -1240,7 +1240,7 @@ short shCharacterAnimeSpeedGet_(SubCharacter* scp, u_int type) {
 }
 
 void shCharacterAnimeSpeedAdd(SubCharacter* scp, short add) {
-    shCharacterAnimeSpeedAdd_(scp, 0, add);
+    shCharacterAnimeSpeedAdd_(scp, BodyType_UpperAndLower, add);
 }
 
 void shCharacterAnimeSpeedAdd_(SubCharacter* scp, u_int type, short add) {
@@ -1252,21 +1252,21 @@ void shCharacterAnimeSpeedAdd_(SubCharacter* scp, u_int type, short add) {
     anime2 = &scp_d->anime2;
 
     switch (type) {
-        case 0:
+        case BodyType_UpperAndLower:
             anime->c_speed.x = add;
             anime2->c_speed.x = add;
             break;
-        case 2:
+        case BodyType_Lower:
             anime->c_speed.x = add;
             break;
-        case 1:
+        case BodyType_Upper:
             anime2->c_speed.x = add;
             break;
     }
 }
 
 void shCharacterAnimeSpeedAddY(SubCharacter* scp, short add) {
-    shCharacterAnimeSpeedAddY_(scp, 0, add);
+    shCharacterAnimeSpeedAddY_(scp, BodyType_UpperAndLower, add);
 }
 
 void shCharacterAnimeSpeedAddY_(SubCharacter* scp /* r2 */, u_int type /* r2 */, short add /* r2 */) {
@@ -1277,14 +1277,14 @@ void shCharacterAnimeSpeedAddY_(SubCharacter* scp /* r2 */, u_int type /* r2 */,
     anime = &scp_d->anime;
     anime2 = &scp_d->anime2;        
     switch (type) {
-        case 0:
+        case BodyType_UpperAndLower:
             anime->c_speed.y = add;
             anime2->c_speed.y = add;
             break;
-        case 2:
+        case BodyType_Lower:
             anime->c_speed.y = add;
             break;
-        case 1:
+        case BodyType_Upper:
             anime2->c_speed.y = add;
             break;
     }
@@ -1303,14 +1303,14 @@ void shCharacterAnimePause_(SubCharacter* scp, u_int type) {
     anime = &scp_d->anime;
     anime2 = &scp_d->anime2;        
     switch (type) {
-        case 0:
+        case BodyType_UpperAndLower:
             anime->comp_type = -1;
             anime2->comp_type = -1;
             break;
-        case 2:
+        case BodyType_Lower:
             anime->comp_type = -1;
             break;
-        case 1:
+        case BodyType_Upper:
             anime2->comp_type = -1;
             break;
 
@@ -1334,7 +1334,7 @@ void shCharacterAnimeRestart_(SubCharacter* scp, u_int type) {
     anime2 = &scp_d->anime2;  
     
     switch (type) {
-        case 0:
+        case BodyType_UpperAndLower:
             if (anime->comp_type == -1) {
                 anime->comp_type = 2; 
             }        
@@ -1342,12 +1342,12 @@ void shCharacterAnimeRestart_(SubCharacter* scp, u_int type) {
                 anime2->comp_type = 2;    
             }
             break;
-        case 2:
+        case BodyType_Lower:
             if (anime->comp_type == -1) {
                 anime->comp_type = 2;
             }
             break;
-        case 1:
+        case BodyType_Upper:
             if (anime2->comp_type == -1) {
                 anime2->comp_type = 2;
             }
@@ -1356,7 +1356,7 @@ void shCharacterAnimeRestart_(SubCharacter* scp, u_int type) {
 }
 
 int shCharacterAnimeIsEnd(SubCharacter* scp) {
-    return shCharacterAnimeIsEnd_(scp, 0);
+    return shCharacterAnimeIsEnd_(scp, BodyType_UpperAndLower);
 }
 
 int shCharacterAnimeIsEnd_(SubCharacter* scp, u_int type) {
@@ -1365,10 +1365,10 @@ int shCharacterAnimeIsEnd_(SubCharacter* scp, u_int type) {
     scp_d = scp;
     
     switch (type) {
-            case 0: case 2:            
+            case BodyType_UpperAndLower: case BodyType_Lower:            
                 anime = &scp_d->anime;
                 break;
-            case 1:
+            case BodyType_Upper:
                 anime = &scp_d->anime2;
                 break;
         }
@@ -1404,10 +1404,10 @@ short shCharacterAnimeFrameGet_(SubCharacter* scp /* r2 */, u_int type /* r2 */)
     scp_d = scp;
     
     switch (type) {
-        case 0: case 2:        
+        case BodyType_UpperAndLower: case BodyType_Lower:        
             anime = &scp_d->anime;
             break;
-        case 1:
+        case BodyType_Upper:
             anime = &scp_d->anime2;
             break;
     }
@@ -1438,11 +1438,11 @@ void shCharacterAnimeFrameSet_(SubCharacter* scp, u_int type, u_short frame) { /
     scp_d = scp;
     
     switch (type) {
-            case 0:
-            case 2:
+            case BodyType_UpperAndLower:
+            case BodyType_Lower:
                 anime = &scp_d->anime;
                 break;
-            case 1:
+            case BodyType_Upper:
                 anime = &scp_d->anime2;
                 break;
 
@@ -1468,11 +1468,11 @@ int shCharacterAnimeCounterGet_(SubCharacter* scp, u_int type) { // didnt check 
     scp_d = scp;
     
     switch (type) { 
-        case 0:
-        case 2:
+        case BodyType_UpperAndLower:
+        case BodyType_Lower:
             anime = &scp_d->anime;
             break;
-        case 1:
+        case BodyType_Upper:
             anime = &scp_d->anime2;
             break;
     }
@@ -1484,10 +1484,10 @@ void shCharacterAnimeCounterSet_(SubCharacter* scp, u_int type, int counter) {
     shAnime3d* anime; // r5
     
     switch (type) {
-        case 0: case 2:
+        case BodyType_UpperAndLower: case BodyType_Lower:
             anime = &scp_d->anime;
             break;
-        case 1:
+        case BodyType_Upper:
             anime = &scp_d->anime2;
     }
     
@@ -1506,11 +1506,11 @@ AnimeInfo* shCharacterAnimeGetInfo_(SubCharacter* scp, int ctrl_type) {
     SubCharacterDisp* scp_d = scp; // r2
 
     switch (ctrl_type) {
-        case 0:
-        case 2:
+        case BodyType_UpperAndLower:
+        case BodyType_Lower:
             ap = &scp_d->anime;
             break;
-        case 1:
+        case BodyType_Upper:
             ap = &scp_d->anime2;
             break;
         
@@ -1589,7 +1589,7 @@ void shCharacterSetPosAfterDemo(SubCharacter* scp, float* pos, float roty) {
     scp->spd = scp->spd_org = 0.0f;
 }
 
-void shCharacterGetPartsMatrixForShadow(float (*mat)[4], u_short kind, u_short id, u_int parts_name) {
+void shCharacterGetPartsMatrixForShadow(sceVu0FMATRIX mat, u_short kind, u_short id, u_int parts_name) {
     int i1; // r4
     SubCharacter* p; // r2
     shSkelton* sk; // r6

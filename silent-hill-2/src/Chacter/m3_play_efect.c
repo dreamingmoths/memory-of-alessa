@@ -763,7 +763,7 @@ static void PlayerCheckSoundUpper(void) {
                 
                 break;
             case JMS_ST_U_ALERT:                                         
-                if (sh2jms.weapon == 7) {
+                if (sh2jms.weapon == WEAPON_ID(WEAPON_CSAW_CHARA_KIND)) {
                     se = 0x2B11;
                 }
                 break;
@@ -845,7 +845,7 @@ static void PlayerCheckSoundUpper(void) {
             case JMS_ST_U_WALK:
             case JMS_ST_U_RSWALK:
             case JMS_ST_U_LSWALK:    
-                if (sh2jms.weapon == 8) {
+                if (sh2jms.weapon == WEAPON_ID(WEAPON_NATA_CHARA_KIND)) {
                     se_info[0].frame = 5;
                     se_info[1].frame = 18;
                     se_info[0].vol = 0.3f;
@@ -1012,7 +1012,7 @@ static void PlayerCheckSoundUpper(void) {
                 se_info[0].vol = 0.6f;
                 break;
             case JMS_ST_U_ALERT:                                         
-                if (sh2jms.weapon == 7) {
+                if (sh2jms.weapon == WEAPON_ID(WEAPON_CSAW_CHARA_KIND)) {
                     se_info[0].frame = 4;
                     se_info[0].vol = 0.4f;
                 }

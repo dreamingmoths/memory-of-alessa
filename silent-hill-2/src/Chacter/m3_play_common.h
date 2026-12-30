@@ -53,4 +53,6 @@ void PlayerSetDT(void);
 void PlayerUpdateStatus(SubCharacter* this);
 void PlayerCheckAttack(SubCharacter* this);
 
+#define PLAYER_ANGLE_STEP 3.0915927410125734
+
 #endif // M3_PLAY_COMMON_H

@@ -41,8 +41,6 @@
 #define SCP_STATUS_BIT_30                 30
 #define SCP_STATUS_BIT_31                 31
 
-extern struct shCharacterAll sh2chara; // size: 0x6810, address: 0x3C84D0
-
 void shCharacterSetPlayer(SubCharacter* scp);
 
 short shCharacterAnimeFrameGet_(SubCharacter* scp /* r2 */, u_int type /* r2 */);
@@ -113,11 +111,20 @@ void shCharacterPlayerModelToPlayable(void);
 void shCharacterMariaModelToDrama(void);
 void shCharacterMariaModelToPlayable(void);
 void shCharacterSetPosAfterDemo(SubCharacter* scp, float* pos, float roty);
-void shCharacterGetPartsMatrixForShadow(float (*mat)[4], u_short kind, u_short id, u_int parts_name);
+void shCharacterGetPartsMatrixForShadow(sceVu0FMATRIX mat, u_short kind, u_short id, u_int parts_name);
 void shCharacterGetGroundInfoForShadow(float* pos, float* normal, float* height, u_short kind, u_short id);
 
-// @todo move these out
-extern int demo_status; // correct home for this?
-extern Matrix4 kt_unit_matrix; // correct home for this?
+static inline void shCharacterLowerAnimeSpeedAdd(SubCharacter* p, short speed) {
+    shCharacterAnimeSpeedAdd_(p, BodyType_Lower, speed);
+}
+
+static inline void shCharacterUpperAnimeSpeedAdd(SubCharacter* p, short speed) {
+    shCharacterAnimeSpeedAdd_(p, BodyType_Upper, speed);
+}
+
+// @todo move these out?
+extern shCharacterAll sh2chara; // size: 0x6810, address: 0x3C84D0
+extern int demo_status;
+extern Matrix4 kt_unit_matrix;
 
 #endif

@@ -324,7 +324,7 @@ void func_01F6FBA0_hospital_b_02(void) {
         }
 
         if (var_f0 <= 1000.0f) {
-            SeCall(15105, -0.7853982f, (1000.0f - var_f0) / 1000.0f);
+            SeCall(15105, -TO_RAD(45), (1000.0f - var_f0) / 1000.0f);
             D_01F74148_hospital_b_02 = 1;
         }
     }

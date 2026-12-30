@@ -828,6 +828,15 @@ typedef struct TextPos {
     u_int texture_no; // offset 0x4, size 0x4
 } TextPos;
 
+/**
+ * @note not in dwarf
+ */
+typedef enum {
+    BodyType_UpperAndLower = 0,
+    BodyType_Upper         = 1,
+    BodyType_Lower         = 2,
+} shBodyType;
+
 extern struct shPlayerWork sh2jms; // size: 0x540, address: 0x3C7EE0
 extern struct shMariaWork sh2mar;
 

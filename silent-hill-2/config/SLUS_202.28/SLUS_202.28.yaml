@@ -593,8 +593,8 @@ segments:
       - { start: 0x001a9110,    type: .data,      name: Chacter/m3_mkn                                   }
       - { start: 0x001a9140,    type: .data,      name: Chacter/m3_pap                                   }
       - { start: 0x001a9180,    type: data,       name: Chacter/m3_play                                  }
-      - { start: 0x001a95d0,    type: data,       name: Chacter/m3_play_2d                               }
-      - { start: 0x001a9760,    type: data,       name: Chacter/m3_play_3d                               }
+      - { start: 0x001a95d0,    type: .data,      name: Chacter/m3_play_2d                               }
+      - { start: 0x001a9760,    type: .data,      name: Chacter/m3_play_3d                               }
       - { start: 0x001a9aa0,    type: .data,      name: Chacter/m3_red                                   }
       - { start: 0x001a9ad0,    type: .data,      name: Chacter/m3_sc                                    }
       - { start: 0x001a9ae0,    type: .data,      name: Chacter/m3_scu                                   }

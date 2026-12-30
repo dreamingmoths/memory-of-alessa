@@ -237,7 +237,7 @@ void PlayerCheckAimingToEnemy(SubCharacter* p, SubCharacter* target) {
         to_target = shAtan2(target->pos.z - p->pos.z, target->pos.x - p->pos.x);
 
         roty_tmp  = shAngleRegulate(p->rot.y - to_target);
-        mov_angle = (roty_tmp / 3.0915927410125734) * (shGetDT() * 15.0f);
+        mov_angle = (roty_tmp / PLAYER_ANGLE_STEP) * (shGetDT() * 15.0f);
         if (roty_tmp >= 0.0f) {
             if (roty_tmp - mov_angle <= 0.0f)
                 p->rot.y = to_target;
@@ -543,7 +543,7 @@ void lower_relax(SubCharacter* p) {
     if (sh2jms.anime_pause & 1) {
         player_flg_on(&sh2jms.lower_st_flg, 1 << JMS_ST_L_STAND);
     }
-    if (sh2jms.weapon == 8) {
+    if (sh2jms.weapon == WEAPON_ID(WEAPON_NATA_CHARA_KIND)) {
         shCharacterAnimeSpeedAdd_(p, 2, -192);
         shCharacterAnimeSpeedAdd_(p, 1, -192);
     }
@@ -1148,7 +1148,7 @@ void upper_attack(SubCharacter* p) {
         }
         if (((a_info->name == (name1)) || (a_info->name == (name2))) && ((shCharacterAnimeFrameGet_(p, 1)) >= (frame))) {
             ItemWeaponReload(wep, 1);
-            if (sh2jms.weapon == 4) {
+            if (sh2jms.weapon == WEAPON_ID(WEAPON_SP_CHARA_KIND)) {
                 if (sh2jms.spray_set != 0) {
                     sh2jms.spray_set -= 1;
                 }

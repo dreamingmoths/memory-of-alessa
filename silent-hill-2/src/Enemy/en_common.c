@@ -865,7 +865,7 @@ int enCheckPlayerLight(void) {
 }
 
 int enCheckPlayerSprayNow(void) {
-    if (((u_char)sh2jms.weapon == 4) && (sh2jms.upper_st_flg & 0x10000000) && ((sh2jms.attack_no == 8) || (sh2jms.attack_no == 9))) {
+    if ((sh2jms.weapon == WEAPON_ID(WEAPON_SP_CHARA_KIND)) && (sh2jms.upper_st_flg & 0x10000000) && ((sh2jms.attack_no == 8) || (sh2jms.attack_no == 9))) {
         return 1;
     }
     return 0;
@@ -1755,7 +1755,7 @@ void enGetSkeletonVector(float* vec, EnLOCAL_DATA* dp, int n) {
 }
 
 
-void enGetSkeletonMatrix(float (*mat)[4], EnLOCAL_DATA* dp, int n) {
+void enGetSkeletonMatrix(sceVu0FMATRIX mat, EnLOCAL_DATA* dp, int n) {
     shSkelton* sp; // r5
     int i; // r7
 

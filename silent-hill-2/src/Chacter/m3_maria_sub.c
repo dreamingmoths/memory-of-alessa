@@ -1365,7 +1365,7 @@ static void MariaUpdateStatusExec(SubCharacter* this) {
     MariaUpdateStatusExecPhase2(this);
 }
 
-void GetMariaPartsWorldMatrix(float (*mat)[4], u_int parts_name) {
+void GetMariaPartsWorldMatrix(sceVu0FMATRIX mat, u_int parts_name) {
     int i1;
     shSkelton* sk = sh2mar.mar_p->sk_top;
 

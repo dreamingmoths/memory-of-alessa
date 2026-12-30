@@ -2256,7 +2256,7 @@ void vcMakeIdealCamPosForThroughDoorCam(sceVu0FVECTOR ideal_pos, VC_WORK* w_p) {
 
 
         
-        cut_ang_y = 0.7853982f;
+        cut_ang_y = TO_RAD(45);
         base_forwd_dist = 375.0f;
         max_add_forwd_dist = 350.0f;
         max_add_right_dist = 300.0f;
