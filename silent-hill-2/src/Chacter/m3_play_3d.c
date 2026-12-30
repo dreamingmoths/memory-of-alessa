@@ -724,12 +724,12 @@ static void lower_walk_3d(SubCharacter* p) {
         p->spd_org = 1.5f * p->spd;
         switch (sh2jms.ctrl_unit) {
             case 0: {
-                short speed = 512.0f; shCharacterLowerAnimeSpeedAdd(p, speed);
+                shCharacterLowerAnimeSpeedAdd(p, ana_spd = 512.0f);
                 break;
             }
             
             case 1:
-                shCharacterLowerAnimeSpeedAdd(p, (short) (512.0f * (1.0f - shFloatAbs(lstickY_tmp))) + ana_spd);
+                shCharacterLowerAnimeSpeedAdd(p, ana_spd = (short) (512.0f * (1.0f - shFloatAbs(lstickY_tmp))) + ana_spd);
                 break;
         }
         
@@ -744,7 +744,6 @@ static void lower_walk_3d(SubCharacter* p) {
     
     
     if (p->spd_roty != 0.0f) {
-        const float mov = 2.0f;
         switch (sh2jms.lower_prev) {
             case JMS_ST_L_LSWALK:
             case JMS_ST_L_RSWALK:
@@ -753,7 +752,7 @@ static void lower_walk_3d(SubCharacter* p) {
             case JMS_ST_L_RUN3:
             case JMS_ST_L_LSRUN:
             case JMS_ST_L_RSRUN:
-                close_to_value(&p->spd_roty, 0.0f, mov * dtf);
+                close_to_value(&p->spd_roty, 0.0f, 2.0f * dtf);
                 break;
             default:
                 p->spd_roty = 0.0f;
@@ -807,7 +806,7 @@ static void upper_walk_3d(SubCharacter* p) {
         switch (sh2jms.ctrl_unit) {
             default: return;
             case 1:
-                shCharacterUpperAnimeSpeedAdd(p, (int) (896.0f * -(1.0f - shFloatAbs(sh2jms.lstick_y))));
+                shCharacterUpperAnimeSpeedAdd(p, ana_spd = (short) (896.0f * -(1.0f - shFloatAbs(sh2jms.lstick_y))));
         }
     }
 }
@@ -864,7 +863,7 @@ static void lower_back_3d(SubCharacter* p) {
                 
                 
                 
-                shCharacterLowerAnimeSpeedAdd(p, ana_spd = ((int) (1024.0f * -(1.0f - shFloatAbs(sh2jms.lstick_y)))));
+                shCharacterLowerAnimeSpeedAdd(p, ana_spd = ((short) (1024.0f * -(1.0f - shFloatAbs(sh2jms.lstick_y)))));
                 break;
         }
     }
@@ -1007,15 +1006,15 @@ void lower_lswalk_3d(SubCharacter* p) {
     if (!sh2jms.lock_on) {
         if (sh2jms.weapon == 8) {
             if (!(p->spd <= 0.5f)) {
-                p->rot.y = GET_REFLEX_ANGLE(p->rot.y + (sh2jms.pad[0].pad3d.round_way * (0.875f * dtf)));
+                p->rot.y = GET_REFLEX_ANGLE(p->rot.y + sh2jms.pad[0].pad3d.round_way * (0.875f * dtf));
             }
         } else {
             switch (sh2jms.ctrl_unit) {
                 case 0:
-                    p->rot.y = GET_REFLEX_ANGLE(p->rot.y + (sh2jms.pad[0].pad3d.round_way * (1.9f * dtf)));
+                    p->rot.y = GET_REFLEX_ANGLE(p->rot.y + sh2jms.pad[0].pad3d.round_way * (1.9f * dtf));
                     break;
                 case 1:
-                    p->rot.y = GET_REFLEX_ANGLE(p->rot.y + (pad3dRoundWay(dtf * (1.9f * shFloatAbs(sh2jms.lstick_x)))));
+                    p->rot.y = GET_REFLEX_ANGLE(p->rot.y + pad3dRoundWay(dtf * (1.9f * shFloatAbs(sh2jms.lstick_x))));
                     break;
             }
         }
@@ -1076,10 +1075,10 @@ void lower_rswalk_3d(SubCharacter* p) {
         } else {
             switch (sh2jms.ctrl_unit) {
                 case 0:
-                    p->rot.y = GET_REFLEX_ANGLE(p->rot.y + (sh2jms.pad[0].pad3d.round_way * (1.9f * dtf)));
+                    p->rot.y = GET_REFLEX_ANGLE(p->rot.y + sh2jms.pad[0].pad3d.round_way * (1.9f * dtf));
                     break;
                 case 1:
-                    p->rot.y = GET_REFLEX_ANGLE(p->rot.y + (pad3dRoundWay(dtf * (1.9f * shFloatAbs(sh2jms.lstick_x)))));
+                    p->rot.y = GET_REFLEX_ANGLE(p->rot.y + pad3dRoundWay(dtf * (1.9f * shFloatAbs(sh2jms.lstick_x))));
                     break;
             }
         }
