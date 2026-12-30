@@ -653,7 +653,7 @@ static int stg_apart_w2f_EvProgReadDearTim(void) {
     switch (ev_p_step) {                            /* irregular */
         case 0:
             SCNowPlayableEventSwitch(sh2jms.player, TRUE);
-            SET_GAME_FLAG(1457);
+            SET_GAME_FLAG(GAME_FLAG_1457);
             SeCallPos(19004, 1.0f, door_pos, 0);
             fontMessageNum(msg_station, 4U);
             EV_PROG_STEP(30);
@@ -786,7 +786,7 @@ static int stg_apart_w2f_EvProgWalletInToilet(void) {
             EvSubPictureStart();
             if (fontGetStatus() != -1) {
                 fontClear();
-                SET_GAME_FLAG(102);
+                SET_GAME_FLAG(GAME_FLAG_102);
                 vcReturnPreAutoCamWork(1);
                 ScreenEffectFadeStart(3, 0.0f);
                 ScreenEffectFadeStart(4, 0.0f);
@@ -939,7 +939,7 @@ static int stg_apart_w2f_EvProgOpenSafe(void) {
             EvSubPictureDisplayOnly();
             stg_apart_w2f_EvProgSubSafaLockDraw();
             EvSubPictureEnd();
-            if (GET_GAME_FLAG(108)) {
+            if (GET_GAME_FLAG(GAME_FLAG_108)) {
                 ev_timer += shGetDT();
                 if (ev_timer > 0.2f) {
                     ScreenEffectFadeStart(1, 0.0f);
@@ -956,7 +956,7 @@ static int stg_apart_w2f_EvProgOpenSafe(void) {
             }
             break;
         case 13:
-            if (GET_GAME_FLAG(108)) {
+            if (GET_GAME_FLAG(GAME_FLAG_108)) {
                 SeCallPos(16008, 1.0f, (sceVu0FVECTOR) { 20878.2f, -410.0f, -19711.13f, 0.0f }, 0);
             }
             SCNowPlayableEventSwitch(sh2jms.player, 0);
@@ -989,7 +989,7 @@ static void stg_apart_w2f_EvProgSubSafaLockDraw(void) {
 
     lock = 0;
     for (i = 0; i < 5; i++) {
-        if (GET_GAME_FLAG(i + 103)) {
+        if (GET_GAME_FLAG(SAFE_PUZZLE_FLAG(i))) {
             lock += 1 << i;
         }
     }
@@ -1034,11 +1034,11 @@ static void stg_apart_w2f_EvProgSubSafeLockRotate(void) {
     int lock; // r16
     int i; // r3
 
-    if (GET_GAME_FLAG(108)) return;
+    if (GET_GAME_FLAG(GAME_FLAG_108)) return;
 
     lock = 0;
     for (i = 0; i < 5; i++) {
-        if (GET_GAME_FLAG(i + 103))
+        if (GET_GAME_FLAG(SAFE_PUZZLE_FLAG(i)))
             lock += 1 << i;
     }
     
@@ -1049,7 +1049,7 @@ static void stg_apart_w2f_EvProgSubSafeLockRotate(void) {
 
         if (game_flag.rotate[2] >= 0) {
             if (lock == game_flag.safe[3])
-                SET_GAME_FLAG(108);
+                SET_GAME_FLAG(GAME_FLAG_108);
         } else if (game_flag.rotate[1] >= 0) {
             for (i = 0; i < 4; i++)
                 game_flag.rotate[i] = -1;
@@ -1078,9 +1078,9 @@ static void stg_apart_w2f_EvProgSubSafeLockRotate(void) {
 
     for (i = 0; i < 5; i++) {
         if (lock & (1 << i)) {
-            SET_GAME_FLAG(i + 103);
+            SET_GAME_FLAG(SAFE_PUZZLE_FLAG(i));
         } else {
-            UNSET_GAME_FLAG(i + 103);
+            UNSET_GAME_FLAG(SAFE_PUZZLE_FLAG(i));
         }
     }
 }
@@ -1093,14 +1093,14 @@ static void stg_apart_w2f_EvAllTimeFunc(void) {
     room = RoomNameJms();
 
     if (room == 0x27) {
-        EvDispControlModelEntry(disp_ctrl_list, 0x41, -1);
-        if (GET_GAME_FLAG(102)) {
-            EvDispControlModelEntry(disp_ctrl_list, 0x41, 0);
+        EvDispControlModelEntry(disp_ctrl_list, 65, -1);
+        if (GET_GAME_FLAG(GAME_FLAG_102)) {
+            EvDispControlModelEntry(disp_ctrl_list, 65, 0);
         }
-        if (GET_GAME_FLAG(108)) {
-            EvDispControlModelEntry(disp_ctrl_list, 0x43, 0);
+        if (GET_GAME_FLAG(GAME_FLAG_108)) {
+            EvDispControlModelEntry(disp_ctrl_list, 67, 0);
         } else {
-            EvDispControlModelEntry(disp_ctrl_list, 0x43, 1);
+            EvDispControlModelEntry(disp_ctrl_list, 67, 1);
         }
     }
 

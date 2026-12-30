@@ -131,7 +131,7 @@ void FlagInit(void) {
     }
     work = (game_flag.safe[0] + shRandI() % 19) % 20;
     for (i = 0; i < 5; i++) {
-        if ((1 << i) & work) SET_GAME_FLAG(GAME_FLAG_103 + i);
+        if ((1 << i) & work) SET_GAME_FLAG(SAFE_PUZZLE_FLAG(i));
     }
     for (i = 0; i < 4; i++) game_flag.rotate[i] = -1;
 

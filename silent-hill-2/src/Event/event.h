@@ -147,4 +147,6 @@ int LightSpotOnOffCheck(void);
 void LightSpotOnOffSet(void);
 int EventItemConditionCheck(int level, int flag);
 
+#define SAFE_PUZZLE_FLAG(slot) (GAME_FLAG_103 + slot)
+
 #endif // EVENT_H

@@ -101,6 +101,7 @@ do {                                 \
 #define GAME_FLAG_95   95
 #define GAME_FLAG_96   96
 #define GAME_FLAG_97   97
+#define GAME_FLAG_102  102
 #define GAME_FLAG_103  103
 #define GAME_FLAG_108  108
 #define GAME_FLAG_109  109
@@ -194,6 +195,7 @@ do {                                 \
 #define GAME_FLAG_1302 1302
 #define GAME_FLAG_1303 1303
 #define GAME_FLAG_1322 1322
+#define GAME_FLAG_1457 1457
 
 #define GET_GAME_FLAG(index) ((game_flag.flag[(index) >> 5] >> ((index) & 0x1F)) & 1)
 #define SET_GAME_FLAG(index) ((game_flag.flag[(index) >> 5] |= (1 << ((index) & 0x1F))))
