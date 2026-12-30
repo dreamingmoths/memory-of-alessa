@@ -174,18 +174,13 @@ static void (*func_list_upper[32])(SubCharacter*);
 static void (*func_list_lower[32])(SubCharacter*);
 
 extern void close_to_value(float* now, float tgt, float mov);
-#define GET_REFLEX_ANGLE(x) (((x) > PI) ? (x) - TAU : ((x) < -PI) ? (x) + TAU : (x))
+
 static inline float pad3dRoundWay(float x) {
     return sh2jms.pad[0].pad3d.round_way * x;
 }
+
 static inline float pad3dMul(float x, float m) {
     return m * x;
-}
-static inline void shCharacterLowerAnimeSpeedAdd(SubCharacter* p, short speed) {
-    shCharacterAnimeSpeedAdd_(p, 2, speed);
-}
-static inline void shCharacterUpperAnimeSpeedAdd(SubCharacter* p, short speed) {
-    shCharacterAnimeSpeedAdd_(p, 1, speed);
 }
 
 static int PlayerCheckLturn180(void) {
@@ -335,13 +330,13 @@ void lower_walk_3d_nata(SubCharacter* p) {
         -256
     }; // r29+0x90
 
-    frame = shCharacterAnimeFrameGet_(p, 2);
+    frame = shCharacterAnimeFrameGet_(p, BodyType_Lower);
     p->spd = move_spd_tbl[frame];
 
     ASSERT_ON_LINE(frame >= 0 && frame <= 23, 316);
 
-    shCharacterAnimeSpeedAdd_(p, 2, motion_spd_tbl[frame]);
-    shCharacterAnimeSpeedAdd_(p, 1, motion_spd_tbl[frame]);
+    shCharacterAnimeSpeedAdd_(p, BodyType_Lower, motion_spd_tbl[frame]);
+    shCharacterAnimeSpeedAdd_(p, BodyType_Upper, motion_spd_tbl[frame]);
 }
 
 static inline short shCharacterUpperAnimeFrameGet(SubCharacter* this) {
@@ -407,7 +402,7 @@ void lower_back_3d_nata(SubCharacter* p) {
         -320
     }; // r29+0x90
 
-    frame = shCharacterAnimeFrameGet_(p, 2);
+    frame = shCharacterAnimeFrameGet_(p, BodyType_Lower);
     p->spd = move_spd_tbl[frame];
 
     ASSERT_ON_LINE(frame >= 0 && frame <= 23, 423);
@@ -475,7 +470,7 @@ void lower_lswalk_3d_nata(SubCharacter* p) {
         -384
     }; // r29+0x90
 
-    frame = shCharacterAnimeFrameGet_(p, 2);
+    frame = shCharacterAnimeFrameGet_(p, BodyType_Lower);
     p->spd = move_spd_tbl[frame];
 
     ASSERT_ON_LINE(frame >= 0 && frame <= 23, 530);
@@ -543,7 +538,7 @@ void lower_rswalk_3d_nata(SubCharacter* p) {
         -384
     }; // r29+0x90
 
-    frame = shCharacterAnimeFrameGet_(p, 2);
+    frame = shCharacterAnimeFrameGet_(p, BodyType_Lower);
     p->spd = move_spd_tbl[frame];
 
     ASSERT_ON_LINE(frame >= 0 && frame <= 23, 665);
@@ -1501,7 +1496,7 @@ static void upper_jump_3d(void) {
 static void lower_guard_3d(SubCharacter* p) {
     u_short frame; // r2
 
-    frame = shCharacterAnimeFrameGet_(p, 2U);
+    frame = shCharacterAnimeFrameGet_(p, BodyType_Lower);
     if (sh2jms.lower_prev != 21) {
         sh2jms.lower_prev = 21;
         p->spd_y = 0.0f;
@@ -1651,7 +1646,7 @@ static void upper_to_stand_3d(SubCharacter* p) {
 static void lower_wall_f_3d(SubCharacter* p) {
     u_short frame; // r2
     
-    frame = shCharacterAnimeFrameGet_(p, 2);
+    frame = shCharacterAnimeFrameGet_(p, BodyType_Lower);
     
     if ((frame == 4) || (9 < frame)) {
         p->spd = 0.0f;

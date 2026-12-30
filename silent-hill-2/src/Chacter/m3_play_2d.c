@@ -8,11 +8,6 @@
 #include "SH2_common/sh_vu0.h"
 #include "Event/item.h"
 
-static float lstickY_tmp_1026 = 0.0f;
-static float lstickY_tmp_1211 = 0.0f;
-static float lstickY_tmp_1266 = 0.0f;
-static float lstickY_tmp_1337 = 0.0f;
-
 static int dt;
 static float dtf;
 
@@ -20,13 +15,6 @@ static float angle;
 
 static void (*func_list_upper[32])(SubCharacter*);
 static void (*func_list_lower[32])(SubCharacter*);
-
-static inline void shCharacterLowerAnimeSpeedAdd(SubCharacter* p, short speed) {
-    shCharacterAnimeSpeedAdd_(p, 2, speed);
-}
-static inline void shCharacterUpperAnimeSpeedAdd(SubCharacter* p, short speed) {
-    shCharacterAnimeSpeedAdd_(p, 1, speed);
-}
 
 void PlayerChangeAngleToCameraY(SubCharacter* this) {
     float diff;
@@ -109,15 +97,15 @@ static void lower_walk_2d_nata(SubCharacter* p) {
     }; // r29+0x90
 
     #line 231
-    frame = shCharacterAnimeFrameGet_(p, 2);
+    frame = shCharacterAnimeFrameGet_(p, BodyType_Lower);
     
     #line 246
     p->spd = move_spd_tbl[frame];
     ASSERT_ON_LINE(frame >= 0 && frame <= 23, 247);
 
     
-    shCharacterAnimeSpeedAdd_(p, 2, motion_spd_tbl[frame]);
-    shCharacterAnimeSpeedAdd_(p, 1, motion_spd_tbl[frame]);
+    shCharacterAnimeSpeedAdd_(p, BodyType_Lower, motion_spd_tbl[frame]);
+    shCharacterAnimeSpeedAdd_(p, BodyType_Upper, motion_spd_tbl[frame]);
 }
 
 
@@ -203,10 +191,10 @@ static void lower_walk_2d(SubCharacter* p) {
         p->spd_org = 1.5f * p->spd;
         switch (sh2jms.ctrl_unit) {
             case 0:
-                shCharacterAnimeSpeedAdd_(p, 2U, 512);
+                shCharacterAnimeSpeedAdd_(p, BodyType_Lower, 512);
                 break;
             case 1:
-                shCharacterAnimeSpeedAdd_(p, 2U, (short) ((f32) ana_spd + (512.0f * sh2jms.lstick_p)));
+                shCharacterAnimeSpeedAdd_(p, BodyType_Lower, (short) ((float) ana_spd + (512.0f * sh2jms.lstick_p)));
                 break;
         }
         p->spd_org = MIN(p->spd_org, 2.25f);
@@ -222,7 +210,7 @@ static void upper_walk_2d(SubCharacter* p) {
             default:
                 return;
             case 1:
-                shCharacterAnimeSpeedAdd_(p, 1U, (short) (896.0f * -(1.0f - sh2jms.lstick_p)));
+                shCharacterAnimeSpeedAdd_(p, BodyType_Upper, (short) (896.0f * -(1.0f - sh2jms.lstick_p)));
         }
     }
 }
@@ -261,17 +249,17 @@ static void lower_back_2d(SubCharacter* p) {
             if (sh2jms.pad[0].dash) {
                 p->spd *= 1.5f;
             }
-            shCharacterAnimeSpeedAdd_(p, 2U, (short) ((int) (512.0f * -(1.0f - sh2jms.lstick_p))));
+            shCharacterAnimeSpeedAdd_(p, BodyType_Lower, (short) ((int) (512.0f * -(1.0f - sh2jms.lstick_p))));
             break;
     }
     if (sh2jms.pad[0].dash) {
         p->spd_org = 1.5f * p->spd;
         switch (sh2jms.ctrl_unit) {
             case 0:
-                shCharacterAnimeSpeedAdd_(p, 2U, 512);
+                shCharacterAnimeSpeedAdd_(p, BodyType_Lower, 512);
                 break;
             case 1:
-                shCharacterAnimeSpeedAdd_(p, 2U, sh2jms.pad[0].pad2d.pow * 0xA);
+                shCharacterAnimeSpeedAdd_(p, BodyType_Lower, sh2jms.pad[0].pad2d.pow * 0xA);
                 break;
         }
         p->spd_org = MIN(p->spd_org, 1.8000001f);
@@ -309,10 +297,10 @@ static void lower_lswalk_2d(SubCharacter* p) {
         p->spd_org = 1.5f * p->spd;
         switch (sh2jms.ctrl_unit) {
             case 0:
-                shCharacterAnimeSpeedAdd_(p, 2U, 512);
+                shCharacterAnimeSpeedAdd_(p, BodyType_Lower, 512);
                 break;
             case 1:
-                shCharacterAnimeSpeedAdd_(p, 2U, (short) (ana_spd + (512.0f * sh2jms.lstick_p)));
+                shCharacterAnimeSpeedAdd_(p, BodyType_Lower, (short) (ana_spd + (512.0f * sh2jms.lstick_p)));
                 break;
         }
         p->spd_org = MIN(p->spd_org, 1.9499999f);
@@ -340,7 +328,7 @@ static void lower_rswalk_2d(SubCharacter* p) {
             break;
         case 1:
             p->spd = 1.3f * sh2jms.lstick_p;
-            shCharacterAnimeSpeedAdd_(p, 2U, ana_spd = ((short) (1024.0f * -(1.0f - sh2jms.lstick_p))));
+            shCharacterAnimeSpeedAdd_(p, BodyType_Lower, ana_spd = ((short) (1024.0f * -(1.0f - sh2jms.lstick_p))));
             break;
     }
     p->spd_org = p->spd;
@@ -348,10 +336,10 @@ static void lower_rswalk_2d(SubCharacter* p) {
         p->spd_org = 1.5f * p->spd;
         switch (sh2jms.ctrl_unit) {
             case 0:
-                shCharacterAnimeSpeedAdd_(p, 2U, 512);
+                shCharacterAnimeSpeedAdd_(p, BodyType_Lower, 512);
                 break;
             case 1:
-                shCharacterAnimeSpeedAdd_(p, 2U, (short) ((f32) ana_spd + (512.0f * sh2jms.lstick_p)));
+                shCharacterAnimeSpeedAdd_(p, BodyType_Lower, (short) ((float) ana_spd + (512.0f * sh2jms.lstick_p)));
                 break;
         }
         p->spd_org = MIN(p->spd_org, 1.9499999f);
@@ -523,7 +511,7 @@ static void lower_lsrun_2d(SubCharacter* p) {
                     break;
             }
             p->spd = target_speed;
-            shCharacterAnimeSpeedAdd_(p, 2U, (short) (1536.0f * -(1.0f - sh2jms.lstick_p)));
+            shCharacterAnimeSpeedAdd_(p, BodyType_Lower, (short) (1536.0f * -(1.0f - sh2jms.lstick_p)));
             break;
     }
     p->spd_org = p->spd;
@@ -555,7 +543,7 @@ static void lower_rsrun_2d(SubCharacter* p) {
                     break;
             }
             p->spd = target_speed;
-            shCharacterAnimeSpeedAdd_(p, 2U, (short) (1536.0f * -(1.0f - sh2jms.lstick_p)));
+            shCharacterAnimeSpeedAdd_(p, BodyType_Lower, (short) (1536.0f * -(1.0f - sh2jms.lstick_p)));
             break;
     }
 
@@ -576,7 +564,7 @@ static void upper_jump_2d(void) {
 static void lower_guard_2d(SubCharacter* p) {
     u_short frame; // r2
 
-    frame = shCharacterAnimeFrameGet_(p, 2U);
+    frame = shCharacterAnimeFrameGet_(p, BodyType_Lower);
     if (sh2jms.lower_prev != 0x15) {
         sh2jms.lower_prev = 0x15;
         p->spd_y          = 0.0f;
@@ -677,7 +665,7 @@ static void upper_to_stand_2d(SubCharacter* p) {
 static void lower_wall_f_2d(SubCharacter* p) {
     u_short frame; // r2
 
-    frame = shCharacterAnimeFrameGet_(p, 2U);
+    frame = shCharacterAnimeFrameGet_(p, BodyType_Lower);
     if ((frame == 4) || (9 < frame)) {
         p->spd = 0.0f;
     } else if ((4 < frame) && (frame < 10)) {
