@@ -807,7 +807,7 @@ int mcSelectData(void) {
     }
     
     an = shPadPress(0, PAD_KEY_ANALOG_LEFT_Y);
-    if (an > 0x60 && an < 160) {
+    if (an > 96 && an < 160) {
         mcw->menu_an_count = 0.0f;
     } else if (an < PAD_KEY_ANALOG_LEFT_Y) {
         if (mcw->menu_an_count == 0.0f) {
@@ -855,7 +855,7 @@ int mcSelectData(void) {
     } else if (shPadTrigger(0, key_config.cancel)) {
         mcSoundCancel();
         return 2;
-    } else if (shPadTrigger(0, 8)) {
+    } else if (shPadTrigger(0, PAD_KEY_SELECT)) {
         return 3;
     }
     
@@ -1084,7 +1084,7 @@ static void mcDrawSlot(void) {
     if (n > 0 && n < 6) {
         font.mes_v[0][0] = n + 16;
         font.mes_v[0][1] = 0xFFFF;
-        if (mc.status & (1 << 5)) {
+        if (mc.status & 0x20) {
             fontPrintStr(fontGetMesAdr(msg_buffer, 64), 36, 110);
         }
     }
@@ -1112,8 +1112,6 @@ static void mcDrawSlot(void) {
                         s = mcw->menu_bk;        
                     }
                 }
-                
-                
                 mcDrawPlace(mc_cs_mes[s], MC_SLOT_FILE_Y(i));
                 break;
             } else {
@@ -1122,8 +1120,8 @@ static void mcDrawSlot(void) {
         }
         if (mcw->fileinfo[mcw->menu_port][n].status & (1 << 7)) {
             int id = mcw->fileinfo[mcw->menu_port][n].dirid; // @note not in dwarf
-            if ((id < 0) || (id >= 5) ||
-                mcw->dirstatus[port][i] == 6) {
+            if (id < 0 || id >= 5 ||
+                mcw->dirstatus[port][id] == 6) {
                 mcDrawPlace(34, MC_SLOT_FILE_Y(i));
             } else {
                 mcDrawPlace(45, MC_SLOT_FILE_Y(i));
@@ -1143,8 +1141,10 @@ static void mcDrawSlot(void) {
     (*spack.pos++) = MC_VERTEX(MC_LIST_MARGIN,                MC_SLOT_FILE_Y(n) + s);
     (*spack.pos++) = MC_VERTEX(MC_MENU_SIZE - MC_LIST_MARGIN, MC_LIST_ROW_HEIGHT - 1 + MC_SLOT_FILE_Y(n) + s);
     spkCloseGiftag();
+    
     if (mcw->menu_base[port] == 0) {
         spkOpenDGiftag(SCE_GIF_SET_TAG(0, 1, 0, 0, SCE_GIF_REGLIST, 8), GIF_REGLIST(SCE_GS_PRIM, SCE_GS_RGBAQ, SCE_GS_XYZ3, SCE_GS_XYZ3, SCE_GS_XYZ2, SCE_GS_XYZ3, SCE_GS_XYZ3, SCE_GS_XYZ2), -65533, 0U);
+    
         (*spack.pos++) = SCE_GS_PRIM_TRI;
         (*spack.pos++) = SCE_GS_SET_RGBAQ(0, 0, 0, 64, 0);
         (*spack.pos++) = MC_VERTEX(MC_SLOT_MARGIN,                      151);
@@ -1155,12 +1155,12 @@ static void mcDrawSlot(void) {
         (*spack.pos++) = MC_VERTEX(MC_MENU_SIZE - MC_SLOT_MARGIN,       157);
         spkCloseGiftag();
     }
-    if (mcw->saveload < 2) {
-        fmax++;
-    }
+    if (mcw->saveload < 2) fmax++;
     if (mcw->menu_base[port] >= (fmax - 5)) {
+        
         fmax = fmax < 5 ? fmax : 5;
         spkOpenDGiftag(SCE_GIF_SET_TAG(0, 1, 0, 0, SCE_GIF_REGLIST, 8), GIF_REGLIST(SCE_GS_PRIM, SCE_GS_RGBAQ, SCE_GS_XYZ3, SCE_GS_XYZ3, SCE_GS_XYZ2, SCE_GS_XYZ3, SCE_GS_XYZ3, SCE_GS_XYZ2), -65533, 0U);
+        
         (*spack.pos++) = SCE_GS_PRIM_TRI;
         (*spack.pos++) = SCE_GS_SET_RGBAQ(0, 0, 0, 64, 0);
         (*spack.pos++) = MC_VERTEX(MC_SLOT_MARGIN,                      149 + fmax * MC_LIST_ROW_HEIGHT);
