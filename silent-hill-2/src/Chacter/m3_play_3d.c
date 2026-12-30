@@ -179,14 +179,6 @@ static void (*func_list_lower[32])(SubCharacter*);
  */
 extern void close_to_value(float* now, float tgt, float mov);
 
-static inline float pad3dRoundWay(float x) {
-    return sh2jms.pad[0].pad3d.round_way * x;
-}
-
-static inline float pad3dMul(float x, float m) {
-    return m * x;
-}
-
 static int PlayerCheckLturn180(void) {
     PAD_INFO* pad = &sh2jms.pad[0];
     PAD_3D* p3d = &pad->pad3d;
@@ -657,6 +649,18 @@ static void upper_rround_3d(void) {
     return;
 }
 
+/**
+ * @todo strange inlines required for match. I think there were inlines here but
+ * not this one, is there a more natural set?
+ */
+static inline float pad3dRoundWay(float x) {
+    return sh2jms.pad[0].pad3d.round_way * x;
+}
+
+static inline float pad3dMul(float x, float m) {
+    return m * x;
+}
+
 CANDLE(lower_walk_3d, CANDLE_TYPE_GPR, *);
 
 #line 805
@@ -720,7 +724,7 @@ static void lower_walk_3d(SubCharacter* p) {
     
     
     
-    if ((sh2jms.lock_on) && (sh2jms.pad[0].dash)) {
+    if (sh2jms.lock_on && sh2jms.pad[0].dash) {
         p->spd_org = 1.5f * p->spd;
         switch (sh2jms.ctrl_unit) {
             case 0: {
@@ -943,7 +947,7 @@ static void upper_back_3d(SubCharacter* p) {
     short ana_spd;
     p->spd_roty = -PI;
 
-    if (sh2jms.weapon !=  WEAPON_ID(WEAPON_NATA_CHARA_KIND)) {
+    if (sh2jms.weapon != WEAPON_ID(WEAPON_NATA_CHARA_KIND)) {
 
         
         switch (sh2jms.ctrl_unit) {
@@ -1432,11 +1436,11 @@ static void lower_lturn180_3d(SubCharacter* p) {
     float mov_angle;
 
     if (sh2jms.weapon == WEAPON_ID(WEAPON_NATA_CHARA_KIND)) {
-        mov_angle = 4.712389f * dtf;
+        mov_angle = TO_RAD(270) * dtf;
         shCharacterLowerAnimeSpeedAdd(p, -1024);
         shCharacterUpperAnimeSpeedAdd(p, -1024);
     } else {
-        mov_angle = 5.4977875f * dtf;
+        mov_angle = 5.4977875f /* TO_RAD(315) */ * dtf;
     }
 
     p->spd = 0.0f;
@@ -1463,11 +1467,11 @@ static void lower_rturn180_3d(SubCharacter* p) {
     float mov_angle;
 
     if (sh2jms.weapon == WEAPON_ID(WEAPON_NATA_CHARA_KIND)) {
-        mov_angle = 4.712389f * dtf;
+        mov_angle = TO_RAD(270) * dtf;
         shCharacterLowerAnimeSpeedAdd(p, -1024);
         shCharacterUpperAnimeSpeedAdd(p, -1024);
     } else {
-        mov_angle = 5.4977875f * dtf;
+        mov_angle = 5.4977875f /* TO_RAD(315) */ * dtf;
     }
 
     p->spd = 0.0f;
@@ -1516,7 +1520,7 @@ static void lower_guard_3d(SubCharacter* p) {
     if (sh2jms.anime_pause & 1) {
         sh2jms.no_damage = 0;
         player_flg_on(&sh2jms.lower_st_flg, 1);
-        player_flg_off(&sh2jms.lower_st_flg, 0x200000U);
+        player_flg_off(&sh2jms.lower_st_flg, JMS_ST_L_GUARD);
         player_flg_off(&sh2jms.l_anime_st_flg, 1);
     }
     
@@ -1525,7 +1529,7 @@ static void lower_guard_3d(SubCharacter* p) {
 static void upper_guard_3d(void) {
     if (sh2jms.anime_pause & 2) {
         player_flg_on(&sh2jms.upper_st_flg, 1);
-        player_flg_off(&sh2jms.upper_st_flg, 0x200000);
+        player_flg_off(&sh2jms.upper_st_flg, JMS_ST_L_GUARD);
         player_flg_off(&sh2jms.u_anime_st_flg, 1);
     }
 }
