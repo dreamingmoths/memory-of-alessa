@@ -7,17 +7,17 @@
  * miscellaneous math + float helpers used in sh2+3.
  */
 
-#define NULL 0
-#define PI 3.1415927f
-#define TAU 6.2831855f
-#define QUARTER_TURN 1.5707964f
-#define MAX_FLOAT 3.4028235e38f
-#define MAX_INT 2147483647
-#define FLOAT_ONE 0x3F800000
-#define TIME_STEP_30FPS (1.0f / 30.0f)
-#define TIME_STEP_60FPS (1.0f / 60.0f)
+#define NULL               0
+#define PI                 3.1415927f
+#define TAU                6.2831855f
+#define QUARTER_TURN       1.5707964f
+#define MAX_FLOAT          3.4028235e38f
+#define MAX_INT            2147483647
+#define FLOAT_ONE          0x3F800000
+#define TIME_STEP_30FPS    (1.0f / 30.0f)
+#define TIME_STEP_60FPS    (1.0f / 60.0f)
 #define RADIANS_PER_DEGREE (PI / 180.0f)
-#define TO_RAD(x) (RADIANS_PER_DEGREE * (x))
+#define TO_RAD(x)          (RADIANS_PER_DEGREE * (x))
 
 #define SQUARE(_x) ((_x) * (_x))
 
@@ -26,30 +26,40 @@
 
 #define CLAMP(x, min, max) \
     (((x) < (min)) ? (min) : (((x) > (max)) ? (max) : (x)))
-#define CLAMP_MAX(_val, _max) do { (_val) = (_val) > (_max) ? (_val) : (_max); } while (0)
-#define CLAMP_MIN(_val, _min) do { (_val) = (_val) > (_min) ? (_min) : (_val); } while (0)
+#define CLAMP_MAX(_val, _max)                       \
+    do {                                            \
+        (_val) = (_val) > (_max) ? (_val) : (_max); \
+    } while (0)
+#define CLAMP_MIN(_val, _min)                       \
+    do {                                            \
+        (_val) = (_val) > (_min) ? (_min) : (_val); \
+    } while (0)
 
-#define IS_IN_RANGE(x, min, max) (((x) >= (min) && (x) < max) ? 1 : 0)
+#define IS_IN_RANGE(x, min, max)       (((x) >= (min) && (x) < max) ? 1 : 0)
 #define ABS_WITHIN_TOLERANCE(x, range) IS_IN_RANGE(x, -range, range)
 
 #define COLOR_RGBA(r, g, b, a) (((a) << 24) | ((((b) << 16) | ((r) | ((g) << 8)))))
-#define COLOR_RGB(r, g, b) ((((b) << 16) | ((r) | ((g) << 8))))
-#define Q4(x) (int)((x) * 16)
-
+#define COLOR_RGB(r, g, b)     ((((b) << 16) | ((r) | ((g) << 8))))
+#define Q4(x)                  (int) ((x) * 16)
 
 // Convert a reflex angle (> 180deg, or < -180deg) to the range [-PI, PI].
-#define REFLEX_ANGLE(out, value) do { \
-    float ret; \
-    if (value > PI) ret = value-TAU; \
-    else if (value < -PI) ret = value+TAU; \
-    else ret = value; \
-    out = ret; \
-} while (0)
+#define REFLEX_ANGLE(out, value) \
+    do {                         \
+        float ret;               \
+        if (value > PI)          \
+            ret = value - TAU;   \
+        else if (value < -PI)    \
+            ret = value + TAU;   \
+        else                     \
+            ret = value;         \
+        out = ret;               \
+    } while (0)
 
 /**
  * Alternate reflex angle form, used by model3 code.
  */
-#define GET_REFLEX_ANGLE(x) (((x) > PI) ? (x) - TAU : ((x) < -PI) ? (x) + TAU : (x))
+#define GET_REFLEX_ANGLE(x) (((x) > PI) ? (x) - TAU : ((x) < -PI) ? (x) + TAU \
+                                                                  : (x))
 
 /**
  * Reflex angle for the general case of an angle that may have wrapped over tau
