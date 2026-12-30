@@ -229,7 +229,7 @@ static float stg_forest_forest_se_r = 0.0f; // size: 0x4, address: 0x1F03E28
         case 16:
             if (!ScreenEffectFadeCheck() || shSdStat() & 0xF) break;
             hide_ca11 = 1;
-            shCharacterSetPosAfterDemo(sh2jms.player, (sceVu0FVECTOR){-20.84499931f, 2473.030029f,-1332.314941f, 0.0f}, -2.3561945f);
+            shCharacterSetPosAfterDemo(sh2jms.player, (sceVu0FVECTOR){-20.84499931f, 2473.030029f,-1332.314941f, 0.0f}, -TO_RAD(135));
             EV_PROG_STEP(40);
             break;
 
