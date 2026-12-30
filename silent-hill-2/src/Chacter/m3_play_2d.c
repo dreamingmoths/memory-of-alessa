@@ -274,7 +274,7 @@ static void lower_lswalk_2d(SubCharacter* p) {
 
     switch (sh2jms.ctrl_unit) {
         case 0:
-            if (!(p->spd <= 0.0f) && (sh2jms.lower_prev == 8)) {
+            if (!(p->spd <= 0.0f) && (sh2jms.lower_prev == JMS_ST_L_BACK)) {
                 p->spd -= 5.1000004f * dtf;
                 p->spd = MAX(p->spd, 0.0f);
             } else {
@@ -313,7 +313,7 @@ static void lower_rswalk_2d(SubCharacter* p) {
 
     switch (sh2jms.ctrl_unit) {
         case 0:
-            if (!(p->spd <= 0.0f) && (sh2jms.lower_prev == 8)) {
+            if (!(p->spd <= 0.0f) && (sh2jms.lower_prev == JMS_ST_L_BACK)) {
                 p->spd -= 5.1000004f * dtf;
                 p->spd = MAX(p->spd, 0.0f);
             } else {
@@ -460,7 +460,7 @@ static void lower_run3_2d(SubCharacter* p) {
         case 1:
             target_speed = 4.8f * sh2jms.lstick_p;
 
-            if (sh2jms.lower_prev == 4) {
+            if (sh2jms.lower_prev == JMS_ST_L_READY) {
                 p->spd       = 4.0f;
                 target_speed = 4.8f;
             }
@@ -565,8 +565,8 @@ static void lower_guard_2d(SubCharacter* p) {
     u_short frame;
 
     frame = shCharacterAnimeFrameGet_(p, BodyType_Lower);
-    if (sh2jms.lower_prev != 0x15) {
-        sh2jms.lower_prev = 0x15;
+    if (sh2jms.lower_prev != JMS_ST_L_GUARD) {
+        sh2jms.lower_prev = JMS_ST_L_GUARD;
         p->spd_y          = 0.0f;
         p->spd            = 0.0f;
         p->spd_roty       = -PI;
@@ -905,10 +905,10 @@ void PlayerUpdateStatusLower2D(SubCharacter* this) {
     if ((sh2jms.lstick_p) && (p2d->lower_motion == 4)) {
         float roty;
         switch (w->lower_prev) {
-            case 9:
-            case 12:
-            case 13:
-            case 14:
+            case JMS_ST_L_WALK:
+            case JMS_ST_L_RUN1:
+            case JMS_ST_L_RUN2:
+            case JMS_ST_L_RUN3:
                 roty = this->spd_roty;
                 break;
             default:
@@ -937,10 +937,10 @@ void PlayerUpdateStatusLower2D(SubCharacter* this) {
     if ((sh2jms.lstick_p) && (p2d->lower_motion == 3)) {
         float roty;
         switch (w->lower_prev) {
-            case 9:
-            case 12:
-            case 13:
-            case 14:
+            case JMS_ST_L_WALK:
+            case JMS_ST_L_RUN1:
+            case JMS_ST_L_RUN2:
+            case JMS_ST_L_RUN3:
                 roty = this->spd_roty;
                 break;
             default:
@@ -993,7 +993,7 @@ void PlayerUpdateStatusLower2D(SubCharacter* this) {
             lower_flg_set(JMS_ST_L_STAND, w);
             sh2jms.no_damage = 0;
             sh2jms.player->battle.id = 0;
-            if (sh2jms.lower_prev == 0x19) {
+            if (sh2jms.lower_prev == JMS_ST_L_DAMAGE) {
                 sh2jms.muteki_time = 2.0f;
             }
         }
@@ -1071,7 +1071,7 @@ void PlayerUpdateStatusUpper2D(SubCharacter* this) {
                     upper_st_set(JMS_ST_U_HOLD, w);
                     upper_flg_set(JMS_ST_U_HOLD, w);
                     actwithwep_flg_set(w->weapon, w);
-                    if (sh2jms.upper_prev != 0x1C) {
+                    if (sh2jms.upper_prev != JMS_ST_U_ATTACK) {
                         if ((playing.battle_level != 1) && (playing.battle_level)) {
                             int unknown = 0;
                         } else {

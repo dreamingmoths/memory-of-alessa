@@ -968,7 +968,7 @@ void lower_lswalk_3d(SubCharacter* p) {
     if (sh2jms.weapon == WEAPON_ID(WEAPON_NATA_CHARA_KIND)) {
         lower_lswalk_3d_nata(p);
     } else {
-        if (p->spd > 0.0f && (sh2jms.lower_prev == 8)) {
+        if (p->spd > 0.0f && sh2jms.lower_prev == JMS_ST_L_BACK) {
             p->spd -= 5.1000004f * dtf;
             p->spd = MAX(p->spd, 0.0f);
         } else {
@@ -1032,7 +1032,7 @@ void lower_rswalk_3d(SubCharacter* p) {
     if (sh2jms.weapon == WEAPON_ID(WEAPON_NATA_CHARA_KIND)) {
         lower_rswalk_3d_nata(p);
     } else {
-        if (p->spd > 0.0f && (sh2jms.lower_prev == 8)) {
+        if (p->spd > 0.0f && sh2jms.lower_prev == JMS_ST_L_BACK) {
             p->spd -= 5.1000004f * dtf;
             p->spd = MAX(p->spd, 0.0f);
         } else {
@@ -1275,7 +1275,7 @@ static void lower_run3_3d(SubCharacter* p) {
         case 1:
             target_speed = 4.8f * shFloatAbs(sh2jms.lstick_y);
 
-            if (sh2jms.lower_prev == 4) {
+            if (sh2jms.lower_prev == JMS_ST_L_READY) {
                 p->spd = 4.0f;
                 target_speed = 4.8f;
             }
@@ -1499,8 +1499,8 @@ static void lower_guard_3d(SubCharacter* p) {
     u_short frame;
 
     frame = shCharacterAnimeFrameGet_(p, BodyType_Lower);
-    if (sh2jms.lower_prev != 21) {
-        sh2jms.lower_prev = 21;
+    if (sh2jms.lower_prev != JMS_ST_L_GUARD) {
+        sh2jms.lower_prev = JMS_ST_L_GUARD;
         p->spd_y = 0.0f;
         p->spd = 0.0f;
         p->spd_org = 0.0f;
@@ -2115,10 +2115,10 @@ void PlayerUpdateStatusLower3D(SubCharacter* this) {
     if ((p3d->lslide) && ((p3d->rslide == 0) || (w->lower_now == JMS_ST_L_LSRUN))) {
         float roty;
         switch (w->lower_prev) {
-            case 9:
-            case 0xC:
-            case 0xD:
-            case 0xE:
+            case JMS_ST_L_WALK:
+            case JMS_ST_L_RUN1:
+            case JMS_ST_L_RUN2:
+            case JMS_ST_L_RUN3:
                 roty = this->spd_roty;
                 break;
             default:
@@ -2148,10 +2148,10 @@ void PlayerUpdateStatusLower3D(SubCharacter* this) {
     if ((p3d->rslide) && ((p3d->lslide == 0) || (w->lower_now == JMS_ST_L_RSRUN))) {
         float roty;
         switch (w->lower_prev) {
-            case 9:
-            case 0xC:
-            case 0xD:
-            case 0xE:
+            case JMS_ST_L_WALK:
+            case JMS_ST_L_RUN1:
+            case JMS_ST_L_RUN2:
+            case JMS_ST_L_RUN3:
                 roty = this->spd_roty;
                 break;
             default:
@@ -2219,7 +2219,7 @@ void PlayerUpdateStatusLower3D(SubCharacter* this) {
             lower_flg_set(0, w);
             sh2jms.no_damage = 0;
             sh2jms.player->battle.id = 0;
-            if (sh2jms.lower_prev == 0x19) {
+            if (sh2jms.lower_prev == JMS_ST_L_DAMAGE) {
                 sh2jms.muteki_time = 2.0f;
             }
         }
@@ -2292,7 +2292,7 @@ void PlayerUpdateStatusUpper3D(SubCharacter* this) {
                             upper_st_set(JMS_ST_U_HOLD, w);
                             upper_flg_set(JMS_ST_U_HOLD, w);
                             actwithwep_flg_set(w->weapon, w);
-                            if (sh2jms.upper_prev != 0x1C) {
+                            if (sh2jms.upper_prev != JMS_ST_U_ATTACK) {
                                 if ((playing.battle_level != 1) && (playing.battle_level != 0)) {
                                     int unknown = 0;
                                 } else {
