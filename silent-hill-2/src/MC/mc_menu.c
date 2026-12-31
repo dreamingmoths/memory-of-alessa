@@ -100,7 +100,7 @@ int mcSaveMenu(void) {
             SetSaveData();
             mcMakeSaveData();
             mcCheckAll();
-            mc.status &= 0xfeff;
+            mc.status &= ~(1 << MC_STATUS_08);
             MCW_SET_MENU_STEP(1);
             sh2sys_step_3();
             break;
@@ -196,7 +196,7 @@ int mcSaveMenu(void) {
                 mcw->menu_info = 0x1e;
                 MCW_SET_MENU_SSTEP();
             } else if (mcw->menu_sstep == 2) {
-                if ((mc.status & 2)) {
+                if (mc.status & (1 << MC_STATUS_01)) {
                     MCW_SET_MENU_STEP(8);
                 } else {
                     if ((mcw->portstatus[port] == 2) || (port == 2)) {
@@ -265,11 +265,11 @@ int mcSaveMenu(void) {
                 mcw->menu_bk = 1;
                 MCW_SET_MENU_SSTEP();
             }
-            if ((mc.status & 2)) {
+            if (mc.status & (1 << MC_STATUS_01)) {
                 mcw->menu_step = 7;
                 mcw->menu_sstep = 0;
             } else {
-                if ((mc.status & 1)) {
+                if ((mc.status & (1 << MC_STATUS_00))) {
                     MCW_SET_MENU_STEP(6);
                 }
             }
@@ -318,7 +318,7 @@ int mcSaveMenu(void) {
                     }
                     if (i == 5) {
                         mcw->saveload = 1;
-                        mc.status &= 0xfeff;
+                        mc.status &= ~(1 << MC_STATUS_08);
                         MCW_SET_MENU_STEP(2);
                     }
                 }
@@ -334,7 +334,7 @@ int mcSaveMenu(void) {
                 MCW_SET_MENU_SSTEP();
             }
             if (mcCheckTimer()) {
-                mc.status &= 0xfeff;
+                mc.status &= ~(1 << MC_STATUS_08);
                 MCW_SET_MENU_STEP(2);
             }
             break;
@@ -348,7 +348,7 @@ int mcSaveMenu(void) {
                 MCW_SET_MENU_SSTEP();
             }
             if (mcCheckTimer()) {
-                mc.status &= 0xfeff;
+                mc.status &= ~(1 << MC_STATUS_08);
                 MCW_SET_MENU_STEP(2);
             }
             break;
@@ -387,12 +387,12 @@ int mcSaveMenu(void) {
                 mcw->menu_info = 67;
                 MCW_SET_MENU_SSTEP();
             }
-            if ((mc.status & 2)) {
+            if (mc.status & (1 << MC_STATUS_01)) {
 
                 mcw->menu_step = 12;
                 mcw->menu_sstep = 0;
             } else {
-                if ((mc.status & 1)) {
+                if ((mc.status & (1 << MC_STATUS_00))) {
                     if (4 <= --mcw->filemax[port]) {
                         if (mcw->menu_base[port] >= (mcw->filemax[port] - 4)) {
                             mcw->menu_base[port]--;
@@ -415,7 +415,7 @@ int mcSaveMenu(void) {
                     MCW_SET_MENU_SSTEP();
                 }
                 if (mcCheckTimer()) {
-                    mc.status &= 0xfeff;
+                    mc.status &= ~(1 << MC_STATUS_08);
                     mcw->saveload = 1;
                     MCW_SET_MENU_STEP(2);
                 }
@@ -431,7 +431,7 @@ int mcSaveMenu(void) {
                 MCW_SET_MENU_SSTEP();
             }
             if (mcCheckTimer()) {
-                mc.status &= 0xfeff;
+                mc.status &= ~(1 << MC_STATUS_08);
                 MCW_SET_MENU_STEP(2);
             }
             break;
@@ -470,8 +470,6 @@ int mcSaveMenu(void) {
     mcDrawMenu();
     return 0;
 }
-
-RODATA_PAD_TO(0x003999D0);
 
 #line 650
 int mcLoadMenu(void) {
@@ -570,7 +568,7 @@ int mcLoadMenu(void) {
                 mcw->menu_info = 42;
                 MCW_SET_MENU_SSTEP();
             }
-            if (mc.status & (1 << 1)) {
+            if (mc.status & (1 << MC_STATUS_01)) {
                 MCW_SET_MENU_STEP(5);
             } else if (mc.status & (1 << 0)) {
                 MCW_SET_MENU_STEP(4);
@@ -950,6 +948,7 @@ void mcDrawMenu(void) {
     d1cSend(spkDmaKick());
 }
 
+#ifdef NON_MATCHING
 #line 1168
 void mcDrawFrame(void) {
     int i; // r2
@@ -1084,7 +1083,7 @@ static void mcDrawSlot(void) {
     if (n > 0 && n < 6) {
         font.mes_v[0][0] = n + 16;
         font.mes_v[0][1] = 0xFFFF;
-        if (mc.status & 0x20) {
+        if (mc.status & (1 << MC_STATUS_05)) {
             fontPrintStr(fontGetMesAdr(msg_buffer, 64), 36, 110);
         }
     }
@@ -1172,6 +1171,11 @@ static void mcDrawSlot(void) {
         spkCloseGiftag();
     }
 }
+#else
+RODATA_PAD_TO(0x00399A10);
+INCLUDE_ASM("asm/nonmatchings/MC/mc_menu", mcDrawFrame);
+INCLUDE_ASM("asm/nonmatchings/MC/mc_menu", mcDrawSlot);
+#endif
 
 #line 1437
 static void mcDrawPlace(short num, short y) {
@@ -1250,7 +1254,7 @@ static void mcDrawStatus(void) {
         if (n >= mcw->filemax[mcw->menu_port]) {
             if (mcw->saveload < 2) {
                 fontSetColor(0);
-                sprintf(buf, "%s%d", playing.language != Sh2Language_Japanese ? "" : "\\h", mcw->free[mcw->menu_port]);
+                sprintf(buf, "%s%d", playing.language != Sh2Language_Japanese ? "\\h" : "", mcw->free[mcw->menu_port]);
                 fontSetMes(0, dicSetStr(buf));
                 switch (mcCheckCanSave(mcw->menu_port)) {
                     case 0:
@@ -1388,7 +1392,7 @@ static void mcDmaKick(void) {
 }
 
 static void mcLoadMenuData(void) {
-    mc.status &= 0xFF9F;  
+    mc.status &= ~((1 << MC_STATUS_05) | (1 << MC_STATUS_06));  
     if ((mcw->fid[0] = DataLoadMessage(SH2_MES_FILE_M_CARD)) == -2) {
         
         mc.status |= (1 << MC_STATUS_05);
