@@ -17,8 +17,8 @@ static inline shFilterColor(Q_WORDDATA* qwd, int value) {
 extern sh2gfw_VU_PARMS VU1_PARMS;  // size: 0x310, address: 0xE49280
 
 
-static float hohoho; // size: 0x4, address: 0x614EC0
-static float zzzzzz; // size: 0x4, address: 0x614EC8
+static float hohoho = 0; // size: 0x4, address: 0x614EC0
+static float zzzzzz = 0; // size: 0x4, address: 0x614EC8
 
 #pragma force_active on
 
@@ -329,11 +329,11 @@ void sh2gde_ResetSpot_Jms(void) {
 
     DrawEnvData* Now = Get_NowDrawEnvData();
     
-    if (Now == NULL) ASSERT_ON_LINE(0, 733);
+    ASSERT_ON_LINE(Now!=NULL, 733);
     
     
     
-    if ((Now->map_id_name == 0xD0005) || (Now->map_id_name == 0xD0009)) return;
+    if (Now->map_id_name == 0xD0005 || Now->map_id_name == 0xD0009) return;
     
     if (Now->spotLNum == 0) {
         Now->spotLNum = -1;
