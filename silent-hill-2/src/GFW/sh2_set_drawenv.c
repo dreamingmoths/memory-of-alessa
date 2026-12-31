@@ -14,6 +14,12 @@ static inline shFilterColor(Q_WORDDATA* qwd, int value) {
     Env_ctl.CopyFilterColor.uc8[0] = value;
 }
 
+#define SET_ADDRESS_DATA2(qwd, id, address, data) \
+do {                                              \
+    (qwd + (id))->ul64[1] = address;              \
+    (qwd + (id))->ul64[0] = data;                 \
+} while (0)
+
 extern sh2gfw_VU_PARMS VU1_PARMS;  // size: 0x310, address: 0xE49280
 
 
@@ -81,7 +87,7 @@ void sh2gfw_Set_Brightness(int pow) {
 
 #line 145
 void kari_sh2setGS_fogcolor(u_int fr, u_int fg, u_int fb) {
-    shGs_AllEnv.DefaultEnv[7].ul64[1] = SCE_GS_FOGCOL; shGs_AllEnv.DefaultEnv[7].ul64[0] = SCE_GS_SET_FOGCOL((u_char) fr, (u_char) fg, (u_char) fb);
+    SET_ADDRESS_DATA2(shGs_AllEnv.DefaultEnv, 7, SCE_GS_FOGCOL, SCE_GS_SET_FOGCOL((u_char) fr, (u_char) fg, (u_char) fb));
 
 }
 
