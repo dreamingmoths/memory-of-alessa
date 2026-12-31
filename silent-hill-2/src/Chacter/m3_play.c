@@ -6,6 +6,7 @@
 #include "SH2_common/sh_vu0.h"
 
 #include "vec.h"
+#include "candles.h"
 
 #include "sce/libvu0.h"
 
@@ -876,16 +877,19 @@ void PlayerSetHeightConnectWait(void) {
 void PlayerSetColumn_SetTarget(CL_HITPOLY_COLUMN* mov, CL_HITPOLY_COLUMN* atk, sceVu0FVECTOR mov_z, sceVu0FVECTOR atk_z) {
     /* sets hitpoly_column positions based on the equipped weapon ID. */
     int wep_local = sh2jms.weapon - 1;
-    
+
+    /* @todo doesn't match as 0.3f or 0.30f? yes, this drove me crazy, i don't know how to fix it. */
+    const static float hgunf = 0.29999998f;
+
     float mov_column_tbl[8][2][4] = {
-        /* handgun */ {{0.35f, 0.05f, 0.3f,  0.05f},  {0.55f, 0.23f, 0.45f, 0.23f}},
-        /* shotgun */ {{0.45f, 0.05f, 0.4f,  0.05f},  {0.55f, 0.05f, 0.45f, 0.05f}},
-        /* riflgun */ {{0.65f, 0.2f,  0.5f,  0.2f},   {0.65f, 0.2f,  0.5f, 0.2f}},
-        /* sp      */ {{0.4f,  0.15f, 0.35f, 0.15f},  {0.45f, 0.17f, 0.4f, 0.17f}},
-        /* kakuzai */ {{0.4f,  0.2f,  0.35f, 0.2f},   {0.45f, 0.2f,  0.4f, 0.2f}},
-        /* pipe    */ {{0.4f,  0.1f,  0.35f, 0.1f},   {0.5f,  0.1f,  0.4f, 0.1f}},
-        /* csaw    */ {{0.45f, 0.12f, 0.4f,  0.12f},  {0.45f, 0.12f, 0.4f, 0.12f}},
-        /* nata    */ {{0.45f, 0.18f, 0.4f,  0.18f},  {0.5f,  0.18f, 0.4f, 0.18f}},
+        /* handgun */ {{0.35f, 0.05f, hgunf, 0.05f},  {0.55f, 0.23f, 0.45f, 0.23f}},
+        /* shotgun */ {{0.45f, 0.05f, 0.40f, 0.05f},  {0.55f, 0.05f, 0.45f, 0.05f}},
+        /* riflgun */ {{0.65f, 0.20f, 0.50f, 0.20f},  {0.65f, 0.20f, 0.50f, 0.20f}},
+        /* sp      */ {{0.40f, 0.15f, 0.35f, 0.15f},  {0.45f, 0.17f, 0.40f, 0.17f}},
+        /* kakuzai */ {{0.40f, 0.20f, 0.35f, 0.20f},  {0.45f, 0.20f, 0.40f, 0.20f}},
+        /* pipe    */ {{0.40f, 0.10f, 0.35f, 0.10f},  {0.50f, 0.10f, 0.40f, 0.10f}},
+        /* csaw    */ {{0.45f, 0.12f, 0.40f, 0.12f},  {0.45f, 0.12f, 0.40f, 0.12f}},
+        /* nata    */ {{0.45f, 0.18f, 0.40f, 0.18f},  {0.5f,  0.18f, 0.40f, 0.18f}},
     };
 
     atk->p[0][3] = 1.0f;
@@ -1221,6 +1225,14 @@ static void PlayerCheckDamage(SubCharacter* this) {
     sh2jms.tired         = CLAMP(sh2jms.tired, 0, sh2jms.tired_max);
 }
 
+// @hack
+#define _CANDLE_V         (666.0f)
+#define CANDLE_VALUE_MOON (_CANDLE_V+_CANDLE_V-_CANDLE_V-_CANDLE_V-_CANDLE_V-_CANDLE_V)
+#define CANDLE_VALUE_STAR (_CANDLE_V*_CANDLE_V*_CANDLE_V*_CANDLE_V*_CANDLE_V*_CANDLE_V* \
+                           _CANDLE_V*_CANDLE_V*_CANDLE_V*_CANDLE_V*_CANDLE_V*_CANDLE_V* \
+                           _CANDLE_V*_CANDLE_V*_CANDLE_V*_CANDLE_V*_CANDLE_V*_CANDLE_V* \
+                           _CANDLE_V)
+
 #line 1926
 void PlayerCheckNeckAngle(SubCharacter* this) {
     SubCharacterDisp* this_d = (SubCharacterDisp*) this; // r2
@@ -1229,7 +1241,7 @@ void PlayerCheckNeckAngle(SubCharacter* this) {
 
 
     const static float angle_speed = 20.0f;
-
+    INLINE_CANDLE(CANDLE_VALUE_MOON);
 
 
 
@@ -1470,7 +1482,9 @@ void PlayerCheckBodyAngle(SubCharacter* this) {
     }
 
     if (sh2jms.tgt_body_angle.y) {
-        close_to_angle_target(&this_d->anime2.rot_body.y, sh2jms.tgt_body_angle.y, -1.0f, sh2jms.tgt_body_angle.y, 10.0f);
+        const float spd = 10.0f;
+        INLINE_CANDLE(30.0f);
+        close_to_angle_target(&this_d->anime2.rot_body.y, sh2jms.tgt_body_angle.y, -1.0f, sh2jms.tgt_body_angle.y, spd);
         return;
     }
 
@@ -3979,20 +3993,20 @@ void BoatPlayerCheckAnime(void) {
 
         james_anim_set(aip, 2, 10);
         james_anim_set(aip, 1, 10);
-        player_flg_on(&sh2jms.l_anime_st_flg, 1 << 2);
-        player_flg_on(&sh2jms.u_anime_st_flg, 1 << 2);
-        player_flg_off(&sh2jms.l_anime_st_flg, 1 << 6);
-        player_flg_off(&sh2jms.u_anime_st_flg, 1 << 6);
+        player_flg_on(&sh2jms.l_anime_st_flg, 1 << JMS_ST_L_ALERT);
+        player_flg_on(&sh2jms.u_anime_st_flg, 1 << JMS_ST_U_ALERT);
+        player_flg_off(&sh2jms.l_anime_st_flg, 1 << JMS_ST_L_LROUND);
+        player_flg_off(&sh2jms.u_anime_st_flg, 1 << JMS_ST_U_LROUND);
     }
 
     if (scp_d->anime.comp_type < 9) {
-        player_flg_on(&sh2jms.l_anime_st_flg, 1 << 2);
-        player_flg_on(&sh2jms.u_anime_st_flg, 1 << 2);
+        player_flg_off(&sh2jms.l_anime_st_flg, 1 << JMS_ST_L_ALERT);
+        player_flg_off(&sh2jms.u_anime_st_flg, 1 << JMS_ST_U_ALERT);
         return;
     }
 
-    shCharacterAnimeSpeedAddY_(sh2jms.player, 2, 64);
-    shCharacterAnimeSpeedAddY_(sh2jms.player, 1, 64);
+    shCharacterAnimeSpeedAddY_(sh2jms.player, BodyType_Lower, 64);
+    shCharacterAnimeSpeedAddY_(sh2jms.player, BodyType_Upper, 64);
 }
 
 #line 6476
@@ -4223,13 +4237,13 @@ void shGetJamesLightPos_Calc_Chest(void) {
             sh2jms.light_vec_neck[2] = 0.0f;
             sh2jms.light_vec_neck[3] = 0.0f;
         }
-        
+        { INLINE_CANDLE(CANDLE_VALUE_STAR); }
         close_to_angle_target(&sh2jms.light_vec_neck[0],
             sh2jms.light_vec_neck[2],
             -PI,
             PI,
             30.0f);
-            
+
         close_to_angle_target(&sh2jms.light_vec_neck[1],
                               sh2jms.light_vec_neck[3],
                               -PI,
@@ -4238,7 +4252,7 @@ void shGetJamesLightPos_Calc_Chest(void) {
 
         
         {
-            sceVu0FVECTOR neck = {0.0f, 0.0f, 1.0f, 0.0f};
+            sceVu0FVECTOR neck = {0.0f, 0.0f, 0.0f, 1.0f};
             sceVu0FMATRIX m; // r29+0xF0
             sceVu0FMATRIX mat; // r29+0x130
             neck[0] = -sh2jms.light_vec_neck[0];
@@ -4321,7 +4335,7 @@ static void shGetJamesLightPos_Calc_Hand(void) {
     shSkelton* top; // r16
     Matrix4 lw_mat, light_mat; // r29+0x30, r29+0x70
     Vector4 pos0, pos1; // r29+0xB0, r29+0xC0
-    sceVu0FVECTOR j_light_vec = {0.0f, 500.0f, 0.0f, 500.0f}; // r29+0xD0
+    sceVu0FVECTOR j_light_vec = {0.0f, 500.0f, 0.0f, 0.0f}; // r29+0xD0
     int pad = shPadGetPort(); // @info there was a debug feature here. it's gone now
     static float xv = 0.0f; // @ 0x003C7ED0
     static float yv = 0.0f; // @ 0x003C7ED8

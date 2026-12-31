@@ -15,4 +15,6 @@
  */
 #define CANDLE(_name, _type, _op) static _type candle_##_name(_type x) { return x _op x; }
 
+#define INLINE_CANDLE(_x) const static float candle = _x
+
 #endif // HOLY_CANDLES_H
