@@ -6,7 +6,6 @@
 #include "SH2_common/sh_vu0.h"
 
 #include "vec.h"
-#include "candles.h"
 
 #include "sce/libvu0.h"
 
@@ -74,8 +73,9 @@ static void shGetJamesFootPos(float* pos, float* vec, int kind);
  */
 void close_to_value(float* now, float tgt, float mov);
 
-extern /* static */ int anime_change_check_upper; // @ 0x002A8DD0
-extern /* static */ int anime_change_check_lower; // @ 0x002A8DD8
+AnimeInfo* jms_stage_anim;
+
+shPlayerWork sh2jms;
 
 #include "Chacter/m3_play_anim_info.inc"
 #include "Chacter/pjames_demo_anim_info.inc"
@@ -389,15 +389,11 @@ static float PlayerCheckKeyInputStickDir(void) {
     return shAtan2(-y, x);
 }
 
-#ifdef HOLY_CANDLE
 static float PlayerCheckKeyStickClamp(float stick_val, float min, float max) {
     stick_val = (stick_val < min) ? min : ((stick_val > max) ? max : stick_val);
     return (stick_val - min) / (max - min);
 
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play", PlayerCheckKeyStickClamp);
-#endif
 
 static float PlayerCheckKeyInputStickPow(void) {
     float x, y, p; 
@@ -455,8 +451,6 @@ static u_char PlayerCheckKeyInputDash(u_char dash) {
     }            
 }
 
-// float memes
-#ifdef NON_MATCHING
 void PlayerCheckKeyInput(void) {
     s_char pad_local_org[4]; // r29+0x4C
     u_char pad_local[32]; // r29+0x20
@@ -465,9 +459,9 @@ void PlayerCheckKeyInput(void) {
     int i; // r5
     PAD_INFO* pad = sh2jms.pad; // r16
     shGameKeyData key; // r29+0x40
-
-
-    
+    const static float stick_max  = 104.0f;
+    const static float rstick_min = 38.0f;
+    const static float lstick_min = 0.0f;
     
     
     
@@ -540,37 +534,37 @@ void PlayerCheckKeyInput(void) {
     if (pad[0].lstickX >= 0) {
         
         sh2jms.lstick_x = PlayerCheckKeyStickClamp(pad[0].lstickX,
-                                                   (asobi_x < 0x13) ? 0.0f : asobi_x,
-                                                   104.0f);
+                                                   (asobi_x < 0x13) ? lstick_min : asobi_x,
+                                                   stick_max);
     
     
     
     } else {
         
         sh2jms.lstick_x = -PlayerCheckKeyStickClamp(-pad[0].lstickX,
-                                                    (asobi_x < 0x13) ? 0.0f : asobi_x,
-                                                    104.0f);
+                                                    (asobi_x < 0x13) ? lstick_min : asobi_x,
+                                                    stick_max);
     }
 
     
     if (pad[0].lstickY >= 0) {
         sh2jms.lstick_y = PlayerCheckKeyStickClamp(pad[0].lstickY,
-                                                   0.0f,
-                                                   104.0f);
+                                                   lstick_min,
+                                                   stick_max);
     } else {
         sh2jms.lstick_y = -PlayerCheckKeyStickClamp(-pad[0].lstickY,
-                                                    0.0f,
-                                                    104.0f);
+                                                    lstick_min,
+                                                    stick_max);
     }
     if (pad[0].rstickX >= 0) {
-        sh2jms.rstick_x = PlayerCheckKeyStickClamp(pad[0].rstickX, 38.0f, 104.0f);
+        sh2jms.rstick_x = PlayerCheckKeyStickClamp(pad[0].rstickX, rstick_min, stick_max);
     } else {
-        sh2jms.rstick_x = -PlayerCheckKeyStickClamp(-pad[0].rstickX, 38.0f, 104.0f);
+        sh2jms.rstick_x = -PlayerCheckKeyStickClamp(-pad[0].rstickX, rstick_min, stick_max);
     }
     if (pad[0].rstickY >= 0) {
-        sh2jms.rstick_y = PlayerCheckKeyStickClamp(pad[0].rstickY, 38.0f, 104.0f);
+        sh2jms.rstick_y = PlayerCheckKeyStickClamp(pad[0].rstickY, rstick_min, stick_max);
     } else {
-        sh2jms.rstick_y = -PlayerCheckKeyStickClamp(-pad[0].rstickY, 38.0f, 104.0f);
+        sh2jms.rstick_y = -PlayerCheckKeyStickClamp(-pad[0].rstickY, rstick_min, stick_max);
     }
 
 
@@ -680,9 +674,6 @@ void PlayerCheckKeyInput(void) {
 
 
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play", PlayerCheckKeyInput);
-#endif
 
 static inline float reflexAngle(float value) {
     float ret;
@@ -1237,9 +1228,9 @@ void PlayerCheckNeckAngle(SubCharacter* this) {
     sceVu0FVECTOR tmp; // r29+0x30
 
 
+    const static float angle_speed = 20.0f;
 
 
-    
 
 
 
@@ -1310,8 +1301,8 @@ void PlayerCheckNeckAngle(SubCharacter* this) {
                 break;
             }
             switch (sh2jms.upper_now) {
-                case 0x1A:
-                case 0x1C:
+                case JMS_ST_U_HOLD:
+                case JMS_ST_U_ATTACK:
                 
                     sh2jms.tgt_neck_angle.y = 0.0f;
                     sh2jms.tgt_neck_angle.x = 0.0f;
@@ -1329,8 +1320,8 @@ void PlayerCheckNeckAngle(SubCharacter* this) {
             break;
     }
     
-    
-    close_to_angle_target(&this_d->anime2.rot_neck.x, sh2jms.tgt_neck_angle.x, -0.4f, 0.5f, 20.0f);
+
+    close_to_angle_target(&this_d->anime2.rot_neck.x, sh2jms.tgt_neck_angle.x, -0.4f, 0.5f, angle_speed);
     
     
     
@@ -1347,7 +1338,7 @@ void PlayerCheckNeckAngle(SubCharacter* this) {
     
     
     #line 2042
-    close_to_angle_target(&this_d->anime2.rot_neck.y, sh2jms.tgt_neck_angle.y, -0.8f, 0.8f, 20.0f);
+    close_to_angle_target(&this_d->anime2.rot_neck.y, sh2jms.tgt_neck_angle.y, -0.8f, 0.8f, angle_speed);
     
     
     
@@ -1359,8 +1350,6 @@ void PlayerCheckNeckAngle(SubCharacter* this) {
     this_d->anime2.rot_body_neck.x = 0.2f * this_d->anime2.rot_neck.x;
     this_d->anime2.rot_body_neck.y = 0.2f * this_d->anime2.rot_neck.y;
 }
-
-CANDLE(PlayerCheckBothArmsAngle, CANDLE_TYPE_GPR, *);
 
 #line 2066
 void PlayerCheckBothArmsAngle(SubCharacter* this) {
@@ -1391,7 +1380,8 @@ void PlayerCheckBothArmsAngle(SubCharacter* this) {
             close_to_angle_target(&this_d->anime2.rot_arms.x, sh2jms.tgt_arms_angle.x, -0.8f, 0.8f, 20.0f);
         }
     } else {
-        close_to_angle_target(&this_d->anime2.rot_arms.x, sh2jms.tgt_arms_angle.x, -1.0f, 2.0f - 1.0f, 20.0f); // @candle
+        const float spd = 20.0f;
+        close_to_angle_target(&this_d->anime2.rot_arms.x, sh2jms.tgt_arms_angle.x, -1.0f, 1.0f, spd);
     }
     if (sh2jms.weapon == WEAPON_ID(WEAPON_SHOTGUN_CHARA_KIND)) {
         if (sh2jms.tgt_arms_angle.x > 0.2f) {
@@ -1405,10 +1395,6 @@ void PlayerCheckBothArmsAngle(SubCharacter* this) {
         sh2jms.shotgun_dir = 1;
     }
 }
-
-INCLUDE_RODATA("asm/nonmatchings/Chacter/m3_play", @1248);
-
-INCLUDE_RODATA("asm/nonmatchings/Chacter/m3_play", @1249);
 
 #line 2164
 void PlayerCheckBodyAngle(SubCharacter* this) {
@@ -1717,8 +1703,8 @@ static AnimeInfo* PlayerGetStageAnime(int anime) {
     return 0;
 }
 
-const char rodata_2356_0x0038BEB0[] = "m3_play.c:3888> assert:(%s)\n";
-const char rodata_assertion[] = "0";
+static int anime_change_check_upper = -1;
+static int anime_change_check_lower = -1;
 
 /*
 @todo: add lots of macros & clean this up!
@@ -2649,13 +2635,7 @@ void PlayerCheckAnimeUpper(void) {
                             anime = 0x82;
                             break;
                         default:
-                            // @todo: un-comment when all rodata migrated
-                            // mwcc won't deduplicate the strings here for some reason
-                            if (!0) {
-                                printf(rodata_2356_0x0038BEB0, rodata_assertion);
-                                do { } while (1);
-                            }
-                            /* ASSERT_ON_LINE(0, 3888); */
+                            ASSERT_ON_LINE(0, 3888);
                     }
                     player_flg_on(&sh2jms.u_anime_st_flg, 2);
                     aip = (AnimeInfo*) &pjames_anim[anime - 0x64];
@@ -3805,13 +3785,7 @@ void PlayerCheckAnimeLower(void) {
                         anime = 0x82;
                         break;
                     default:
-                        // @todo: un-comment when all rodata migrated
-                        // mwcc won't deduplicate the strings here for some reason
-                        if (!0) {
-                            printf("m3_play.c:5241> assert:(%s)\n", rodata_assertion);
-                            do { } while (1);
-                        }
-                        // ASSERT_ON_LINE(0, 5241);
+                        ASSERT_ON_LINE(0, 5241);
                     }
                 }
                 player_flg_on(&sh2jms.l_anime_st_flg, 2);
@@ -4164,7 +4138,6 @@ void shGetJamesLightPosOriginal(float* pos, float* vec) {
     shVectorCopy(vec, sh2jms.light_vec);
 }
 
-
 #line 6710
 void shGetJamesLightPos_Calc_Chest(void) {
     SubCharacter* p; // r16
@@ -4251,13 +4224,12 @@ void shGetJamesLightPos_Calc_Chest(void) {
             sh2jms.light_vec_neck[3] = 0.0f;
         }
         
-        
         close_to_angle_target(&sh2jms.light_vec_neck[0],
-                              sh2jms.light_vec_neck[2],
-                              -PI,
-                              PI,
-                              30.0f);
-        
+            sh2jms.light_vec_neck[2],
+            -PI,
+            PI,
+            30.0f);
+            
         close_to_angle_target(&sh2jms.light_vec_neck[1],
                               sh2jms.light_vec_neck[3],
                               -PI,
@@ -4345,15 +4317,15 @@ void shGetJamesLightPos_Calc_Chest(void) {
 
 #line 6888
 static void shGetJamesLightPos_Calc_Hand(void) {
-    static float xv; // @ 0x003C7ED0
-    static float yv; // @ 0x003C7ED8
-    static float zv; // @ 0x002A8E00
     SubCharacter* p; // r2
     shSkelton* top; // r16
     Matrix4 lw_mat, light_mat; // r29+0x30, r29+0x70
     Vector4 pos0, pos1; // r29+0xB0, r29+0xC0
     sceVu0FVECTOR j_light_vec = {0.0f, 500.0f, 0.0f, 500.0f}; // r29+0xD0
     int pad = shPadGetPort(); // @info there was a debug feature here. it's gone now
+    static float xv = 0.0f; // @ 0x003C7ED0
+    static float yv = 0.0f; // @ 0x003C7ED8
+    static float zv = 500.0f; // @ 0x002A8E00
     
     
     
@@ -4750,14 +4722,6 @@ int PlayerChectGuardSuccess(void) {
 
     return FALSE;
 }
-
-INCLUDE_RODATA("asm/nonmatchings/Chacter/m3_play", @3326);
-
-INCLUDE_RODATA("asm/nonmatchings/Chacter/m3_play", @3350);
-
-INCLUDE_RODATA("asm/nonmatchings/Chacter/m3_play", @3351);
-
-INCLUDE_RODATA("asm/nonmatchings/Chacter/m3_play", @3495);
 
 const static float attack_sound_volume = 0.5f;
 

@@ -1226,8 +1226,8 @@ rom:0x009C40 reloc:MIPS_HI16           addend:+0x4D5   symbol:sh2jms
 rom:0x009C44 reloc:MIPS_LO16           addend:+0x4D5   symbol:sh2jms
 rom:0x009C54 reloc:MIPS_HI16           addend:+0x4D5   symbol:sh2jms
 rom:0x009C58 reloc:MIPS_LO16           addend:+0x4D5   symbol:sh2jms
-rom:0x009C8C reloc:MIPS_HI16                           symbol:"@1613_0x002A8D70"
-rom:0x009C90 reloc:MIPS_LO16                           symbol:"@1613_0x002A8D70"
+rom:0x009C8C reloc:MIPS_HI16                           symbol:"angle_table_data"
+rom:0x009C90 reloc:MIPS_LO16                           symbol:"angle_table_data"
 rom:0x009CC8 reloc:MIPS_HI16           addend:+0x528   symbol:sh2jms
 rom:0x009CCC reloc:MIPS_LO16           addend:+0x528   symbol:sh2jms
 rom:0x009D30 reloc:MIPS_HI16           addend:+0x71    symbol:sh2jms

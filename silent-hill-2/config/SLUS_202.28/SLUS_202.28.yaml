@@ -592,7 +592,7 @@ segments:
       - { start: 0x001a8fb0,    type: data,       name: Chacter/m3_laura                                 }
       - { start: 0x001a9110,    type: .data,      name: Chacter/m3_mkn                                   }
       - { start: 0x001a9140,    type: .data,      name: Chacter/m3_pap                                   }
-      - { start: 0x001a9180,    type: data,       name: Chacter/m3_play                                  }
+      - { start: 0x001a9180,    type: .data,      name: Chacter/m3_play                                  }
       - { start: 0x001a95d0,    type: .data,      name: Chacter/m3_play_2d                               }
       - { start: 0x001a9760,    type: .data,      name: Chacter/m3_play_3d                               }
       - { start: 0x001a9aa0,    type: .data,      name: Chacter/m3_red                                   }
@@ -1141,7 +1141,7 @@ segments:
       - { vram:  0x003c7ea0,    type: .bss,       name: Chacter/m3_angela                                }
       - { vram:  0x003c7eb0,    type: .bss,       name: Chacter/m3_bgobj                                 }
       - { vram:  0x003c7ec0,    type: .bss,       name: Chacter/m3_djames                                }
-      - { vram:  0x003c7ed0,    type: bss,        name: Chacter/m3_play                                  }
+      - { vram:  0x003c7ed0,    type: .bss,       name: Chacter/m3_play                                  }
       - { vram:  0x003c8428,    type: .bss,       name: Chacter/m3_play_2d                               }
       - { vram:  0x003c8460,    type: .bss,       name: Chacter/m3_play_3d                               }
       - { vram:  0x003c84a0,    type: .bss,       name: Chacter/m3_sc                                    }
