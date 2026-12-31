@@ -55,6 +55,12 @@ typedef struct Playing_Info {
     u_char control_type;        // offset 0x88, size 0x1
     u_char radar;               // offset 0x89, size 0x1
 } Playing_Info;
-extern struct Playing_Info playing; // size: 0x8C, address: 0x122B310
+
+extern Playing_Info playing; // size: 0x8C, address: 0x122B310
+
+typedef enum {
+    Sh2Language_Japanese = 0,
+    Sh2Language_English  = 1,
+} SilentHill2Language;
 
 #endif // PLAYING_INFO_H
