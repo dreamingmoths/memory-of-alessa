@@ -6,6 +6,7 @@
 #include "SH2_common/sh_vu0.h"
 
 #include "vec.h"
+#include "candles.h"
 
 #include "sce/libvu0.h"
 
@@ -13,9 +14,11 @@
 #include "Chacter/m3_rpjames.h"
 #include "Chacter/m3_sc.h"
 #include "Chacter/m3_play_common.h"
+#include "Chacter/m3_boat.h"
 #include "Chacter/sh_character_status.h"
 #include "Chacter/sh2_battle_list.h"
 #include "Chacter/player_result.h"
+#include "Chacter/james_skeleton.h"
 
 #include "Collision/cl_main.h"
 
@@ -71,8 +74,9 @@ static void shGetJamesFootPos(float* pos, float* vec, int kind);
  */
 void close_to_value(float* now, float tgt, float mov);
 
-extern /* static */ int anime_change_check_upper; // @ 0x002A8DD0
-extern /* static */ int anime_change_check_lower; // @ 0x002A8DD8
+AnimeInfo* jms_stage_anim;
+
+shPlayerWork sh2jms;
 
 #include "Chacter/m3_play_anim_info.inc"
 #include "Chacter/pjames_demo_anim_info.inc"
@@ -84,72 +88,73 @@ const static u_int pjames_act_with_wep_flag[9] = {
 }; // size: 0x24, address: 0x0
 
 const static u_int pjames_upper_flag[32] = {
-    (1 << JMS_ST_U_RELAX)    | (1 << JMS_ST_U_ALERT)    | (1 << JMS_ST_U_LROUND)   | (1 << JMS_ST_U_RROUND)   | (1 << JMS_ST_U_BACK)     | (1 << JMS_ST_U_WALK)     | (1 << JMS_ST_U_LSWALK)   | (1 << JMS_ST_U_RSWALK)   | (1 << JMS_ST_U_RUN1)     | (1 << JMS_ST_U_LSRUN)    | (1 << JMS_ST_U_RSRUN)    | (1 << JMS_ST_U_LTURN)    | (1 << JMS_ST_U_RTURN)    | (1 << JMS_ST_U_JUMP)     | (1 << JMS_ST_U_HOLD),
-    (1 << JMS_ST_U_READY)    | (1 << JMS_ST_U_LROUND)   | (1 << JMS_ST_U_RROUND)   | (1 << JMS_ST_U_BACK)     | (1 << JMS_ST_U_WALK)     | (1 << JMS_ST_U_LSWALK)   | (1 << JMS_ST_U_RSWALK)   | (1 << JMS_ST_U_RUN1)     | (1 << JMS_ST_U_LSRUN)    | (1 << JMS_ST_U_RSRUN)    | (1 << JMS_ST_U_LTURN)    | (1 << JMS_ST_U_RTURN)    | (1 << JMS_ST_U_JUMP)     | (1 << JMS_ST_U_HOLD),
-    (1 << JMS_ST_U_READY)    | (1 << JMS_ST_U_LROUND)   | (1 << JMS_ST_U_RROUND)   | (1 << JMS_ST_U_BACK)     | (1 << JMS_ST_U_WALK)     | (1 << JMS_ST_U_LSWALK)   | (1 << JMS_ST_U_RSWALK)   | (1 << JMS_ST_U_RUN1)     | (1 << JMS_ST_U_LSRUN)    | (1 << JMS_ST_U_RSRUN)    | (1 << JMS_ST_U_LTURN)    | (1 << JMS_ST_U_RTURN)    | (1 << JMS_ST_U_JUMP)     | (1 << JMS_ST_U_HOLD),
-    (1 << JMS_ST_U_READY)    | (1 << JMS_ST_U_LROUND)   | (1 << JMS_ST_U_RROUND)   | (1 << JMS_ST_U_BACK)     | (1 << JMS_ST_U_WALK)     | (1 << JMS_ST_U_LSWALK)   | (1 << JMS_ST_U_RSWALK)   | (1 << JMS_ST_U_RUN1)     | (1 << JMS_ST_U_LSRUN)    | (1 << JMS_ST_U_RSRUN)    | (1 << JMS_ST_U_LTURN)    | (1 << JMS_ST_U_RTURN)    | (1 << JMS_ST_U_JUMP)     | (1 << JMS_ST_U_HOLD),
-    (1 << JMS_ST_U_READY)    | (1 << JMS_ST_U_LROUND)   | (1 << JMS_ST_U_RROUND)   | (1 << JMS_ST_U_BACK)     | (1 << JMS_ST_U_WALK)     | (1 << JMS_ST_U_LSWALK)   | (1 << JMS_ST_U_RSWALK)   | (1 << JMS_ST_U_RUN1)     | (1 << JMS_ST_U_LSRUN)    | (1 << JMS_ST_U_RSRUN)    | (1 << JMS_ST_U_LTURN)    | (1 << JMS_ST_U_RTURN)    | (1 << JMS_ST_U_JUMP)     | (1 << JMS_ST_U_HOLD),
-    (1 << JMS_ST_U_LROUND)   | (1 << JMS_ST_U_RROUND)   | (1 << JMS_ST_U_BACK)     | (1 << JMS_ST_U_WALK)     | (1 << JMS_ST_U_LSWALK)   | (1 << JMS_ST_U_RSWALK)   | (1 << JMS_ST_U_RUN1)     | (1 << JMS_ST_U_LSRUN)    | (1 << JMS_ST_U_RSRUN)    | (1 << JMS_ST_U_LTURN)    | (1 << JMS_ST_U_RTURN)    | (1 << JMS_ST_U_JUMP)     | (1 << JMS_ST_U_HOLD),
-    (1 << JMS_ST_U_STAND)    | (1 << JMS_ST_U_LROUND)   | (1 << JMS_ST_U_RROUND)   | (1 << JMS_ST_U_BACK)     | (1 << JMS_ST_U_WALK)     | (1 << JMS_ST_U_LSWALK)   | (1 << JMS_ST_U_RSWALK)   | (1 << JMS_ST_U_RUN1)     | (1 << JMS_ST_U_LSRUN)    | (1 << JMS_ST_U_RSRUN)    | (1 << JMS_ST_U_LTURN)    | (1 << JMS_ST_U_RTURN)    | (1 << JMS_ST_U_JUMP)     | (1 << JMS_ST_U_HOLD),
-    (1 << JMS_ST_U_STAND)    | (1 << JMS_ST_U_LROUND)   | (1 << JMS_ST_U_RROUND)   | (1 << JMS_ST_U_BACK)     | (1 << JMS_ST_U_WALK)     | (1 << JMS_ST_U_LSWALK)   | (1 << JMS_ST_U_RSWALK)   | (1 << JMS_ST_U_RUN1)     | (1 << JMS_ST_U_LSRUN)    | (1 << JMS_ST_U_RSRUN)    | (1 << JMS_ST_U_LTURN)    | (1 << JMS_ST_U_RTURN)    | (1 << JMS_ST_U_JUMP)     | (1 << JMS_ST_U_HOLD),
-    (1 << JMS_ST_U_STAND)    | (1 << JMS_ST_U_BACK)     | (1 << JMS_ST_U_LTURN)    | (1 << JMS_ST_U_RTURN)    | (1 << JMS_ST_U_JUMP),
-    (1 << JMS_ST_U_STAND)    | (1 << JMS_ST_U_WALK)     | (1 << JMS_ST_U_LSWALK)   | (1 << JMS_ST_U_RSWALK)   | (1 << JMS_ST_U_RUN1)     | (1 << JMS_ST_U_RUN2)     | (1 << JMS_ST_U_LSRUN)    | (1 << JMS_ST_U_RSRUN)    | (1 << JMS_ST_U_LTURN)    | (1 << JMS_ST_U_RTURN),
-    (1 << JMS_ST_U_STAND)    | (1 << JMS_ST_U_WALK)     | (1 << JMS_ST_U_LSWALK)   | (1 << JMS_ST_U_RUN1)     | (1 << JMS_ST_U_LSRUN)    | (1 << JMS_ST_U_LTURN)    | (1 << JMS_ST_U_RTURN),
-    (1 << JMS_ST_U_STAND)    | (1 << JMS_ST_U_WALK)     | (1 << JMS_ST_U_RSWALK)   | (1 << JMS_ST_U_RUN1)     | (1 << JMS_ST_U_RSRUN)    | (1 << JMS_ST_U_LTURN)    | (1 << JMS_ST_U_RTURN),
-    (1 << JMS_ST_U_STAND)    | (1 << JMS_ST_U_WALK)     | (1 << JMS_ST_U_LSWALK)   | (1 << JMS_ST_U_RSWALK)   | (1 << JMS_ST_U_RUN1)     | (1 << JMS_ST_U_LSRUN)    | (1 << JMS_ST_U_RSRUN),
-    (1 << JMS_ST_U_STAND)    | (1 << JMS_ST_U_WALK)     | (1 << JMS_ST_U_LSWALK)   | (1 << JMS_ST_U_RSWALK)   | (1 << JMS_ST_U_RUN2)     | (1 << JMS_ST_U_LSRUN)    | (1 << JMS_ST_U_RSRUN),
-    (1 << JMS_ST_U_STAND)    | (1 << JMS_ST_U_WALK)     | (1 << JMS_ST_U_LSWALK)   | (1 << JMS_ST_U_RSWALK)   | (1 << JMS_ST_U_RUN3)     | (1 << JMS_ST_U_LSRUN)    | (1 << JMS_ST_U_RSRUN),
-    (1 << JMS_ST_U_STAND)    | (1 << JMS_ST_U_WALK)     | (1 << JMS_ST_U_LSWALK)   | (1 << JMS_ST_U_RUN1)     | (1 << JMS_ST_U_LSRUN),
-    (1 << JMS_ST_U_STAND)    | (1 << JMS_ST_U_WALK)     | (1 << JMS_ST_U_RSWALK)   | (1 << JMS_ST_U_RUN1)     | (1 << JMS_ST_U_RSRUN),
-    NULL,
-    NULL,
-    NULL,
-    NULL,
-    NULL,
-    NULL,
-    NULL,
-    NULL,
-    NULL,
-    (1 << JMS_ST_U_HOLD),
-    (1 << JMS_ST_U_READY)    | (1 << JMS_ST_U_LROUND)   | (1 << JMS_ST_U_RROUND)   | (1 << JMS_ST_U_BACK)     | (1 << JMS_ST_U_WALK)     | (1 << JMS_ST_U_LSWALK)   | (1 << JMS_ST_U_RSWALK)   | (1 << JMS_ST_U_RUN1)     | (1 << JMS_ST_U_RUN2)     | (1 << JMS_ST_U_RUN3)     | (1 << JMS_ST_U_LSRUN)    | (1 << JMS_ST_U_RSRUN)    | (1 << JMS_ST_U_LTURN)    | (1 << JMS_ST_U_RTURN)    | (1 << JMS_ST_U_JUMP)     | (1 << JMS_ST_U_RELEASE),
-    (1 << JMS_ST_U_ATTACK),
-    NULL,
-    (1 << JMS_ST_U_LROUND)   | (1 << JMS_ST_U_RROUND)   | (1 << JMS_ST_U_BACK)     | (1 << JMS_ST_U_WALK)     | (1 << JMS_ST_U_LSWALK)   | (1 << JMS_ST_U_RSWALK)   | (1 << JMS_ST_U_RUN1)     | (1 << JMS_ST_U_LSRUN)    | (1 << JMS_ST_U_RSRUN)    | (1 << JMS_ST_U_LTURN)    | (1 << JMS_ST_U_RTURN)    | (1 << JMS_ST_U_JUMP)     | (1 << JMS_ST_U_HOLD),
+    /* JMS_ST_U_STAND    */ (1 << JMS_ST_U_RELAX)    | (1 << JMS_ST_U_ALERT)    | (1 << JMS_ST_U_LROUND)   | (1 << JMS_ST_U_RROUND)   | (1 << JMS_ST_U_BACK)     | (1 << JMS_ST_U_WALK)     | (1 << JMS_ST_U_LSWALK)   | (1 << JMS_ST_U_RSWALK)   | (1 << JMS_ST_U_RUN1)     | (1 << JMS_ST_U_LSRUN)    | (1 << JMS_ST_U_RSRUN)    | (1 << JMS_ST_U_LTURN)    | (1 << JMS_ST_U_RTURN)    | (1 << JMS_ST_U_JUMP)     | (1 << JMS_ST_U_HOLD),
+    /* JMS_ST_U_RELAX    */ (1 << JMS_ST_U_READY)    | (1 << JMS_ST_U_LROUND)   | (1 << JMS_ST_U_RROUND)   | (1 << JMS_ST_U_BACK)     | (1 << JMS_ST_U_WALK)     | (1 << JMS_ST_U_LSWALK)   | (1 << JMS_ST_U_RSWALK)   | (1 << JMS_ST_U_RUN1)     | (1 << JMS_ST_U_LSRUN)    | (1 << JMS_ST_U_RSRUN)    | (1 << JMS_ST_U_LTURN)    | (1 << JMS_ST_U_RTURN)    | (1 << JMS_ST_U_JUMP)     | (1 << JMS_ST_U_HOLD),
+    /* JMS_ST_U_ALERT    */ (1 << JMS_ST_U_READY)    | (1 << JMS_ST_U_LROUND)   | (1 << JMS_ST_U_RROUND)   | (1 << JMS_ST_U_BACK)     | (1 << JMS_ST_U_WALK)     | (1 << JMS_ST_U_LSWALK)   | (1 << JMS_ST_U_RSWALK)   | (1 << JMS_ST_U_RUN1)     | (1 << JMS_ST_U_LSRUN)    | (1 << JMS_ST_U_RSRUN)    | (1 << JMS_ST_U_LTURN)    | (1 << JMS_ST_U_RTURN)    | (1 << JMS_ST_U_JUMP)     | (1 << JMS_ST_U_HOLD),
+    /* JMS_ST_U_TIRED    */ (1 << JMS_ST_U_READY)    | (1 << JMS_ST_U_LROUND)   | (1 << JMS_ST_U_RROUND)   | (1 << JMS_ST_U_BACK)     | (1 << JMS_ST_U_WALK)     | (1 << JMS_ST_U_LSWALK)   | (1 << JMS_ST_U_RSWALK)   | (1 << JMS_ST_U_RUN1)     | (1 << JMS_ST_U_LSRUN)    | (1 << JMS_ST_U_RSRUN)    | (1 << JMS_ST_U_LTURN)    | (1 << JMS_ST_U_RTURN)    | (1 << JMS_ST_U_JUMP)     | (1 << JMS_ST_U_HOLD),
+    /* JMS_ST_U_READY    */ (1 << JMS_ST_U_READY)    | (1 << JMS_ST_U_LROUND)   | (1 << JMS_ST_U_RROUND)   | (1 << JMS_ST_U_BACK)     | (1 << JMS_ST_U_WALK)     | (1 << JMS_ST_U_LSWALK)   | (1 << JMS_ST_U_RSWALK)   | (1 << JMS_ST_U_RUN1)     | (1 << JMS_ST_U_LSRUN)    | (1 << JMS_ST_U_RSRUN)    | (1 << JMS_ST_U_LTURN)    | (1 << JMS_ST_U_RTURN)    | (1 << JMS_ST_U_JUMP)     | (1 << JMS_ST_U_HOLD),
+    /* JMS_ST_U_READYOFF */ (1 << JMS_ST_U_LROUND)   | (1 << JMS_ST_U_RROUND)   | (1 << JMS_ST_U_BACK)     | (1 << JMS_ST_U_WALK)     | (1 << JMS_ST_U_LSWALK)   | (1 << JMS_ST_U_RSWALK)   | (1 << JMS_ST_U_RUN1)     | (1 << JMS_ST_U_LSRUN)    | (1 << JMS_ST_U_RSRUN)    | (1 << JMS_ST_U_LTURN)    | (1 << JMS_ST_U_RTURN)    | (1 << JMS_ST_U_JUMP)     | (1 << JMS_ST_U_HOLD),
+    /* JMS_ST_U_LROUND   */ (1 << JMS_ST_U_STAND)    | (1 << JMS_ST_U_LROUND)   | (1 << JMS_ST_U_RROUND)   | (1 << JMS_ST_U_BACK)     | (1 << JMS_ST_U_WALK)     | (1 << JMS_ST_U_LSWALK)   | (1 << JMS_ST_U_RSWALK)   | (1 << JMS_ST_U_RUN1)     | (1 << JMS_ST_U_LSRUN)    | (1 << JMS_ST_U_RSRUN)    | (1 << JMS_ST_U_LTURN)    | (1 << JMS_ST_U_RTURN)    | (1 << JMS_ST_U_JUMP)     | (1 << JMS_ST_U_HOLD),
+    /* JMS_ST_U_RROUND   */ (1 << JMS_ST_U_STAND)    | (1 << JMS_ST_U_LROUND)   | (1 << JMS_ST_U_RROUND)   | (1 << JMS_ST_U_BACK)     | (1 << JMS_ST_U_WALK)     | (1 << JMS_ST_U_LSWALK)   | (1 << JMS_ST_U_RSWALK)   | (1 << JMS_ST_U_RUN1)     | (1 << JMS_ST_U_LSRUN)    | (1 << JMS_ST_U_RSRUN)    | (1 << JMS_ST_U_LTURN)    | (1 << JMS_ST_U_RTURN)    | (1 << JMS_ST_U_JUMP)     | (1 << JMS_ST_U_HOLD),
+    /* JMS_ST_U_BACK     */ (1 << JMS_ST_U_STAND)    | (1 << JMS_ST_U_BACK)     | (1 << JMS_ST_U_LTURN)    | (1 << JMS_ST_U_RTURN)    | (1 << JMS_ST_U_JUMP),
+    /* JMS_ST_U_WALK     */ (1 << JMS_ST_U_STAND)    | (1 << JMS_ST_U_WALK)     | (1 << JMS_ST_U_LSWALK)   | (1 << JMS_ST_U_RSWALK)   | (1 << JMS_ST_U_RUN1)     | (1 << JMS_ST_U_RUN2)     | (1 << JMS_ST_U_LSRUN)    | (1 << JMS_ST_U_RSRUN)    | (1 << JMS_ST_U_LTURN)    | (1 << JMS_ST_U_RTURN),
+    /* JMS_ST_U_LSWALK   */ (1 << JMS_ST_U_STAND)    | (1 << JMS_ST_U_WALK)     | (1 << JMS_ST_U_LSWALK)   | (1 << JMS_ST_U_RUN1)     | (1 << JMS_ST_U_LSRUN)    | (1 << JMS_ST_U_LTURN)    | (1 << JMS_ST_U_RTURN),
+    /* JMS_ST_U_RSWALK   */ (1 << JMS_ST_U_STAND)    | (1 << JMS_ST_U_WALK)     | (1 << JMS_ST_U_RSWALK)   | (1 << JMS_ST_U_RUN1)     | (1 << JMS_ST_U_RSRUN)    | (1 << JMS_ST_U_LTURN)    | (1 << JMS_ST_U_RTURN),
+    /* JMS_ST_U_RUN1     */ (1 << JMS_ST_U_STAND)    | (1 << JMS_ST_U_WALK)     | (1 << JMS_ST_U_LSWALK)   | (1 << JMS_ST_U_RSWALK)   | (1 << JMS_ST_U_RUN1)     | (1 << JMS_ST_U_LSRUN)    | (1 << JMS_ST_U_RSRUN),
+    /* JMS_ST_U_RUN2     */ (1 << JMS_ST_U_STAND)    | (1 << JMS_ST_U_WALK)     | (1 << JMS_ST_U_LSWALK)   | (1 << JMS_ST_U_RSWALK)   | (1 << JMS_ST_U_RUN2)     | (1 << JMS_ST_U_LSRUN)    | (1 << JMS_ST_U_RSRUN),
+    /* JMS_ST_U_RUN3     */ (1 << JMS_ST_U_STAND)    | (1 << JMS_ST_U_WALK)     | (1 << JMS_ST_U_LSWALK)   | (1 << JMS_ST_U_RSWALK)   | (1 << JMS_ST_U_RUN3)     | (1 << JMS_ST_U_LSRUN)    | (1 << JMS_ST_U_RSRUN),
+    /* JMS_ST_U_LSRUN    */ (1 << JMS_ST_U_STAND)    | (1 << JMS_ST_U_WALK)     | (1 << JMS_ST_U_LSWALK)   | (1 << JMS_ST_U_RUN1)     | (1 << JMS_ST_U_LSRUN),
+    /* JMS_ST_U_RSRUN    */ (1 << JMS_ST_U_STAND)    | (1 << JMS_ST_U_WALK)     | (1 << JMS_ST_U_RSWALK)   | (1 << JMS_ST_U_RUN1)     | (1 << JMS_ST_U_RSRUN),
+    /* JMS_ST_U_WALL_F   */ NULL,
+    /* JMS_ST_U_LTURN    */ NULL,
+    /* JMS_ST_U_RTURN    */ NULL,
+    /* JMS_ST_U_JUMP     */ NULL,
+    /* JMS_ST_U_GUARD    */ NULL,
+    /* JMS_ST_U_LSTEP    */ NULL,
+    /* JMS_ST_U_RSTEP    */ NULL,
+    /* JMS_ST_U_FALL     */ NULL,
+    /* JMS_ST_U_DAMAGE   */ NULL,
+    /* JMS_ST_U_HOLD     */ (1 << JMS_ST_U_HOLD),
+    /* JMS_ST_U_RELEASE  */ (1 << JMS_ST_U_READY)    | (1 << JMS_ST_U_LROUND)   | (1 << JMS_ST_U_RROUND)   | (1 << JMS_ST_U_BACK)     | (1 << JMS_ST_U_WALK)     | (1 << JMS_ST_U_LSWALK)   | (1 << JMS_ST_U_RSWALK)   | (1 << JMS_ST_U_RUN1)     | (1 << JMS_ST_U_RUN2)     | (1 << JMS_ST_U_RUN3)     | (1 << JMS_ST_U_LSRUN)    | (1 << JMS_ST_U_RSRUN)    | (1 << JMS_ST_U_LTURN)    | (1 << JMS_ST_U_RTURN)    | (1 << JMS_ST_U_JUMP)     | (1 << JMS_ST_U_RELEASE),
+    /* JMS_ST_U_ATTACK   */ (1 << JMS_ST_U_ATTACK),
+    /* JMS_ST_U_KICK     */ NULL,
+    /* JMS_ST_U_TO_STAND */ (1 << JMS_ST_U_LROUND)   | (1 << JMS_ST_U_RROUND)   | (1 << JMS_ST_U_BACK)     | (1 << JMS_ST_U_WALK)     | (1 << JMS_ST_U_LSWALK)   | (1 << JMS_ST_U_RSWALK)   | (1 << JMS_ST_U_RUN1)     | (1 << JMS_ST_U_LSRUN)    | (1 << JMS_ST_U_RSRUN)    | (1 << JMS_ST_U_LTURN)    | (1 << JMS_ST_U_RTURN)    | (1 << JMS_ST_U_JUMP)     | (1 << JMS_ST_U_HOLD),
+    /* JMS_ST_U_EVENT    */ NULL
 }; // size: 0x80, address: 0x0
 
 const static u_int pjames_lower_flag[32] = {
-    (1 << JMS_ST_L_RELAX)    | (1 << JMS_ST_L_ALERT)    | (1 << JMS_ST_L_LROUND)   | (1 << JMS_ST_L_RROUND)   | (1 << JMS_ST_L_BACK)     | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_LSWALK)   | (1 << JMS_ST_L_RSWALK)   | (1 << JMS_ST_L_RUN1)     | (1 << JMS_ST_L_LSRUN)    | (1 << JMS_ST_L_RSRUN)    | (1 << JMS_ST_L_LTURN)    | (1 << JMS_ST_L_RTURN)    | (1 << JMS_ST_L_JUMP)     | (1 << JMS_ST_L_HOLD),
-    (1 << JMS_ST_L_READY)    | (1 << JMS_ST_L_LROUND)   | (1 << JMS_ST_L_RROUND)   | (1 << JMS_ST_L_BACK)     | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_LSWALK)   | (1 << JMS_ST_L_RSWALK)   | (1 << JMS_ST_L_RUN1)     | (1 << JMS_ST_L_LSRUN)    | (1 << JMS_ST_L_RSRUN)    | (1 << JMS_ST_L_LTURN)    | (1 << JMS_ST_L_RTURN)    | (1 << JMS_ST_L_JUMP)     | (1 << JMS_ST_L_HOLD),
-    (1 << JMS_ST_L_READY)    | (1 << JMS_ST_L_LROUND)   | (1 << JMS_ST_L_RROUND)   | (1 << JMS_ST_L_BACK)     | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_LSWALK)   | (1 << JMS_ST_L_RSWALK)   | (1 << JMS_ST_L_RUN1)     | (1 << JMS_ST_L_LSRUN)    | (1 << JMS_ST_L_RSRUN)    | (1 << JMS_ST_L_LTURN)    | (1 << JMS_ST_L_RTURN)    | (1 << JMS_ST_L_JUMP)     | (1 << JMS_ST_L_HOLD),
-    (1 << JMS_ST_L_READY)    | (1 << JMS_ST_L_LROUND)   | (1 << JMS_ST_L_RROUND)   | (1 << JMS_ST_L_BACK)     | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_LSWALK)   | (1 << JMS_ST_L_RSWALK)   | (1 << JMS_ST_L_RUN1)     | (1 << JMS_ST_L_LSRUN)    | (1 << JMS_ST_L_RSRUN)    | (1 << JMS_ST_L_LTURN)    | (1 << JMS_ST_L_RTURN)    | (1 << JMS_ST_L_JUMP)     | (1 << JMS_ST_L_HOLD),
-    (1 << JMS_ST_L_READY)    | (1 << JMS_ST_L_LROUND)   | (1 << JMS_ST_L_RROUND)   | (1 << JMS_ST_L_BACK)     | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_LSWALK)   | (1 << JMS_ST_L_RSWALK)   | (1 << JMS_ST_L_RUN1)     | (1 << JMS_ST_L_LSRUN)    | (1 << JMS_ST_L_RSRUN)    | (1 << JMS_ST_L_LTURN)    | (1 << JMS_ST_L_RTURN)    | (1 << JMS_ST_L_JUMP)     | (1 << JMS_ST_L_HOLD),
-    (1 << JMS_ST_L_LROUND)   | (1 << JMS_ST_L_RROUND)   | (1 << JMS_ST_L_BACK)     | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_LSWALK)   | (1 << JMS_ST_L_RSWALK)   | (1 << JMS_ST_L_RUN1)     | (1 << JMS_ST_L_LSRUN)    | (1 << JMS_ST_L_RSRUN)    | (1 << JMS_ST_L_LTURN)    | (1 << JMS_ST_L_RTURN)    | (1 << JMS_ST_L_JUMP)     | (1 << JMS_ST_L_HOLD),
-    (1 << JMS_ST_L_STAND)    | (1 << JMS_ST_L_LROUND)   | (1 << JMS_ST_L_RROUND)   | (1 << JMS_ST_L_BACK)     | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_LSWALK)   | (1 << JMS_ST_L_RSWALK)   | (1 << JMS_ST_L_RUN1)     | (1 << JMS_ST_L_LSRUN)    | (1 << JMS_ST_L_RSRUN)    | (1 << JMS_ST_L_LTURN)    | (1 << JMS_ST_L_RTURN)    | (1 << JMS_ST_L_JUMP)     | (1 << JMS_ST_L_HOLD)     | (1 << JMS_ST_L_RELEASE),
-    (1 << JMS_ST_L_STAND)    | (1 << JMS_ST_L_LROUND)   | (1 << JMS_ST_L_RROUND)   | (1 << JMS_ST_L_BACK)     | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_LSWALK)   | (1 << JMS_ST_L_RSWALK)   | (1 << JMS_ST_L_RUN1)     | (1 << JMS_ST_L_LSRUN)    | (1 << JMS_ST_L_RSRUN)    | (1 << JMS_ST_L_LTURN)    | (1 << JMS_ST_L_RTURN)    | (1 << JMS_ST_L_JUMP)     | (1 << JMS_ST_L_HOLD)     | (1 << JMS_ST_L_RELEASE),
-    (1 << JMS_ST_L_STAND)    | (1 << JMS_ST_L_BACK)     | (1 << JMS_ST_L_LTURN)    | (1 << JMS_ST_L_RTURN)    | (1 << JMS_ST_L_JUMP),
-    (1 << JMS_ST_L_STAND)    | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_LSWALK)   | (1 << JMS_ST_L_RSWALK)   | (1 << JMS_ST_L_RUN1)     | (1 << JMS_ST_L_RUN2)     | (1 << JMS_ST_L_LSRUN)    | (1 << JMS_ST_L_RSRUN)    | (1 << JMS_ST_L_LTURN)    | (1 << JMS_ST_L_RTURN),
-    (1 << JMS_ST_L_STAND)    | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_LSWALK)   | (1 << JMS_ST_L_RUN1)     | (1 << JMS_ST_L_LSRUN)    | (1 << JMS_ST_L_LTURN)    | (1 << JMS_ST_L_RTURN),
-    (1 << JMS_ST_L_STAND)    | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_RSWALK)   | (1 << JMS_ST_L_RUN1)     | (1 << JMS_ST_L_RSRUN)    | (1 << JMS_ST_L_LTURN)    | (1 << JMS_ST_L_RTURN),
-    (1 << JMS_ST_L_STAND)    | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_LSWALK)   | (1 << JMS_ST_L_RSWALK)   | (1 << JMS_ST_L_RUN1)     | (1 << JMS_ST_L_LSRUN)    | (1 << JMS_ST_L_RSRUN),
-    (1 << JMS_ST_L_STAND)    | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_LSWALK)   | (1 << JMS_ST_L_RSWALK)   | (1 << JMS_ST_L_RUN2)     | (1 << JMS_ST_L_LSRUN)    | (1 << JMS_ST_L_RSRUN),
-    (1 << JMS_ST_L_STAND)    | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_LSWALK)   | (1 << JMS_ST_L_RSWALK)   | (1 << JMS_ST_L_RUN3)     | (1 << JMS_ST_L_LSRUN)    | (1 << JMS_ST_L_RSRUN),
-    (1 << JMS_ST_L_STAND)    | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_LSWALK)   | (1 << JMS_ST_L_RUN1)     | (1 << JMS_ST_L_LSRUN),
-    (1 << JMS_ST_L_STAND)    | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_RSWALK)   | (1 << JMS_ST_L_RUN1)     | (1 << JMS_ST_L_RSRUN),
-    NULL,
-    NULL,
-    NULL,
-    NULL,
-    NULL,
-    NULL,
-    NULL,
-    NULL,
-    NULL,
-    (1 << JMS_ST_L_BACK)     | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_LSWALK)   | (1 << JMS_ST_L_RSWALK)   | (1 << JMS_ST_L_RUN1)     | (1 << JMS_ST_L_LSRUN)    | (1 << JMS_ST_L_RSRUN)    | (1 << JMS_ST_L_HOLD)     | (1 << JMS_ST_L_RELEASE),
-    (1 << JMS_ST_L_LROUND)   | (1 << JMS_ST_L_RROUND)   | (1 << JMS_ST_L_BACK)     | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_LSWALK)   | (1 << JMS_ST_L_RSWALK)   | (1 << JMS_ST_L_RUN1)     | (1 << JMS_ST_L_LSRUN)    | (1 << JMS_ST_L_RSRUN)    | (1 << JMS_ST_L_LTURN)    | (1 << JMS_ST_L_RTURN)    | (1 << JMS_ST_L_JUMP),
-    (1 << JMS_ST_L_BACK)     | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_LSWALK)   | (1 << JMS_ST_L_RSWALK)   | (1 << JMS_ST_L_RUN1)     | (1 << JMS_ST_L_LSRUN)    | (1 << JMS_ST_L_RSRUN)    | (1 << JMS_ST_L_ATTACK),
-    NULL,
-    (1 << JMS_ST_L_LROUND)   | (1 << JMS_ST_L_RROUND)   | (1 << JMS_ST_L_BACK)     | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_LSWALK)   | (1 << JMS_ST_L_RSWALK)   | (1 << JMS_ST_L_RUN1)     | (1 << JMS_ST_L_LSRUN)    | (1 << JMS_ST_L_RSRUN)    | (1 << JMS_ST_L_LTURN)    | (1 << JMS_ST_L_RTURN)    | (1 << JMS_ST_L_JUMP)     | (1 << JMS_ST_L_HOLD),
-    (1 << JMS_ST_L_EVENT)
+    /* JMS_ST_L_STAND    */ (1 << JMS_ST_L_RELAX)    | (1 << JMS_ST_L_ALERT)    | (1 << JMS_ST_L_LROUND)   | (1 << JMS_ST_L_RROUND)   | (1 << JMS_ST_L_BACK)     | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_LSWALK)   | (1 << JMS_ST_L_RSWALK)   | (1 << JMS_ST_L_RUN1)     | (1 << JMS_ST_L_LSRUN)    | (1 << JMS_ST_L_RSRUN)    | (1 << JMS_ST_L_LTURN)    | (1 << JMS_ST_L_RTURN)    | (1 << JMS_ST_L_JUMP)     | (1 << JMS_ST_L_HOLD),
+    /* JMS_ST_L_RELAX    */ (1 << JMS_ST_L_READY)    | (1 << JMS_ST_L_LROUND)   | (1 << JMS_ST_L_RROUND)   | (1 << JMS_ST_L_BACK)     | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_LSWALK)   | (1 << JMS_ST_L_RSWALK)   | (1 << JMS_ST_L_RUN1)     | (1 << JMS_ST_L_LSRUN)    | (1 << JMS_ST_L_RSRUN)    | (1 << JMS_ST_L_LTURN)    | (1 << JMS_ST_L_RTURN)    | (1 << JMS_ST_L_JUMP)     | (1 << JMS_ST_L_HOLD),
+    /* JMS_ST_L_ALERT    */ (1 << JMS_ST_L_READY)    | (1 << JMS_ST_L_LROUND)   | (1 << JMS_ST_L_RROUND)   | (1 << JMS_ST_L_BACK)     | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_LSWALK)   | (1 << JMS_ST_L_RSWALK)   | (1 << JMS_ST_L_RUN1)     | (1 << JMS_ST_L_LSRUN)    | (1 << JMS_ST_L_RSRUN)    | (1 << JMS_ST_L_LTURN)    | (1 << JMS_ST_L_RTURN)    | (1 << JMS_ST_L_JUMP)     | (1 << JMS_ST_L_HOLD),
+    /* JMS_ST_L_TIRED    */ (1 << JMS_ST_L_READY)    | (1 << JMS_ST_L_LROUND)   | (1 << JMS_ST_L_RROUND)   | (1 << JMS_ST_L_BACK)     | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_LSWALK)   | (1 << JMS_ST_L_RSWALK)   | (1 << JMS_ST_L_RUN1)     | (1 << JMS_ST_L_LSRUN)    | (1 << JMS_ST_L_RSRUN)    | (1 << JMS_ST_L_LTURN)    | (1 << JMS_ST_L_RTURN)    | (1 << JMS_ST_L_JUMP)     | (1 << JMS_ST_L_HOLD),
+    /* JMS_ST_L_READY    */ (1 << JMS_ST_L_READY)    | (1 << JMS_ST_L_LROUND)   | (1 << JMS_ST_L_RROUND)   | (1 << JMS_ST_L_BACK)     | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_LSWALK)   | (1 << JMS_ST_L_RSWALK)   | (1 << JMS_ST_L_RUN1)     | (1 << JMS_ST_L_LSRUN)    | (1 << JMS_ST_L_RSRUN)    | (1 << JMS_ST_L_LTURN)    | (1 << JMS_ST_L_RTURN)    | (1 << JMS_ST_L_JUMP)     | (1 << JMS_ST_L_HOLD),
+    /* JMS_ST_L_READYOFF */ (1 << JMS_ST_L_LROUND)   | (1 << JMS_ST_L_RROUND)   | (1 << JMS_ST_L_BACK)     | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_LSWALK)   | (1 << JMS_ST_L_RSWALK)   | (1 << JMS_ST_L_RUN1)     | (1 << JMS_ST_L_LSRUN)    | (1 << JMS_ST_L_RSRUN)    | (1 << JMS_ST_L_LTURN)    | (1 << JMS_ST_L_RTURN)    | (1 << JMS_ST_L_JUMP)     | (1 << JMS_ST_L_HOLD),
+    /* JMS_ST_L_LROUND   */ (1 << JMS_ST_L_STAND)    | (1 << JMS_ST_L_LROUND)   | (1 << JMS_ST_L_RROUND)   | (1 << JMS_ST_L_BACK)     | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_LSWALK)   | (1 << JMS_ST_L_RSWALK)   | (1 << JMS_ST_L_RUN1)     | (1 << JMS_ST_L_LSRUN)    | (1 << JMS_ST_L_RSRUN)    | (1 << JMS_ST_L_LTURN)    | (1 << JMS_ST_L_RTURN)    | (1 << JMS_ST_L_JUMP)     | (1 << JMS_ST_L_HOLD)     | (1 << JMS_ST_L_RELEASE),
+    /* JMS_ST_L_RROUND   */ (1 << JMS_ST_L_STAND)    | (1 << JMS_ST_L_LROUND)   | (1 << JMS_ST_L_RROUND)   | (1 << JMS_ST_L_BACK)     | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_LSWALK)   | (1 << JMS_ST_L_RSWALK)   | (1 << JMS_ST_L_RUN1)     | (1 << JMS_ST_L_LSRUN)    | (1 << JMS_ST_L_RSRUN)    | (1 << JMS_ST_L_LTURN)    | (1 << JMS_ST_L_RTURN)    | (1 << JMS_ST_L_JUMP)     | (1 << JMS_ST_L_HOLD)     | (1 << JMS_ST_L_RELEASE),
+    /* JMS_ST_L_BACK     */ (1 << JMS_ST_L_STAND)    | (1 << JMS_ST_L_BACK)     | (1 << JMS_ST_L_LTURN)    | (1 << JMS_ST_L_RTURN)    | (1 << JMS_ST_L_JUMP),
+    /* JMS_ST_L_WALK     */ (1 << JMS_ST_L_STAND)    | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_LSWALK)   | (1 << JMS_ST_L_RSWALK)   | (1 << JMS_ST_L_RUN1)     | (1 << JMS_ST_L_RUN2)     | (1 << JMS_ST_L_LSRUN)    | (1 << JMS_ST_L_RSRUN)    | (1 << JMS_ST_L_LTURN)    | (1 << JMS_ST_L_RTURN),
+    /* JMS_ST_L_LSWALK   */ (1 << JMS_ST_L_STAND)    | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_LSWALK)   | (1 << JMS_ST_L_RUN1)     | (1 << JMS_ST_L_LSRUN)    | (1 << JMS_ST_L_LTURN)    | (1 << JMS_ST_L_RTURN),
+    /* JMS_ST_L_RSWALK   */ (1 << JMS_ST_L_STAND)    | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_RSWALK)   | (1 << JMS_ST_L_RUN1)     | (1 << JMS_ST_L_RSRUN)    | (1 << JMS_ST_L_LTURN)    | (1 << JMS_ST_L_RTURN),
+    /* JMS_ST_L_RUN1     */ (1 << JMS_ST_L_STAND)    | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_LSWALK)   | (1 << JMS_ST_L_RSWALK)   | (1 << JMS_ST_L_RUN1)     | (1 << JMS_ST_L_LSRUN)    | (1 << JMS_ST_L_RSRUN),
+    /* JMS_ST_L_RUN2     */ (1 << JMS_ST_L_STAND)    | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_LSWALK)   | (1 << JMS_ST_L_RSWALK)   | (1 << JMS_ST_L_RUN2)     | (1 << JMS_ST_L_LSRUN)    | (1 << JMS_ST_L_RSRUN),
+    /* JMS_ST_L_RUN3     */ (1 << JMS_ST_L_STAND)    | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_LSWALK)   | (1 << JMS_ST_L_RSWALK)   | (1 << JMS_ST_L_RUN3)     | (1 << JMS_ST_L_LSRUN)    | (1 << JMS_ST_L_RSRUN),
+    /* JMS_ST_L_LSRUN    */ (1 << JMS_ST_L_STAND)    | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_LSWALK)   | (1 << JMS_ST_L_RUN1)     | (1 << JMS_ST_L_LSRUN),
+    /* JMS_ST_L_RSRUN    */ (1 << JMS_ST_L_STAND)    | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_RSWALK)   | (1 << JMS_ST_L_RUN1)     | (1 << JMS_ST_L_RSRUN),
+    /* JMS_ST_L_WALL_F   */ NULL,
+    /* JMS_ST_L_LTURN    */ NULL,
+    /* JMS_ST_L_RTURN    */ NULL,
+    /* JMS_ST_L_JUMP     */ NULL,
+    /* JMS_ST_L_GUARD    */ NULL,
+    /* JMS_ST_L_LSTEP    */ NULL,
+    /* JMS_ST_L_RSTEP    */ NULL,
+    /* JMS_ST_L_FALL     */ NULL,
+    /* JMS_ST_L_DAMAGE   */ NULL,
+    /* JMS_ST_L_HOLD     */ (1 << JMS_ST_L_BACK)     | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_LSWALK)   | (1 << JMS_ST_L_RSWALK)   | (1 << JMS_ST_L_RUN1)     | (1 << JMS_ST_L_LSRUN)    | (1 << JMS_ST_L_RSRUN)    | (1 << JMS_ST_L_HOLD)     | (1 << JMS_ST_L_RELEASE),
+    /* JMS_ST_L_RELEASE  */ (1 << JMS_ST_L_LROUND)   | (1 << JMS_ST_L_RROUND)   | (1 << JMS_ST_L_BACK)     | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_LSWALK)   | (1 << JMS_ST_L_RSWALK)   | (1 << JMS_ST_L_RUN1)     | (1 << JMS_ST_L_LSRUN)    | (1 << JMS_ST_L_RSRUN)    | (1 << JMS_ST_L_LTURN)    | (1 << JMS_ST_L_RTURN)    | (1 << JMS_ST_L_JUMP),
+    /* JMS_ST_L_ATTACK   */ (1 << JMS_ST_L_BACK)     | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_LSWALK)   | (1 << JMS_ST_L_RSWALK)   | (1 << JMS_ST_L_RUN1)     | (1 << JMS_ST_L_LSRUN)    | (1 << JMS_ST_L_RSRUN)    | (1 << JMS_ST_L_ATTACK),
+    /* JMS_ST_L_KICK     */ NULL,
+    /* JMS_ST_L_TO_STAND */ (1 << JMS_ST_L_LROUND)   | (1 << JMS_ST_L_RROUND)   | (1 << JMS_ST_L_BACK)     | (1 << JMS_ST_L_WALK)     | (1 << JMS_ST_L_LSWALK)   | (1 << JMS_ST_L_RSWALK)   | (1 << JMS_ST_L_RUN1)     | (1 << JMS_ST_L_LSRUN)    | (1 << JMS_ST_L_RSRUN)    | (1 << JMS_ST_L_LTURN)    | (1 << JMS_ST_L_RTURN)    | (1 << JMS_ST_L_JUMP)     | (1 << JMS_ST_L_HOLD),
+    /* JMS_ST_L_EVENT    */ (1 << JMS_ST_L_EVENT),
 }; // size: 0x80, address: 0x0
 
 void player_flg_on(u_int* type, u_int status) {
@@ -385,15 +390,11 @@ static float PlayerCheckKeyInputStickDir(void) {
     return shAtan2(-y, x);
 }
 
-#ifdef HOLY_CANDLE
 static float PlayerCheckKeyStickClamp(float stick_val, float min, float max) {
     stick_val = (stick_val < min) ? min : ((stick_val > max) ? max : stick_val);
     return (stick_val - min) / (max - min);
 
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play", PlayerCheckKeyStickClamp);
-#endif
 
 static float PlayerCheckKeyInputStickPow(void) {
     float x, y, p; 
@@ -451,8 +452,6 @@ static u_char PlayerCheckKeyInputDash(u_char dash) {
     }            
 }
 
-// float memes
-#ifdef NON_MATCHING
 void PlayerCheckKeyInput(void) {
     s_char pad_local_org[4]; // r29+0x4C
     u_char pad_local[32]; // r29+0x20
@@ -461,9 +460,9 @@ void PlayerCheckKeyInput(void) {
     int i; // r5
     PAD_INFO* pad = sh2jms.pad; // r16
     shGameKeyData key; // r29+0x40
-
-
-    
+    const static float stick_max  = 104.0f;
+    const static float rstick_min = 38.0f;
+    const static float lstick_min = 0.0f;
     
     
     
@@ -536,37 +535,37 @@ void PlayerCheckKeyInput(void) {
     if (pad[0].lstickX >= 0) {
         
         sh2jms.lstick_x = PlayerCheckKeyStickClamp(pad[0].lstickX,
-                                                   (asobi_x < 0x13) ? 0.0f : asobi_x,
-                                                   104.0f);
+                                                   (asobi_x < 0x13) ? lstick_min : asobi_x,
+                                                   stick_max);
     
     
     
     } else {
         
         sh2jms.lstick_x = -PlayerCheckKeyStickClamp(-pad[0].lstickX,
-                                                    (asobi_x < 0x13) ? 0.0f : asobi_x,
-                                                    104.0f);
+                                                    (asobi_x < 0x13) ? lstick_min : asobi_x,
+                                                    stick_max);
     }
 
     
     if (pad[0].lstickY >= 0) {
         sh2jms.lstick_y = PlayerCheckKeyStickClamp(pad[0].lstickY,
-                                                   0.0f,
-                                                   104.0f);
+                                                   lstick_min,
+                                                   stick_max);
     } else {
         sh2jms.lstick_y = -PlayerCheckKeyStickClamp(-pad[0].lstickY,
-                                                    0.0f,
-                                                    104.0f);
+                                                    lstick_min,
+                                                    stick_max);
     }
     if (pad[0].rstickX >= 0) {
-        sh2jms.rstick_x = PlayerCheckKeyStickClamp(pad[0].rstickX, 38.0f, 104.0f);
+        sh2jms.rstick_x = PlayerCheckKeyStickClamp(pad[0].rstickX, rstick_min, stick_max);
     } else {
-        sh2jms.rstick_x = -PlayerCheckKeyStickClamp(-pad[0].rstickX, 38.0f, 104.0f);
+        sh2jms.rstick_x = -PlayerCheckKeyStickClamp(-pad[0].rstickX, rstick_min, stick_max);
     }
     if (pad[0].rstickY >= 0) {
-        sh2jms.rstick_y = PlayerCheckKeyStickClamp(pad[0].rstickY, 38.0f, 104.0f);
+        sh2jms.rstick_y = PlayerCheckKeyStickClamp(pad[0].rstickY, rstick_min, stick_max);
     } else {
-        sh2jms.rstick_y = -PlayerCheckKeyStickClamp(-pad[0].rstickY, 38.0f, 104.0f);
+        sh2jms.rstick_y = -PlayerCheckKeyStickClamp(-pad[0].rstickY, rstick_min, stick_max);
     }
 
 
@@ -676,11 +675,79 @@ void PlayerCheckKeyInput(void) {
 
 
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play", PlayerCheckKeyInput);
-#endif
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play", PlayerDamageMotionNo);
+static inline float reflexAngle(float value) {
+    float ret;
+    if (value > PI) ret = value - TAU;
+    else if (value < -PI) ret = value + TAU;
+    else return value;
+    return ret;
+}
+
+#line 904
+static u_short PlayerDamageMotionNo(SubCharacter* this) {
+    // gets player damage animation IDs.
+    // damage_no is a map of battle kind -> james death state -> hug_dir -> animation ID.
+    u_short damage_no[30][2][2] = {
+        {{20008, 20009}, {20010, 20011}},
+        {{20008, 20009}, {20010, 20011}},
+        {{20012, 20013}, {20014, 20015}},
+        {{20012, 20013}, {20014, 20015}},
+        {{20012, 20013}, {20014, 20015}},
+        {{20016, 20017}, {20018, 20019}},
+        {{20012, 20013}, {20014, 20015}},
+        {{20016, 20017}, {20018, 20019}},
+        {{20016, 20017}, {20018, 20019}},
+        {{20020, 20020}, {20020, 20020}},
+        {{20025, 20026}, {20027, 20028}},
+        {{20029, 20029}, {20010, 20011}},
+        {{20030, 20030}, {20031, 20031}},
+        {{20021, 20022}, {20023, 20024}},
+        {{20021, 20022}, {20023, 20024}},
+        {{20037, 20037}, {20007, 20007}},
+        {{20033, 20034}, {20035, 20036}},
+        {{20025, 20026}, {20027, 20028}},
+        {{20038, 20038}, {20010, 20011}},
+        {{20039, 20039}, {20040, 20040}},
+        {{20033, 20034}, {20035, 20036}},
+        {{20042, 20046}, {20007, 20007}},
+        {{20043, 20047}, {20045, 20049}},
+        {{20056, 20056}, {20007, 20007}},
+        {{20054, 20054}, {20055, 20055}},
+        {{20008, 20009}, {20010, 20011}},
+        {{20050, 20050}, {20007, 20007}},
+        {{20052, 20052}, {20007, 20007}},
+        {{20037, 20037}, {20007, 20007}},
+        {{20037, 20037}, {20007, 20007}}
+    };
+    sceVu0FVECTOR direction; // r29+0x130
+    float roty, roty2; // r29+0x140
+    int kind, dead; // r16, r17
+
+    #line 1064
+    kind = this->battle.id - 36;
+    dead = sh2jms.dead;
+    
+    if (sh2jms.player->battle.target && sh2jms.player->battle.target->kind == EN_PAP_CHARA_KIND) {
+        roty = sh2jms.player->battle.target->rot.y;
+    } else {
+        shNormalizeVector(this->battle.vec, direction);
+        roty = shAtan2(direction[2], direction[0]);
+    }
+    
+    roty2 = roty - this->rot.y;
+    roty2 = reflexAngle(roty2);
+
+    if (roty2 >= -QUARTER_TURN && roty2 < QUARTER_TURN)
+        sh2jms.hug_dir = TRUE;
+    else
+        sh2jms.hug_dir = FALSE;
+    
+    ASSERT(kind >= 0 && kind < BTL_ID_ENEMY_END - BTL_ID_ENEMY_START);
+    
+    
+    return damage_no[kind][dead][sh2jms.hug_dir];
+}
 
 static void PlayerCheckSideLine(SubCharacter* this) {
     sceVu0FVECTOR sp; // r29+0x40
@@ -806,7 +873,86 @@ void PlayerSetHeightConnectWait(void) {
     PlayerSetHeight(sh2jms.player);
 }
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play", PlayerSetColumn_SetTarget);
+#line 1247
+void PlayerSetColumn_SetTarget(CL_HITPOLY_COLUMN* mov, CL_HITPOLY_COLUMN* atk, sceVu0FVECTOR mov_z, sceVu0FVECTOR atk_z) {
+    /* sets hitpoly_column positions based on the equipped weapon ID. */
+    int wep_local = sh2jms.weapon - 1;
+
+    /* @todo doesn't match as 0.3f or 0.30f? yes, this drove me crazy, i don't know how to fix it. */
+    const static float hgunf = 0.29999998f;
+
+    float mov_column_tbl[8][2][4] = {
+        /* handgun */ {{0.35f, 0.05f, hgunf, 0.05f},  {0.55f, 0.23f, 0.45f, 0.23f}},
+        /* shotgun */ {{0.45f, 0.05f, 0.40f, 0.05f},  {0.55f, 0.05f, 0.45f, 0.05f}},
+        /* riflgun */ {{0.65f, 0.20f, 0.50f, 0.20f},  {0.65f, 0.20f, 0.50f, 0.20f}},
+        /* sp      */ {{0.40f, 0.15f, 0.35f, 0.15f},  {0.45f, 0.17f, 0.40f, 0.17f}},
+        /* kakuzai */ {{0.40f, 0.20f, 0.35f, 0.20f},  {0.45f, 0.20f, 0.40f, 0.20f}},
+        /* pipe    */ {{0.40f, 0.10f, 0.35f, 0.10f},  {0.50f, 0.10f, 0.40f, 0.10f}},
+        /* csaw    */ {{0.45f, 0.12f, 0.40f, 0.12f},  {0.45f, 0.12f, 0.40f, 0.12f}},
+        /* nata    */ {{0.45f, 0.18f, 0.40f, 0.18f},  {0.5f,  0.18f, 0.40f, 0.18f}},
+    };
+
+    atk->p[0][3] = 1.0f;
+    mov->p[0][3] = 1.0f;
+    atk->p[0][0] = 0.0f;
+    mov->p[1][0] = 0.0f;
+    atk->p[0][2] = 0.0f;
+    mov->p[1][2] = 0.0f;
+    mov->p[0][0] = atk->p[0][0] = sh2jms.player->pos.x;
+    mov->p[0][1] = -50.0f + sh2jms.player->pos.y;
+    atk->p[0][1] = sh2jms.player->pos.y;
+    mov->p[0][2] = atk->p[0][2] = sh2jms.player->pos.z;
+    mov->p[1][1] = -850.0f + sh2jms.player->pos.y;
+    atk->p[1][1] = -900.0f + sh2jms.player->pos.y;
+    mov->p[1][3] = 175.0f;
+    atk->p[1][3] = 149.99998f;
+    *mov_z = 25.0f;
+    *atk_z = 25.0f;
+
+    switch (sh2jms.upper_now) {
+        case JMS_ST_U_DAMAGE:
+            if (sh2jms.dead) {
+                mov->p[1][3] = 375.0f;
+            }
+            break;
+
+        case JMS_ST_U_HOLD:
+            mov->p[1][3] = 500.0f * mov_column_tbl[wep_local][0][0];
+            *mov_z = 500.0f * mov_column_tbl[wep_local][0][1];
+            atk->p[1][3] = 500.0f * mov_column_tbl[wep_local][0][2];
+            *atk_z = 500.0f * mov_column_tbl[wep_local][0][3];
+
+            if (sh2jms.weapon == WEAPON_ID(WEAPON_HANDGUN_CHARA_KIND) && sh2jms.hold_type == TRUE) {
+                *mov_z = 115.0f;
+                mov->p[1][3] = 275.0f;
+            }
+
+            if (sh2jms.weapon == WEAPON_ID(WEAPON_NATA_CHARA_KIND)) {
+                if (sh2jms.hold_type == 0) {
+                    *mov_z = 50.0f;
+                    *atk_z = 0.0f;
+                    mov->p[1][3] = 265.0f;
+                } else {
+                    *mov_z = -50.0f;
+                    *atk_z = -75.0f;
+                    mov->p[1][3] = 265.0f;
+                }
+            }
+            break;
+
+        case JMS_ST_U_ATTACK:
+            mov->p[1][3] = 500.0f * mov_column_tbl[wep_local][1][0];
+            *mov_z = 500.0f * mov_column_tbl[wep_local][1][1];
+            atk->p[1][3] = 500.0f * mov_column_tbl[wep_local][1][2];
+            *atk_z = 500.0f * mov_column_tbl[wep_local][1][3];
+            break;
+    }
+
+    if (sh2jms.map_mode == 2) {
+        mov->p[1][3] = 175.0f;
+        atk->p[1][3] = 149.99998f;
+    }
+}
 
 static void PlayerSetColumn_CloseToTarget(CL_HITPOLY_COLUMN* mov, CL_HITPOLY_COLUMN* atk, float* mov_z, float* atk_z) {
 
@@ -833,9 +979,73 @@ static void PlayerSetColumn_CloseToTarget(CL_HITPOLY_COLUMN* mov, CL_HITPOLY_COL
 
 }
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play", PlayerSetHitColumn);
+#line 1404
+void PlayerSetHitColumn(SubCharacter* this) {
+    sceVu0FMATRIX mat;
+    float mov_z = 0.0f;
+    float atk_z = 0.0f;
+    CL_HITPOLY_COLUMN col_mov;
+    CL_HITPOLY_COLUMN col_atk;
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play", PlayerSetSearchArea);
+    if (!sh2jms.hug_status || sh2jms.hug_status == 3) {
+        PlayerSetHeight(this);
+    }
+
+    PlayerSetColumn_SetTarget(&col_mov, &col_atk, &mov_z, &atk_z);
+    PlayerSetColumn_CloseToTarget(&col_mov, &col_atk, &mov_z, &atk_z);
+    
+    if (sh2jms.dead < 2) {
+        if (sh2jms.ft_floor.kind == 1) {
+            clSetCharaHitColumn(&sh2jms.column_mov, &sh2jms.column_atk, this, PlayerSetHeightDummy);
+        } else {
+            clSetCharaHitColumn(&sh2jms.column_mov, &sh2jms.column_atk, this, NULL);
+        }
+    }
+
+    this->center_y = 0.5f * (sh2jms.column_mov.p[0][1] + sh2jms.column_mov.p[1][1]);
+    GetPlayerPartsWorldMatrix(mat, 20);
+    this->eye_y = mat[3][1];
+}
+
+#line 1452
+void PlayerSetSearchArea(SubCharacter* this) {
+    int env; // r17
+    float look_forward[3][5] = {
+        { 7.0f, 7.0f, 6.0f, 4.5f, 4.0f },
+        { 5.0f, 5.0f, 3.8f, 3.0f, 2.8f },
+        { 3.0f, 3.0f, 1.8f, 1.5f, 1.3f },
+    }; // r29+0x30
+    float look_radius[3][5] = {
+        { 7.0f, 7.0f, 6.0f, 4.5f, 4.0f },
+        { 5.0f, 5.0f, 3.8f, 3.0f, 2.8f },
+        { 3.0f, 3.0f, 1.8f, 1.5f, 1.3f },
+    }; // r29+0x70
+    float feel_forward[3][5] = {
+        { 0.5f, 0.5f, 0.5f, 0.5f, 0.5f },
+        { 0.3f, 0.3f, 0.3f, 0.3f, 0.3f },
+        { 0.1f, 0.1f, 0.1f, 0.1f, 0.1f },
+    }; // r29+0xB0
+    float feel_radius[3][5] = {
+        { 6.5f, 6.5f, 5.0f, 3.0f, 2.5f },
+        { 4.5f, 4.5f, 3.8f, 3.3f, 2.8f },
+        { 3.0f, 3.0f, 2.3f, 2.0f, 1.5f },
+    }; // r29+0xF0
+
+
+    if (!sh2gfw_Get_NightOrDay()) {
+        env = 0;
+        SCLightOnNowSwitch(this, TRUE);
+    } else if (LightSpotOnOffCheck()) {
+        env = 1;
+        SCLightOnNowSwitch(this, TRUE);
+    } else {
+        env = 2;
+        SCLightOnNowSwitch(this, FALSE);
+    }
+
+    shBattleSetLookArea(this, look_forward[env][playing.battle_level], look_radius[env][playing.battle_level]);
+    shBattleSetFeelArea(this, feel_forward[env][playing.battle_level], feel_radius[env][playing.battle_level]);
+}
 
 static void PlayerCheckDamage(SubCharacter* this) {
     AnimeInfo* a_info;
@@ -1015,15 +1225,271 @@ static void PlayerCheckDamage(SubCharacter* this) {
     sh2jms.tired         = CLAMP(sh2jms.tired, 0, sh2jms.tired_max);
 }
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play", PlayerCheckNeckAngle);
+// @hack
+#define _CANDLE_V         (666.0f)
+#define CANDLE_VALUE_MOON (_CANDLE_V+_CANDLE_V-_CANDLE_V-_CANDLE_V-_CANDLE_V-_CANDLE_V)
+#define CANDLE_VALUE_STAR (_CANDLE_V*_CANDLE_V*_CANDLE_V*_CANDLE_V*_CANDLE_V*_CANDLE_V* \
+                           _CANDLE_V*_CANDLE_V*_CANDLE_V*_CANDLE_V*_CANDLE_V*_CANDLE_V* \
+                           _CANDLE_V*_CANDLE_V*_CANDLE_V*_CANDLE_V*_CANDLE_V*_CANDLE_V* \
+                           _CANDLE_V)
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play", PlayerCheckBothArmsAngle);
+#line 1926
+void PlayerCheckNeckAngle(SubCharacter* this) {
+    SubCharacterDisp* this_d = (SubCharacterDisp*) this; // r2
+    sceVu0FVECTOR pos; // r29+0x20
+    sceVu0FVECTOR tmp; // r29+0x30
 
-INCLUDE_RODATA("asm/nonmatchings/Chacter/m3_play", @1248);
 
-INCLUDE_RODATA("asm/nonmatchings/Chacter/m3_play", @1249);
+    const static float angle_speed = 20.0f;
+    INLINE_CANDLE(CANDLE_VALUE_MOON);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play", PlayerCheckBodyAngle);
+
+
+
+    #line 1939
+    switch (sh2jms.upper_now) {
+        case 1:
+        
+        case 2:
+        
+        case 0x18:
+        
+        case 0x19:
+        
+        case 0x1D:
+        
+        case 0x15:
+            
+            sh2jms.tgt_neck_angle.y = 0.0f;
+            sh2jms.tgt_neck_angle.x = 0.0f;
+            break;
+        default:
+            if (!PlayerSearchVIewButtonCheck()) {
+                
+                
+                
+                if (sh2jms.look_tgt != NULL) {
+                
+                    
+                    
+                    
+                    if (sh2jms.target != NULL) {
+                        shVectorCopy(pos, (float*) &sh2jms.target->pos);
+                        pos[1] = sh2jms.target->eye_y;
+                    } else {
+                        if (sh2jms.hold_type == -1) {
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            #line 1978
+                            shVectorCopy(pos, (float*) &sh2jms.look_tgt->pos);
+                            pos[1] = sh2jms.look_tgt->eye_y;
+                        
+                        } else {
+                            sh2jms.tgt_neck_angle.y = 0.0f;
+                            sh2jms.tgt_neck_angle.x = 0.0f;
+                            break;
+                        }
+                    }
+                    
+                    tmp[0] = pos[0] - this->pos.x;
+                    tmp[1] = pos[1] - this->eye_y;
+                    tmp[2] = pos[2] - this->pos.z;
+                    
+                    
+                    sh2jms.tgt_neck_angle.y = shAtan2(tmp[2], tmp[0]) - this->rot.y;
+                    sh2jms.tgt_neck_angle.x = -shAtan2(shVectorLength(tmp), tmp[1]);
+                    
+                    REFLEX_ANGLE(sh2jms.tgt_neck_angle.x, sh2jms.tgt_neck_angle.x);
+                    REFLEX_ANGLE(sh2jms.tgt_neck_angle.y, sh2jms.tgt_neck_angle.y);
+                } else {
+                    sh2jms.tgt_neck_angle.y = 0.0f;
+                    sh2jms.tgt_neck_angle.x = 0.0f;
+                }
+                break;
+            }
+            switch (sh2jms.upper_now) {
+                case JMS_ST_U_HOLD:
+                case JMS_ST_U_ATTACK:
+                
+                    sh2jms.tgt_neck_angle.y = 0.0f;
+                    sh2jms.tgt_neck_angle.x = 0.0f;
+                    break;
+    
+                default:
+                    sh2jms.tgt_neck_angle.y = 0.8f * sh2jms.rstick_x;
+                    if ((0.8f * sh2jms.rstick_x) < 0.0f) {
+                        sh2jms.tgt_neck_angle.x = -0.5f * sh2jms.rstick_y;
+                    } else {
+                        sh2jms.tgt_neck_angle.x = -0.4f * sh2jms.rstick_y;
+                    } 
+                        
+            }
+            break;
+    }
+    
+
+    close_to_angle_target(&this_d->anime2.rot_neck.x, sh2jms.tgt_neck_angle.x, -0.4f, 0.5f, angle_speed);
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    #line 2042
+    close_to_angle_target(&this_d->anime2.rot_neck.y, sh2jms.tgt_neck_angle.y, -0.8f, 0.8f, angle_speed);
+    
+    
+    
+    
+    
+    
+    
+    #line 2051
+    this_d->anime2.rot_body_neck.x = 0.2f * this_d->anime2.rot_neck.x;
+    this_d->anime2.rot_body_neck.y = 0.2f * this_d->anime2.rot_neck.y;
+}
+
+#line 2066
+void PlayerCheckBothArmsAngle(SubCharacter* this) {
+    SubCharacterDisp* this_d = (SubCharacterDisp*) this; // r2
+    sceVu0FVECTOR pos; // r29+0x30
+    sceVu0FVECTOR tmp; // r29+0x40
+
+    if ((sh2jms.target != NULL) && (sh2jms.upper_now >= 0x1A) && (sh2jms.upper_now < 0x1D)) {
+        if (sh2jms.weapon >= WEAPON_ID(WEAPON_KAKUZAI_CHARA_KIND)) { // melee weapon
+            sh2jms.tgt_arms_angle.x = 0.0f;
+        } else {
+            pos[0] = sh2jms.target->pos.x;
+            pos[2] = sh2jms.target->pos.z;
+            pos[1] = sh2jms.target->center_y;
+            tmp[0] = pos[0] - this->pos.x;
+            tmp[1] = pos[1] - (-800.0 + this->pos.y);
+            tmp[2] = pos[2] - this->pos.z;
+            sh2jms.tgt_arms_angle.x = -shAtan2(shVectorLength(tmp), tmp[1]);
+            REFLEX_ANGLE(sh2jms.tgt_arms_angle.x, sh2jms.tgt_arms_angle.x);
+        }
+    } else {
+        sh2jms.tgt_arms_angle.x = 0.0f;
+    }
+    if (sh2jms.weapon == WEAPON_ID(WEAPON_RIFLGUN_CHARA_KIND)) {
+        if ((sh2jms.upper_now == 0x1A) && (this_d->anime2.cur_frame.x < 0xA)) {
+            sh2jms.tgt_arms_angle.x = 0.0f;
+        } else {
+            close_to_angle_target(&this_d->anime2.rot_arms.x, sh2jms.tgt_arms_angle.x, -0.8f, 0.8f, 20.0f);
+        }
+    } else {
+        const float spd = 20.0f;
+        close_to_angle_target(&this_d->anime2.rot_arms.x, sh2jms.tgt_arms_angle.x, -1.0f, 1.0f, spd);
+    }
+    if (sh2jms.weapon == WEAPON_ID(WEAPON_SHOTGUN_CHARA_KIND)) {
+        if (sh2jms.tgt_arms_angle.x > 0.2f) {
+            sh2jms.shotgun_dir = 2;
+            return;
+        }
+        if (sh2jms.tgt_arms_angle.x < -0.5f) {
+            sh2jms.shotgun_dir = 0;
+            return;
+        }
+        sh2jms.shotgun_dir = 1;
+    }
+}
+
+#line 2164
+void PlayerCheckBodyAngle(SubCharacter* this) {
+    SubCharacterDisp* this_d = (SubCharacterDisp*) this; // r2
+    int wep; // r2
+
+    #line 2190
+    int hold = 0, move; // r3, r7
+    float angle_table[4][2][3] = {
+        { 0.0f, 0.4f, -0.6f, 0.0f, 0.8f, -0.2f },
+        { 0.0f, 0.4f, -0.6f, 0.0f, 0.6f, -0.4f },
+        { 0.0f, 0.3f, -1.0f, 0.0f, 1.0f, -0.3f },
+        { 0.0f, 0.7f, -0.7f, 0.0f, 0.7f, -0.7f },
+    }; // r29+0x10
+
+    #line 2219
+    switch (sh2jms.weapon) {
+        case WEAPON_ID(WEAPON_KAKUZAI_CHARA_KIND):
+            wep = 0;
+            break;
+        case WEAPON_ID(WEAPON_PIPE_CHARA_KIND):
+            wep = 1;
+            break;
+        case WEAPON_ID(WEAPON_CSAW_CHARA_KIND):
+            wep = 2;
+            break;
+        case WEAPON_ID(WEAPON_SP_CHARA_KIND):
+            wep = 3;
+            break;
+    }
+
+    switch (sh2jms.lower_now) {
+        case JMS_ST_L_RSWALK:
+        case JMS_ST_L_RSRUN:
+            move = 1;
+            break;
+        case JMS_ST_L_LSWALK:
+        case JMS_ST_L_LSRUN:
+            move = 2;
+            break;
+        default:
+            move = 0;
+            break;
+    }
+    
+    switch (sh2jms.hold_type) {
+        case 0:
+            hold = 0;
+            break;
+        case 1:
+            hold = 1;
+            break;
+        default:
+            move = 0;
+            break;
+    }
+    
+    
+    switch (sh2jms.weapon) {
+        case WEAPON_ID(WEAPON_SP_CHARA_KIND):
+        case WEAPON_ID(WEAPON_KAKUZAI_CHARA_KIND):
+        case WEAPON_ID(WEAPON_PIPE_CHARA_KIND):
+        case WEAPON_ID(WEAPON_CSAW_CHARA_KIND):
+            sh2jms.tgt_body_angle.y = angle_table[wep][hold][move];
+            break;
+        case WEAPON_ID(WEAPON_SHOTGUN_CHARA_KIND):
+        case WEAPON_ID(WEAPON_RIFLGUN_CHARA_KIND):
+            sh2jms.tgt_body_angle.y = -0.1f;
+            break;
+        default:
+            sh2jms.tgt_body_angle.y = 0.0f;
+            break;
+    }
+
+    if (sh2jms.tgt_body_angle.y) {
+        const float spd = 10.0f;
+        INLINE_CANDLE(30.0f);
+        close_to_angle_target(&this_d->anime2.rot_body.y, sh2jms.tgt_body_angle.y, -1.0f, sh2jms.tgt_body_angle.y, spd);
+        return;
+    }
+
+    close_to_angle_target(&this_d->anime2.rot_body.y, sh2jms.tgt_body_angle.y, sh2jms.tgt_body_angle.y, 1.0f, 10.0f);
+}
 
 static void PlayerCheckSetParameterPhase1(SubCharacter* this) {
     int wep;
@@ -1060,7 +1526,170 @@ static void PlayerCheckSetParameterPhase2(SubCharacter* this) {
     PlayerCheckBodyAngle(this);
 }
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play", PlayerCheckModelParts);
+#line 2400
+static void PlayerCheckModelParts(void) {
+    AnimeInfo* a_info; // r16
+    short frame; // r17
+    
+    int status; // r18
+
+    a_info = shCharacterAnimeGetInfo_(sh2jms.player, 1);
+    frame = shCharacterAnimeFrameGet_(sh2jms.player, 1);
+
+    
+    
+    
+    
+    if ((sh2jms.player->status & (1 << SCP_STATUS_BIT_15)) || !GET_ITEM_FLAG(Sh2Item_JamesLight)) {
+        sh2jms.parts_light = 0;
+    } else {
+        sh2jms.parts_light = 21;
+    }
+
+    
+    switch (sh2jms.upper_now) {
+        case 12:
+        case 13:
+        case 14:
+        case 16:
+        case 15:
+        case 4:
+        case 5:
+            status = 1;
+            break;
+        case 25:
+        case 24:
+        case 17:
+        case 30:
+            status = 2;
+            break;
+        case 31:
+            if (a_info->name == 101)
+                status = 0;
+            else
+                status = 2;
+            break;
+        case 1:
+            if (sh2jms.weapon == WEAPON_ID(WEAPON_NATA_CHARA_KIND)) 
+                status = 1;
+            
+            else status = 2;
+            break;
+        case 26:
+        case 28:
+        case 27:
+            status = 3;
+            break;
+        default: status = 1;
+        case 29:
+            status = 0;
+            break;
+    }
+
+
+    
+    if (shCharacterGetSubCharacter(BOAT_CHARA_KIND, -1) && 
+        sh2jms.player->status & (1 << SCP_STATUS_BIT_17)) {
+        sh2jms.parts_rhand = 5;
+        sh2jms.parts_lhand = 16;
+    } else {
+        switch (sh2jms.weapon) {
+            case 0:
+            case 1:
+            case 4:
+                switch (status) {
+                    case 0:
+                    case 2:
+                    case 3:
+                        sh2jms.parts_rhand = 3;
+                        sh2jms.parts_lhand = 14;
+                        break;
+                    case 1:
+                        sh2jms.parts_rhand = 4;
+                        sh2jms.parts_lhand = 15;
+                        break;
+                }
+                switch (sh2jms.weapon) {
+                    case 1:
+                        sh2jms.parts_rhand = 7;
+                        break;
+                    case 4:
+                        sh2jms.parts_rhand = 11;
+                        break;
+                }
+                break;
+            case 2:
+            case 3:
+                switch (status) {
+                    case 2:
+                        sh2jms.parts_lhand = 14;
+                        break;
+                    default:
+                        sh2jms.parts_lhand = 17;
+                        break;
+                }
+                sh2jms.parts_rhand = 8;
+                break;
+            case 5:
+                switch (status) {
+                    case 0:
+                    case 1:
+                        sh2jms.parts_lhand = 19;
+                        break;
+                    case 3:
+                    case 2:
+                        sh2jms.parts_lhand = 14;
+                        break;
+                }
+
+
+                if (status == 3) {
+                    if (sh2jms.atk_type == 4) {
+                        if ((frame >= 8) && (frame < 22)) {
+                            sh2jms.parts_lhand = 19;
+                        } else {
+                            sh2jms.parts_lhand = 14;
+                        }
+                    }
+                }
+
+                sh2jms.parts_rhand = 10;
+                break;
+
+            case 6:
+                switch (status) {
+                    case 0:
+                    case 1:
+                        sh2jms.parts_lhand = 19;
+                        break;
+                    case 3:
+                        sh2jms.parts_lhand = 18;
+                        break;
+                    case 2:
+                        sh2jms.parts_lhand = 14;
+                        break;
+                }
+                sh2jms.parts_rhand = 9;
+                break;
+            case 8:
+                switch (status) {
+                    case 2:
+                        sh2jms.parts_lhand = 14;
+                        break;
+                    default:
+                        sh2jms.parts_lhand = 20;
+                        break;
+                }
+                sh2jms.parts_rhand = 12;
+                break;
+            case 7:
+                sh2jms.parts_rhand = 13;
+                sh2jms.parts_lhand = 14;
+                break;
+        }
+    }
+    sh2gfw_Set_JMSequip(sh2jms.player, sh2jms.parts_lhand, sh2jms.parts_rhand, sh2jms.parts_light);
+}
 
 static void james_anim_set_all(AnimeInfo* aip, int comp_type) {    
     shCharacterAnimeSet(sh2jms.player, 2, comp_type, aip, (int)shCharacterGetAnimeAdrForPlay(sh2jms.player));
@@ -1088,8 +1717,8 @@ static AnimeInfo* PlayerGetStageAnime(int anime) {
     return 0;
 }
 
-const char rodata_2356_0x0038BEB0[] = "m3_play.c:3888> assert:(%s)\n";
-const char rodata_assertion[] = "0";
+static int anime_change_check_upper = -1;
+static int anime_change_check_lower = -1;
 
 /*
 @todo: add lots of macros & clean this up!
@@ -2020,13 +2649,7 @@ void PlayerCheckAnimeUpper(void) {
                             anime = 0x82;
                             break;
                         default:
-                            // @todo: un-comment when all rodata migrated
-                            // mwcc won't deduplicate the strings here for some reason
-                            if (!0) {
-                                printf(rodata_2356_0x0038BEB0, rodata_assertion);
-                                do { } while (1);
-                            }
-                            /* ASSERT_ON_LINE(0, 3888); */
+                            ASSERT_ON_LINE(0, 3888);
                     }
                     player_flg_on(&sh2jms.u_anime_st_flg, 2);
                     aip = (AnimeInfo*) &pjames_anim[anime - 0x64];
@@ -3176,13 +3799,7 @@ void PlayerCheckAnimeLower(void) {
                         anime = 0x82;
                         break;
                     default:
-                        // @todo: un-comment when all rodata migrated
-                        // mwcc won't deduplicate the strings here for some reason
-                        if (!0) {
-                            printf("m3_play.c:5241> assert:(%s)\n", rodata_assertion);
-                            do { } while (1);
-                        }
-                        // ASSERT_ON_LINE(0, 5241);
+                        ASSERT_ON_LINE(0, 5241);
                     }
                 }
                 player_flg_on(&sh2jms.l_anime_st_flg, 2);
@@ -3356,9 +3973,174 @@ static void PlayerCheckAnime(void) {
     PlayerCheckAnimeUpper();
 }
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play", BoatPlayerCheckAnime);
+#line 5460
+void BoatPlayerCheckAnime(void) {
+    SubCharacterDisp* scp_d = (SubCharacterDisp*) sh2jms.player; // r16
+    AnimeInfo* aip; // r17
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play", PlayerFunction);
+    if (sh2bot.anim_change) {
+        switch (sh2bot.status_now) {
+            case BOAT_ST_BOTH:
+                aip = PlayerGetStageAnime(20004);
+                break;
+            case BOAT_ST_RIGHT:
+                aip = PlayerGetStageAnime(20005);
+                break;
+            case BOAT_ST_LEFT:
+                aip = PlayerGetStageAnime(20006);
+                break;
+        }
+
+        james_anim_set(aip, 2, 10);
+        james_anim_set(aip, 1, 10);
+        player_flg_on(&sh2jms.l_anime_st_flg, 1 << JMS_ST_L_ALERT);
+        player_flg_on(&sh2jms.u_anime_st_flg, 1 << JMS_ST_U_ALERT);
+        player_flg_off(&sh2jms.l_anime_st_flg, 1 << JMS_ST_L_LROUND);
+        player_flg_off(&sh2jms.u_anime_st_flg, 1 << JMS_ST_U_LROUND);
+    }
+
+    if (scp_d->anime.comp_type < 9) {
+        player_flg_off(&sh2jms.l_anime_st_flg, 1 << JMS_ST_L_ALERT);
+        player_flg_off(&sh2jms.u_anime_st_flg, 1 << JMS_ST_U_ALERT);
+        return;
+    }
+
+    shCharacterAnimeSpeedAddY_(sh2jms.player, BodyType_Lower, 64);
+    shCharacterAnimeSpeedAddY_(sh2jms.player, BodyType_Upper, 64);
+}
+
+#line 6476
+void PlayerFunction(SubCharacter* this) {
+    AnimeInfo* aip; // r2
+    sceVu0FVECTOR pos; // r29+0x20
+    sceVu0FVECTOR rot; // r29+0x30
+
+    #line 6493
+    switch (this->step) {
+        #line 6499
+        case 0:
+            shVectorCopy(pos, &this->pos);
+            shVectorCopy(rot, &this->rot);
+            
+            PlayerCheckInit(this);
+            
+            
+            if (this->status & (1 << 17)) {
+                if (this->status & 4) {
+                    aip = PlayerGetStageAnime(20004);
+                } else {
+                    aip = (AnimeInfo*) &pjames_demo_anim[1];
+                }
+            } else {
+                if (this->status & (1 << 2)) {
+                    aip = (AnimeInfo*) &pjames_anim[1];
+                } else {
+                    aip = (AnimeInfo*) &pjames_demo_anim[1];
+                }
+            }
+            james_anim_set_all(aip, 0);
+            
+            shVectorCopy(&this->pos, pos);
+            shVectorCopy(&this->rot, rot);
+            shCharacterSetPosAfterDemo(this, (float*) &this->pos, this->rot.y);
+            
+            sh2jms.dist_pos.y = this->grnd_height = this->pos.y;
+            
+            
+            PlayerCheckSetParameterPhase2(this);
+            
+            this->step++;
+            
+            return;
+        
+        
+        
+        #line 6537
+        case 1:
+            if (this->status & (1 << 2)) {
+                #line 6543
+                if (this->status & (1 << 13)) {
+                    
+                    sh2jms.tired = 0;
+                    sh2jms.running_time = 0.0f;
+                    return;
+                }
+
+                #line 6556
+                PlayerCheckKeyInput();
+                
+                
+                PlayerCheckDamage(this);
+                
+                
+                PlayerCheckSetParameterPhase1(this);
+                
+                
+                
+                
+                
+                
+                
+                if (shCharacterGetSubCharacter(BOAT_CHARA_KIND, -1) && this->status & (1 << 17)) {
+                    #line 6583
+                    PlayerCheckModelParts();
+
+                    #line 6597
+                    return;
+                }
+
+                #line 6603
+                switch (playing.control_type) {
+                    case 0:
+                        // 3d controls
+                        PlayerCheckControl3D(this);
+                        break;
+                    case 1:
+                        // 2d controls
+                        PlayerCheckControl2D(this);
+                        break;
+                }
+                
+                
+                
+                
+                PlayerCheckAnime();
+                
+                
+                PlayerCheckModelParts();
+                
+                
+                
+                switch (playing.control_type) {
+                    case 0:
+                        PlayerUpdatePosition3D(this);
+                        break;
+                    case 1:
+                        PlayerUpdatePosition2D(this);
+                        break;
+                }
+
+                #line 6639
+                SCAddPos(this, &sh2jms.pos);
+                
+                
+                PlayerCheckSetParameterPhase2(this);
+                
+                
+                PlayerCheckEffect();
+                
+                
+                PlayerCheckSound();
+                
+                
+                PlayerCheckDualShock();
+            }
+        case 2:
+            return;
+    }
+
+    #line 6674
+}
 
 void shGetJamesLightPos(float* pos, float* vec) {
     shVectorCopy(pos, sh2jms.light_pos_revise);
@@ -3370,9 +4152,267 @@ void shGetJamesLightPosOriginal(float* pos, float* vec) {
     shVectorCopy(vec, sh2jms.light_vec);
 }
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play", shGetJamesLightPos_Calc_Chest);
+#line 6710
+void shGetJamesLightPos_Calc_Chest(void) {
+    SubCharacter* p; // r16
+    shSkelton* top; // r17
+    Matrix4 lw_mat; // r29+0x40
+    Matrix4 light_mat; // r29+0x80
+    Vector4 pos0; // r29+0xC0
+    Vector4 pos1; // r29+0xD0
+    int i1; // r3
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play", shGetJamesLightPos_Calc_Hand);
+    // if we are currently in a demo, then `shPlayerWork` may not have the character we're looking for
+    // check both demo models, or just fallback to the original anyway
+    if ((p = sh2jms.player)->status & (1 << SCP_STATUS_BIT_NOW_DEMO_EVENT)) {
+        p = shCharacterGetSubCharacter(HHH_JMS_CHARA_KIND, -1);
+        if (p == NULL) p = shCharacterGetSubCharacter(HHL_JMS_CHARA_KIND, -1);
+        if (p == NULL) p = sh2jms.player;
+    }
+    
+    
+    
+    if (p != NULL) {
+        top = p->sk_top;
+        lw_mat.d = p->mat;
+
+        
+        for (i1 = 0; i1 < 3; i1++) {
+            top = top->next;
+        }
+
+        
+        light_mat = top->src_m;
+        light_mat.d[3][0] = light_mat.d[3][1] = light_mat.d[3][2] = 0.0f;
+        light_mat.d[3][3] = 1.0f;
+        
+        
+        
+        
+        
+        #line 6748
+        pos0.x = 60.98f;
+        pos0.y = -78.37f;
+        pos0.z = 94.97f;
+        pos0.w = 0.0f;
+        
+        
+        sceVu0ApplyMatrix(&pos0.x, light_mat.d, &pos0.x);
+        
+        
+        pos0.x = pos0.x + top->src_m.d[3][0];
+        pos0.y += top->src_m.d[3][1];
+        pos0.z += top->src_m.d[3][2];
+        pos0.w = top->src_m.d[3][3];
+        
+        
+        sceVu0ApplyMatrix(sh2jms.light_pos, (sceVu0FVECTOR*) &lw_mat, (float*) &pos0);
+        
+        
+        
+        
+        
+        
+        pos1.x = -9.0f;
+        pos1.y = -34.0f;
+        pos1.z = 1117.0f;
+        pos1.w = 0.0f;
+        
+        
+        sceVu0ApplyMatrix(&pos1.x, light_mat.d, &pos1.x);
+        
+        
+        pos1.x = pos1.x + top->src_m.d[3][0];
+        pos1.y += top->src_m.d[3][1];
+        pos1.z += top->src_m.d[3][2];
+        pos1.w = 1.0f;
+        
+        shVectorCopy(sh2jms.light_vec, &pos1);
+        
+        if (PlayerSearchVIewButtonCheck()) {
+            // search button is held
+            sh2jms.light_vec_neck[2] = -PlayerGetNeckAngleX();
+            sh2jms.light_vec_neck[3] = PlayerGetNeckAngleY();
+        } else {
+            sh2jms.light_vec_neck[2] = 0.0f;
+            sh2jms.light_vec_neck[3] = 0.0f;
+        }
+        { INLINE_CANDLE(CANDLE_VALUE_STAR); }
+        close_to_angle_target(&sh2jms.light_vec_neck[0],
+            sh2jms.light_vec_neck[2],
+            -PI,
+            PI,
+            30.0f);
+
+        close_to_angle_target(&sh2jms.light_vec_neck[1],
+                              sh2jms.light_vec_neck[3],
+                              -PI,
+                              PI,
+                              30.0f);
+
+        
+        {
+            sceVu0FVECTOR neck = {0.0f, 0.0f, 0.0f, 1.0f};
+            sceVu0FMATRIX m; // r29+0xF0
+            sceVu0FMATRIX mat; // r29+0x130
+            neck[0] = -sh2jms.light_vec_neck[0];
+            neck[1] = sh2jms.light_vec_neck[1];
+            shUnitMatrix(m);
+            shRotMatrixZxy(mat, m, neck);
+            shVectorTransformTo(sh2jms.light_vec, mat, sh2jms.light_vec);
+            
+            
+            
+            sceVu0ApplyMatrix(sh2jms.light_vec, (sceVu0FVECTOR*) &lw_mat, sh2jms.light_vec);
+            
+            sh2jms.light_vec[0] -= sh2jms.light_pos[0];
+            sh2jms.light_vec[1] -= sh2jms.light_pos[1];
+            sh2jms.light_vec[2] -= sh2jms.light_pos[2];
+            
+            
+            sceVu0Normalize(sh2jms.light_vec, sh2jms.light_vec);
+        }
+
+
+
+
+
+
+
+        
+        {
+            sceVu0FMATRIX mat; // r29+0x170
+            sceVu0FVECTOR vec; // r29+0x1B0
+            float pos_x, pos_z; // r20, r21
+
+            GetPlayerPartsWorldMatrix(mat, 8);
+            if (sh2jms.player->status & (1 << SCP_STATUS_BIT_NOW_DEMO_EVENT)) {
+                pos_x = p->pos.x, pos_z = p->pos.z;
+                shVectorCopy(vec, sh2jms.light_vec);
+            } else {
+                pos_x = sh2jms.column_mov.p[0][0], pos_z = sh2jms.column_mov.p[0][2];
+                vec[0] = shSinF(p->rot.y);
+                vec[2] = shCosF(p->rot.y);
+                
+                vec[1] = sh2jms.light_vec[1];
+                
+                vec[3] = 0.0f;
+                shNormalizeVector(vec, vec);
+            }
+            sh2jms.light_pos_revise[0] = pos_x + (149.99998f * shSinF(PI + p->rot.y));
+            
+            sh2jms.light_pos_revise[2] = pos_z + (149.99998f * shCosF(PI + p->rot.y));
+            
+            sh2jms.light_pos_revise[1] = mat[3][1] + 50.0;
+            sh2jms.light_pos_revise[3] = 1.0f;
+            
+            
+            if (sh2jms.hold_type == -1) {
+                if (sh2jms.light_vec_inner_rate < 0.75f)
+                    sh2jms.light_vec_inner_rate += shGetDT();
+            } else {
+                if (sh2jms.light_vec_inner_rate > 0.25f)
+                    sh2jms.light_vec_inner_rate -= shGetDT();
+            }
+            sh2jms.light_vec_inner_rate = CLAMP(sh2jms.light_vec_inner_rate, 0.25f, 0.75f);
+            
+            sh2jms.light_vec_revise[0] = LINEAR_INTERPOLATE(sh2jms.light_vec[0], vec[0], sh2jms.light_vec_inner_rate);
+            
+            sh2jms.light_vec_revise[2] = LINEAR_INTERPOLATE(sh2jms.light_vec[2], vec[2], sh2jms.light_vec_inner_rate);
+            
+
+            sh2jms.light_vec_revise[1] = LINEAR_INTERPOLATE(sh2jms.light_vec[1], vec[1], sh2jms.light_vec_inner_rate);
+            
+            sh2jms.light_pos_revise[3] = 1.0f;
+        }
+    }
+
+}
+
+#line 6888
+static void shGetJamesLightPos_Calc_Hand(void) {
+    SubCharacter* p; // r2
+    shSkelton* top; // r16
+    Matrix4 lw_mat, light_mat; // r29+0x30, r29+0x70
+    Vector4 pos0, pos1; // r29+0xB0, r29+0xC0
+    sceVu0FVECTOR j_light_vec = {0.0f, 500.0f, 0.0f, 0.0f}; // r29+0xD0
+    int pad = shPadGetPort(); // @info there was a debug feature here. it's gone now
+    static float xv = 0.0f; // @ 0x003C7ED0
+    static float yv = 0.0f; // @ 0x003C7ED8
+    static float zv = 500.0f; // @ 0x002A8E00
+    
+    
+    
+    
+    
+    
+    float xp = -15.0f; // r20
+    float yp = 0.0f; // r21
+    float zp = 13.0f; // r22
+
+    #line 6933
+    p = shCharacterGetSubCharacter(ITEM_I_J_LIGHT_CHARA_KIND, -1);
+    if (p == NULL) p = shCharacterGetSubCharacter(ITEM_X_JLIGHT_CHARA_KIND, -1);
+
+    if (p) {
+        #line 6940
+        top = p->sk_top;
+        lw_mat.d = p->mat;
+        
+        
+        
+        light_mat = top->src_m;
+        light_mat.d[3][0] = light_mat.d[3][1] = light_mat.d[3][2] = 0.0f;
+        light_mat.d[3][3] = 1.0f;
+
+        #line 6954
+        pos0.x = xp;
+        pos0.y = yp;
+        pos0.z = zp;
+        pos0.w = 0.0f;
+        
+        
+        sceVu0ApplyMatrix((float*) &pos0, (sceVu0FVECTOR*) &light_mat, (float*) &pos0);
+        
+        
+        pos0.x = pos0.x + top->src_m.d[3][0];
+        pos0.y += top->src_m.d[3][1];
+        pos0.z += top->src_m.d[3][2];
+        pos0.w = top->src_m.d[3][3];
+        
+        
+        sceVu0ApplyMatrix(sh2jms.light_pos, (sceVu0FVECTOR*) &lw_mat, &pos0);
+
+        #line 6976
+        pos1.x = xv;
+        pos1.y = yv;
+        pos1.z = zv;
+        pos1.w = 0.0f;
+        
+        
+        sceVu0ApplyMatrix((float*) &pos1, (sceVu0FVECTOR*) &light_mat, (float*) &pos1);
+        
+        
+        pos1.x =  pos1.x + top->src_m.d[3][0];
+        pos1.y += top->src_m.d[3][1];
+        pos1.z += top->src_m.d[3][2];
+        pos1.w = 1.0f;
+        
+        shVectorCopy(sh2jms.light_vec, &pos1);
+        
+        
+        
+        
+        sceVu0ApplyMatrix(sh2jms.light_vec, (sceVu0FVECTOR*) &lw_mat, sh2jms.light_vec);
+        
+        sh2jms.light_vec[0] -= sh2jms.light_pos[0];
+        sh2jms.light_vec[1] -= sh2jms.light_pos[1];
+        sh2jms.light_vec[2] -= sh2jms.light_pos[2];
+        
+        
+        sceVu0Normalize(sh2jms.light_vec, sh2jms.light_vec);
+    }
+}
 
 void shGetJamesLightPos_Calc(void) {
     if (sh2jms.player->status & 0x8000) {
@@ -3562,21 +4602,234 @@ void PlayerGetTarget(void) {
     
 }
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play", PlayerChangeTarget);
+#line 7309
+void PlayerChangeTarget(int key) {
+    if (!sh2jms.target) {
+        ASSERT_ON_LINE(0, 7311);
+    }
+    
+    if (sh2jms.enemy_atk_area) {
+        sh2jms.target = shBattleChangeTargetEnemy(sh2jms.player, key);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play", PlayerCheckHuggingAttack);
+#line 7329
+void PlayerCheckHuggingAttack(void) {
+    int status; // r5
+    float hurihodoki_timer[5][5] = {
+        {0.07f, 0.08f, 0.1f, 0.13f, 0.1f},
+        {0.35f, 0.4f,  0.5f, 0.65f, 0.5f},
+        {0.7f,  0.8f,  1.0f, 1.3f,  1.0f},
+        {1.4f,  1.6f,  2.0f, 2.6f,  2.0f},
+        {1.4f,  1.6f,  2.0f, 2.6f,  2.0f},
+    }; // r29+0x10
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play", PlayerChectGuardSuccess);
+    switch (sh2jms.player->battle.id) {
+        case 0x2F:
+            status = 0;
+            break;
+        case 0x36:
+            status = 1;
+            break;
+        case 0x39:
+            status = 2;
+            break;
+        case 0x3B:
+            status = 3;
+            break;
+        case 0x3E:
+            status = 4;
+            break;
+        default:
+            return;
+    }
 
-INCLUDE_RODATA("asm/nonmatchings/Chacter/m3_play", @3326);
+    sh2jms.hug_status = 1;
 
-INCLUDE_RODATA("asm/nonmatchings/Chacter/m3_play", @3350);
+    ASSERT_ON_LINE(playing.battle_level <= NOW_ACTION_LEVEL_NUM, 7365);
 
-INCLUDE_RODATA("asm/nonmatchings/Chacter/m3_play", @3351);
+    sh2jms.hugging_gauge = hurihodoki_timer[playing.battle_level][status];
+}
 
-INCLUDE_RODATA("asm/nonmatchings/Chacter/m3_play", @3495);
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play", PlayerRequestAttack);
+#line 7381
+int PlayerChectGuardSuccess(void) {
+    float roty; // r29+0x30
+    int ac_level; // r16
+    int guard_success; // r17
+
+    guard_success = FALSE;
+
+    if (!shBattleCheckAttackByEnemy()) {
+        sh2jms.guard_check = FALSE;
+        return FALSE;
+    }
+
+    switch (playing.battle_level) {
+        case SH2_BATTLE_LEVEL_BEGINNER:
+        case SH2_BATTLE_LEVEL_EASY:
+            ac_level = 1;
+            break;
+        case SH2_BATTLE_LEVEL_NORMAL:
+        case SH2_BATTLE_LEVEL_HARD:
+            ac_level = 2;
+            break;
+    }
+
+    switch (ac_level) {
+        case 1:
+            if (sh2jms.pad[0].dash || shPadPress(0, key_config.dash)) {
+                sh2jms.guard_check = TRUE;
+            } else {
+                sh2jms.guard_check = FALSE;
+            }
+            break;
+
+        case 2:
+            if (sh2jms.guard_check) {
+                if (!shPadPress(0, key_config.dash)) {
+                    sh2jms.guard_check = FALSE;
+                }
+            } else if (shPadTrigger(0, key_config.dash)) {
+                sh2jms.guard_check = TRUE;
+            }
+            break;
+    }
+
+    if (sh2jms.player->battle.target && sh2jms.guard_check && sh2jms.upper_now < JMS_ST_U_JUMP && sh2jms.upper_now != JMS_ST_U_WALL_F) {
+        switch (sh2jms.player->battle.id) {
+            case 0x24:
+            case 0x25:
+                switch (ac_level) {
+                    case 1:
+                        guard_success = TRUE;
+                        break;
+                    case 2:
+                        guard_success = FALSE;
+                        break;
+                }
+                break;
+
+            case 0x26:
+            case 0x27:
+            case 0x28:
+            case 0x29:
+            case 0x2A:
+            case 0x2B:
+            case 0x2E:
+            case 0x35:
+            case 0x38:
+            case 0x3D:
+                guard_success = TRUE;
+                break;
+        }
+    }
+
+    if (guard_success) {
+        roty = sh2jms.player->battle.target->rot.y - sh2jms.player->rot.y;
+        roty = reflexAngle(roty);
+        if (shFloatAbs(roty) > QUARTER_TURN) {
+            return TRUE;
+        }
+
+    }
+
+    return FALSE;
+}
+
+const static float attack_sound_volume = 0.5f;
+
+#line 7483
+void PlayerRequestAttack(shPlayerWork* w, int num) {
+    u_char attack; // r2
+    u_char atk2; // r8
+    u_char atk1; // r3
+    atk2 = w->pad[0].attack2;
+    atk1 = w->pad[0].attack1;
+    attack = (atk2) ? atk2 : atk1;
+    
+    if (w->atk_reserve[num]) return; 
+    if (!attack) return;
+    switch (w->weapon) {
+        case WEAPON_ID(WEAPON_ID_START):
+            ASSERT_ON_LINE(0, 7495);
+        
+        
+        case WEAPON_ID(WEAPON_HANDGUN_CHARA_KIND):
+            if (!sh2jms.shoot_val && !sh2jms.reload_val) {
+                if (!atk2) break;
+                    
+                    
+                    
+                #line 7505
+                SeCallPos(11030, attack_sound_volume, (float*) &w->player->pos, 0);
+                
+            } else {
+                w->atk_reserve[num] = w->lock_on ? 2 : 1;
+                
+                if (!num) break;
+                sh2jms.hold_type = 1;
+            
+                break;
+            }
+            break;
+        case WEAPON_ID(WEAPON_SHOTGUN_CHARA_KIND): case WEAPON_ID(WEAPON_RIFLGUN_CHARA_KIND):
+            if (!sh2jms.shoot_val && !sh2jms.reload_val) {
+                if (!atk2) break;
+
+
+
+                
+                SeCallPos(w->weapon == WEAPON_ID(WEAPON_SHOTGUN_CHARA_KIND) ? 11052 : 11049, attack_sound_volume, (float*) &w->player->pos, 0);
+                
+                
+            } else {            
+                w->atk_reserve[num] = 2;
+            }
+            break;
+        case WEAPON_ID(WEAPON_SP_CHARA_KIND):
+            w->atk_reserve[num] = 2;
+            break;
+        
+        case WEAPON_ID(WEAPON_KAKUZAI_CHARA_KIND):
+            if (w->atk_count) {
+                w->atk_reserve[num] = 3;
+                break;
+            } else {
+                w->atk_reserve[num] = attack == 1 || num ? 3 : 4;
+            }
+            
+            break;
+        case WEAPON_ID(WEAPON_NATA_CHARA_KIND):
+            w->atk_reserve[num] = attack == 1 ? 3 : 4;
+            
+            break;
+        
+        case WEAPON_ID(WEAPON_PIPE_CHARA_KIND):
+            if ((w->pad[0].dash || w->atk_count || num) && 
+                playing.battle_level >= SH2_BATTLE_LEVEL_HARD) {
+                w->atk_reserve[num] = 3;
+            } else {
+                w->atk_reserve[num] = attack == 1 ? 5 : 4;
+            }
+            
+            
+            
+            
+            #line 7559
+            break;
+        case WEAPON_ID(WEAPON_CSAW_CHARA_KIND):
+            if (sh2jms.atk_count) {
+                w->atk_reserve[num] = 5;
+            } else {
+                w->atk_reserve[num] = attack > 0 && attack <= 2 ? 3 : 5;
+                break;
+            }
+    }
+
+
+    #line 7571
+}
 
 void PlayerRequestAttackFinish(shPlayerWork* w) {
     u_char attack; // r2
@@ -3680,7 +4933,68 @@ void PlayerCheckStraightLine(SubCharacter* this, float spd_roty) {
 
 }
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play", shGetJamesFootPos);
+#line 7700
+static void shGetJamesFootPos(sceVu0FVECTOR pos, sceVu0FVECTOR vec, int kind) {
+    sceVu0FVECTOR pos0, pos1, vec0; // r29+0x50, 60, 70
+    Matrix4 lw_mat, mat; // r29+0x80, C0
+    shSkelton* stp; // r16
+    int i; // r3
+    int sk_num; // r7
+    sceVu0FVECTOR wep_range_test[2] = {
+        {400.0f,  80.0f, 540.0f, 0.0f},
+        {677.0f, -10.0f, 79.0f,  0.0f},
+    }; // r29+0x100
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    #line 7731
+    if (kind)
+        sk_num = JamesSkeleton_RightAnkle;
+    else
+        sk_num = JamesSkeleton_RightFoot;
+
+    lw_mat.d = sh2jms.player->mat;
+    stp = sh2jms.player->sk_top;
+    
+    for (i = 0; i < sk_num; i++)
+        stp = stp->next;
+        
+    mat = stp->src_m;
+    shVectorCopy(pos0, stp->src_m.d[3]);
+    
+    mat.d[3][0] = mat.d[3][1] = mat.d[3][2] = 0.0f;
+    mat.d[3][3] = 1.0f;
+    
+    sceVu0ApplyMatrix(pos0, (sceVu0FVECTOR*) &lw_mat, pos0);
+    shVectorCopy(pos, pos0);
+    
+    shVectorCopy(pos1, wep_range_test[kind]);
+    sceVu0ApplyMatrix(pos1, (sceVu0FVECTOR*) &mat, pos1);
+    pos1[0] += stp[1].src_m.d[3][0];
+    pos1[1] += stp[1].src_m.d[3][1];
+    pos1[2] += stp[1].src_m.d[3][2];
+    pos1[3]  = stp[1].src_m.d[3][3];
+    sceVu0ApplyMatrix(pos1, (sceVu0FVECTOR*) &lw_mat, pos1);
+    shSubVector(vec0, pos1, pos0);
+    shNormalizeVector(vec0, vec);
+}
 
 void shGetJamesKickStartPos(float* pos, float* vec) {
     shGetJamesFootPos(pos, vec, 0);
@@ -3690,7 +5004,22 @@ void shGetJamesTrampStartPos(float* pos, float* vec) {
     shGetJamesFootPos(pos, vec, 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/Chacter/m3_play", PlayerNowItemName);
+#line 7778
+int PlayerNowItemName(u_char wep) {
+    int wep_name[9] = {
+        /* none    */ -1,
+        /* handgun */ Sh2Item_Handgun,
+        /* shotgun */ Sh2Item_Shotgun,
+        /* riflgun */ Sh2Item_Rifle,
+        /* sp      */ Sh2Item_HyperSpray,
+        /* kakuzai */ Sh2Item_WoodenPlank,
+        /* pipe    */ Sh2Item_SteelPipe,
+        /* csaw    */ Sh2Item_Chainsaw,
+        /* nata    */ Sh2Item_GreatKnife
+    };
+    
+    return wep_name[wep];
+}
 
 int PlayerSearchVIewButtonCheck(void) {
 

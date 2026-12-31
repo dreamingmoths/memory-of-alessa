@@ -6,6 +6,9 @@
 #define SH2_BATTLE_LEVEL_NORMAL       2
 #define SH2_BATTLE_LEVEL_HARD         3
 
+/* @see PlayerCheckHuggingAttack */
+#define NOW_ACTION_LEVEL_NUM          5
+
 #define SH2_RIDDLE_LEVEL_EASY         0
 #define SH2_RIDDLE_LEVEL_NORMAL       1
 #define SH2_RIDDLE_LEVEL_HARD         2
@@ -20,5 +23,9 @@
 /* @todo these are likely incorrect, but they are 16 apart */
 #define BTL_ID_ENEMY_TO_MARIA_END     16
 #define BTL_ID_ENEMY_TO_MARIA_START   0
+
+/* @todo these are likely incorrect, but they are 30 apart */
+#define BTL_ID_ENEMY_START            0
+#define BTL_ID_ENEMY_END              30
 
 #endif // SH2_BATTLE_LIST_H

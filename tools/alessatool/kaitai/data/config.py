@@ -246,7 +246,7 @@ SH2_DATA: DataTable = [
     SimpleData(name="@1379_0x002A8CB0",                     type="<15f",                               pattern=[3, 5]                 ),
     SimpleData(name="@1380_0x002A8CF0",                     type="<15f",                               pattern=[3, 5]                 ),
     SimpleData(name="@1381_0x002A8D30",                     type="<15f",                               pattern=[3, 5]                 ),
-    SimpleData(name="@1613_0x002A8D70",                     type="<24f",                               pattern=[4, 6]                 ),
+    SimpleData(name="angle_table_data",                     type="<24f",                               pattern=[4, 6]                 ),
     SimpleData(name="@3614",                                type="<9i",                                pattern=[9]                    ),
     SimpleData(name="func_list_lower_0x002A92A0",           type=Pointer,                              pattern=[32],                  ),
     SimpleData(name="func_list_lower_0x002A8F60",           type=Pointer,                              pattern=[32],                  ),

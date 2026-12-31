@@ -42,6 +42,8 @@
 #define COLOR_RGB(r, g, b)     ((((b) << 16) | ((r) | ((g) << 8))))
 #define Q4(x)                  (int) ((x) * 16)
 
+#define LINEAR_INTERPOLATE(a, b, t) ((b) * (1.0f - t) + (a) * (t))
+
 // Convert a reflex angle (> 180deg, or < -180deg) to the range [-PI, PI].
 #define REFLEX_ANGLE(out, value) \
     do {                         \
@@ -78,7 +80,6 @@ static inline float shReflexAngle(float x) {
     }
     return result;
 }
-
 static inline int shClamp(int value, int low, int high) {
     asm("slt $t6, %0, %1; slt $t7, %2, %0; movn %0, %1, $t6; movn %0, %2, $t7" : "=r"(value) : "r"(low), "r"(high) :);
     return value;

@@ -541,4 +541,13 @@ static inline void shRotMatrixZyx(sceVu0FMATRIX m0, sceVu0FMATRIX m1, sceVu0FVEC
     shRotMatrixX(m0, m0, rot[0]);
 }
 
+static inline void shRotMatrixZxy(sceVu0FMATRIX m0, sceVu0FMATRIX m1, sceVu0FVECTOR rot) {
+    extern void shRotMatrixZ(sceVu0FMATRIX m0, sceVu0FMATRIX m1, float rz);
+    extern void shRotMatrixY(sceVu0FMATRIX m0, sceVu0FMATRIX m1, float ry);
+    extern void shRotMatrixX(sceVu0FMATRIX m0, sceVu0FMATRIX m1, float rx);
+    shRotMatrixZ(m0, m1, rot[2]);
+    shRotMatrixX(m0, m0, rot[0]);
+    shRotMatrixY(m0, m0, rot[1]);
+}
+
 #endif // ALESSA_VEC_H
