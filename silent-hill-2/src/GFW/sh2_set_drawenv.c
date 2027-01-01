@@ -160,7 +160,7 @@ void kari_sh2gfw_vu_change(sh2gfw_BLOCK_MAN* bm, u_int light_mode) {
 
 #line 399
 int sh2gfw_Rotate_CD11(void) {
-    int mapidno = 0x4000B;
+    int mapidno = MAP_ID(Glb_crd_lake, 0xB);
     int slot;
 
     for (slot = 0; slot < 5; slot++) {
@@ -270,17 +270,17 @@ void sh2gfw_Set_Fogfar(float fogfar) {
 }
 
 #line 582
-void sh2gfw_Set_FogNear(f32 fogNear) {
+void sh2gfw_Set_FogNear(float fogNear) {
     Env_ctl.fogparm.fl32[1] = fogNear;
 }
 
 #line 592
-void sh2gfw_Set_FogMax(f32 fogMax) {
+void sh2gfw_Set_FogMax(float fogMax) {
     Env_ctl.fogparm.fl32[2] = fogMax;
 }
 
 #line 602
-void sh2gfw_Set_FogMin(f32 fogMin) {
+void sh2gfw_Set_FogMin(float fogMin) {
     Env_ctl.fogparm.fl32[3] = fogMin;
 }
 
