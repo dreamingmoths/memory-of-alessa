@@ -301,8 +301,8 @@ void sh2gfw_Set_DepthFog(float fogfar, float fognear, float fmax, float fmin) {
     VU1_PARMS.fog_d.fl32[1] = fmin - fognear * VU1_PARMS.fog_d.fl32[0];
     
     
-    VU1_PARMS.phong_rgbamax.ui32[0] = 0x3F800000;
-    VU1_PARMS.phong_rgbamax.ui32[1] = 0x3E99999A;
+    VU1_PARMS.phong_rgbamax.fl32[0] = 1.0f;
+    VU1_PARMS.phong_rgbamax.fl32[1] = 0.3f;
 
 }
 
