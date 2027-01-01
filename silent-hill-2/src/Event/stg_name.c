@@ -881,6 +881,8 @@ static Block block_d[6] = {
     }
 };
 
+const static float block_size = 20000.0f;
+
 int RoomNameJms(void) {
     if (sh2jms.player != NULL)
         return RoomName(0, sh2jms.player->pos.x, sh2jms.player->pos.z);
@@ -893,8 +895,8 @@ int RoomName(int glb_crd, float pos_x, float pos_z) {
     int x;
     int z;
 
-    x      = shFloatToInt(16.0f + pos_x / 20000.0f);
-    z      = shFloatToInt(16.0f + pos_z / 20000.0f);
+    x      = shFloatToInt(16.0f + pos_x / block_size);
+    z      = shFloatToInt(16.0f + pos_z / block_size);
     tpwoin = z + (x << 5);
 
     if (glb_crd == Glb_crd_null)
@@ -1475,27 +1477,27 @@ int BlockNumber(int* ret, int glb_crd, float pos_x, float pos_z) {
         return 0;
     }
 
-    x  = (pos_x >= 0.0f ? 1 : -1) + shFloatToInt(pos_x / 20000.0f);
-    z  = (pos_z >= 0.0f ? 1 : -1) + shFloatToInt(pos_z / 20000.0f);
+    x  = (pos_x >= 0.0f ? 1 : -1) + shFloatToInt(pos_x / block_size);
+    z  = (pos_z >= 0.0f ? 1 : -1) + shFloatToInt(pos_z / block_size);
     xz = ((z > 0 ? z - 1 : z) + 16) + (((x > 0 ? x - 1 : x) + 16) << 5);
 
     switch (glb_crd) {
         case Glb_crd_forest:
         default:
             block = block_a;
-            no    = 23;
+            no    = sizeof(block_a) / sizeof(Block);
             break;
         case Glb_crd_town_east:
             block = block_b;
-            no    = 55;
+            no    = sizeof(block_b) / sizeof(Block);
             break;
         case Glb_crd_town_west:
             block = block_c;
-            no    = 76;
+            no    = sizeof(block_c) / sizeof(Block);
             break;
         case Glb_crd_lake:
             block = block_d;
-            no    = 7;
+            no    = sizeof(block_d) / sizeof(Block) + 1; // @weird why +1?
             break;
     }
 
@@ -1524,5 +1526,5 @@ int BgIsOut(int glb_crd) {
 
     ASSERT_ON_LINE(glb_crd > Glb_crd_null && glb_crd < Glb_crd_num, 963);
 
-    return ((glb_crd >= 1) && (glb_crd < 5));
+    return glb_crd >= Glb_crd_forest && glb_crd < Glb_crd_ovservation;
 }

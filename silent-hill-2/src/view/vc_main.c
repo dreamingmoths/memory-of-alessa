@@ -6,6 +6,7 @@
 #include "vc_prio.h"
 #include "vw_calc.h"
 #include "Chacter/sh_character_status.h"
+#include "Chacter/chara_list.h"
 #include "Event/event.h"
 #include "Event/stg_name.h"
 #include "SH2_common/playing_info.h"
@@ -805,10 +806,10 @@ void vcSetNearestEnemyDataInVC_WORK(VC_WORK* w_p) {
         
         if (sc_p == NULL) break;
         
-        if ((sc_p->kind >> 8) == 2 && (sc_p->battle.dead_timer <= 1.5f || !(sc_p->battle.status & 2)) && !(sc_p->battle.status & 0x20)) {
-            
-            
-            
+        if (IS_SCP_ENEMY(sc_p)                && 
+             (sc_p->battle.dead_timer <= 1.5f || 
+            !(sc_p->battle.status & 2))       && 
+            !(sc_p->battle.status & 0x20)) { 
             ofs_xz[0] = sc_p->pos.x - w_p->chara_pos[0];
             ofs_xz[2] = sc_p->pos.z - w_p->chara_pos[2];
             if (shFloatAbs(ofs_xz[0]) < 7500.0f && 
@@ -824,10 +825,10 @@ void vcSetNearestEnemyDataInVC_WORK(VC_WORK* w_p) {
                     all_min_sc_p = sc_p;
                 }
                 
-                if (!(sc_p->battle.status & 4)) {
+                if (!(sc_p->battle.status & (1 << 2))) {
                     set_active_data_f = 1;
                 } else
-                    if (sc_p == (void*)&sh2jms.target && sh2jms.hold_type != -1) { // @bug this compares against a pointer to sh2jms.target, not the actual sh2jms.target ptr itself?
+                    if (sc_p == (void*) &sh2jms.target && sh2jms.hold_type != -1) { // @bug this compares against a pointer to sh2jms.target, not the actual sh2jms.target ptr itself?
                         
                         
                         
@@ -841,7 +842,7 @@ void vcSetNearestEnemyDataInVC_WORK(VC_WORK* w_p) {
                         active_min_dist = xz_dist;
                         active_min_sc_p = sc_p;
                     }
-    } } } // @weird
+    } } } // @weird, @todo can guard statements give same codegen?
     
     if (active_min_sc_p != NULL) {
         w_p->nearest_enemy_p = active_min_sc_p;
