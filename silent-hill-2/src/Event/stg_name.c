@@ -1473,7 +1473,7 @@ int BlockNumber(int* ret, int glb_crd, float pos_x, float pos_z) {
 
     if (!BgIsOut(glb_crd)) {
         for (i = 0; i < 4; i++)
-            ret[i] = (glb_crd << 16) | room_to_block[room][i];
+            ret[i] = MAP_ID(glb_crd, room_to_block[room][i]);
         return 0;
     }
 
@@ -1515,7 +1515,7 @@ int BlockNumber(int* ret, int glb_crd, float pos_x, float pos_z) {
             break;
         }
     }
-    *ret = (glb_crd << 16) | result;
+    *ret = MAP_ID(glb_crd,  result);
 
     return 1;
 }

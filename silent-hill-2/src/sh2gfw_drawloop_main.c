@@ -23,10 +23,11 @@
 #include "Chacter_Draw/sh2_JmsSpot_Man.h"
 #include "DBG/sh2gfw_SyncDBG.h"
 
+#include "Event/event.h"
+#include "Event/stg_name.h"
+
 #include "Font/fj_man.h"
 #include "view/camera_dat.h"
-
-#include "Event/event.h"
 
 static void Exec_PreDraw_OVfunc(void);
 static void Noise_and_FontDraw(int loopmode);
@@ -358,17 +359,17 @@ static int FOG_ROOM(void) {
     
     
     switch (*mp) {
-        case 0x50001:
-        case 0x90048:
-        case 0xB00B9:
-        case 0xB00BD:
-        case 0xB00C1:
-        case 0xC0029:
-        case 0xC0047:
-        case 0xC005B:
-        case 0xD0035:
-        case 0xD0049:
-        case 0xE0005:
+        case MAP_ID(Glb_crd_ovservation, 0x001):
+        case MAP_ID(Glb_crd_apart,       0x048):
+        case MAP_ID(Glb_crd_delusion,    0x0B9):
+        case MAP_ID(Glb_crd_delusion,    0x0BD):
+        case MAP_ID(Glb_crd_delusion,    0x0C1):
+        case MAP_ID(Glb_crd_hotel_face,  0x029):
+        case MAP_ID(Glb_crd_hotel_face,  0x047):
+        case MAP_ID(Glb_crd_hotel_face,  0x05B):
+        case MAP_ID(Glb_crd_hotel_back,  0x035):
+        case MAP_ID(Glb_crd_hotel_back,  0x049):
+        case MAP_ID(Glb_crd_last_stage,  0x005):
             return 1;
     }
     
@@ -398,8 +399,8 @@ static int Check_DrawOrder(void) {
     mp = Get_NowMapId();
     
     switch (*mp) {        
-        case 0x90016:
-        case 0xA007D:
+        case MAP_ID(Glb_crd_apart,    0x0016):
+        case MAP_ID(Glb_crd_hospital, 0x007D):
             return 0;
     }
 

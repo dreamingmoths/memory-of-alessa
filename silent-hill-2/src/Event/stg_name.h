@@ -38,6 +38,12 @@
 #define MAP_INDEX(x, z) (((x + 16) * 32) | ((z + 16)))
 
 /**
+ * Map IDs are a hash of global coord ID in the top 16 bits and block name in
+ * the lower 16 bits.
+ */
+#define MAP_ID(glb_crd, block) (((glb_crd) << 16) | (block))
+
+/**
  * @note enum not found in dwarf information. Recovered partially from strings.
  */
 typedef enum _Sh2GlobalCoord {

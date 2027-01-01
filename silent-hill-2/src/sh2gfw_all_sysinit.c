@@ -18,6 +18,7 @@
 #include "DBG/sh2gfw_SyncDBG.h"
 
 #include "Event/event.h"
+#include "Event/stg_name.h"
 
 #include "Effect/ef_common.h"
 
@@ -219,7 +220,7 @@ void step_init_STAGE(void) {
     
     
     
-    sh2gfw_process_AreaDATA(stage->glb_crd << 16, &Area_Data_Man);
+    sh2gfw_process_AreaDATA(MAP_ID(stage->glb_crd, 0), &Area_Data_Man);
     
     
     
@@ -233,7 +234,7 @@ void step_init_STAGE(void) {
     
     bgfiles = FilesGetBgBlock((STAGE_ID) stage->glb_crd, 0);
     if (bgfiles != NULL) {
-        loadBgCAM_LoadData(0, bgfiles->cam, stage->glb_crd << 16);
+        loadBgCAM_LoadData(0, bgfiles->cam, MAP_ID(stage->glb_crd, 0));
     }
 
 }
