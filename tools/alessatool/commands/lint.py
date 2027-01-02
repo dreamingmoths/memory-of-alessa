@@ -128,11 +128,91 @@ class EnumSwitchDiagnostic(Diagnostic):
             for issue in issues:
                 print("*", issue["range"])
 
-diagnostics = [
-    EnumSwitchDiagnostic()
-]
+@dataclass
+class TypeNameDiagnosticIssue:
+    ast_node: dict
+    from_type: str
+    to_type: str
 
-def query_diagnostics(ast_string: str):
+class TypeNameDiagnostic(Diagnostic):
+    issues: list[TypeNameDiagnosticIssue]
+
+    def __init__(self):
+        self.issues = []
+
+    def check(self, ast_node: dict):
+        if "type" not in ast_node: return
+        if "kind" not in ast_node: return
+        node_kind = ast_node["kind"]
+        if not "Decl" in node_kind: return
+        node_type = ast_node["type"]
+        if "loc" not in ast_node: return
+        if "includedFrom" in ast_node["loc"]: return
+        if "qualType" not in node_type: return
+
+        qual_type = node_type["qualType"]
+
+        match qual_type:
+            case "f32" | "u8" | "u16" | "u32" | "u64" | "s8" | "s16" | "s32" | "s64":
+                result = node_type["desugaredQualType"]
+
+            case _:
+                result = None
+
+        if result is not None:
+            result = result.replace("unsigned ", "u_")
+            result = result.replace("signed", "")
+            print(f"{qual_type} -> {result}")
+            self.issues.append(
+                TypeNameDiagnosticIssue(
+                    ast_node=ast_node,
+                    from_type=qual_type,
+                    to_type=result
+                )
+            )
+
+    def fix_issues(self, source_path: str):
+        with open(source_path) as source_file:
+            source_text = source_file.read()
+
+        result = source_text
+        edits  = []
+
+        for issue in self.issues:
+            range = issue.ast_node["range"]
+            begin = range["begin"]["offset"]
+            end   = range["end"]["offset"]
+
+            sourcemapped_text = source_text[begin:end]
+
+            if " " in sourcemapped_text:
+                (left, right) = sourcemapped_text.rsplit(" ", maxsplit=1)
+                right = " " + right
+            else:
+                left  = sourcemapped_text
+                right = ""
+
+            offset = 0
+
+            diff = len(issue.to_type) - len(left)
+            edits.append({"at": begin + len(issue.to_type), "diff": diff})
+
+            for edit in edits:
+                if begin >= edit["at"]:
+                    offset += edit["diff"]
+
+            for edit in edits:
+                pass
+
+            replaced_text = left.replace(issue.from_type, issue.to_type)
+
+            result = result[:offset + begin] + f"{replaced_text}{right}" + result[offset + end:]
+
+        if result != source_text:
+            with open(source_path, "w") as source_file:
+                source_file.write(result)
+
+def query_diagnostics(diagnostics: list[Diagnostic], ast_string: str, source_path: str):
     if not ast_string.strip():
         return
 
@@ -146,6 +226,7 @@ def query_diagnostics(ast_string: str):
 
     for diagnostic in diagnostics:
         diagnostic.traverse(ast_json, diagnostic.check)
+        diagnostic.fix_issues(source_path)
     
 @dataclass
 class LintArgs:
@@ -161,6 +242,11 @@ def lint_file(args: LintArgs):
     errors  = []
 
     for source_path in args.source_paths:
+        diagnostics = [
+            # EnumSwitchDiagnostic(),
+            TypeNameDiagnostic()
+        ]
+
         print(f"linting {source_path}...")
 
         (stdout, stderr) = clang.compile(source_path)
@@ -168,7 +254,7 @@ def lint_file(args: LintArgs):
         if len(stderr):
             errors.append((source_path, stderr))
 
-        query_diagnostics(stdout)
+        query_diagnostics(diagnostics, stdout, source_path)
 
     for error in errors:
         (source_path, stderr) = error
