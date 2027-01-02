@@ -3,6 +3,7 @@
 #include "Chacter_Draw/sh2_JmsSpot_Man.h"
 
 #include "Event/event.h"
+#include "Event/stg_name.h"
 
 #include "GFW/sh2_DrawEnvData.h"
 #include "GFW/sh2gfw_blockman.h"
@@ -176,10 +177,10 @@ static float sh2gfw_Get_MaxDarkScaleFactor(void) {
     
     mp = Get_NowMapId();
     switch (*mp) {
-        case 0xA003D:
-        case 0xA007D:
-        case 0xA0091:
-        case 0xA00E6:
+        case MAP_ID(Glb_crd_hospital, 0x3D):
+        case MAP_ID(Glb_crd_hospital, 0x7D):
+        case MAP_ID(Glb_crd_hospital, 0x91):
+        case MAP_ID(Glb_crd_hospital, 0xE6):
             return 0.0f;
     }
     

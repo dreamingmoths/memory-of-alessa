@@ -16,6 +16,7 @@
 #include "Event/memo.h"
 #include "Event/demoview.h"
 #include "Event/chara_data_load.h"
+#include "Event/stg_name.h"
 
 #include "Font/font.h"
 #include "Font/dic.h"
@@ -613,7 +614,7 @@ static void stg_apart_w2f_Parallel_Trim(void* sp /* r17 */, sceVu0FVECTOR ambien
     int* mp = Get_NowMapId(); 
     
     switch (*mp) {
-        case 0x90048: {
+        case MAP_ID(Glb_crd_apart, 0x48): {
             float fac;
             SubCharacter* scp = (SubCharacter*) sp;
             sceVu0FVECTOR* lcm = light_work.lcms[0];

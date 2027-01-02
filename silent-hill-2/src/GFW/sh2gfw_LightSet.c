@@ -248,14 +248,14 @@ void sh2gfw_Set_JmsSpot_OnOrOff(void) {
         
         mp = Get_NowMapId();
         switch (*mp) {
-            case 0x90054:
-            case 0xB0055:
-            case 0xB00BD:
-            case 0xB00C1:
-            case 0xC005B:
-            case 0xD0015:
-            case 0xD0049:
-            case 0xE0001:
+            case MAP_ID(Glb_crd_apart,      0x54):
+            case MAP_ID(Glb_crd_delusion,   0x55):
+            case MAP_ID(Glb_crd_delusion,   0xBD):
+            case MAP_ID(Glb_crd_delusion,   0xC1):
+            case MAP_ID(Glb_crd_hotel_face, 0x5B):
+            case MAP_ID(Glb_crd_hotel_back, 0x15):
+            case MAP_ID(Glb_crd_hotel_back, 0x49):
+            case MAP_ID(Glb_crd_last_stage, 0x01):
                 sh2gfw_ForceOff_JmsSPOT();
                 break;
         }

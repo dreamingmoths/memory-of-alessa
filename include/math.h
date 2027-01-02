@@ -133,6 +133,10 @@ static inline float shFloatMax(float x, float y) {
     return x;
 }
 
+static inline int shBitField(int packed, int offset, int size) {
+    return (packed >> offset) & (1 << size) - 1;
+}
+
 /* sqrt function for when `pragma fastmath` is not available */
 static inline float SQRT(float x) {
     float result = x;

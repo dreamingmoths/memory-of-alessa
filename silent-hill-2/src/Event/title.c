@@ -13,6 +13,7 @@
 #include "jump_menu.h"
 #include "connect.h"
 #include "gamemain.h"
+#include "candles.h"
 #include "sh2gfw_drawloop_main.h"
 
 #include "Chacter/sh2_battle_list.h"
@@ -1594,9 +1595,9 @@ static void titleRenewChangeColorManagement(float* timer, float cycle, int repea
     }
 }
 
-#ifdef NON_MATCHING
+CANDLE(titleChangeColor, CANDLE_TYPE_GPR, *);
+
 #line 2977
-// really silly register issue?
 static void titleChangeColor(int* rgba, int* start_rgba, int* end_rgba, float timer, float cycle_time, float cycle_sin) {
     sceVu0IVECTOR diff_color; // r29+112
     float ratio;              // r20
@@ -1609,9 +1610,6 @@ static void titleChangeColor(int* rgba, int* start_rgba, int* end_rgba, float ti
         rgba[i]       = start_rgba[i] + (diff_color[i] * ratio);
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/Event/title", titleChangeColor);
-#endif
 
 int GameendMain(void) {
     static float game_over_timer;

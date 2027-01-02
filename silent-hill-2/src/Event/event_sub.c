@@ -516,7 +516,7 @@ void EvSubPictureCursor(int color) {
 }
 
 void EvDispControlModelEntry(int* list, int room, int no) {
-    int map_id = (stage->glb_crd << 16) | room;
+    int map_id = MAP_ID(stage->glb_crd, room);
     
     for (; list[0] != 0; list += 2) if (list[0] == map_id) break;            
     if (list[0] == 0) {

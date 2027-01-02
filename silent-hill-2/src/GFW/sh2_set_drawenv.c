@@ -2,17 +2,12 @@
 #include "math.h"
 #include "sce/eestruct.h"
 #include "Lens/lens_flare.h"
+#include "Event/stg_name.h"
 #include "GFW/sh2_DrawEnvData.h"
 #include "GFW/sh2gfw_packetVU.h"
 #include "GFW/sh2_GsAllEnv.h"
 #include "GFW/sh2gfw_macros.h"
 #include "GFW/sh2_set_drawenv.h"
-
-static inline shFilterColor(Q_WORDDATA* qwd, int value) {
-    Env_ctl.CopyFilterColor.uc8[2] = value;
-    Env_ctl.CopyFilterColor.uc8[1] = value;
-    Env_ctl.CopyFilterColor.uc8[0] = value;
-}
 
 #define SET_ADDRESS_DATA2(qwd, id, address, data) \
 do {                                              \
@@ -32,57 +27,57 @@ static float zzzzzz = 0; // size: 0x4, address: 0x614EC8
 void sh2gfw_Set_Brightness(int pow) {
     switch (pow) {
         case 0:
-            shFilterColor(&Env_ctl.CopyFilterColor, 0x4B);
-            
-            
+            Env_ctl.CopyFilterColor.uc8[0] = 
+            Env_ctl.CopyFilterColor.uc8[1] = 
+            Env_ctl.CopyFilterColor.uc8[2] = 75;
             // @bug they forgot the break;
+
         
         case 1:
-           shFilterColor(&Env_ctl.CopyFilterColor, 0x5A);
-        
-            
-            
+            Env_ctl.CopyFilterColor.uc8[0] = 
+            Env_ctl.CopyFilterColor.uc8[1] = 
+            Env_ctl.CopyFilterColor.uc8[2] = 90;
             break;
         
         case 2:
-            shFilterColor(&Env_ctl.CopyFilterColor, 0x6E);
-            
-            
+            Env_ctl.CopyFilterColor.uc8[0] = 
+            Env_ctl.CopyFilterColor.uc8[1] = 
+            Env_ctl.CopyFilterColor.uc8[2] = 110;
             
             break;
         
         case 4:
-            shFilterColor(&Env_ctl.CopyFilterColor, 0x8C);
-            
-            
+            Env_ctl.CopyFilterColor.uc8[0] = 
+            Env_ctl.CopyFilterColor.uc8[1] = 
+            Env_ctl.CopyFilterColor.uc8[2] = 140;
             
             break;
         
         case 5:
-            shFilterColor(&Env_ctl.CopyFilterColor, 0x9B);
-            
-            
+            Env_ctl.CopyFilterColor.uc8[0] = 
+            Env_ctl.CopyFilterColor.uc8[1] = 
+            Env_ctl.CopyFilterColor.uc8[2] = 155;
             break;
         case 6:
-            shFilterColor(&Env_ctl.CopyFilterColor, 0xB4);
-            
-        
+            Env_ctl.CopyFilterColor.uc8[0] = 
+            Env_ctl.CopyFilterColor.uc8[1] = 
+            Env_ctl.CopyFilterColor.uc8[2] = 180;
             break;
             
         case 7:
-            shFilterColor(&Env_ctl.CopyFilterColor, 0xDC);
-        
-            
+            Env_ctl.CopyFilterColor.uc8[0] = 
+            Env_ctl.CopyFilterColor.uc8[1] = 
+            Env_ctl.CopyFilterColor.uc8[2] = 220;
             break;
-            
-        default:
-            
-            shFilterColor(&Env_ctl.CopyFilterColor, 0x80);  
-            
-            
-            break;
-        }
 
+        
+        default:
+            Env_ctl.CopyFilterColor.uc8[0] = 
+            Env_ctl.CopyFilterColor.uc8[1] = 
+            Env_ctl.CopyFilterColor.uc8[2] = 128;
+            break;
+
+        }
 }
 
 #line 145
@@ -165,7 +160,7 @@ void kari_sh2gfw_vu_change(sh2gfw_BLOCK_MAN* bm, u_int light_mode) {
 
 #line 399
 int sh2gfw_Rotate_CD11(void) {
-    int mapidno = 0x4000B;
+    int mapidno = MAP_ID(Glb_crd_lake, 0xB);
     int slot;
 
     for (slot = 0; slot < 5; slot++) {
@@ -275,17 +270,17 @@ void sh2gfw_Set_Fogfar(float fogfar) {
 }
 
 #line 582
-void sh2gfw_Set_FogNear(f32 fogNear) {
+void sh2gfw_Set_FogNear(float fogNear) {
     Env_ctl.fogparm.fl32[1] = fogNear;
 }
 
 #line 592
-void sh2gfw_Set_FogMax(f32 fogMax) {
+void sh2gfw_Set_FogMax(float fogMax) {
     Env_ctl.fogparm.fl32[2] = fogMax;
 }
 
 #line 602
-void sh2gfw_Set_FogMin(f32 fogMin) {
+void sh2gfw_Set_FogMin(float fogMin) {
     Env_ctl.fogparm.fl32[3] = fogMin;
 }
 
@@ -339,7 +334,7 @@ void sh2gde_ResetSpot_Jms(void) {
     
     
     
-    if (Now->map_id_name == 0xD0005 || Now->map_id_name == 0xD0009) return;
+    if (Now->map_id_name == MAP_ID(Glb_crd_hotel_back, 0x5) || Now->map_id_name == MAP_ID(Glb_crd_hotel_back, 0x9)) return;
     
     if (Now->spotLNum == 0) {
         Now->spotLNum = -1;

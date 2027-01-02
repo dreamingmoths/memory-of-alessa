@@ -1366,7 +1366,7 @@ INCLUDE_ASM("asm/nonmatchings/Event/stage/stg_apart_e2f", stg_apart_e2f_EvAllTim
 
     mp = Get_NowMapId();
     ded = Get_NowDrawEnvData();
-    if (*mp == 0x90032) {
+    if (*mp == MAP_ID(Glb_crd_apart, 0x32)) {
         if (EventProgressCheck() == 4) {            
             if (ded->pointLNum < 5) {
                 ded->pointLNum = 5;

@@ -6,6 +6,7 @@
 #include "Chacter/m3_sc.h"
 
 #include "sh2shd/sh2shd_structs.h"
+#include "sh2shd/sh2shd_shadow_env.h"
 
 static float get_demo_frame(void);
 
@@ -1548,7 +1549,15 @@ static float get_demo_frame(void) {
     return demo_frame;
 }
 
-INCLUDE_ASM("asm/nonmatchings/sh2shd/sh2shd_shadow_env", get_map_id);
+#line 2492
+void get_map_id(int* glb_coord, int* map_id) {
+    sceVu0IVECTOR block;
+
+    
+    BlockNumber(block, 0, sh2jms.player->pos.x, sh2jms.player->pos.z);
+    *glb_coord = shBitField(*block, 16, 16);
+    *map_id = shBitField(*block, 0, 16);
+}
 
 #line 2505
 int check_bg_light_exist(void) {
