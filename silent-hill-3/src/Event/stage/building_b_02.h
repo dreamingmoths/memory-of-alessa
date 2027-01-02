@@ -29,10 +29,5 @@ extern float D_01F6EF08_building_b_02;
 extern int D_01F6EF10_building_b_02;
 extern int D_01F6EF28_building_b_02;
 extern int D_01F6EE80_building_b_02[];
-extern u_int D_1D31644;
-extern u_int D_1D31670;
-extern u_int D_1D31714;
-extern u_int D_1D317AC;
-extern u_int D_1D317B0;
 
 #endif

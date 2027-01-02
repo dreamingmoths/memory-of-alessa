@@ -33,11 +33,5 @@ typedef struct unk_01F6E890_mall_b_02_struct {
 } unk_01F6E890_mall_b_02_struct; 
 
 
-// @todo: D_01D31640
-extern u_int D_01D31640;
-extern u_int D_1D31658;
-extern u_int D_1D316AC;
-extern u_int D_1D31708;
-extern u_int D_1D31794;
 
 #endif // MALL_B_02

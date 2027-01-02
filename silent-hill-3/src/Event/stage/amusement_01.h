@@ -119,7 +119,6 @@ extern void func_0016CF70(void);
 extern int func_0016CF80(int, int, int*);
 extern u_char GetActionLevel(void);
 extern int D_01F713D0_amusement_01;
-extern u_int D_1D3169C;
 
 extern int SeCall(int, float, float);
 
@@ -208,10 +207,6 @@ extern int D_01F74D08_amusement_01;
 extern DWORD D_01F74A70_amusement_01;
 extern DWORD* D_01F74D10_amusement_01;
 
-extern u_int D_1D316A0;
-extern u_int D_1D316AC;
-extern u_int D_1D31648;
-extern u_int D_1D316A0;
 
 extern float D_01F74590_amusement_01;
 extern float D_01F745F0_amusement_01;

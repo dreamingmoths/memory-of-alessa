@@ -30,6 +30,5 @@ extern int D_01F6DE90_church_03;
 extern int D_01F6DEF0_church_03;
 extern int D_01F6DF80_church_03;
 extern D_01F6DF88_struct* D_01F6DF88_church_03;
-extern u_int D_1D316AC;
 
 #endif

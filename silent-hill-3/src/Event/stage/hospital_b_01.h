@@ -45,10 +45,5 @@ extern int D_01F6EB98_hospital_b_01;
 extern int D_01F6EBA8_hospital_b_01;
 extern int D_01F6EBC0_hospital_b_01;
 
-extern u_int D_1D31648;
-extern u_int D_1D31694;
-extern u_int D_1D31698;
-extern u_int D_1D3172C;
-extern u_int D_1D317C0[];
 
 #endif

@@ -48,14 +48,6 @@ void func_0016D170(int, Vector4*, int, int, float, float, int);
 void func_01F6E490_hospital_b_02(int);
 void func_0018FE60(u_long128*);
 
-extern u_int D_1D31680[];
-extern u_int D_1D31694[];
-extern u_int D_1D318EC;
-extern u_int D_01D31640[];
-extern int D_1D316FC[];
-extern u_int D_1D31698[];
-extern u_int D_1D3172C[];
-extern u_int D_1D317C0[];
 
 extern Q D_01F73FC0_hospital_b_02;
 extern Q D_01F73FD0_hospital_b_02;

@@ -57,13 +57,6 @@ extern int D_01F77610_church_02;
 extern int D_01F77908_church_02;
 extern int D_01F77890_church_02;
 extern int D_01F77858_church_02[][3];
-extern int D_01D31938[];
 
-extern u_int D_1D316A8[];
-extern u_int D_1D31644[];
-extern u_int D_1D317D0[];
-extern u_int D_1D316F8[];
-extern u_int D_1D316A4[];
-extern u_int D_1D316AC[];
 
 #endif

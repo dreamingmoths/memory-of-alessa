@@ -27,12 +27,10 @@ extern int D_01F72918_mall_b_01;
 
 void func_0016D0E0(int, int);
 extern int D_01F72910_mall_b_01;
-extern u_int D_1D31658;
 int func_0012CFA0();
 int func_0012CFC0();
 int func_0012D080();
 int func_0016BED0(int, int);
-extern u_int D_1D31654;
 
 unk_struct* func_00190AC0();
 
@@ -42,8 +40,6 @@ void func_01F6E0F0_mall_b_01();
 int SeCall(int, float, float);
 int func_0016CB70(void);
 int func_0016C1C0(int);
-extern u_int D_01D31640;
-extern u_int D_1D31704;
 
 int GetActionLevel(void);
 extern int D_01F727B0_mall_b_01;

@@ -76,12 +76,38 @@ static inline int float_floor(float x) {
     return out;
 }
 
-extern struct {
+typedef struct {
     // total size: 0x390
-    u_int flag[160];   // offset 0x0, size 0x280
-    u_int shakespeare; // offset 0x280, size 0x4
+    u_int flag[160];                     // offset: 0x0, size: 0x280
+    u_int shakespeare;                   // offset: 0x280, size: 0x4
+    u_int unk284;                        // offset: 0x284, size: 0x4
+    u_int unk288;                        // offset: 0x288, size: 0x4
+    float unk28C;                        // offset: 0x28C, size: 0x4
+    float unk290;                        // offset: 0x290, size: 0x4
+    float unk294;                        // offset: 0x294, size: 0x4
+    float unk298;                        // offset: 0x298, size: 0x4
+    u_int clock;                         // offset: 0x29C, size: 0x4
+    u_int unk2A0;                        // offset: 0x2A0, size: 0x4
+    u_int unk2A4;                        // offset: 0x2A4, size: 0x4
+    u_int unk2AC;                        // offset: 0x2AC, size: 0x4
+    u_int unk2B0[18];                    // offset: 0x2B0, size: 0x48
+    u_int unk2B8[5];                     // offset: 0x2B0, size: 0x14
+    u_int unk2C4[5];                     // offset: 0x2C4, size: 0x14
+    int birthday_room_ammo_total;        // offset: 0x2D8, size: 0x4
+    int birthday_room_drug_total;        // offset: 0x2DC, size: 0x4
+    int birthday_handgun_bullets;        // offset: 0x2E0, size: 0x4
+    int birthday_shotgun_shells;         // offset: 0x2E4, size: 0x4
+    int birthday_submachine_gun_bullets; // offset: 0x2E8, size: 0x4
+    int birthday_health_drinks;          // offset: 0x2EC, size: 0x4
+    int birthday_first_aid_kits;         // offset: 0x2D0, size: 0x4
+    int birthday_ampoules;               // offset: 0x2D4, size: 0x4
     
+} GameFlag;
 
-} game_flag;
+extern GameFlag game_flag; // address 0x01D31640
+
+#define GET_GAME_FLAG(index) ((game_flag.flag[(index) >> 5] >> ((index) & 0x1F)) & 1)
+#define SET_GAME_FLAG(index) ((game_flag.flag[(index) >> 5] |= (1 << ((index) & 0x1F))))
+#define UNSET_GAME_FLAG(index) ((game_flag.flag[(index) >> 5] &= ~(1 << ((index) & 0x1F))))
 
 #endif

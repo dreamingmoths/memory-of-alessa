@@ -105,8 +105,6 @@ extern Unk01F70510 D_01F70510_hospital_b_00[];
 
 extern int D_01F70528_hospital_b_00;
 extern int D_01F70540_hospital_b_00;
-extern int birthday_room_ammo_total;
-extern int birthday_room_drug_total;
 
 extern int D_01F70640_hospital_b_00[];
 extern int D_01F706C0_hospital_b_00;
@@ -133,23 +131,6 @@ extern int D_01F70350_hospital_b_00;
 extern int D_01F70490_hospital_b_00;
 extern int D_01F704F0_hospital_b_00;
 
-extern int birthday_ampoules;
-extern int birthday_first_aid_kits;
-extern int birthday_handgun_bullets;
-extern int birthday_health_drinks;
-extern int birthday_shotgun_shells;
-extern int birthday_submachine_gun_bullets;
-
 extern u_int D_01F706F8_hospital_b_00;
-extern u_int D_01D31640[];
-extern u_int D_1D31644[];
-extern u_int D_1D31648[];
-extern u_int D_1D31694[];
-extern u_int D_1D31698[];
-extern u_int D_1D316F4[];
-extern u_int D_1D31728[];
-extern u_int D_1D317C0[];
-extern u_int D_1D3172C[];
-extern u_int D_1D3177C[];
 
 #endif

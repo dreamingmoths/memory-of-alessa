@@ -25,7 +25,7 @@ void func_001C2290(int, float);
 void func_0029F330(float*, float*);
 int func_002A47C0(float, float);
 int GetExtraNewGame(void);
-int GetRiddleLevel(void);
+u_char GetRiddleLevel(void);
 int RoomName(void);
 int SeCall(int, float, float);
 float shGetDT(void);
@@ -42,16 +42,6 @@ extern int D_01F71680_hospital_f_01;
 extern int D_01F71688_hospital_f_01;
 extern float D_01F71690_hospital_f_01;
 
-extern u_int D_01D31640[];
 
-extern u_int D_1D31644;
-extern u_int D_1D31680;
-extern u_int D_1D31684;
-extern u_int D_1D31688;
-extern u_int D_1D316F4;
-extern u_int D_1D31720;
-extern u_int D_1D317B8;
-extern u_int D_1D318DC; // clock code
-extern u_int D_1D318E0; // case code
 
 #endif

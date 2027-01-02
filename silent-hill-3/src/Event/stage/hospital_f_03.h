@@ -39,14 +39,6 @@ extern int D_01F708E0_hospital_f_03;
 extern int D_01F70908_hospital_f_03;
 extern int D_01F70910_hospital_f_03;
 
-extern u_int D_01D31640[];
-extern u_int D_1D31644;
-extern u_int D_1D31680;
-extern u_int D_1D31684;
-extern u_int D_1D31688;
-extern u_int D_1D316F4;
-extern u_int D_1D31724;
-extern u_int D_1D318E4;
 
 // @hack thanks SeCall :')
 /* begin candles, holy rituals to bend SeCall to our will */

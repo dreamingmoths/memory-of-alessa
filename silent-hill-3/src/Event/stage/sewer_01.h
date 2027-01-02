@@ -137,11 +137,6 @@ extern int D_01F70888_sewer_01;
 extern float D_01F70890_sewer_01;
 extern int D_01F70898_sewer_01;
 extern int D_01F708A8_sewer_01;
-extern u_int D_1D31644;
-extern u_int D_1D31660;
-extern u_int D_1D31664;
-extern u_int D_1D316AC;
-extern u_int D_1D3177C;
 extern u_int D_1D31BF0;
 
 extern D_01F6F960_struct D_01F6F960_sewer_01;

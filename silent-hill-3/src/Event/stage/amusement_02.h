@@ -71,7 +71,5 @@ extern int D_01F7AB78_amusement_02;
 extern u_int D_01F7AB30_amusement_02[];
 extern u_int D_01F7AB38_amusement_02[];
 
-extern u_int D_1D316A0;
-extern int D_1D316AC;
 
 #endif

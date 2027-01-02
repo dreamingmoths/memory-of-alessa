@@ -41,13 +41,5 @@ extern Q D_01F6FE80_hospital_f_02;
 extern Q D_01F6FE90_hospital_f_02;
 extern Q D_01F6FEA0_hospital_f_02;
 
-extern u_int D_1D31644;
-extern u_int D_1D31680;
-extern u_int D_1D31684;
-extern u_int D_1D31688;
-extern u_int D_1D316F4;
-extern u_int D_1D316F8;
-extern u_int D_1D31724;
-extern u_int D_1D317BC;
 
 #endif

@@ -52,8 +52,6 @@ extern void* D_01F6E530_church_00;
 extern Q D_01F6E570_church_00;
 extern Q D_01F6E580_church_00;
 
-extern u_int D_1D31644;
-extern u_int D_1D316A4;
 
 // @hack thanks SeCall :')
 #define UNCURSE_CHURCH()                                                   \

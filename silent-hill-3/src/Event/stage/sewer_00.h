@@ -77,9 +77,5 @@ extern int D_01F6FE50_sewer_00;
 extern int D_01F6FE58_sewer_00;
 extern int D_01F6FE60_sewer_00;
 extern Q D_01F6FE10_sewer_00;
-extern u_int D_1D316AC;
-extern u_int D_1D31644;
-extern u_int D_1D31660;
-extern u_int D_1D31664;
 
 #endif

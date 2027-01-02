@@ -60,9 +60,5 @@ extern int D_01F6FE40_apart_00;
 extern Apart00Condition D_01F70020_apart_00[];
 extern int D_01F70058_apart_00;
 extern int D_01F70060_apart_00;
-extern u_int D_01D31640;
-extern u_int D_1D31670[];
-extern u_int D_1D316AC;
-extern u_int D_1D3171C;
 
 #endif

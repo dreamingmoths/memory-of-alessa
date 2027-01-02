@@ -29,7 +29,6 @@ extern int D_01F6DBB0_car_00;
 extern int D_01F6DC10_car_00;
 extern int D_01F6DC80_car_00[4];
 extern int D_01F6DC98_car_00;
-extern int D_1D316AC;
 
 extern DWORD* D_01F6DC90_car_00;
 

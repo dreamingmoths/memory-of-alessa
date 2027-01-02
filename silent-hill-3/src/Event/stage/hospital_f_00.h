@@ -152,18 +152,6 @@ extern float D_01F6F9A0_hospital_f_00;
 extern Struct_01F6DA80_hospital_f_00 D_01F6F930_hospital_f_00;
 extern Struct_01F6DA80_hospital_f_00* D_01F6FAB8_hospital_f_00;
 
-extern u_int D_1D31644;
-extern u_int D_1D31680;
-extern u_int D_1D31684;
-extern u_int D_1D31688;
-extern u_int D_1D3168C;
-extern u_int D_1D316AC;
-extern u_int D_1D316F4;
-extern u_int D_1D3171C;
-extern u_int D_1D31720;
-extern u_int D_1D317B4;
-extern u_int D_1D317B8;
 
-extern u_int D_01D31640[];
 
 #endif

@@ -9,6 +9,5 @@
 int RoomName(void);
 void shQzero(void*, int);
 
-extern u_int D_1D3170C;
 
 #endif

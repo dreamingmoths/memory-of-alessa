@@ -21,6 +21,5 @@ void func_0016CD00(int*);
 void func_00190A20(int);
 
 extern int D_01F700B0_building_f_01;
-extern u_int D_1D3166C;
 
 #endif

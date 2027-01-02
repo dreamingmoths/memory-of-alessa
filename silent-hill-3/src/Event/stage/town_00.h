@@ -35,7 +35,6 @@ extern int D_01F6DF90_town_00;
 
 extern int GetActionLevel(int);
 extern int func_001E2110(SubCharacter*);
-extern u_int D_1D31684;
 extern void func_001AED70(void);
 extern void func_001AF0B0(void);
 

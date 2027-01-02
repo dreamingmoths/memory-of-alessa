@@ -35,7 +35,5 @@ extern float D_01F70350_church_01;
 extern float D_01F703B0_church_01;
 extern float D_01F703D0_church_01;
 extern int D_01F70608_church_01;
-extern u_int D_1D316A8[];
-extern u_int D_1D316AC[];
 
 #endif

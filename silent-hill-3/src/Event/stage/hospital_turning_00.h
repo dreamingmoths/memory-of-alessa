@@ -49,9 +49,5 @@ extern u_int D_01F715C0_hospital_turning_00;
 
 extern u_long128 D_01F715F0_hospital_turning_00;
 
-extern u_int D_1D31648;
-extern u_int D_1D3168C;
-extern u_int D_1D31690;
-extern u_int D_1D31728;
 
 #endif

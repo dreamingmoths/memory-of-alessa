@@ -59,13 +59,6 @@ extern int D_01F6F500_construct_00;
 extern int D_01F6F5A0_construct_00;
 extern int D_01F6F6E0_construct_00;
 
-extern int D_01D31640[];
-extern u_int D_1D31664[];
-extern u_int D_1D31668[];
-extern u_int D_1D316AC[];
-extern u_int D_1D31708[];
-extern u_int D_1D3170C[];
-extern u_int D_1D318CC[];
 
 // @hack thanks SeCall :')
 /* begin candles, holy rituals to bend SeCall to our will */
