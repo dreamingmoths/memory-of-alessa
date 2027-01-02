@@ -76,4 +76,8 @@ static inline int float_floor(float x) {
     return out;
 }
 
+extern struct {
+    u_int flag[228];
+} game_flag;
+
 #endif
