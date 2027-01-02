@@ -120,7 +120,7 @@ class Diagnostic:
 
             offset = 0
 
-            diff = len(issue.to_that) - len(left)
+            diff = len(issue.to_that) - len(issue.from_this)
             edits.append({"at": begin + len(issue.to_that), "diff": diff})
 
             for edit in edits:
@@ -200,6 +200,9 @@ class TypeNameDiagnostic(Diagnostic):
         match qual_type:
             case "f32" | "u8" | "u16" | "u32" | "u64" | "s8" | "s16" | "s32" | "s64":
                 result = node_type["desugaredQualType"]
+
+            case "char":
+                result = "s_char"
 
             case _:
                 result = None
