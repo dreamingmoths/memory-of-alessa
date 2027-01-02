@@ -162,7 +162,7 @@ void func_01F6DD80_hospital_b_00(void) {
     if (!GET_FLAG(D_1D31698, 14)) {
         for (i = 0, count = 0; D_01F706C0_hospital_b_00 > count; i++, count++) {
             entry = D_01F70640_hospital_b_00[i];
-            if (!GET_FLAG(D_01D31640, entry)) {
+            if (!GET_GAME_FLAG(entry)) {
                 return;
             }
         }

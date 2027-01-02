@@ -70,8 +70,8 @@ int func_01F6D810_hospital_f_00(void) {
         return 0;
     }
 
-    if (!GET_FLAG(D_01D31640, temp_v1)) {
-        D_01D31640[temp_v1 >> 5] |= (1 << (temp_v1 & 0x1F));
+    if (!GET_GAME_FLAG(temp_v1)) {
+        SET_GAME_FLAG(temp_v1);
     }
     func_00190A20(0);
     D_1D31688 &= ~0x4000;

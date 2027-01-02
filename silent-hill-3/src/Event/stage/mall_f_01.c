@@ -1315,7 +1315,7 @@ void func_01F70160_mall_f_01() {
                 func_0016CA40(2);
             }
 
-            if (GET_FLAG(D_01D31640, 11) && !func_0019B580(5) && !func_0019B580(2)) {
+            if (GET_GAME_FLAG(11) && !func_0019B580(5) && !func_0019B580(2)) {
                 sp80 = D_01F72AC0_mall_f_01;
                 sp90 = D_01F72AD0_mall_f_01;
                 spA0 = D_01F72AE0_mall_f_01;
@@ -1364,7 +1364,7 @@ void func_01F70160_mall_f_01() {
 
                 temp_D_01F72910_i = &D_01F72910_mall_f_01[i];
 
-                if (!GET_FLAG(D_01D31640, temp_D_01F72910_i->unk4)) {
+                if (!GET_GAME_FLAG(temp_D_01F72910_i->unk4)) {
                     func_0016CA40(temp_D_01F72910_i->unkC);
 
                     if (!i || i == 3) {
@@ -1497,7 +1497,7 @@ void func_01F70720_mall_f_01() {
         spA0[16 + (var_a0 + 4)] = i + 1;
 
         if (!riddle_level && D_01F72910_mall_f_01[i].unk0 != 39 && D_01F72910_mall_f_01[i].unk0 != 41) {
-            SET_FLAG(D_01D31640, D_01F72910_mall_f_01[i].unk4);
+            SET_GAME_FLAG(D_01F72910_mall_f_01[i].unk4);
             spA0[8 + (var_a0 + 4)] = i + 1;
         } else {
             spA0[8 + (var_a0 + 4)] = 0;

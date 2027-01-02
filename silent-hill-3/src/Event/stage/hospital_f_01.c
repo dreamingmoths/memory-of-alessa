@@ -101,8 +101,8 @@ int func_01F6D880_hospital_f_01(void) {
         D_1D31688 |= 0x400;
     }
 
-    if (!GET_FLAG(D_01D31640, index)) {
-        D_01D31640[index >> 5] |= (1 << (index & 0x1F));
+    if (!GET_GAME_FLAG(index)) {
+        SET_GAME_FLAG(index);
     }
     return 1;
 }
