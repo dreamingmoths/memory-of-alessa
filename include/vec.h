@@ -1,4 +1,4 @@
-#if !defined(ALESSA_VEC_H) && !defined(__ALESSASTRUCT__)
+#if !defined(ALESSA_VEC_H) && !defined(__ALESSASTRUCT__) && !defined(__clang__)
 #define ALESSA_VEC_H
 
 #include "sce/libvu0.h"

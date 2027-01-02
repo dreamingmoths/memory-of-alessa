@@ -10,6 +10,7 @@ from commands.merge import MergeArgs, merge_fragments
 from commands.create import CreationArgs, create_overlay_yamls
 from commands.debug import DebugArgs, debug_nonmatching
 from commands.migrate import MigrateArgs, migrate_data
+from commands.lint import LintArgs, lint_file
 
 from commands.util import configure_util_parser
 
@@ -36,6 +37,9 @@ def debug(args: DebugArgs):
 
 def migrate(args: MigrateArgs):
     migrate_data(args)
+
+def lint(args: LintArgs):
+    lint_file(args)
 
 def main():
     parser = argparse.ArgumentParser(  
@@ -368,6 +372,28 @@ def main():
     )
     migrate_parser.set_defaults(func=migrate)
 
+    lint_parser = subparsers.add_parser(
+        "lint",
+        help="automatically detect and fix code diagnostics with clang"
+    )
+    lint_parser.add_argument(
+        "--project",
+        default="silent-hill-3",
+        help="name of the project to debug (e.g., `silent-hill-2`)"
+    )
+    lint_parser.add_argument(
+        "--clang-path",
+        type=str,
+        default="clang",
+        help="path to a clang frontend binary"
+    )
+    lint_parser.add_argument(
+        "source_paths",
+        type=str,
+        nargs="+",
+        help="path to source file(s)"
+    )
+    lint_parser.set_defaults(func=lint)
 
     util_parser = subparsers.add_parser(
         "util",

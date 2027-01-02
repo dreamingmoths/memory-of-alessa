@@ -247,7 +247,7 @@ typedef struct ScratchpadFog {
     sceVu0FVECTOR Wind;
 } ScratchpadFog;
 
-#ifndef __ALESSASTRUCT__
+#if !defined(__ALESSASTRUCT__) && !defined(__clang__)
 // @todo this function could be written in a more portable syntax, but mwcc is
 // fussing over it. >_>
 static inline float shFloatSign(float x) {
