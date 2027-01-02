@@ -142,7 +142,7 @@ INCLUDE_ASM("asm/nonmatchings/Event/stage/mall_b_02", func_01F6D820_mall_b_02);
 #endif
 
 int func_01F6D970_mall_b_02(void) {
-    if (!((D_1D31658 >> 2) & 1)) {
+    if (!(GET_GAME_FLAG(256))) {
         D_01F6E888_mall_b_02 = 0;
         D_1D31658 |= 4;
         func_00190A20(2);
@@ -281,9 +281,9 @@ void func_01F6DE40_mall_b_02(void) {
 
         case 45:
             func_01F6DDC0_mall_b_02();
-            if (!((D_01D31640 >> 0xA) & 1)) {
+            if (!(GET_GAME_FLAG(320))) {
                 func_00316C50(0);
-                if ((D_1D31658 >> 4) & 1) {
+                if (GET_GAME_FLAG(320)) {
                     func_001C2290(2, 0.0f);
                     D_01F6E8C0_mall_b_02 = 0;
                 }
@@ -298,12 +298,12 @@ void func_01F6DEE0_mall_b_02(void) { // I have no idea how I matched this
 
     switch (RoomName()) { // @todo: add room id
         case 42:
-            if ((D_1D31658 >> 3) & 1) {
+            if (GET_GAME_FLAG(288)) {
                 func_0016CA40(1);
             }
             break;
         case 45:
-            if ((D_01D31640 >> 0xA) & 1) {
+            if (GET_GAME_FLAG(320)) {
                 func_0016CBD0(sp10, sp20, 4);
                 shMatrixCopy(sp30, sp10[0]);
                 func_001C2A80(1, sp30);
@@ -318,7 +318,7 @@ void func_01F6DEE0_mall_b_02(void) { // I have no idea how I matched this
             break;
 
         case 43:
-            if (!((D_1D31658 >> 1) & 1)) {
+            if (!(GET_GAME_FLAG(224))) {
                 func_0016CA40(1);
                 D_1D31708 |= 2;
             } else {

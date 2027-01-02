@@ -77,7 +77,11 @@ static inline int float_floor(float x) {
 }
 
 extern struct {
-    u_int flag[228];
+    // total size: 0x390
+    u_int flag[160];   // offset 0x0, size 0x280
+    u_int shakespeare; // offset 0x280, size 0x4
+    
+
 } game_flag;
 
 #endif

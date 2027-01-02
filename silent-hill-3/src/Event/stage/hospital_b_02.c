@@ -101,7 +101,7 @@ void func_01F6E700_hospital_b_02(unk_01F6E700_hospital_b_02_struct* arg0) {
     u_int* temp;
     func_0029F9B0();
     shQzero(arg0, 0x8B0);
-    temp         = D_01D31640;
+    temp         = game_flag.flag;
     arg0->unk8AC = D_1D318EC;
 
     if ((GetRiddleLevel() & 0xFF) >= 2) {

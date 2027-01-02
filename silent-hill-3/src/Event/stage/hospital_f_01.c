@@ -354,7 +354,7 @@ int func_01F70370_hospital_f_01(void) {
 
     int hours;
     int minutes;
-    u_int* temp = D_01D31640;
+    u_int* temp = game_flag.flag;
 
     D_1D318DC = 0;
     D_1D318E0 = 0;

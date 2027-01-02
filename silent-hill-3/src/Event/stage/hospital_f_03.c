@@ -258,7 +258,7 @@ void func_01F6FAC0_hospital_f_03(void) {
     int numbers[9];
     int i, j;
     int index;
-    u_int* temp = D_01D31640;
+    u_int* temp = game_flag.flag;
 
     D_1D318E4 = 0;
 

@@ -570,7 +570,7 @@ void func_01F6E9E0_mall_f_01(Shakespeare_Puzzle_Work* work, int arg1) {
 
     shQzero(work, sizeof(Shakespeare_Puzzle_Work));
 
-    temp_game_flag    = D_01D31640;
+    temp_game_flag    = game_flag.flag;
     work->riddle_level = GetRiddleLevel();
 
     switch (work->riddle_level) {
@@ -748,8 +748,8 @@ int func_01F6EE40_mall_f_01(int arg0) {
             break;
         default:
             for (i = 0; i < 5; i++) {
-                D_1D318C0 <<= 4;
-                D_1D318C0 += work->placed_order[i];
+                game_flag.shakespeare <<= 4;
+                game_flag.shakespeare += work->placed_order[i];
 
                 if (!work->interactive_mode) {
                     continue;
@@ -942,7 +942,7 @@ int func_01F6F5D0_mall_f_01(Shakespeare_Keypad_Work* work) {
 }
 
 void func_01F6F720_mall_f_01(Shakespeare_Keypad_Work* work) {
-    u_int* temp_game_flag = D_01D31640;
+    u_int* temp_game_flag = game_flag.flag;
     int i;
     D_01F72990_struct* temp_D_01F72990;
 
@@ -1351,11 +1351,11 @@ void func_01F70160_mall_f_01() {
 
             sp130[2] = 0;
             var_s3   = &sp130[3];
-            sp50[4]  = D_1D318C0 % 16;
-            sp50[3]  = (D_1D318C0 >> 4) % 16;
-            sp50[2]  = (D_1D318C0 >> 8) % 16;
-            sp50[1]  = (D_1D318C0 >> 12) % 16;
-            sp50[0]  = (D_1D318C0 >> 16) % 16;
+            sp50[4]  = game_flag.shakespeare % 16;
+            sp50[3]  = (game_flag.shakespeare >> 4) % 16;
+            sp50[2]  = (game_flag.shakespeare >> 8) % 16;
+            sp50[1]  = (game_flag.shakespeare >> 12) % 16;
+            sp50[0]  = (game_flag.shakespeare >> 16) % 16;
             i        = 0;
             *var_s3  = 0;
 
@@ -1422,8 +1422,8 @@ void func_01F70720_mall_f_01() {
     int riddle_level;
     int i;
 
-    D_1D318C0       = 0;
-    temp_game_flag = D_01D31640;
+    game_flag.shakespeare       = 0;
+    temp_game_flag = game_flag.flag;
     D_1D318C4       = 0;
     D_1D318C8       = 0;
     riddle_level    = GetRiddleLevel();
