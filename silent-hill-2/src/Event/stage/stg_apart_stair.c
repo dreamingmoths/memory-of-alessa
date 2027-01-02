@@ -678,7 +678,7 @@ static void stg_apart_stair_AP_Hosei_Light(void) {
     float factor; // r29+0x50
 
     switch (*mp) {
-        case MAP_ID(Glb_crd_apart, 0x0A):
+        case MAP_ID(Glb_crd_apart, 0xA):
             tmp = Env_ctl.compo_shadow_col;
             tmp.ui32[3] = 10;
             sh2gfw_Set_FilterData(sh2gfw_Get_NightOrDay(), 0, &tmp);

@@ -359,17 +359,17 @@ static int FOG_ROOM(void) {
     
     
     switch (*mp) {
-        case MAP_ID(Glb_crd_ovservation, 0x001):
-        case MAP_ID(Glb_crd_apart,       0x048):
-        case MAP_ID(Glb_crd_delusion,    0x0B9):
-        case MAP_ID(Glb_crd_delusion,    0x0BD):
-        case MAP_ID(Glb_crd_delusion,    0x0C1):
-        case MAP_ID(Glb_crd_hotel_face,  0x029):
-        case MAP_ID(Glb_crd_hotel_face,  0x047):
-        case MAP_ID(Glb_crd_hotel_face,  0x05B):
-        case MAP_ID(Glb_crd_hotel_back,  0x035):
-        case MAP_ID(Glb_crd_hotel_back,  0x049):
-        case MAP_ID(Glb_crd_last_stage,  0x005):
+        case MAP_ID(Glb_crd_ovservation, 0x01):
+        case MAP_ID(Glb_crd_apart,       0x48):
+        case MAP_ID(Glb_crd_delusion,    0xB9):
+        case MAP_ID(Glb_crd_delusion,    0xBD):
+        case MAP_ID(Glb_crd_delusion,    0xC1):
+        case MAP_ID(Glb_crd_hotel_face,  0x29):
+        case MAP_ID(Glb_crd_hotel_face,  0x47):
+        case MAP_ID(Glb_crd_hotel_face,  0x5B):
+        case MAP_ID(Glb_crd_hotel_back,  0x35):
+        case MAP_ID(Glb_crd_hotel_back,  0x49):
+        case MAP_ID(Glb_crd_last_stage,  0x05):
             return 1;
     }
     
@@ -399,8 +399,8 @@ static int Check_DrawOrder(void) {
     mp = Get_NowMapId();
     
     switch (*mp) {        
-        case MAP_ID(Glb_crd_apart,    0x0016):
-        case MAP_ID(Glb_crd_hospital, 0x007D):
+        case MAP_ID(Glb_crd_apart,    0x16):
+        case MAP_ID(Glb_crd_hospital, 0x7D):
             return 0;
     }
 
