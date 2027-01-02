@@ -215,7 +215,7 @@ void* MemShareGetBgLoadWorkAddr(void) {
 }
 
 #line 329
-void* MemShareGetBgLoadSectionWorkAddr(s32 slot) {
+void* MemShareGetBgLoadSectionWorkAddr(int slot) {
     void* addr;
     
     addr = mem_share_ctrl.bg_load[slot];

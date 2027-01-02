@@ -899,8 +899,8 @@ void lower_release(SubCharacter* p) {
     float temp_f0_2;
     float temp_f0_3;
     float temp_f0_4;
-    s64 temp_a2;
-    s64 temp_a2_2;
+    long temp_a2;
+    long temp_a2_2;
     short frame;
 
     frame = shCharacterAnimeFrameGet_(p, 2);

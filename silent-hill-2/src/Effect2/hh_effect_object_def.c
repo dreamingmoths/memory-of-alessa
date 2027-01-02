@@ -991,7 +991,7 @@ u_int MemoryPool_AllClear(Object_DataPool_Infomeation* pPool_Info_Table, MemoryP
 }
 
 u_int MemoryPool_Controller(Object_DataPool_Infomeation* pPool_Info_Table, MemoryPool_AssociationInfomeation* pAssoci_Info_Table, u_int Class_Kind_Max) {
-    u32 result;
+    u_int result;
 
     result = 0;
     if (HH_MemoryManager_AllocateMemoryBlock_Check(1) != 0) {

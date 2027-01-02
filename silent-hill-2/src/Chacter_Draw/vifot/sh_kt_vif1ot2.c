@@ -144,7 +144,7 @@ static void Make2ndOT(ktVif1Ot2* ot) {
     
     sceDmaTag* top_2 = ot->top_2;
     sceDmaTag* top_1;
-    s32 length_1, i;
+    int length_1, i;
     sceDmaTag* p, *link;
     
     top_1 = ot->top_1;

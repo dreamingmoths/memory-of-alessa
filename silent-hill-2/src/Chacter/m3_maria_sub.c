@@ -943,7 +943,7 @@ static void MariaSetStraightRoot(SubCharacter* this) {
     float ep0[4];
     float ep1[4];
 
-    u8 var_s0;
+    u_char var_s0;
 
     sp0[0] = sh2mar.mar_p->pos.x;
     sp0[2] = sh2mar.mar_p->pos.z;

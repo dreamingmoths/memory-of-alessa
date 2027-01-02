@@ -39,12 +39,12 @@ typedef struct {
     short pad8;
     short padA;
     int padC;
-    f32 unk10;
-    f32 unk14;
-    f32 unk18;
+    float unk10;
+    float unk14;
+    float unk18;
     int pad1C;
     int pad20;
-    f32 unk24;
+    float unk24;
     int pad28;
     int pad2C;
     int unk30;

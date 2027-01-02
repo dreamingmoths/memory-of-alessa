@@ -776,9 +776,9 @@ static void BoatCheckStatus(SubCharacter* this) {
 }
 
 static void BoatCheckControl(SubCharacter* this) {
-    f32 var_f12;
-    s32 var_v0;
-    s32 var_v1;
+    float var_f12;
+    int var_v0;
+    int var_v1;
 
     this->spd -= 0.15f * this->spd * dtf;
     this->rot.w -= 0.2f * this->rot.w * dtf;

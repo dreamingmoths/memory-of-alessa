@@ -62,8 +62,6 @@ static int readMpeg(VideoDec* vd, ReadBuf* rb, StrFile* file) {
     int getsize; // r2
     int count; // r16
     int proceed; // r16
-        
-    s32 temp_a1;
 
     if ((pssExecCtrl.isPaused != 0) || ((pssExecCtrl.writerest > 4) && (videoDecGetState(vd) == VD_STATE_NORMAL))) {
         // /////////////////////////////////////////////////
