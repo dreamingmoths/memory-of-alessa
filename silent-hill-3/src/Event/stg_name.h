@@ -20,4 +20,11 @@
 #define MALL_KEY_STORE_ROOM                 0x0C
 #define MALL_DOUBLE_HEAD_STORE_ROOM         0x0D
 
+#define APARTMENTS_HALLWAY          0x95
+#define APARTMENTS_LIVING_ROOM      0x96
+#define APARTMENTS_ROOFTOP          0x97
+#define APARTMENTS_HARRYS_BEDROOM   0x98
+#define APARTMENTS_HEATHERS_BEDROOM 0x99
+#define APARTMENTS_OUTSIDE          0x9A
+
 #endif // STG_NAME_H
