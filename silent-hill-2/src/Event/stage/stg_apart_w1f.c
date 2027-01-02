@@ -71,13 +71,13 @@ extern /* static */ Enemy_List en_list[5]; // size: 0x64, address: 0x1F044B0
 extern Stage_Data stage_apart_w1f; // size: 0x44, address: 0x1F04520
 
 extern /* static */ sceVu0FVECTOR stg_apart_w1f_key_lyne[2]; // size: 0x20, address: 0x1F04570
-extern /* static */ char cam_change; // size: 0x1, address: 0x1F04A00
+extern /* static */ s_char cam_change; // size: 0x1, address: 0x1F04A00
 extern /* static */ bool stg_apart_w1f_cam_change; // size: 0x1, address: 0x1F04A00
 extern float stg_apart_w1f_coin_alpha[3]; // size: 0xC, address: 0x1F04A20
 extern bool stg_apart_w1f_coin_hole; // size: 0x1, address: 0x1F04A10
 extern bool stg_apart_w1f_coin_kind; // size: 0x1, address: 0x1F04A18
 extern bool stg_apart_w1f_coin_onoff; // size: 0x1, address: 0x1F04A08
-extern /* static */ char coin_pad; // size: 0x1, address: 0x0
+extern /* static */ s_char coin_pad; // size: 0x1, address: 0x0
 
 #line 219
 /* static */ int stg_apart_w1f_EvProgLookThreeCoin(void) {

@@ -30,7 +30,7 @@ void fogSetEnvironment(FOG_ENV_DATA* edata) {
     float m;
     u_char f;
     u_char f2;
-    char Double;
+    s_char Double;
     int old;
 
     if (edata == fwork.EnvNow) {

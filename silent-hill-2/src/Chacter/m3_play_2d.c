@@ -351,7 +351,7 @@ static void lower_rswalk_2d(SubCharacter* p) {
 }
 
 static void lower_run1_2d(SubCharacter* p) {
-    static char lstickY_tmp = 0.0f;
+    static s_char lstickY_tmp = 0.0f;
     float target_speed;
 
     lstickY_tmp = sh2jms.pad[0].lstickY;
@@ -391,7 +391,7 @@ static void upper_run1_2d(SubCharacter* p) {
 }
 
 static void lower_run2_2d(SubCharacter* p) {
-    static char lstickY_tmp = 0.0f;
+    static s_char lstickY_tmp = 0.0f;
     float target_speed;
 
     lstickY_tmp = sh2jms.pad[0].lstickY;
@@ -444,7 +444,7 @@ static void upper_run2_2d(SubCharacter* p) {
 }
 
 static void lower_run3_2d(SubCharacter* p) {
-    static char lstickY_tmp = 0.0f;
+    static s_char lstickY_tmp = 0.0f;
     float target_speed;
 
     lstickY_tmp = sh2jms.pad[0].lstickY;
