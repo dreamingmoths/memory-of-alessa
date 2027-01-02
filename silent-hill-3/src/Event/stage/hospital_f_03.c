@@ -258,9 +258,9 @@ void func_01F6FAC0_hospital_f_03(void) {
     int numbers[9];
     int i, j;
     int index;
-    u_int* temp = game_flag.flag;
+    GameFlag* flag = &game_flag;
 
-    D_1D318E4 = 0;
+    flag->unk2A4 = 0;
 
     for (i = 0; i < 9; i++) {
         numbers[i] = i + 1;
@@ -274,8 +274,8 @@ void func_01F6FAC0_hospital_f_03(void) {
     for (i = 0; i < 4; i++) {
         int rand = shRandI();
         index    = rand % (9 - i);
-        temp[0xA9] <<= 4;
-        temp[0xA9] += numbers[index];
+        flag->unk2A4 <<= 4;
+        flag->unk2A4 += numbers[index];
         for (j = index; j < 8 - i; j++) {
             numbers[j] = numbers[j + 1];
         }

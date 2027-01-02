@@ -6,7 +6,6 @@
 /* @todo: find proper homes for these. */
 extern int D_003616F8;
 extern int D_01D87940;
-extern u_int D_1D316AC; /* likely part of `game_flag`. */
 extern void func_0012CFE0(int);
 extern int func_0012D080(void);
 extern void func_0012DCB0(int);
@@ -389,7 +388,7 @@ void GameMain(void) {
                 default:
                     var_a0 = func_002B3C40() == 0;
                     if (var_a0) {
-                        var_a0 = !(((u_int) D_1D316AC >> 26) & 1);
+                        var_a0 = !GET_GAME_FLAG(890);
                     }
                     if (func_00194300(var_a0)) {
                         var_s0 = 1;
@@ -400,7 +399,7 @@ void GameMain(void) {
             if (var_s0) {
                 func_001C2290(5, 0.8f);
                 if (func_002B3C40() == 0) {
-                    if (((u_int) D_1D316AC >> 26) & 1) {
+                    if (GET_GAME_FLAG(890)) {
                         func_001C2290(2, 0.0f);
                         func_00316970(19);
                         func_0012CFE0(22);
@@ -449,7 +448,7 @@ void GameMain(void) {
                         }
                         func_001C2290(3, var_f12);
                         func_0019B540(1);
-                        if (GET_BIT(D_1D316AC, 26)) {
+                        if (GET_GAME_FLAG(890)) {
                             func_00316970(func_0012D080());
                             func_0012CFE0(22);
                         } else {

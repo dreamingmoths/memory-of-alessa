@@ -53,15 +53,15 @@ void func_01F6D820_hospital_b_00(void) {
         return;
     }
 
-    birthday_room_ammo_total = GetItemCount(0xF);       // handgun ammo
-    birthday_room_ammo_total += GetItemCount(0x10) * 2; // shotgun ammo
-    birthday_room_ammo_total += GetItemCount(0x11);     // smg ammo
-    birthday_room_ammo_score = birthday_room_ammo_total;
+    game_flag.birthday_room_ammo_total = GetItemCount(0xF);       // handgun ammo
+    game_flag.birthday_room_ammo_total += GetItemCount(0x10) * 2; // shotgun ammo
+    game_flag.birthday_room_ammo_total += GetItemCount(0x11);     // smg ammo
+    birthday_room_ammo_score = game_flag.birthday_room_ammo_total;
 
-    birthday_room_drug_total = GetItemCount(0x12) * 4;   // health drink
-    birthday_room_drug_total += GetItemCount(0x13) * 8;  // first aid kit
-    birthday_room_drug_total += GetItemCount(0x14) * 12; // ampoule
-    birthday_room_drug_score = birthday_room_drug_total;
+    game_flag.birthday_room_drug_total = GetItemCount(0x12) * 4;   // health drink
+    game_flag.birthday_room_drug_total += GetItemCount(0x13) * 8;  // first aid kit
+    game_flag.birthday_room_drug_total += GetItemCount(0x14) * 12; // ampoule
+    birthday_room_drug_score = game_flag.birthday_room_drug_total;
 
     action = GetActionLevel();
 
@@ -70,35 +70,35 @@ void func_01F6D820_hospital_b_00(void) {
             birthday_room_ammo_score += 30; // Add 30 points if playing on Hard
         }
         if (birthday_room_ammo_score <= 30) {
-            birthday_shotgun_shells++; // Add flag to spawn 6 Shotgun Shells
+            game_flag.birthday_shotgun_shells++; // Add flag to spawn 6 Shotgun Shells
         }
         if (birthday_room_ammo_score <= 60) {
-            birthday_shotgun_shells++; // Add flag to spawn 6 Shotgun Shells
+            game_flag.birthday_shotgun_shells++; // Add flag to spawn 6 Shotgun Shells
         }
         if (birthday_room_ammo_score <= 90) {
-            birthday_submachine_gun_bullets++; // Add flag to spawn 32 Submachine Gun Bullets
+            game_flag.birthday_submachine_gun_bullets++; // Add flag to spawn 32 Submachine Gun Bullets
         }
         if (birthday_room_ammo_score <= 120) {
-            birthday_handgun_bullets++; // Add flag to spawn 10 Handgun Bullets
+            game_flag.birthday_handgun_bullets++; // Add flag to spawn 10 Handgun Bullets
         }
-        birthday_handgun_bullets += 2; // Add flag to spawn 20 Handgun Bullets
+        game_flag.birthday_handgun_bullets += 2; // Add flag to spawn 20 Handgun Bullets
     } else {
         if (action >= 3) {
             birthday_room_drug_score += 30; // Add 30 points if playing on Hard
         }
         if (birthday_room_drug_score <= 30) {
-            birthday_ampoules++; // Add flag to spawn 1 Ampoules
+            game_flag.birthday_ampoules++; // Add flag to spawn 1 Ampoules
         }
         if (birthday_room_drug_score <= 60) {
-            birthday_first_aid_kits++; // Add flag to spawn 1 First Aid Kit
+            game_flag.birthday_first_aid_kits++; // Add flag to spawn 1 First Aid Kit
         }
         if (birthday_room_drug_score <= 90) {
-            birthday_health_drinks++; // Add flag to spawn 2 Health Drinks
+            game_flag.birthday_health_drinks++; // Add flag to spawn 2 Health Drinks
         }
         if (birthday_room_drug_score <= 120) {
-            birthday_first_aid_kits++; // Add flag to spawn 1 First Aid Kit
+            game_flag.birthday_first_aid_kits++; // Add flag to spawn 1 First Aid Kit
         }
-        birthday_health_drinks += 2; // Add flag to spawn 2 Health Drinks
+        game_flag.birthday_health_drinks += 2; // Add flag to spawn 2 Health Drinks
     }
 
     D_1D31694[0] |= 0x20;
@@ -110,40 +110,40 @@ int func_01F6DA90_hospital_b_00(u_short* arg0) {
     ret = 0;
     switch (*arg0) {
         case 15:
-            if (birthday_handgun_bullets > D_01F706F0_hospital_b_00) {
+            if (game_flag.birthday_handgun_bullets > D_01F706F0_hospital_b_00) {
                 D_01F706F0_hospital_b_00++;
                 ret = 1;
             }
             break;
         case 16:
-            if (birthday_shotgun_shells > D_01F706E8_hospital_b_00) {
+            if (game_flag.birthday_shotgun_shells > D_01F706E8_hospital_b_00) {
                 D_01F706E8_hospital_b_00++;
                 ret = 1;
             }
             break;
 
         case 17:
-            if (birthday_submachine_gun_bullets > D_01F706E0_hospital_b_00) {
+            if (game_flag.birthday_submachine_gun_bullets > D_01F706E0_hospital_b_00) {
                 D_01F706E0_hospital_b_00++;
                 ret = 1;
             }
             break;
 
         case 18:
-            if (birthday_health_drinks > D_01F706D8_hospital_b_00) {
+            if (game_flag.birthday_health_drinks > D_01F706D8_hospital_b_00) {
                 D_01F706D8_hospital_b_00++;
                 ret = 1;
             }
             break;
         case 19:
-            if (birthday_first_aid_kits > D_01F706D0_hospital_b_00) {
+            if (game_flag.birthday_first_aid_kits > D_01F706D0_hospital_b_00) {
                 D_01F706D0_hospital_b_00++;
                 ret = 1;
             }
 
             break;
         case 20:
-            if (birthday_ampoules > D_01F706C8_hospital_b_00) {
+            if (game_flag.birthday_ampoules > D_01F706C8_hospital_b_00) {
                 D_01F706C8_hospital_b_00++;
                 ret = 1;
             }
@@ -381,7 +381,7 @@ void func_01F6E5B0_hospital_b_00(void) {
     int* cur;
 
     action = GetActionLevel();
-    score  = birthday_room_ammo_total + birthday_room_drug_total;
+    score  = game_flag.birthday_room_ammo_total + game_flag.birthday_room_drug_total;
 
     for (cur = &D_01F70540_hospital_b_00; *cur != 0; cur++) {
         scp = shCharacterGetSubCharacter(NURSE_CHARA_KIND, *cur);

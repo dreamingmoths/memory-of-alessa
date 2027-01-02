@@ -351,26 +351,19 @@ void func_01F70000_hospital_f_01(void) {
 }
 
 int func_01F70370_hospital_f_01(void) {
-
     int hours;
     int minutes;
-    u_int* temp = game_flag.flag;
+    GameFlag* flag = &game_flag;
 
-    D_1D318DC = 0;
-    D_1D318E0 = 0;
-    if ((GetRiddleLevel() & 0xFF) == 2) { // check if riddle level is hard
+    flag->clock  = 0;
+    flag->unk2A0 = 0;
+    if (GetRiddleLevel() == 2) {
         hours = (shRandI() % 12) + 12;
     } else {
         hours = (shRandI() % 12) + 1;
     }
-
-    temp[0xA7] = ((((hours / 10) * 16) << 8) + ((hours) % 10 * 128 << 1));
-    minutes    = shRandI() % 60;
-    temp[0xA7] += minutes % 10 + 16 * (minutes / 10);
-
-    /* I will leave a clearer version as a comment
-    D_1D318DC = (hours % 10 + 16 * (hours / 10)) << 8;
+    
+    flag->clock = ((((hours / 10) * 16) << 8) + ((hours) % 10 * 128 << 1));
     minutes = shRandI() % 60;
-    D_1D318DC->unk29C += minutes % 10 + 16 * (minutes / 10);
-    */
+    flag->clock += minutes % 10 + 16 * (minutes / 10);
 }

@@ -20,7 +20,7 @@ void func_01F6D680_building_f_02(void) {
             }
             break;
         case BUILDING_GALLERY_KATANA_ROOM:
-            if (!(D_1D3166C & 1)) { // if you don't have the katana
+            if (!GET_GAME_FLAG(1408)) { // if you don't have the katana
                 func_0016CA40(3);
                 D_1D31710 |= 0x2000;
             } else {

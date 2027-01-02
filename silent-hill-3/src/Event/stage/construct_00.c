@@ -280,8 +280,10 @@ INCLUDE_ASM("asm/nonmatchings/Event/stage/construct_00", func_01F6DD90_construct
 void func_01F6DFB0_construct_00(void) {
     float temp_f1;
     float var_f20;
-    float* tmp = (float*) D_01D31640;
-    var_f20    = func_001E08A0();
+    GameFlag* flag = &game_flag;
+
+    var_f20 = func_001E08A0();
+
     switch (func_0016DC80()) {
         case 3:
             var_f20 *= 4.0f;
@@ -298,12 +300,12 @@ void func_01F6DFB0_construct_00(void) {
         case 6:
             var_f20 = 0.0f;
             break;
-    }
+        }
 
-    temp_f1        = tmp[0x28C / 4] - var_f20;
-    tmp[0x28C / 4] = temp_f1;
-    if (temp_f1 <= 0.0f) {
-        D_1D31664[0] |= 0x20000000;
+    flag->unk28C -= var_f20;
+    
+    if (flag->unk28C <= 0.0f) {
+        SET_GAME_FLAG(317);
     }
 }
 

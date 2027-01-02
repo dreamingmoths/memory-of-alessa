@@ -1407,20 +1407,15 @@ void func_01F70A90_amusement_01(void) {
             break;
 
         case BORLEY_HAUNTED_MANSION_SPIKE_ROOM: {
-            u_int flags_0;
-            u_int flags_1;
-
-            flags_0 = D_1D3169C;
-            if (GET_BIT(flags_0, 0x19)) {
-                if (!GET_BIT(D_1D31648, 6)) {
+            if (GET_GAME_FLAG(761)) {
+                if (!GET_GAME_FLAG(70)) {
                     func_01F6E2A0_amusement_01();
                     break;
                 }
                 break;
             }
 
-            flags_1 = D_1D31648;
-            if (!GET_BIT(flags_1, 5)) {
+            if (!GET_GAME_FLAG(69)) {
                 if (func_01F6E1A0_amusement_01()) {
                     D_1D31648 |= 0x20;
                     break;
@@ -1428,8 +1423,8 @@ void func_01F70A90_amusement_01(void) {
                 break;
             }
 
-            if (GET_BIT(flags_0, 0x1A) && !GET_BIT(flags_1, 7) && func_01F6E710_amusement_01()) {
-                D_1D31648 |= 0x80;
+            if (GET_GAME_FLAG(762) && !GET_GAME_FLAG(71) && func_01F6E710_amusement_01()) {
+                SET_GAME_FLAG(71);
                 break;
             }
 
@@ -1471,13 +1466,12 @@ void func_01F70A90_amusement_01(void) {
                 if (GET_BIT(D_1D31648, 0x1A)) {
                     func_0016CA40(4);
                 } else {
-                    flags  = D_1D3169C;
-                    flag_d = GET_BIT(flags, 0xD);
-                    if ((flag_d) && (GET_BIT(flags, 0xE))) {
+                    flag_d = GET_GAME_FLAG(749);
+                    if (flag_d && (GET_GAME_FLAG(750))) {
                         func_0016CA40(2);
                     } else if (flag_d) {
                         func_0016CA40(3);
-                    } else if (GET_BIT(flags, 0xE)) {
+                    } else if (GET_GAME_FLAG(750)) {
                         func_0016CA40(1);
                     }
                 }

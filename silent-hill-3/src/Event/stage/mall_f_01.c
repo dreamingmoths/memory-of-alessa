@@ -1422,11 +1422,11 @@ void func_01F70720_mall_f_01() {
     int riddle_level;
     int i;
 
-    game_flag.shakespeare       = 0;
-    temp_game_flag = game_flag.flag;
-    D_1D318C4       = 0;
-    D_1D318C8       = 0;
-    riddle_level    = GetRiddleLevel();
+    game_flag.shakespeare = 0;
+    temp_game_flag        = game_flag.flag;
+    game_flag.unk284      = 0;
+    game_flag.unk288      = 0;
+    riddle_level          = GetRiddleLevel();
 
     if (riddle_level == 2) {
         temp_game_flag[162] = 33618;

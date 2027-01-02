@@ -105,7 +105,7 @@ int func_01F6D680_mall_b_02(void) {
 
 #ifdef HOLY_CANDLE
 int func_01F6D820_mall_b_02(void) {
-    if (!(D_1D31658 & 1)) {
+    if (!GET_GAME_FLAG(768)) {
         func_00317420(0x2F);
         D_01F6E880_mall_b_02 = 0;
         D_1D31658 |= 1;

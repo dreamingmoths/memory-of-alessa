@@ -326,7 +326,7 @@ INCLUDE_ASM("asm/nonmatchings/Event/stage/church_02", func_01F700D0_church_02);
 INCLUDE_ASM("asm/nonmatchings/Event/stage/church_02", func_01F708C0_church_02);
 
 int func_01F70930_church_02(int arg0) {
-    return D_01D31938[arg0];
+    return game_flag.unk2B8[arg0];
 }
 
 INCLUDE_ASM("asm/nonmatchings/Event/stage/church_02", func_01F70950_church_02);

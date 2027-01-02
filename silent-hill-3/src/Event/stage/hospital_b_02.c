@@ -102,7 +102,7 @@ void func_01F6E700_hospital_b_02(unk_01F6E700_hospital_b_02_struct* arg0) {
     func_0029F9B0();
     shQzero(arg0, 0x8B0);
     temp         = game_flag.flag;
-    arg0->unk8AC = D_1D318EC;
+    arg0->unk8AC = game_flag.unk2AC;
 
     if ((GetRiddleLevel() & 0xFF) >= 2) {
         arg0->unk8A8 = 0x9271; // oven code if riddle is hard
@@ -191,9 +191,9 @@ int func_01F6E780_hospital_b_02(void) {
         default:
             func_0016C1B0();
             func_001C2290(5, 0.8f);
-            D_1D31694[0] &= 0xFFFF7FFF;
-            D_1D318EC = temp_s0->unk8AC;
-            D_1D31680[0] &= 0xFFFDFFFF;
+            UNSET_GAME_FLAG(687);
+            game_flag.unk2AC = temp_s0->unk8AC;
+            UNSET_GAME_FLAG(529);
             func_00190A20(0);
             return 1;
     }

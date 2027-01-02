@@ -51,11 +51,9 @@ int func_01F6DEB0_apart_00(void) {
     temp_v0 = func_0016C540(&D_01F6FD40_apart_00, &D_01F6FDA0_apart_00);
     if (temp_v0 != 0) {
         func_0016DCE0(0);
-        var_v0    = D_1D316AC & 0xDFFFFFFF;
-        D_1D316AC = var_v0;
+        game_flag.unk2A0 &= 0xDFFFFFFF;
     } else {
-        var_v0    = D_1D316AC | 0x20000000;
-        D_1D316AC = var_v0;
+        game_flag.unk2A0 &= 0xDFFFFFFF;
     }
 
     return temp_v0;
