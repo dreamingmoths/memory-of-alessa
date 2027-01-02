@@ -185,11 +185,14 @@ class TypeNameDiagnostic(Diagnostic):
     def check(self, ast_node: dict):
         if "type" not in ast_node: return
         if "kind" not in ast_node: return
+        
         node_kind = ast_node["kind"]
         if not "Decl" in node_kind: return
-        node_type = ast_node["type"]
+        
         if "loc" not in ast_node: return
         if "includedFrom" in ast_node["loc"]: return
+
+        node_type = ast_node["type"]
         if "qualType" not in node_type: return
 
         qual_type = node_type["qualType"]
@@ -206,9 +209,9 @@ class TypeNameDiagnostic(Diagnostic):
             result = result.replace("signed", "")
             self.issues.append(
                 DiagnosticIssue(
+                    to_that=result,
                     ast_node=ast_node,
-                    from_this=qual_type,
-                    to_that=result
+                    from_this=qual_type
                 )
             )
 
