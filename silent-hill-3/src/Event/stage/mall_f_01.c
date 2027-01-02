@@ -565,12 +565,12 @@ INCLUDE_ASM("asm/nonmatchings/Event/stage/mall_f_01", func_01F6E730_mall_f_01);
 
 #ifdef NON_MATCHING
 void func_01F6E9E0_mall_f_01(Shakespeare_Puzzle_Work* work, int arg1) {
-    u_int* temp_D_01D31640;
+    u_int* temp_game_flag;
     int i;
 
     shQzero(work, sizeof(Shakespeare_Puzzle_Work));
 
-    temp_D_01D31640    = D_01D31640;
+    temp_game_flag    = D_01D31640;
     work->riddle_level = GetRiddleLevel();
 
     switch (work->riddle_level) {
@@ -592,25 +592,25 @@ void func_01F6E9E0_mall_f_01(Shakespeare_Puzzle_Work* work, int arg1) {
             }
     }
 
-    work->formed_digits[3] = temp_D_01D31640[162] % 16;
-    work->formed_digits[2] = (temp_D_01D31640[162] >> 4) % 16;
-    work->formed_digits[1] = (temp_D_01D31640[162] >> 8) % 16;
-    work->formed_digits[0] = (temp_D_01D31640[162] >> 12) % 16;
+    work->formed_digits[3] = temp_game_flag[162] % 16;
+    work->formed_digits[2] = (temp_game_flag[162] >> 4) % 16;
+    work->formed_digits[1] = (temp_game_flag[162] >> 8) % 16;
+    work->formed_digits[0] = (temp_game_flag[162] >> 12) % 16;
 
-    work->solution_order[4] = temp_D_01D31640[161] % 16;
-    work->placed_order[4]   = temp_D_01D31640[160] % 16;
+    work->solution_order[4] = temp_game_flag[161] % 16;
+    work->placed_order[4]   = temp_game_flag[160] % 16;
 
-    work->solution_order[3] = (temp_D_01D31640[161] >> 4) % 16;
-    work->placed_order[3]   = (temp_D_01D31640[160] >> 4) % 16;
+    work->solution_order[3] = (temp_game_flag[161] >> 4) % 16;
+    work->placed_order[3]   = (temp_game_flag[160] >> 4) % 16;
 
-    work->solution_order[2] = (temp_D_01D31640[161] >> 8) % 16;
-    work->placed_order[2]   = (temp_D_01D31640[160] >> 8) % 16;
+    work->solution_order[2] = (temp_game_flag[161] >> 8) % 16;
+    work->placed_order[2]   = (temp_game_flag[160] >> 8) % 16;
 
-    work->solution_order[1] = (temp_D_01D31640[161] >> 12) % 16;
-    work->placed_order[1]   = (temp_D_01D31640[160] >> 12) % 16;
+    work->solution_order[1] = (temp_game_flag[161] >> 12) % 16;
+    work->placed_order[1]   = (temp_game_flag[160] >> 12) % 16;
 
-    work->solution_order[0] = (temp_D_01D31640[161] >> 16) % 16;
-    work->placed_order[0]   = (temp_D_01D31640[160] >> 16) % 16;
+    work->solution_order[0] = (temp_game_flag[161] >> 16) % 16;
+    work->placed_order[0]   = (temp_game_flag[160] >> 16) % 16;
 
     for (i = 0; i < 5; i++) {
         if (work->placed_order[i] && (work->riddle_level || work->placed_order[i] == 1 || work->placed_order[i] == 3)) {
@@ -942,7 +942,7 @@ int func_01F6F5D0_mall_f_01(Shakespeare_Keypad_Work* work) {
 }
 
 void func_01F6F720_mall_f_01(Shakespeare_Keypad_Work* work) {
-    u_int* temp_D_01D31640 = D_01D31640;
+    u_int* temp_game_flag = D_01D31640;
     int i;
     D_01F72990_struct* temp_D_01F72990;
 
@@ -962,7 +962,7 @@ void func_01F6F720_mall_f_01(Shakespeare_Keypad_Work* work) {
         work->step = 0;
     }
 
-    work->correct_password = temp_D_01D31640[162];
+    work->correct_password = temp_game_flag[162];
     work->entered_code     = 0xFFFF;
 }
 
@@ -1418,18 +1418,18 @@ INCLUDE_ASM("asm/nonmatchings/Event/stage/mall_f_01", func_01F70160_mall_f_01);
 #ifdef NON_MATCHING
 void func_01F70720_mall_f_01() {
     int spA0[28];
-    u_int* temp_D_01D31640;
+    u_int* temp_game_flag;
     int riddle_level;
     int i;
 
     D_1D318C0       = 0;
-    temp_D_01D31640 = D_01D31640;
+    temp_game_flag = D_01D31640;
     D_1D318C4       = 0;
     D_1D318C8       = 0;
     riddle_level    = GetRiddleLevel();
 
     if (riddle_level == 2) {
-        temp_D_01D31640[162] = 33618;
+        temp_game_flag[162] = 33618;
     } else {
         int var_a1 = 0;
 
@@ -1456,8 +1456,8 @@ void func_01F70720_mall_f_01() {
         do {
             var_a1 = shRandI() % (10 - i);
 
-            temp_D_01D31640[162] <<= 4;
-            temp_D_01D31640[162] += spA0[var_a1];
+            temp_game_flag[162] <<= 4;
+            temp_game_flag[162] += spA0[var_a1];
 
             while (var_a1 < 9 - i) {
                 spA0[var_a1] = spA0[var_a1 + 1];
@@ -1506,35 +1506,35 @@ void func_01F70720_mall_f_01() {
         i++;
     } while (i < 5);
 
-    temp_D_01D31640[161] <<= 4;
-    temp_D_01D31640[161] += spA0[20];
+    temp_game_flag[161] <<= 4;
+    temp_game_flag[161] += spA0[20];
 
-    temp_D_01D31640[160] <<= 4;
-    temp_D_01D31640[160] += spA0[12];
+    temp_game_flag[160] <<= 4;
+    temp_game_flag[160] += spA0[12];
 
-    temp_D_01D31640[161] <<= 4;
-    temp_D_01D31640[161] += spA0[21];
+    temp_game_flag[161] <<= 4;
+    temp_game_flag[161] += spA0[21];
 
-    temp_D_01D31640[160] <<= 4;
-    temp_D_01D31640[160] += spA0[13];
+    temp_game_flag[160] <<= 4;
+    temp_game_flag[160] += spA0[13];
 
-    temp_D_01D31640[161] <<= 4;
-    temp_D_01D31640[161] += spA0[22];
+    temp_game_flag[161] <<= 4;
+    temp_game_flag[161] += spA0[22];
 
-    temp_D_01D31640[160] <<= 4;
-    temp_D_01D31640[160] += spA0[14];
+    temp_game_flag[160] <<= 4;
+    temp_game_flag[160] += spA0[14];
 
-    temp_D_01D31640[161] <<= 4;
-    temp_D_01D31640[161] += spA0[23];
+    temp_game_flag[161] <<= 4;
+    temp_game_flag[161] += spA0[23];
 
-    temp_D_01D31640[160] <<= 4;
-    temp_D_01D31640[160] += spA0[15];
+    temp_game_flag[160] <<= 4;
+    temp_game_flag[160] += spA0[15];
 
-    temp_D_01D31640[161] <<= 4;
-    temp_D_01D31640[161] += spA0[24];
+    temp_game_flag[161] <<= 4;
+    temp_game_flag[161] += spA0[24];
 
-    temp_D_01D31640[160] <<= 4;
-    temp_D_01D31640[160] += spA0[16];
+    temp_game_flag[160] <<= 4;
+    temp_game_flag[160] += spA0[16];
 
     if (func_00199C70(1) && !GET_BIT(D_1D3164C, 23)) {
         SET_BIT(D_1D3164C, 7);
